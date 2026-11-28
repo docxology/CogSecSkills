@@ -36,6 +36,8 @@ uv run pytest --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99
 Use a clean disposable checkout registered as `projects/working/CogSecSkills` in the pinned docxology/template workspace. Keep `docs/manuscript/` and its checked-in figure and evidence inputs available. From the Template checkout, run the combined PDF and HTML render followed by validation.
 
 ```bash
+export TEMPLATE_ROOT="${TEMPLATE_ROOT:-/path/to/template}"
+cd "${TEMPLATE_ROOT}"
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/CogSecSkills
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/CogSecSkills
 ```

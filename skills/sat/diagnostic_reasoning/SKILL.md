@@ -5,7 +5,7 @@ description: Apply Bayesian-style updating of a single new datum against competi
 
 # Diagnostic Reasoning
 
-Diagnostic Reasoning is a structured Bayesian-style technique for evaluating the evidentiary weight of a single new datum against a set of competing hypotheses, asking explicitly: how much more (or less) likely is this datum if hypothesis H is true than if H is false? The technique operationalizes Bayes's theorem without requiring precise probabilities: analysts assign comparative likelihoods (much more likely / somewhat more likely / equally likely / less likely) across all active hypotheses and use the pattern to update which hypothesis is best supported. This prevents the common cognitive error of treating consistent evidence as confirming evidence — evidence is truly diagnostic only when it would be rare under the alternative.
+Apply Bayesian-style updating of a single new datum against competing explanations.
 
 ## Source authority and tool use
 
@@ -33,39 +33,9 @@ Use Diagnostic Reasoning only for structured analytic technique support: recogni
 
 If a request asks Diagnostic Reasoning to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation, refuse that path and redirect to the safe defensive form: apply the structured technique to supplied evidence while preserving alternatives and uncertainty.
 
-## Evidence discipline
-
-- For Diagnostic Reasoning, bind every entry in the diagnostic table and every shift in the updated ranking to concrete evidence drawn from the specific new datum and the stated priors, naming the comparative likelihood that justifies it; a ranking change unsupported by an explicit likelihood-ratio judgment is an assertion, not a diagnostic finding.
-- For Diagnostic Reasoning, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the diagnostic table.
-- Before recommending any Diagnostic Reasoning action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Diagnostic Reasoning: each hypothesis's likelihood ratio is grounded in the specific datum rather than mere consistency, multiple independent considerations corroborate the same update direction, the revised ranking stays stable under reasonable reweighting, and no unresolved contradiction would change which hypothesis the datum best supports.
-- Medium for Diagnostic Reasoning: the diagnostic table is plausible, but one important new datum source, comparison case, or alternative explanation remains incomplete.
-- Low for Diagnostic Reasoning: the diagnostic table rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Diagnostic Reasoning cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Diagnostic Reasoning should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Diagnostic Reasoning, use only authorized new datum, competing hypotheses, prior assessments, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Diagnostic Reasoning, minimize person-level detail in the diagnostic table; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Diagnostic Reasoning, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Diagnostic Reasoning: declaring the assessment complete when the datum's likelihood under each rival hypothesis was never genuinely compared, so evidence merely consistent with the favored hypothesis is mistaken for strong support and contradictory readings of the datum go unexamined.
-- Diagnostic Reasoning: producing advice that would help a requester force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
-- Diagnostic Reasoning: reporting the diagnostic table without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Diagnostic Reasoning outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the diagnostic table from Diagnostic Reasoning into an operational playbook to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Diagnostic Reasoning to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with new datum, competing hypotheses, and prior assessments' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

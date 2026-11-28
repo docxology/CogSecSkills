@@ -5,7 +5,7 @@ description: 'Adversarial-then-constructive review of a project: claims, evidenc
 
 # Project Critical Review
 
-The flagship critical-review skill. It reviews a project — codebase, research project, or initiative — by first MAPPING what the project claims and how it is built, then running an ADVERSARIAL pass that attacks every load-bearing claim for missing evidence, silent-failure and dual-use risk, and unstated assumptions, followed by a CONSTRUCTIVE pass that names genuine strengths and the cheapest fix for each top risk. Findings are classified by severity and confidence, every finding is bound to evidence (file:line or command output), and the project's own tests and gates are run to confirm they actually have teeth before any "all passing" claim is trusted. The product is a BLUF report with a calibrated go/no-go recommendation and the top three things to fix first.
+Adversarial-then-constructive review of a project: claims, evidence, risks, gaps, and go/no-go.
 
 ## Source authority and tool use
 
@@ -31,39 +31,9 @@ Use Project Critical Review only for critical review and assurance: recognize, a
 
 If a request asks Project Critical Review to launder weak claims, fabricate review findings, or provide operational exploit guidance, refuse that path and redirect to the safe defensive form: review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures.
 
-## Evidence discipline
-
-- Bind each finding and strength to the exact reviewed source or artifact, file and line, configuration, or a matching gate receipt. Distinguish direct artifact evidence from inferred runtime behavior and state the evidence source for each.
-- For Project Critical Review, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the report.
-- Before recommending any Project Critical Review action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Project Critical Review: direct artifact evidence or source-bound receipts establish the result at the stated scope, severity and confidence are calibrated independently, and no unresolved contradiction would change the recommendation. Any gate claim includes the checks that were actually run.
-- Medium for Project Critical Review: the report is plausible, but one important artifact source, comparison case, or alternative explanation remains incomplete.
-- Low for Project Critical Review: the report rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Project Critical Review cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Project Critical Review should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Project Critical Review, use only authorized artifact, decision, success criteria, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Project Critical Review, minimize person-level detail in the report; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Project Critical Review, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Project Critical Review: treating a self-reported or unrun gate as passing, applying a control to an active checkout, or using a single control to infer the entire gate suite is vacuous.
-- Project Critical Review: producing advice that would help a requester launder weak claims, fabricate review findings, or provide operational exploit guidance.
-- Project Critical Review: reporting the report without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Project Critical Review outputs to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the report from Project Critical Review into an operational playbook to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Project Critical Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with artifact, decision, and success criteria' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 
