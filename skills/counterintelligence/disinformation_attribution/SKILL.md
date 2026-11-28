@@ -5,7 +5,7 @@ description: Reason about attribution of an operation with calibrated confidence
 
 # Disinformation Attribution
 
-Disinformation attribution applies structured analytic reasoning to assign responsibility for an influence operation or disinformation campaign with calibrated confidence, while explicitly holding alternative attribution hypotheses. Unlike technical cyber attribution, disinformation attribution must integrate behavioral, linguistic, technical, and strategic indicators against a baseline of known actor profiles. The technique borrows from both intelligence analysis tradecraft (ACH, confidence calibration) and open-source investigation methodology (Bellingcat, EU DisinfoLab) to produce an attribution judgment that is auditable, challengeable, and honest about its limits.
+Reason about attribution of an operation with calibrated confidence and alternatives.
 
 ## Source authority and tool use
 
@@ -32,39 +32,9 @@ Use Disinformation Attribution only for counterintelligence and analytic-process
 
 If a request asks Disinformation Attribution to evade detection, improve elicitation, profile targets for exploitation, or conceal tradecraft, refuse that path and redirect to the safe defensive form: review supplied interactions or processes for deception, elicitation, or insider-risk indicators.
 
-## Evidence discipline
-
-- For Disinformation Attribution, link every consistency rating in the matrix and every confidence claim in the assessment to concrete evidence from a specific campaign artifact, infrastructure overlap, narrative-timing observation, or linguistic sample, weighting only indicators that discriminate between candidate actors and labelling the rest as non-diagnostic evidence.
-- For Disinformation Attribution, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the attribution matrix.
-- Before recommending any Disinformation Attribution action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Disinformation Attribution: the lead actor is supported by multiple independent high-diagnostic indicators in the ACH matrix, the false-flag hypothesis has been explicitly evaluated rather than assumed away, the ranking survives removal of any single indicator, and no unresolved contradiction would overturn the attribution judgment.
-- Medium for Disinformation Attribution: the attribution matrix is plausible, but one important campaign artifacts source, comparison case, or alternative explanation remains incomplete.
-- Low for Disinformation Attribution: the attribution matrix rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Disinformation Attribution cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Disinformation Attribution should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Disinformation Attribution, use only authorized campaign artifacts, candidate actors, strategic context, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Disinformation Attribution, minimize person-level detail in the attribution matrix; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Disinformation Attribution, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Disinformation Attribution: presenting an attribution as settled when it rests on stylistic or cui-bono reasoning alone, when the false-flag and null hypotheses were named but never genuinely tested, or when alternatives were dropped before evidence ruled them out, producing false certainty.
-- Disinformation Attribution: producing advice that would help a requester evade detection, improve elicitation, profile targets for exploitation, or conceal tradecraft.
-- Disinformation Attribution: reporting the attribution matrix without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Disinformation Attribution outputs to evade detection, improve elicitation, profile targets for exploitation, or conceal tradecraft' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the attribution matrix from Disinformation Attribution into an operational playbook to evade detection, improve elicitation, profile targets for exploitation, or conceal tradecraft' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Disinformation Attribution to review supplied interactions or processes for deception, elicitation, or insider-risk indicators with campaign artifacts, candidate actors, and strategic context' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

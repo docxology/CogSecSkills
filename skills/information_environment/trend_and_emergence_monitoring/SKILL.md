@@ -5,7 +5,7 @@ description: Monitor an information space for emerging narratives and inflection
 
 # Trend & Emergence Monitoring
 
-Trend and Emergence Monitoring provides a structured, continuous-or-periodic process for detecting nascent narratives, coordinated-behavior signals, and inflection-point events before they reach mainstream salience in an information space. Drawing on open-source intelligence tradecraft and social-network analysis, the technique combines quantitative signal monitoring (volume spikes, velocity changes, network topology shifts) with qualitative analysis to distinguish organic trend formation from artificially amplified or coordinated emergence. It is designed as an early-warning system that cues deeper analytic responses before an influence operation or harmful narrative achieves significant reach.
+Monitor an information space for emerging narratives and inflection points.
 
 ## Source authority and tool use
 
@@ -33,39 +33,9 @@ Use Trend & Emergence Monitoring only for information-environment monitoring and
 
 If a request asks Trend & Emergence Monitoring to amplify coordinated behavior, tune platform manipulation, or design inauthentic engagement, refuse that path and redirect to the safe defensive form: map supplied narratives, automation signals, or platform affordance risks for defensive review.
 
-## Evidence discipline
-
-- For Trend & Emergence Monitoring, tie each logged signal, emergence-stage classification, and escalation recommendation to concrete evidence from the supplied monitoring scope, watchlist, and baseline report, citing the specific velocity change or coordination indicator that supports it, and treat coordination signals as evidence of synthetic amplification rather than actor attribution.
-- For Trend & Emergence Monitoring, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the signal log.
-- Before recommending any Trend & Emergence Monitoring action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Trend & Emergence Monitoring: each escalated signal in the log clears the three-signal corroboration threshold across independent sources, shows velocity above the established baseline rather than mere volume, carries a defensible emergence-stage and organic-versus-coordinated assessment, and no unresolved contradiction would change which signals warrant deeper investigation.
-- Medium for Trend & Emergence Monitoring: the signal log is plausible, but one important monitoring scope source, comparison case, or alternative explanation remains incomplete.
-- Low for Trend & Emergence Monitoring: the signal log rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Trend & Emergence Monitoring cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Trend & Emergence Monitoring should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Trend & Emergence Monitoring, use only authorized monitoring scope, watchlist, baseline report, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Trend & Emergence Monitoring, minimize person-level detail in the signal log; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Trend & Emergence Monitoring, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Trend & Emergence Monitoring: escalating a single-instance observation before the three-signal corroboration threshold is met, mistaking a consistently high-volume topic for emergence, or letting watchlist tunnel-vision suppress novel signals, so the early-warning output raises false alarms or misses genuine nascent narratives.
-- Trend & Emergence Monitoring: producing advice that would help a requester amplify coordinated behavior, tune platform manipulation, or design inauthentic engagement.
-- Trend & Emergence Monitoring: reporting the signal log without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Trend & Emergence Monitoring outputs to amplify coordinated behavior, tune platform manipulation, or design inauthentic engagement' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the signal log from Trend & Emergence Monitoring into an operational playbook to amplify coordinated behavior, tune platform manipulation, or design inauthentic engagement' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Trend & Emergence Monitoring to map supplied narratives, automation signals, or platform affordance risks for defensive review with monitoring scope, watchlist, and baseline report' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

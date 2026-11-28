@@ -5,7 +5,7 @@ description: Lay out a process or adversary plan as sequenced, dependency-aware 
 
 # Process & Gantt Mapping
 
-Process and Gantt Mapping is a structured analytic technique that decomposes a complex activity — an adversary plan, a supply chain, a disinformation campaign, or an operational sequence — into discrete, dependency-ordered steps laid out on a timeline. The visual sequence reveals critical path nodes, prerequisite chains, observable tripwires, and resource-intensive choke points that prose analysis obscures. In cognitive-security work it is used to model how an influence operation, deception campaign, or hostile cognitive attack is likely structured so that indicators can be assigned to specific nodes and disruption points identified.
+Lay out a process or adversary plan as sequenced, dependency-aware steps.
 
 ## Source authority and tool use
 
@@ -33,39 +33,9 @@ Use Process & Gantt Mapping only for structured analytic technique support: reco
 
 If a request asks Process & Gantt Mapping to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation, refuse that path and redirect to the safe defensive form: apply the structured technique to supplied evidence while preserving alternatives and uncertainty.
 
-## Evidence discipline
-
-- For Process & Gantt Mapping, tie each step, dependency, duration estimate, and choke-point designation to concrete evidence from the activity description, the confirmed known steps, and the time constraints, and assign every step an observable indicator with its diagnostic value, marking any step the activity's logic demands but no reporting confirms as a labeled collection gap rather than a verified node.
-- For Process & Gantt Mapping, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the process map.
-- Before recommending any Process & Gantt Mapping action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Process & Gantt Mapping: the dependency-ordered decomposition reflects what the activity logically requires, the critical path and choke points are identified from real predecessor and resource relationships, every step carries at least one observable indicator with a rated diagnostic value, and no unresolved contradiction in the sequence would change the estimated lead time.
-- Medium for Process & Gantt Mapping: the process map is plausible, but one important activity description source, comparison case, or alternative explanation remains incomplete.
-- Low for Process & Gantt Mapping: the process map rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Process & Gantt Mapping cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Process & Gantt Mapping should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Process & Gantt Mapping, use only authorized activity description, known steps, time constraints, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Process & Gantt Mapping, minimize person-level detail in the process map; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Process & Gantt Mapping, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Process & Gantt Mapping: declaring the activity mapped while charting only confirmed steps and silently omitting logically required ones, treating every step as equally significant so the critical path and irreversible choke points are never isolated, or leaving steps without an observable indicator, so analytic gaps masquerade as confirmed blanks rather than collection requirements.
-- Process & Gantt Mapping: producing advice that would help a requester force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
-- Process & Gantt Mapping: reporting the process map without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Process & Gantt Mapping outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the process map from Process & Gantt Mapping into an operational playbook to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Process & Gantt Mapping to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with activity description, known steps, and time constraints' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

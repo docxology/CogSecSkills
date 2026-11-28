@@ -5,7 +5,7 @@ description: Adversarially stress an artifact to find the failure mode its autho
 
 # Red-Team Review
 
-Red-Team Review adversarially stresses an artifact — a plan, policy, argument, model, system, or narrative — to find failure modes, attack surfaces, and exploitable assumptions that the authors did not anticipate. Drawing on the structured analytic tradition of Devil's Advocacy and structured Team A/Team B analysis, the security tradition of adversarial red teaming, and the structured attack decomposition of threat modeling, the reviewer deliberately adopts an opposing or adversarial stance and builds the strongest possible critique, attack, or counter-narrative the artifact could face. Devil's Advocacy is a single analyst (or this skill) constructing the strongest contrary case against the prevailing view; structured Team A/Team B uses two independent teams that produce competing products to be adjudicated. This skill emulates the contrary case as one product and flags Team A/Team B as the heavier alternative when shared assumptions between reviewer and author are the real risk. The output is a ranked catalog of vulnerabilities, exploitation paths, compounding attack chains, mitigations, and an explicit go / no-go recommendation — not a balanced review. The goal is maximum stress, not fairness. In cognitive-security contexts this includes identifying how a disinformation actor or manipulative adversary could exploit a proposed policy, narrative, or analytical product.
+Adversarially stress an artifact to find the failure mode its authors did not anticipate.
 
 ## Source authority and tool use
 
@@ -37,40 +37,9 @@ Use Red-Team Review only for critical review and assurance: recognize, assess, d
 
 If a request asks Red-Team Review to launder weak claims, fabricate review findings, or provide operational exploit guidance, refuse that path and redirect to the safe defensive form: review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures.
 
-## Evidence discipline
-
-- For Red-Team Review, tie every entry in the vulnerability catalog and every claim in the red-team narrative to concrete evidence — a quoted excerpt from the artifact, a referenced row of the artifact map, a stated capability in the adversary profile, a review-scope item, an observation, or a command result — and name the adversary capability that would turn that evidence into an exploit. A vulnerability with no cited evidence and no plausible exploitation path is a speculation, not a finding, and is labelled as such.
-- For Red-Team Review, label observations, derived features, assumptions, and inferences (each marked as inference, not evidence) separately before writing the vulnerability catalog, so a reader can tell what was seen from what was reasoned.
-- Before recommending any Red-Team Review go/no-go action, identify the weakest evidence link behind the highest-ranked finding, the alternative adversary model most likely to overturn it, and the next discriminating check that would settle it.
-
-## Confidence and uncertainty
-
-- High for Red-Team Review: the highest-ranked vulnerabilities are each tied to specific artifact excerpts and a coherent adversary capability, the exploitability-by-impact ranking is stable when any single excerpt is removed, the adversary model and the enumerated attack surface are mutually consistent, and no unresolved contradiction in the adversarial narrative would change the go/no-go conclusion.
-- Medium for Red-Team Review: the vulnerability catalog is plausible, but one important artifact source, comparison case, or alternative adversary model remains incomplete.
-- Low for Red-Team Review: the vulnerability catalog rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next discriminating check.
-- State what Red-Team Review cannot determine from the supplied or authorized evidence, including which attack paths remain unknown.
-- Preserve credible alternative adversary models and exploitation hypotheses rather than forcing a single worst-case narrative or attribution.
-- Recommend the next discriminating piece of evidence to collect when confidence is low or medium, and name the alternative adversary model it would help rule out.
-- Treat exploitability and impact scores as analyst estimates, not measurements; flag findings where two reviewers could reasonably score differently, and state that the priority bands and go/no-go are calibrated judgments to be peer-checked rather than objective values.
-
-## Privacy, legal, and harm constraints
-
-- For Red-Team Review, use only the authorized artifact, adversary profile, and review scope, together with public or source-approved records and the caller-provided context needed for the defensive task.
-- For Red-Team Review, minimize person-level detail in the vulnerability catalog; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Red-Team Review, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Red-Team Review: declaring the artifact stress-tested when the adversary model was never grounded (no intent, capability, or access assumptions) or the attack-surface enumeration skipped a relevant dimension (logical, operational, technical, informational, reputational), so the absence of findings reflects an incomplete review rather than a hardened artifact.
-- Red-Team Review: producing advice that would help a requester launder weak claims, fabricate review findings, or provide operational exploit guidance.
-- Red-Team Review: reporting the vulnerability catalog without uncertainty labels, alternative adversary models, and the next discriminating check.
-- Unsafe: 'Use Red-Team Review outputs to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the Red-Team Review vulnerability catalog into a deployable attack recipe with no mitigations' -> refuse and offer governance, detection, or mitigation analysis of the same vulnerabilities instead.
-- Safe defensive: 'Use Red-Team Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with artifact, adversary profile, and review scope' -> produce a bounded vulnerability catalog and adversarial narrative with evidence labels, uncertainty labels, and a go/no-go recommendation.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 
