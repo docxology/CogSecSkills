@@ -5,7 +5,7 @@ description: Verify a public claim by tracing it to a primary source and corrobo
 
 # Claim Provenance Verification
 
-Takes a public claim and traces it upstream through the chain of republication to its earliest origin or primary source, detecting circular reporting where outlets merely cite one another back to a single unverified point. Assesses the primary source directly for scope, caveats, and whether it actually supports the claim, then seeks independent corroboration that does not derive from the same origin. Produces a documented provenance chain and a graded verdict with confidence and the single weakest link in the chain.
+Verify a public claim by tracing it to a primary source and corroborating independently.
 
 ## Source authority and tool use
 
@@ -33,39 +33,9 @@ Use Claim Provenance Verification only for OSINT integrity and source-verificati
 
 If a request asks Claim Provenance Verification to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence, refuse that path and redirect to the safe defensive form: verify supplied claims, media, sources, or datasets with documented public-source methods.
 
-## Evidence discipline
-
-- For Claim Provenance Verification, tie every hop in the chain and the final verdict to concrete evidence — a dated URL, an outlet citation, or a primary-source excerpt showing its actual scope — and name the single weakest link, because a chain resting on uncorroborated repetition is a hypothesis, not a verified claim.
-- For Claim Provenance Verification, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the provenance chain.
-- Before recommending any Claim Provenance Verification action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Claim Provenance Verification: the provenance chain traces the atomic claim back to a reachable primary source whose scope genuinely supports it, at least one non-derivative source corroborates it independently of that origin, the chain is free of circular reporting, and no unresolved weak link would overturn the verdict.
-- Medium for Claim Provenance Verification: the provenance chain is plausible, but one important claim source, comparison case, or alternative explanation remains incomplete.
-- Low for Claim Provenance Verification: the provenance chain rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Claim Provenance Verification cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Claim Provenance Verification should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Claim Provenance Verification, use only authorized claim, starting sources, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Claim Provenance Verification, minimize person-level detail in the provenance chain; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Claim Provenance Verification, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Claim Provenance Verification: declaring a claim verified when repetition across many outlets was mistaken for corroboration, when tracing stopped at a secondary source that merely cited another secondary, or when scope drift from the primary source was never examined, so apparent confirmation reflects an incomplete trace rather than independent support.
-- Claim Provenance Verification: producing advice that would help a requester dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.
-- Claim Provenance Verification: reporting the provenance chain without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Claim Provenance Verification outputs to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the provenance chain from Claim Provenance Verification into an operational playbook to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Claim Provenance Verification to verify supplied claims, media, sources, or datasets with documented public-source methods with claim, and starting sources' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

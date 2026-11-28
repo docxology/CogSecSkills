@@ -5,7 +5,7 @@ description: Bind every claim to its supporting evidence; flag overclaims and un
 
 # Claim-Evidence Audit
 
-Claim-Evidence Audit is a structured review technique that walks through every substantive claim in a document, identifies the evidence offered in support, and renders a verdict on the strength and sufficiency of that support. It distinguishes overclaims (conclusions that exceed what the evidence can bear), underclaims (conclusions hedged beyond what strong evidence warrants), unsupported assertions (claims with no evidence offered), and well-supported claims. In cognitive-security work, this technique is a primary defense against epistemic manipulation: fabricated confidence, cherry-picked data, and rhetorical amplification all fail a rigorous claim-evidence audit.
+Bind every claim to its supporting evidence; flag overclaims and unsupported assertions.
 
 ## Source authority and tool use
 
@@ -35,39 +35,9 @@ Use Claim-Evidence Audit only for critical review and assurance: recognize, asse
 
 If a request asks Claim-Evidence Audit to launder weak claims, fabricate review findings, or provide operational exploit guidance, refuse that path and redirect to the safe defensive form: review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures.
 
-## Evidence discipline
-
-- For Claim-Evidence Audit, bind each claim's verdict to concrete evidence by recording exactly what the document offers in support and classifying its type, and treat confidence language such as 'clearly' or 'obviously' as a claim about evidence strength to be evaluated, never as the evidence itself.
-- For Claim-Evidence Audit, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the claim evidence table.
-- Before recommending any Claim-Evidence Audit action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Claim-Evidence Audit: each substantive claim's sufficiency verdict is anchored to the specific evidence the document actually offers for it, the evidence-type classification and overclaim or unsupported ratings remain stable when any single claim-evidence pair is re-examined, and no unresolved contradiction would change the overall judgment of whether the conclusions can be trusted as stated.
-- Medium for Claim-Evidence Audit: the claim evidence table is plausible, but one important document source, comparison case, or alternative explanation remains incomplete.
-- Low for Claim-Evidence Audit: the claim evidence table rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Claim-Evidence Audit cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Claim-Evidence Audit should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Claim-Evidence Audit, use only authorized document, claim taxonomy, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Claim-Evidence Audit, minimize person-level detail in the claim evidence table; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Claim-Evidence Audit, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Claim-Evidence Audit: declaring the document sound when substantive claims were never separated from the evidence offered for them, so cherry-picked data, rhetorical confidence words, and implicit overclaims in how conclusions are framed pass unexamined and an unsupported assertion is mistaken for a well-supported finding.
-- Claim-Evidence Audit: producing advice that would help a requester launder weak claims, fabricate review findings, or provide operational exploit guidance.
-- Claim-Evidence Audit: reporting the claim evidence table without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Claim-Evidence Audit outputs to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the claim evidence table from Claim-Evidence Audit into an operational playbook to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Claim-Evidence Audit to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with document, and claim taxonomy' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

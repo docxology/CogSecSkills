@@ -5,7 +5,7 @@ description: Review code for security defects, silent failures, and unsafe fallb
 
 # Code Security Review
 
-Code Security Review is a structured audit of source code for security defects, silent failure modes, unsafe fallback behavior, and patterns that can be exploited by adversaries. Grounded in secure-code review methodology (OWASP, NIST SSDF), it examines authentication, authorization, input validation, error handling, secrets management, dependency risk, and supply-chain integrity. In cognitive-security contexts, code review extends to detecting logic that silently degrades or manipulates AI-system behavior, suppresses failure signals, or creates covert channels for adversarial influence.
+Review code for security defects, silent failures, and unsafe fallback behavior.
 
 ## Source authority and tool use
 
@@ -36,39 +36,9 @@ Use Code Security Review only for critical review and assurance: recognize, asse
 
 If a request asks Code Security Review to launder weak claims, fabricate review findings, or provide operational exploit guidance, refuse that path and redirect to the safe defensive form: review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures.
 
-## Evidence discipline
-
-- Bind each security finding to a revision or identified artifact, file and line or manifest entry, observed control behavior, and the deployment evidence supporting any exposure claim. For scanner-derived findings, cite the rule or advisory and record the command result and version without sensitive values.
-- For Code Security Review, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the findings table.
-- Before recommending any Code Security Review action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Code Security Review: direct source evidence establishes the control behavior and the affected configuration confirms the stated exposure. State the scope of any independent corroboration and identify unresolved deployment assumptions.
-- Medium for Code Security Review: the findings table is plausible, but one important code source, comparison case, or alternative explanation remains incomplete.
-- Low for Code Security Review: the findings table rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Code Security Review cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Code Security Review should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Code Security Review, use only authorized code, threat model, review scope, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Code Security Review, minimize person-level detail in the findings table; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Code Security Review, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Code Security Review: treating a green automated scan as a clean bill of health when the manual pass for silent failures, unsafe fallbacks, and trust-boundary input validation was never performed, so swallowed exceptions and fail-open fallback paths that no tool detects propagate into a deployed system as invisible attack surface.
-- Code Security Review: producing advice that would help a requester launder weak claims, fabricate review findings, or provide operational exploit guidance.
-- Code Security Review: reporting the findings table without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Code Security Review outputs to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the findings table from Code Security Review into an operational playbook to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Code Security Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with code, threat model, and review scope' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

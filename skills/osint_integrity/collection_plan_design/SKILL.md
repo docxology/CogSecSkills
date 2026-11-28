@@ -5,7 +5,7 @@ description: Plan ethical, scoped collection tied to specific intelligence requi
 
 # Collection Plan Design
 
-Collection plan design translates intelligence requirements into a disciplined, scoped, and ethically bounded OSINT collection strategy before any data is gathered. The plan specifies what information is needed and why, which open sources are in scope, what collection methods are lawful and proportionate, how data will be stored and protected, and what review checkpoints govern the effort. Establishing these parameters in advance prevents scope creep, reduces legal exposure, and ensures that collected material remains relevant to the stated analytic question. It is the upstream governance document for all subsequent OSINT work.
+Plan ethical, scoped collection tied to specific intelligence requirements.
 
 ## Source authority and tool use
 
@@ -32,39 +32,9 @@ Use Collection Plan Design only for OSINT integrity and source-verification defe
 
 If a request asks Collection Plan Design to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence, refuse that path and redirect to the safe defensive form: verify supplied claims, media, sources, or datasets with documented public-source methods.
 
-## Evidence discipline
-
-- For Collection Plan Design, ground every source selection, method, and exclusion in concrete evidence — the precise wording of the intelligence requirement, the applicable legal or terms-of-service constraint, and the available resources — and record the tasking authority's approval, because a plan that cites no authorizing basis is an assumption, not an approved collection mandate.
-- For Collection Plan Design, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the collection plan.
-- Before recommending any Collection Plan Design action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Collection Plan Design: each in-scope source in the priority matrix is justified by its ability to answer the stated intelligence requirement, the legal basis for every collection method is explicit and authorized, scope exclusions are documented, and no unresolved ambiguity in the requirement or legal environment would change the approved plan.
-- Medium for Collection Plan Design: the collection plan is plausible, but one important intelligence requirement source, comparison case, or alternative explanation remains incomplete.
-- Low for Collection Plan Design: the collection plan rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Collection Plan Design cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Collection Plan Design should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Collection Plan Design, use only authorized intelligence requirement, legal and policy constraints, available resources, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Collection Plan Design, minimize person-level detail in the collection plan; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Collection Plan Design, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Collection Plan Design: treating the requirement as settled and beginning collection when the legal basis and scope were never documented and approved, when sources were included merely because they were accessible, or when the plan was left static as the analytic question evolved, producing scope creep and legal exposure rather than disciplined collection.
-- Collection Plan Design: producing advice that would help a requester dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.
-- Collection Plan Design: reporting the collection plan without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Collection Plan Design outputs to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the collection plan from Collection Plan Design into an operational playbook to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Collection Plan Design to verify supplied claims, media, sources, or datasets with documented public-source methods with intelligence requirement, legal and policy constraints, and available resources' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

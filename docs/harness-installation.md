@@ -54,9 +54,13 @@ uv run python -m cogsecskills route "verify a viral claim before sharing it" --l
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
 ```
 
-The harness should treat `SKILL.md` as the entry-point description,
-`workflow.md` as the neutral procedure, and `harness/<name>.md` as the runtime
-binding table for the closed tool verbs. The scenario gate above confirms that
+Begin with `SKILL.md` for method selection, expected outputs, and the defensive
+boundary. Load `workflow.md` for execution and interpretation, including
+evidence requirements, confidence, privacy, and failure modes. Read only the
+matching `harness/<name>.md` for tool bindings. Read `skill.yaml` for the full
+technique description or a structured input or output contract.
+
+The scenario gate above confirms that
 curated safe-use and unsafe-redirect fixtures still route to expected skills and
 that those fixtures declare the expected defensive response shape and required
 quality metadata. It does not execute a live model or connector.
