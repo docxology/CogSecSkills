@@ -5,7 +5,7 @@ description: Test an argument's internal consistency and the validity of its inf
 
 # Logical Coherence Review
 
-Logical Coherence Review tests an argument's internal consistency and the validity of its inferential steps by mapping claims to their supporting premises and checking whether the conclusions follow by valid deductive or inductive inference. It identifies formal fallacies (affirming the consequent, undistributed middle, equivocation), informal fallacies (ad hominem, strawman, slippery slope), hidden premises, and equivocal use of key terms. In the cognitive-security domain, logical coherence review is a first-line defense against narratives that appear compelling through rhetorical momentum rather than sound inference — including disinformation frames, policy recommendations resting on non-sequiturs, and intelligence assessments where the analytic confidence overstates the logical support.
+Test an argument's internal consistency and the validity of its inferential steps.
 
 ## Source authority and tool use
 
@@ -33,39 +33,9 @@ Use Logical Coherence Review only for critical review and assurance: recognize, 
 
 If a request asks Logical Coherence Review to launder weak claims, fabricate review findings, or provide operational exploit guidance, refuse that path and redirect to the safe defensive form: review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures.
 
-## Evidence discipline
-
-- For Logical Coherence Review, bind each mapped premise, inferential step, and named fallacy to concrete textual evidence showing where it occurs, and assess the validity of the inference separately from the truth of the premises so that weak evidence for a premise is never confused with an invalid inference.
-- For Logical Coherence Review, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the argument map.
-- Before recommending any Logical Coherence Review action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Logical Coherence Review: each entry in the argument map and fallacy register is tied to a specific passage and a named formal or informal fallacy, the coherence verdict and its validity-versus-soundness separation hold when hidden premises are made explicit, and no unresolved contradiction in the inferential chain would change whether the conclusion is judged to follow from its premises.
-- Medium for Logical Coherence Review: the argument map is plausible, but one important argument text source, comparison case, or alternative explanation remains incomplete.
-- Low for Logical Coherence Review: the argument map rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Logical Coherence Review cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Logical Coherence Review should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Logical Coherence Review, use only authorized argument text, key claims, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Logical Coherence Review, minimize person-level detail in the argument map; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Logical Coherence Review, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Logical Coherence Review: judging an argument coherent when its hidden premises were never surfaced or the inferential steps were never tested for formal validity, so a narrative that carries through rhetorical momentum or equivocation on a key term is mistaken for sound deductive or inductive reasoning.
-- Logical Coherence Review: producing advice that would help a requester launder weak claims, fabricate review findings, or provide operational exploit guidance.
-- Logical Coherence Review: reporting the argument map without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Logical Coherence Review outputs to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the argument map from Logical Coherence Review into an operational playbook to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Logical Coherence Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with argument text, and key claims' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

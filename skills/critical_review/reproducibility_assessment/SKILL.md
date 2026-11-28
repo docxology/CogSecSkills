@@ -5,7 +5,7 @@ description: Assess whether a result can be regenerated from the stated data, co
 
 # Reproducibility Assessment
 
-Reproducibility Assessment systematically checks whether a claimed result — computational, empirical, or analytical — can be regenerated from the stated data, code, seeds, and environment by an independent party following only the documented procedure. It distinguishes direct reproduction (same data, same code), replication (same procedure, new data), and conceptual replication (same hypothesis, different operationalization), and assesses the degree to which the artifact meets the requirements of each tier. In the cognitive-security domain, reproducibility is a foundational epistemic standard: assessments, threat models, and evidence bases that cannot be independently verified are vulnerable to manipulation and should not be used as sole justification for consequential decisions.
+Assess whether a result can be regenerated from the stated data, code, and seeds.
 
 ## Source authority and tool use
 
@@ -33,39 +33,9 @@ Use Reproducibility Assessment only for critical review and assurance: recognize
 
 If a request asks Reproducibility Assessment to launder weak claims, fabricate review findings, or provide operational exploit guidance, refuse that path and redirect to the safe defensive form: review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures.
 
-## Evidence discipline
-
-- For each scorecard status, cite supplied artifact versions, availability, and the stated method. For executed checks, cite the pinned run and comparison outcome. Keep execution status, comparability, and agreement separate, and record absent or unversioned requirements as gaps.
-- For Reproducibility Assessment, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the reproducibility scorecard.
-- Before recommending any Reproducibility Assessment action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Reproducibility Assessment: direct evidence establishes the specific criterion. An inventory can establish a missing input or environment pin. Agreement or mismatch requires a comparable completed run and its recorded comparison. Assess each tier from evidence appropriate to that tier.
-- Medium for Reproducibility Assessment: the reproducibility scorecard is plausible, but one important artifact source, comparison case, or alternative explanation remains incomplete.
-- Low for Reproducibility Assessment: the reproducibility scorecard rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Reproducibility Assessment cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Reproducibility Assessment should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Reproducibility Assessment, use only authorized artifact, key claims, environment spec, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Reproducibility Assessment, minimize person-level detail in the reproducibility scorecard; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Reproducibility Assessment, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Reproducibility Assessment: rating a result reproducible when no independent execution was attempted and an undocumented seed, preprocessing step, or missing dataset was treated as acceptable, so plausibility is mistaken for verification and a not-assessable claim is wrongly recorded as reproduced.
-- Reproducibility Assessment: producing advice that would help a requester launder weak claims, fabricate review findings, or provide operational exploit guidance.
-- Reproducibility Assessment: reporting the reproducibility scorecard without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Reproducibility Assessment outputs to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the reproducibility scorecard from Reproducibility Assessment into an operational playbook to launder weak claims, fabricate review findings, or provide operational exploit guidance' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Reproducibility Assessment to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with artifact, key claims, and environment spec' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

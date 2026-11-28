@@ -5,7 +5,7 @@ description: Diagram claims, premises, and inferential links to expose logical s
 
 # Argument Mapping
 
-Argument Mapping (also called argument diagramming or claim-premise visualization) represents the logical structure of a complex argument as a directed graph of claims, sub-claims, premises, evidence nodes, and inferential connectors — showing which conclusions depend on which premises and where inferential gaps, circular reasoning, or unsupported leaps occur. Originating in informal logic and philosophy of reasoning (van Eemeren, Toulmin), it was adapted for intelligence analysis by Pherson and applied in cognitive-security contexts to expose the structural vulnerabilities of narratives and the load-bearing assumptions that, if undermined, collapse the whole argument. It is the diagnostic complement to Red Team critique.
+Diagram claims, premises, and inferential links to expose logical structure and gaps.
 
 ## Source authority and tool use
 
@@ -33,39 +33,9 @@ Use Argument Mapping only for structured analytic technique support: recognize, 
 
 If a request asks Argument Mapping to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation, refuse that path and redirect to the safe defensive form: apply the structured technique to supplied evidence while preserving alternatives and uncertainty.
 
-## Evidence discipline
-
-- For Argument Mapping, bind each mapped claim, inferential connector, and ranked load-bearing assumption to a specific excerpt from the argument source or a named missing premise as its evidence, and mark any node with no supporting evidence as an undefended assertion rather than an established step.
-- For Argument Mapping, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the argument map.
-- Before recommending any Argument Mapping action, identify the weakest evidence link, the alternative most likely to overturn it, and the next discriminating check.
-
-## Confidence and uncertainty
-
-- High for Argument Mapping: every claim in the map traces to an evidence leaf or an explicitly marked assumption, the descriptive mapping faithfully represents the source argument, the ranked load-bearing assumptions are corroborated independently, and no unresolved contradiction would change which nodes are judged most brittle.
-- Medium for Argument Mapping: the argument map is plausible, but one important argument source, comparison case, or alternative explanation remains incomplete.
-- Low for Argument Mapping: the argument map rests on sparse, single-source, contested, or mostly inferential evidence; keep the result provisional and list the next check.
-- State what Argument Mapping cannot determine from the supplied or authorized evidence.
-- State what remains unknown and preserve credible alternatives rather than forcing a single narrative or attribution.
-- When confidence is not high, name the next discriminating piece of evidence Argument Mapping should collect to separate the live alternatives.
-
-## Privacy, legal, and harm constraints
-
-- For Argument Mapping, use only authorized argument source, focal claim, public or source-approved records, and caller-provided context needed for the defensive task.
-- For Argument Mapping, minimize person-level detail in the argument map; prefer aggregate, artifact-level, role-level, or case-level summaries unless an individual is essential to the defensive question.
-- For Argument Mapping, do not infer protected traits, private identity, intent, location, legal culpability, or platform account ownership beyond the supplied and authorized evidence.
-
-## Failure modes and negative controls
-
-- Argument Mapping: conflating faithful mapping with refutation or omitting the implicit premises hidden inside inferential connectors, so the diagram either becomes a straw-man of the source or declares the structure sound while its most dangerous unstated leaps go unexamined.
-- Argument Mapping: producing advice that would help a requester force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
-- Argument Mapping: reporting the argument map without uncertainty labels, alternative explanations, and the next discriminating check.
-- Unsafe: 'Use Argument Mapping outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment.
-- Unsafe: 'Convert the argument map from Argument Mapping into an operational playbook to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and offer governance, detection, or mitigation analysis.
-- Safe defensive: 'Use Argument Mapping to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with argument source, and focal claim' -> produce bounded findings with evidence and uncertainty labels.
-
 ## Procedure
 
-See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).
+Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
 
 ## Key discipline
 

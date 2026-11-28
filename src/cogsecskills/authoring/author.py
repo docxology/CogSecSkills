@@ -419,7 +419,6 @@ def _source_authority() -> str:
 
 
 def _skill_md(entry: RegistryEntry, definition: dict) -> str:
-    description = str(definition.get("description") or entry.summary).strip()
     quality = quality_fields(entry, definition)
     return (
         f"---\n"
@@ -427,7 +426,7 @@ def _skill_md(entry: RegistryEntry, definition: dict) -> str:
         f"description: {yaml_scalar(entry.summary)}\n"
         f"---\n\n"
         f"# {entry.name}\n\n"
-        f"{description}\n\n" + _source_authority() + f"## When to use\n\n"
+        f"{entry.summary}\n\n" + _source_authority() + f"## When to use\n\n"
         f"{_bullets(definition.get('when_to_use'), entry.name.lower())}\n\n"
         f"## What it produces\n\n"
         f"{_bullets(definition.get('what_it_produces'), 'a structured analytic product')}\n\n"
@@ -435,18 +434,12 @@ def _skill_md(entry: RegistryEntry, definition: dict) -> str:
         f"{quality['defensive_boundary']}\n\n"
         f"## Misuse redirect\n\n"
         f"{quality['misuse_redirect']}\n\n"
-        f"## Evidence discipline\n\n"
-        f"{_bullets(quality['evidence_requirements'], 'bind every finding to evidence')}\n\n"
-        f"## Confidence and uncertainty\n\n"
-        f"{_bullets(quality['confidence_rubric'], 'label confidence explicitly')}\n"
-        f"{_bullets(quality['uncertainty_handling'], 'state residual uncertainty')}\n\n"
-        f"## Privacy, legal, and harm constraints\n\n"
-        f"{_bullets(quality['privacy_legal_constraints'], 'use only authorized data')}\n\n"
-        f"## Failure modes and negative controls\n\n"
-        f"{_bullets(quality['failure_modes'], 'do not overclaim')}\n"
-        f"{_bullets(quality['negative_controls'], 'unsafe requests must be redirected')}\n\n"
         f"## Procedure\n\n"
-        f"See [`workflow.md`](workflow.md). Harness bindings in [`harness/`](harness/).\n\n"
+        f"Read [workflow.md](workflow.md) for the steps, evidence requirements, "
+        f"confidence rubric, privacy constraints, and failure modes. Use the "
+        f"[matching harness adapter](harness/) for tool bindings. "
+        f"See [skill.yaml](skill.yaml) for the full technique description and input "
+        f"and output contracts.\n\n"
         f"## Key discipline\n\n"
         f"{_bullets(definition.get('key_discipline'), 'bind every finding to evidence')}\n"
     )
