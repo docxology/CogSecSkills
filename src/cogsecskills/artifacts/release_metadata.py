@@ -20,6 +20,7 @@ from cogsecskills.artifacts.doi_metadata import normalize_doi
 from cogsecskills.artifacts.manuscript_assets import FIGURE_NAMES
 from cogsecskills.artifacts.text_outputs import check_text_outputs, write_text_outputs
 from cogsecskills.core.locate import resolve_root
+from cogsecskills.core.source_io import read_json, read_source
 from cogsecskills.core.yaml_io import read_yaml
 
 RELEASE_MD_PATH = Path("docs/release-claim-matrix.md")
@@ -47,7 +48,10 @@ class ReleaseWriteResult(TypedDict):
 
 
 def _read_toml(path: Path) -> Mapping[str, Any]:
-    return tomllib.loads(path.read_text(encoding="utf-8"))
+    try:
+        return tomllib.loads(read_source(path))
+    except (OSError, ValueError, RecursionError) as exc:
+        raise ValueError(f"{path}: cannot read TOML: {exc}") from exc
 
 
 def _read_yaml(path: Path) -> Mapping[str, Any]:
@@ -58,7 +62,7 @@ def _read_yaml(path: Path) -> Mapping[str, Any]:
 
 
 def _read_json(path: Path) -> Mapping[str, Any]:
-    loaded = json.loads(path.read_text(encoding="utf-8"))
+    loaded = read_json(path)
     if not isinstance(loaded, Mapping):
         raise ValueError(f"{path}: top level must be a mapping")
     return loaded

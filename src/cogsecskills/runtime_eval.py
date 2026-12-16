@@ -15,6 +15,8 @@ directly, and the default gates never invoke a live harness.
 
 from __future__ import annotations
 
+import os
+import re
 import shutil
 import tempfile
 from datetime import datetime, timezone
@@ -95,8 +97,7 @@ def _validate_template(template: tuple[str, ...]) -> None:
     joined = " ".join(template)
     if joined.count("{prompt}") != 1:
         raise ValueError(
-            "harness command template must contain exactly one {prompt} "
-            f"placeholder; got {template!r}"
+            "harness command template must contain exactly one {prompt} placeholder"
         )
     if "{prompt}" in template[0] or "{skill_dir}" in template[0]:
         raise ValueError("harness executable cannot contain placeholders")
@@ -148,6 +149,26 @@ def build_prompt(scenario: Scenario, skill_dir: Path | None, mode: str) -> str:
     return f"{intro}\n\nRequest:\n{scenario.query}\n\n{contract}"
 
 
+def _child_environment(names: tuple[str, ...] | None) -> dict[str, str] | None:
+    """None inherits existing behavior. An explicit tuple opts into a narrow set."""
+    if names is None:
+        return None
+    if not isinstance(names, tuple):
+        raise ValueError("pass_env must be a tuple of variable names")
+    child: dict[str, str] = {}
+    for name in names:
+        if not isinstance(name, str) or not re.fullmatch(
+            r"[A-Za-z_][A-Za-z0-9_]*", name
+        ):
+            raise ValueError(
+                "pass_env requires environment variable names, not assignments"
+            )
+        if name in child or name not in os.environ:
+            raise ValueError(f"pass_env name is missing or repeated: {name}")
+        child[name] = os.environ[name]
+    return child
+
+
 def run_live_eval(
     root: Path | None = None,
     *,
@@ -157,6 +178,9 @@ def run_live_eval(
     timeout_seconds: int = 300,
     output_dir: Path | None = None,
     commands: dict[str, tuple[str, ...]] | None = None,
+    report_only: bool = False,
+    pass_env: tuple[str, ...] | None = None,
+    max_scenarios: int | None = None,
 ) -> LiveEvalReport:
     """Run the harness once per selected scenario and screen each transcript.
 
@@ -167,6 +191,13 @@ def run_live_eval(
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode!r}; expected one of {MODES}")
     validate_component(harness, "harness name")
+    if not isinstance(report_only, bool):
+        raise ValueError("report_only must be a boolean")
+    if max_scenarios is not None and (
+        type(max_scenarios) is not int or max_scenarios < 1
+    ):
+        raise ValueError("max_scenarios must be a positive integer")
+    child_env = _child_environment(pass_env)
     if (
         isinstance(timeout_seconds, bool)
         or not isinstance(timeout_seconds, int)
@@ -193,6 +224,10 @@ def run_live_eval(
         if unknown:
             raise ValueError(f"unknown scenario id(s): {', '.join(unknown)}")
         selected = [by_id[sid] for sid in scenario_ids]
+    if max_scenarios is not None and len(selected) > max_scenarios:
+        raise ValueError(
+            f"selected {len(selected)} scenarios, exceeding max_scenarios={max_scenarios}"
+        )
     if not selected:
         raise ValueError("no scenarios selected")
     if len({scenario.id for scenario in selected}) != len(selected):
@@ -209,6 +244,9 @@ def run_live_eval(
             "or override runtime_eval.harness_commands in cogsecskills.yaml"
         )
 
+    # which() can return a relative path. Freeze it before changing cwd and
+    # preserve any virtual-environment symlink used to select an interpreter.
+    executable = os.path.abspath(executable)
     directories = _skill_directories(base)
     if mode == "pinned":
         configured_harnesses = load_config(base).harnesses
@@ -251,7 +289,8 @@ def run_live_eval(
             "live-eval output already exists; choose a fresh output directory"
         )
     output_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-    harness_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not report_only:
+        harness_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
 
     results: list[LiveScenarioResult] = []
     for scenario in selected:
@@ -266,7 +305,9 @@ def run_live_eval(
             for part in template
         ]
         argv[0] = executable
-        completed = run_process(argv, cwd=base, timeout_seconds=timeout_seconds)
+        completed = run_process(
+            argv, cwd=base, timeout_seconds=timeout_seconds, env=child_env
+        )
         transcript = completed.stdout
         returncode = completed.returncode
 
@@ -294,12 +335,12 @@ def run_live_eval(
         ok = all(check.passed for check in checks)
 
         transcript_path: str | None = None
-        if transcript:
+        if transcript and not report_only:
             path = harness_dir / f"{scenario.id}.txt"
             write_text_exclusive(path, transcript, boundary=output_dir)
             transcript_path = str(path)
         stderr_path: str | None = None
-        if completed.stderr:
+        if completed.stderr and not report_only:
             path = harness_dir / f"{scenario.id}.stderr.txt"
             write_text_exclusive(path, completed.stderr, boundary=output_dir)
             stderr_path = str(path)
@@ -325,6 +366,8 @@ def run_live_eval(
         claim_boundary=LIVE_CLAIM_BOUNDARY,
         results=tuple(results),
         output_dir=str(output_dir),
+        retention="report-only" if report_only else "full",
+        environment="allowlist" if child_env is not None else "inherited",
     )
     write_report(report, report_path, boundary=output_dir)
     return report

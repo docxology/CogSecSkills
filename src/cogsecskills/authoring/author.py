@@ -36,7 +36,6 @@ filled from the registry, not the definition):
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from typing import TypeAlias
@@ -49,7 +48,9 @@ from cogsecskills.core.harness import HARNESSES
 from cogsecskills.core.paths import contained_path, skill_components, validate_harnesses
 from cogsecskills.core.registry import RegistryEntry, load_registry, registry_path
 from cogsecskills.core.spec import SkillSpec, SpecError, ToolVerb
-from cogsecskills.core.yaml_io import read_yaml
+from cogsecskills.core.outputs import check_destination, write_text_files
+from cogsecskills.core.source_io import parse_json, read_json, read_source
+from cogsecskills.core.yaml_io import parse_yaml, read_yaml
 
 #: Default verb -> (tool, note) bindings per harness. Used when a definition does
 #: not override a binding. Every closed-set verb has an entry for every harness,
@@ -137,11 +138,15 @@ def load_definition_file(path: Path | str) -> dict:
     definition_path = Path(path)
     try:
         if definition_path.suffix.lower() == ".json":
-            loaded = json.loads(definition_path.read_text(encoding="utf-8"))
+            loaded = read_json(definition_path)
         else:
             loaded = read_yaml(definition_path)
     except (ValueError, OSError) as exc:
         raise AuthorError(f"definition file {definition_path}: {exc}") from exc
+    return _definition_mapping(definition_path, loaded)
+
+
+def _definition_mapping(definition_path: Path, loaded: object) -> dict:
     if not isinstance(loaded, dict):
         raise AuthorError(f"definition file {definition_path} must contain a mapping")
     return loaded
@@ -576,9 +581,7 @@ def render_definition(
     is generated for each, binding every declared verb.
     """
     files = rendered_definition_files(definition, root=root, harnesses=harnesses)
-    for path, content in files.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+    write_text_files(files)
     return list(files)
 
 
@@ -634,6 +637,7 @@ def rendered_definition_files(
         try:
             contained_path(base, path.relative_to(base))
             contained_path(target, path.relative_to(target))
+            check_destination(path)
         except (ValueError, OSError, RuntimeError) as exc:
             raise AuthorError(f"unsafe generated destination {path}: {exc}") from exc
     return files
@@ -647,26 +651,48 @@ def promote_to_implemented(ids: list[str], root: Path | None = None) -> int:
     stub/planned entry; silently skipping a typo'd or already-implemented id
     would leave the registry disagreeing with the just-rendered skills.
     """
+    path, text = _promotion_plan(ids, root)
+    write_text_files({path: text})
+    return len(ids)
+
+
+def _promotion_plan(ids: list[str], root: Path | None) -> tuple[Path, str]:
     path = registry_path(root)
-    text = path.read_text(encoding="utf-8")
-    changed = 0
+    contained_path(path.parents[1], path.relative_to(path.parents[1]))
+    check_destination(path)
+    text = read_source(path)
+    expected = parse_yaml(text, path)
+    if not isinstance(expected, dict) or not isinstance(expected.get("skills"), list):
+        raise AuthorError(f"expected a skills list in {path}")
+    rows = {
+        row["id"]: row
+        for row in expected["skills"]
+        if isinstance(row, dict) and isinstance(row.get("id"), str)
+    }
+    if len(rows) != len(expected["skills"]):
+        raise AuthorError(f"expected one row per registry id in {path}")
     unmatched: list[str] = []
     for skill_id in ids:
         pattern = re.compile(
-            r"(\{id:\s*" + re.escape(skill_id) + r",[^}]*?status:\s*)(stub|planned)"
+            r"^([ \t]*-[ \t]*\{id:[ \t]*"
+            + re.escape(skill_id)
+            + r"(?=,)[^}]*?,\s*status:\s*)(stub|planned)(?=\s*[,}])",
+            re.MULTILINE,
         )
         new_text, n = pattern.subn(r"\1implemented", text)
-        if n:
+        row = rows.get(skill_id)
+        if n == 1 and row and row.get("status") in ("stub", "planned"):
+            row["status"] = "implemented"
             text = new_text
-            changed += n
         else:
             unmatched.append(skill_id)
     if unmatched:
         raise AuthorError(
             "no stub/planned registry entry matched: " + ", ".join(unmatched)
         )
-    path.write_text(text, encoding="utf-8")
-    return changed
+    if parse_yaml(text, path) != expected:
+        raise AuthorError("promotion must change only the requested registry statuses")
+    return path, text
 
 
 def author_batch(
@@ -684,17 +710,37 @@ def author_batch(
     skills_tree = base / "skills"
     rendered: list[str] = []
     failed: dict[str, str] = {}
+    staged: dict[Path, str] = {}
+    sources: dict[Path, str] = {}
     for def_path in sorted(skills_tree.rglob("_def.json")):
         skill_id = f"{def_path.parent.parent.name}.{def_path.parent.name}"
         try:
-            definition = load_definition_file(def_path)
-            definition.setdefault("id", skill_id)
-            render_definition(definition, root, harnesses=harnesses)
-            rendered.append(definition["id"])
-            if delete_defs:
-                def_path.unlink()
-        except (ValueError, KeyError) as exc:
+            contained_path(base, def_path.relative_to(base))
+            if (
+                not def_path.is_file()
+                or def_path.is_symlink()
+                or len(def_path.relative_to(skills_tree).parts) != 3
+            ):
+                raise AuthorError(
+                    "expected a regular skills/<group>/<slug>/_def.json file"
+                )
+            source = read_source(def_path)
+            definition = _definition_mapping(def_path, parse_json(source))
+            if definition.setdefault("id", skill_id) != skill_id:
+                raise AuthorError(f"definition id must match folder {skill_id}")
+            files = rendered_definition_files(definition, root, harnesses=harnesses)
+            staged.update(files)
+            sources[def_path] = source
+            rendered.append(skill_id)
+        except (OSError, ValueError, KeyError) as exc:
             failed[skill_id] = str(exc)
     if promote and rendered:
-        promote_to_implemented(rendered, root)
+        path, text = _promotion_plan(rendered, root)
+        staged[path] = text
+    write_text_files(staged)
+    if delete_defs:
+        for path, original in sources.items():
+            if path.is_symlink() or read_source(path) != original:
+                raise AuthorError(f"preserving changed batch definition: {path}")
+            path.unlink()
     return {"rendered": rendered, "failed": failed}

@@ -93,7 +93,7 @@ For an authorized publication:
 
 1. Record the exact source commit and tag target. Push without rewriting remote
    history, then read the remote ref back and compare the full commit IDs.
-   Require all five configured Python 3.10–3.14 CI jobs to pass on that release
+   Require all five configured Python 3.11–3.15 CI jobs to pass on that release
    candidate before tagging.
 2. Publish the GitHub release with the verified assets. Read the live release
    back; check tag, commit, publication state, asset names, sizes, and downloaded

@@ -31,7 +31,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
 
 from cogsecskills.core.harness import HARNESSES
 from cogsecskills.core.locate import resolve_root
@@ -75,14 +74,7 @@ def load_config(root: Path | None = None) -> Config:
     path = config_path(root)
     if not path.is_file():
         return Config.defaults()
-    try:
-        raw = read_yaml(path)
-    except ValueError as exc:
-        if isinstance(exc.__cause__, yaml.YAMLError):
-            raise ValueError(
-                f"{path}: invalid YAML: {exc.__cause__}"
-            ) from exc.__cause__
-        raise
+    raw = read_yaml(path)
     if raw is None:
         raw = {}
     if not isinstance(raw, dict):

@@ -30,6 +30,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=7.4.0",
+    "packaging>=23",
     "pytest-cov>=4.1.0",
     "mypy>=1.8",
     "ruff>=0.6",
@@ -45,6 +46,10 @@ figures = [
     "numpy>=1.24",
     "seaborn>=0.13",
 ]
+
+# The CI wheel and editable install share one hash-locked build backend.
+[dependency-groups]
+build = ["setuptools>=77.0.3"]
 
 [project.urls]
 Repository = "https://github.com/docxology/CogSecSkills"

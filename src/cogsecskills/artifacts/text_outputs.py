@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from cogsecskills.core.paths import contained_path
+from cogsecskills.core.outputs import write_text_files
 
 
 def write_text_outputs(base: Path, outputs: Mapping[Path, str]) -> None:
@@ -13,9 +14,7 @@ def write_text_outputs(base: Path, outputs: Mapping[Path, str]) -> None:
     destinations = {
         contained_path(base, rel_path): text for rel_path, text in outputs.items()
     }
-    for path, text in destinations.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+    write_text_files(destinations)
 
 
 def check_text_outputs(

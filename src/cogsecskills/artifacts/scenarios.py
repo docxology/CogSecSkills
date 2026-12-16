@@ -299,7 +299,11 @@ def load_scenarios(root: Path | None = None) -> list[Scenario]:
 
 def scenario_summary(root: Path | None = None) -> ScenarioSummary:
     """Return small machine-readable counts for the scenario fixture set."""
-    scenarios = load_scenarios(root)
+    return summarize_scenarios(load_scenarios(root))
+
+
+def summarize_scenarios(scenarios: list[Scenario]) -> ScenarioSummary:
+    """Count the same snapshot used to render the scenario rows."""
     by_group: dict[str, dict[str, int]] = {}
     for scenario in scenarios:
         group_counts = by_group.setdefault(

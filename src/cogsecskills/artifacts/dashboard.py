@@ -18,7 +18,7 @@ from cogsecskills.artifacts.manuscript_assets import SkillRow, collect_skill_row
 from cogsecskills.artifacts.scenarios import (
     SCENARIO_KINDS,
     load_scenarios,
-    scenario_summary,
+    summarize_scenarios,
 )
 from cogsecskills.artifacts.text_outputs import check_text_outputs, write_text_outputs
 from cogsecskills.core.locate import resolve_root
@@ -82,7 +82,7 @@ def _dashboard_payload(root: Path | None = None) -> dict:
     examples = load_examples(base)
     evaluations = load_evaluations(base)
     registry = load_registry(base)
-    scenario_counts = scenario_summary(base)
+    scenario_counts = summarize_scenarios(scenarios)
 
     scenario_ids_by_skill: dict[str, list[str]] = {}
     scenarios_by_skill: dict[str, list[dict]] = {}
@@ -720,8 +720,7 @@ def _render_html(payload: dict) -> str:
     )
 
 
-def _expected_outputs(root: Path | None = None) -> dict[Path, str]:
-    payload = _dashboard_payload(root)
+def _expected_outputs(payload: dict) -> dict[Path, str]:
     return {
         DASHBOARD_MD_PATH: _render_markdown(payload),
         DASHBOARD_HTML_PATH: _render_html(payload),
@@ -798,9 +797,8 @@ def _payload_findings(payload: dict) -> list[str]:
 
 def write_dashboard(root: Path | None = None) -> DashboardWriteResult:
     base = resolve_root(root)
-    outputs = _expected_outputs(base)
-    write_text_outputs(base, outputs)
     payload = _dashboard_payload(base)
+    write_text_outputs(base, _expected_outputs(payload))
     return {
         "markdown": str(DASHBOARD_MD_PATH),
         "html": str(DASHBOARD_HTML_PATH),
@@ -814,8 +812,9 @@ def write_dashboard(root: Path | None = None) -> DashboardWriteResult:
 def check_dashboard(root: Path | None = None) -> list[str]:
     base = resolve_root(root)
     try:
-        findings = _payload_findings(_dashboard_payload(base))
-        outputs = _expected_outputs(base)
+        payload = _dashboard_payload(base)
+        findings = _payload_findings(payload)
+        outputs = _expected_outputs(payload)
     except ValueError as exc:
         return [str(exc)]
     findings.extend(check_text_outputs(base, outputs, label="generated dashboard file"))

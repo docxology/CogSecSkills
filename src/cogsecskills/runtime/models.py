@@ -65,6 +65,8 @@ class LiveEvalReport:
     claim_boundary: str
     results: tuple[LiveScenarioResult, ...]
     output_dir: str
+    retention: str = "full"
+    environment: str = "inherited"
 
     @property
     def ok(self) -> bool:
@@ -79,5 +81,7 @@ class LiveEvalReport:
             "prompt_condition": "prompted evidence labels and uncertainty",
             "ok": self.ok,
             "output_dir": self.output_dir,
+            "retention": self.retention,
+            "environment": self.environment,
             "results": [result.to_dict() for result in self.results],
         }

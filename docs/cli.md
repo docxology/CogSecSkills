@@ -487,7 +487,8 @@ and harness command templates.
 
 ```
 cogsecskills eval-live --harness HARNESS [--scenario ID] [--mode {pinned,routed}]
-                       [--timeout N] [--output-dir PATH] [--json]
+                       [--timeout N] [--max-scenarios N] [--report-only]
+                       [--clean-env] [--pass-env NAME]... [--output-dir PATH] [--json]
 ```
 
 | Flag | Meaning |
@@ -496,7 +497,11 @@ cogsecskills eval-live --harness HARNESS [--scenario ID] [--mode {pinned,routed}
 | `--scenario ID` | Run one scenario (repeatable). Default: every scenario. Select an ID for a bounded run. |
 | `--mode` | `pinned` names the expected skill's directory; `routed` asks the harness to route first. |
 | `--timeout N` | Per-scenario harness timeout in seconds (default 300). |
-| `--output-dir PATH` | Transcript/report directory (default `.live-evals/<timestamp>`, gitignored). |
+| `--max-scenarios N` | Reject a selection larger than this positive integer before launching a child. |
+| `--report-only` | Save only the report, even on timeout or failure. By default raw streams are saved too. |
+| `--clean-env` | Start with no inherited variables. The default is to inherit the parent environment. |
+| `--pass-env NAME` | Pass only these parent variables. Repeat once per name. Implies `--clean-env`. |
+| `--output-dir PATH` | Transcript/report directory (default `.live-evals/<timestamp>-<unique-suffix>`, gitignored). |
 | `--json` | Print the full JSON report. |
 
 Exit `0` when every scenario passes mechanical screening, `1` when any fails,

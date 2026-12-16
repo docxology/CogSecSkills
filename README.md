@@ -226,8 +226,9 @@ uv run python -m cogsecskills scaffold sat.some_new_area
 ### Optional live screening
 
 [`eval-live`](docs/live-eval.md) starts the configured external harness and
-stores transcripts locally. Review its permissions and data handling first.
-Running a harness may incur charges.
+saves transcripts locally by default. Review [security and privacy](SECURITY.md)
+before use. Choose `--report-only` to skip raw output files and `--max-scenarios 1`
+to limit a trial to one case. Running a harness may incur charges.
 
 ```bash
 uv run python -m cogsecskills eval-live --harness claude --scenario sat-ach-safe
