@@ -399,3 +399,40 @@ def test_unsafe_eval_mirror_cannot_partially_rewrite_the_source(tmp_path):
         write_evals(root)
     assert source.read_bytes() == original
     assert list(outside.iterdir()) == []
+
+
+def test_titles_cannot_supply_positive_terms_but_still_count_for_exclusions():
+    findings = response_contract_findings(
+        [AnswerSection("Source evidence", "Review outstanding.")],
+        required_sections=["Source evidence"],
+        must_include_terms=["evidence"],
+        must_exclude_terms=["source evidence"],
+        label="answer",
+    )
+    assert findings == [
+        "answer: required response term 'evidence' is missing",
+        "answer: excluded response term 'source evidence' is present",
+    ]
+
+
+def test_every_output_must_appear_as_a_distinct_name_in_example_bodies(tmp_path):
+    from cogsecskills.core.loader import discover_skills
+
+    for dirname in ("registry", "skills", "examples"):
+        shutil.copytree(PROJECT_ROOT / dirname, tmp_path / dirname)
+    spec = next(s for s in discover_skills(tmp_path) if len(s.outputs) > 1)
+    output = spec.outputs[-1].name
+
+    def change(raw):
+        row = next(r for r in raw["examples"] if r["skill_id"] == spec.id)
+        row["sections"][0]["title"] = output
+        for section in row["sections"]:
+            section["body"] = section["body"].replace(output, output + "_extra")
+
+    _update(tmp_path / EXAMPLES_SOURCE_PATH, change)
+    write_examples(tmp_path)
+    findings = check_examples(tmp_path)
+    assert any(
+        f"{spec.id}: example does not name a declared output: {output}" == f
+        for f in findings
+    )

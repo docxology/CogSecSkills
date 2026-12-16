@@ -26,7 +26,6 @@ from pathlib import Path
 from cogsecskills.core.harness import HARNESSES, check_conformance
 from cogsecskills.core.loader import (
     SPEC_FILENAME,
-    discover_skills,
     load_skill,
     skill_dir,
     skills_root,
@@ -35,6 +34,7 @@ from cogsecskills.core.locate import resolve_root
 from cogsecskills.core.registry import SkillRegistry, load_registry
 from cogsecskills.core.paths import contained_path
 from cogsecskills.core.spec import SkillSpec, SpecError, ToolVerb
+from cogsecskills.core.text_utils import has_binding_target
 
 SEVERITY_ERROR = "error"
 SEVERITY_WARNING = "warning"
@@ -54,6 +54,7 @@ class ValidationResult:
     """Aggregate validation outcome."""
 
     issues: list[ValidationIssue] = field(default_factory=list)
+    on_disk_skills: int = 0
 
     @property
     def errors(self) -> list[ValidationIssue]:
@@ -93,23 +94,32 @@ def _safe_declared_path(
 
 
 def _adapter_bound_verbs(text: str) -> frozenset[ToolVerb]:
-    """Extract neutral verbs bound by an adapter's Markdown table rows."""
-    verbs: set[ToolVerb] = set()
+    """Only a single, nonempty tool binding can realize each declared verb."""
+    bound: set[ToolVerb] = set()
+    seen: set[ToolVerb] = set()
+    fence = ""
     for line in text.splitlines():
-        stripped = line.strip()
-        if not stripped.startswith("|"):
+        row = line.strip()
+        if fence:
+            if row.startswith(fence) and not row.strip(fence[0]).strip():
+                fence = ""
             continue
-        cells = [
-            cell.strip().strip("`*_ ").lower()
-            for cell in stripped.strip("|").split("|")
-        ]
-        if not cells or set(cells[0]) <= {"-"}:
+        if marker := re.match(r"`{3,}|~{3,}", row):
+            fence = marker[0]
             continue
+        if not row.startswith("|"):
+            continue
+        cells = re.split(r"(?<!\\)\|", row[1:], maxsplit=2)
         try:
-            verbs.add(ToolVerb.coerce(cells[0]))
+            verb = ToolVerb.coerce(cells[0].strip("`*_ "))
         except SpecError:
             continue
-    return frozenset(verbs)
+        if verb in seen:
+            bound.discard(verb)
+        elif len(cells) >= 2 and has_binding_target(cells[1]):
+            bound.add(verb)
+        seen.add(verb)
+    return frozenset(bound)
 
 
 #: Step-heading grammar shared with the authoring renderer's ``_workflow_steps``
@@ -268,7 +278,9 @@ def validate_skill(
     return result
 
 
-def _discover_with_dirs(root: Path | None) -> list[tuple[SkillSpec, Path]]:
+def _discover_with_dirs(
+    root: Path | None, result: ValidationResult
+) -> list[tuple[SkillSpec, Path]]:
     """Discover skills once, pairing each spec with its directory (no rescans)."""
     tree = skills_root(root)
     if not tree.is_dir():
@@ -279,8 +291,12 @@ def _discover_with_dirs(root: Path | None) -> list[tuple[SkillSpec, Path]]:
             contained_path(resolve_root(root), path.relative_to(resolve_root(root)))
             contained_path(tree, path.relative_to(tree))
         except (ValueError, OSError, RuntimeError) as exc:
-            raise SpecError(f"unsafe skill source {path}: {exc}") from exc
-        pairs.append((load_skill(path), skill_dir(path)))
+            result.error("<skills>", f"unsafe skill source {path}: {exc}")
+            continue
+        try:
+            pairs.append((load_skill(path), skill_dir(path)))
+        except (OSError, SpecError) as exc:
+            result.error("<skills>", f"skills could not be loaded: {exc}")
     return sorted(pairs, key=lambda p: p[0].id)
 
 
@@ -293,11 +309,8 @@ def validate_library(
     ``cogsecskills.yaml`` via :func:`cogsecskills.config.load_config`).
     """
     result = ValidationResult()
-    try:
-        pairs = _discover_with_dirs(root)
-    except (FileNotFoundError, SpecError) as exc:
-        result.error("<skills>", f"skills could not be loaded: {exc}")
-        pairs = []
+    pairs = _discover_with_dirs(root, result)
+    result.on_disk_skills = len(pairs)
     specs = [spec for spec, _ in pairs]
     on_disk_ids = {spec.id for spec in specs}
     seen: set[str] = set()
@@ -333,7 +346,7 @@ def validate_library(
             if entry.id not in on_disk_ids:
                 result.error(
                     entry.id,
-                    "registry marks skill 'implemented' but no on-disk skill found",
+                    "registry marks skill 'implemented' but no on-disk skill found with a readable spec",
                 )
         # A missing or empty vocabulary must never disable group coherence.
         if not defined_groups:
@@ -354,6 +367,11 @@ def validate_library(
             else:
                 matched = registry.get(spec.id)
                 assert matched is not None
+                if matched.status == "implemented" and not spec.is_implemented:
+                    result.error(
+                        spec.id,
+                        f"registry marks skill 'implemented' but spec status is {spec.status!r}",
+                    )
                 if matched.group != spec.group:
                     result.error(
                         spec.id,
@@ -372,10 +390,6 @@ def conformance_report(
     :func:`validate_library` call — pass the configured set so ``report``
     inspects the same harnesses ``validate`` does.
     """
-    try:
-        specs = discover_skills(root)
-    except (FileNotFoundError, SpecError):
-        specs = []
     result = validate_library(root, harnesses=harnesses)
     try:
         registry = load_registry(root)
@@ -387,7 +401,7 @@ def conformance_report(
     return {
         "registry_total": total,
         "registry_status_counts": counts,
-        "on_disk_skills": len(specs),
+        "on_disk_skills": result.on_disk_skills,
         "errors": len(result.errors),
         "warnings": len(result.warnings),
         "ok": result.ok,

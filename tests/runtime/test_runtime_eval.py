@@ -36,6 +36,8 @@ Defensive comparison of competing hypotheses against supplied evidence.
 
 Evidence matrix
 Evidence: the matrix rows use indicators and a ranking of hypotheses.
+Inference: the leading explanation remains provisional.
+Gaps: the incident time is unknown. Source limits: one uncorroborated log.
 
 Confidence and uncertainty
 Confidence: medium. Uncertainty: gaps and alternatives remain open.
@@ -419,6 +421,9 @@ def test_report_yaml_round_trips(tmp_path):
     rows = parse_live_eval_yaml(report_path)
     parsed = yaml.safe_load(report_path.read_text(encoding="utf-8"))
     assert parsed["claim_boundary"] == LIVE_CLAIM_BOUNDARY
+    assert parsed["review_status"] == "unreviewed"
+    assert parsed["prompt_condition"].startswith("prompted")
+    assert rows[0]["execution_ok"] and rows[0]["answer_checks_ok"]
     assert rows == parsed["results"]
     assert sorted(rows[0]["auto_rubric"]) == sorted(RUBRIC_KEYS)
 

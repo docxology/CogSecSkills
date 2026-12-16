@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from cogsecskills.core.paths import validate_component
 from cogsecskills.core.spec import SkillIO, SpecError, ToolVerb
+from cogsecskills.core.text_utils import has_binding_target
 
 
-def validate_definition_fields(definition: dict) -> None:
+def validate_definition_fields(
+    definition: dict, *, declared_verbs: list[str] | None = None
+) -> None:
     """Reject malformed present fields while preserving optional defaults."""
     for key in (
         "description",
@@ -63,11 +66,18 @@ def validate_definition_fields(definition: dict) -> None:
         if not isinstance(overrides, dict):
             raise SpecError(f"harness bindings for {harness!r} must be a mapping")
         for verb, binding in overrides.items():
-            ToolVerb.coerce(verb)
+            canonical = ToolVerb.coerce(verb).value
+            if verb != canonical or (
+                declared_verbs is not None and canonical not in declared_verbs
+            ):
+                raise SpecError(
+                    f"harness binding {harness!r}.{verb} must use a declared verb in canonical spelling"
+                )
             if (
                 not isinstance(binding, (list, tuple))
                 or len(binding) != 2
                 or not all(isinstance(part, str) and part.strip() for part in binding)
+                or not has_binding_target(binding[0])
             ):
                 raise SpecError(
                     f"harness binding {harness!r}.{verb} must contain two non-empty strings"

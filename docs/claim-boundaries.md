@@ -19,6 +19,11 @@ source coherence and structural readiness, but they are not field validation.
 
 ## Authored fixtures and routing limits
 
+`scenarios --routing` shows the full expected rank and the first five
+suggestions for each authored request. The gate requires the target to be
+visible in that shortlist. Use the per-skill coverage map and the split by
+literal display name to inspect what was actually exercised.
+
 Scenario queries and expected routes are authored together. Passing those probes
 is query-echo self-consistency: it checks regressions on that closed fixture set; it does not measure routing
 accuracy on unseen or independently labeled requests. The default gate has no

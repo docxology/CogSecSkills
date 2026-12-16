@@ -3435,7 +3435,7 @@
       ],
       "worked_example_id": "critical_review.claim_evidence_audit",
       "worked_example_sections": [
-        "Defensive task boundary",
+        "Defensive scope",
         "Evidence and inference",
         "Confidence and uncertainty"
       ],
@@ -5985,12 +5985,12 @@
     {
       "provenance": "authored local example",
       "sections": [
-        "Defensive task boundary",
+        "Defensive scope",
         "Evidence and inference",
         "Confidence and uncertainty"
       ],
       "skill_id": "critical_review.claim_evidence_audit",
-      "title": "Defensive Claim-Evidence Audit worked example"
+      "title": "A single pilot and a broader synthesis"
     },
     {
       "provenance": "authored local example",

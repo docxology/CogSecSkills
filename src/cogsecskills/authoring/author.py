@@ -43,7 +43,7 @@ from typing import TypeAlias
 
 import yaml
 from cogsecskills.authoring.schema import validate_definition_fields
-from cogsecskills.core.text_utils import yaml_scalar
+from cogsecskills.core.text_utils import clean_cell, yaml_scalar
 
 from cogsecskills.core.harness import HARNESSES
 from cogsecskills.core.paths import contained_path, skill_components, validate_harnesses
@@ -169,6 +169,8 @@ def _verbs_of(definition: dict) -> list[str]:
         purpose = tool.get("purpose")
         if not isinstance(purpose, str) or not purpose.strip():
             raise AuthorError(f"tool {verb!r} needs a non-empty 'purpose'")
+        if verb in verbs:
+            raise AuthorError(f"duplicate tool verb {verb!r}")
         verbs.append(verb)
     return verbs
 
@@ -537,7 +539,7 @@ def _adapter_md(
         else:
             # Generic fallback for a configured harness with no built-in bindings.
             tool, note = f"{harness} `{verb}` tool", f"Realise the {verb!r} capability."
-        rows.append(f"| `{verb}` | {tool} | {note} |")
+        rows.append(f"| `{verb}` | {clean_cell(tool)} | {clean_cell(note)} |")
     title = _HARNESS_TITLES.get(harness, harness.title())
     outputs = (
         ", ".join(str(o.get("name", "")) for o in (definition.get("outputs") or []))
@@ -604,7 +606,7 @@ def rendered_definition_files(
         raise AuthorError(str(exc)) from exc
     verbs = _verbs_of(definition)
     try:
-        validate_definition_fields(definition)
+        validate_definition_fields(definition, declared_verbs=verbs)
     except ValueError as exc:
         raise AuthorError(str(exc)) from exc
 

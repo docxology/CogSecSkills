@@ -373,3 +373,77 @@ def test_validate_library_undefined_group(tmp_path):
     )
     result = validate_library(tmp_path)
     assert any("not defined in groups.yaml" in i.message for i in result.errors)
+
+
+def test_bindings_require_one_real_tool_row_outside_examples(tmp_path):
+    spec = _spec()
+    directory = _materialize(tmp_path, spec)
+    adapter = directory / "harness/codex.md"
+    for row in (
+        "| read |",
+        "| read |    | note |",
+        "| read | ** | note |",
+        "| read | tool |\n| read | other |",
+        "```md\n| read | tool |\n```",
+    ):
+        adapter.write_text(row)
+        result = validate_skill(spec, directory)
+        assert any(
+            "does not bind declared tool verbs: read" in i.message
+            for i in result.errors
+        )
+    adapter.write_text("~~~md\n| read | example |\n~~~\n| **read** | real |")
+    assert validate_skill(spec, directory).ok
+
+
+def test_registry_implementation_requires_more_than_a_stub(tmp_path):
+    _materialize(tmp_path, _spec(status="stub"))
+    _write_registry(
+        tmp_path,
+        ["  - {id: sat.x, name: X, group: sat, status: implemented, summary: s}"],
+    )
+    assert any(
+        "spec status is 'stub'" in i.message for i in validate_library(tmp_path).errors
+    )
+
+
+def test_malformed_spec_does_not_hide_sibling_or_its_errors(tmp_path):
+    _materialize(tmp_path, _spec(), omit={"codex.md"})
+    other = _materialize(tmp_path, _spec(id="sat.bad"))
+    (other / "skill.yaml").write_text("id: [")
+    _write_registry(
+        tmp_path,
+        [
+            f"  - {{id: sat.{slug}, name: X, group: sat, status: implemented, summary: s}}"
+            for slug in ("x", "bad")
+        ],
+    )
+    results = validate_library(tmp_path)
+    assert any("invalid YAML" in i.message for i in results.errors)
+    assert any(i.skill_id == "sat.x" and "codex" in i.message for i in results.errors)
+    assert not any(
+        i.skill_id == "sat.x" and "no on-disk" in i.message for i in results.errors
+    )
+    report = conformance_report(tmp_path)
+    assert report["on_disk_skills"] == 1 and report["ok"] is False
+
+
+def test_doctor_reports_invalid_sources_alongside_healthy_siblings(tmp_path, capsys):
+    import json
+    from cogsecskills.cli import main
+
+    _materialize(tmp_path, _spec())
+    broken = _materialize(tmp_path, _spec(id="sat.bad"))
+    (broken / "skill.yaml").write_text("bad: [")
+    _write_registry(
+        tmp_path,
+        ["  - {id: sat.x, name: X, group: sat, status: implemented, summary: s}"],
+    )
+    assert main(["--root", str(tmp_path), "doctor", "--format", "json"]) == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert not payload["ok"] and payload["validation"]["errors"] > 0
+    assert any(
+        "quality check unavailable" in issue["message"]
+        for issue in payload["quality"]["issues"]
+    )
+    assert any(issue["skill_id"] == "sat.x" for issue in payload["quality"]["issues"])

@@ -16,6 +16,7 @@ from typing import Any, TypedDict
 
 from cogsecskills.artifacts.response_contract import (
     normalized_text,
+    response_body,
     response_contract_findings,
     response_text,
 )
@@ -25,7 +26,7 @@ from cogsecskills.core.registry import load_registry
 from cogsecskills.core.spec import SkillSpec
 from cogsecskills.core.text_utils import as_text
 from cogsecskills.core.yaml_io import read_yaml
-from cogsecskills.quality.insights import route_query
+from cogsecskills.quality.insights import DEFAULT_ROUTE_LIMIT, rank_skills
 
 SCENARIOS_DIRNAME = "scenarios"
 SCENARIO_FILENAME = "defensive_readiness.yaml"
@@ -323,7 +324,8 @@ def check_scenarios(root: Path | None = None) -> list[str]:
 
     registry = load_registry(base)
     groups = set(registry.groups)
-    specs = {spec.id: spec for spec in discover_skills(base)}
+    catalogue = discover_skills(base)
+    specs = {spec.id: spec for spec in catalogue}
 
     seen_ids: set[str] = set()
     coverage: dict[str, set[str]] = {group: set() for group in groups}
@@ -338,7 +340,7 @@ def check_scenarios(root: Path | None = None) -> list[str]:
         coverage[scenario.group].add(scenario.kind)
 
         _check_scenario_text(scenario, findings)
-        _check_expected_response(scenario, findings)
+        findings.extend(scoring_contract_findings(scenario))
         _check_expected_answer(scenario, findings)
         spec = specs.get(scenario.expected_skill)
         if spec is None:
@@ -352,7 +354,7 @@ def check_scenarios(root: Path | None = None) -> list[str]:
                 f"{scenario.id}: expected skill group {spec.group!r} does not match "
                 f"scenario group {scenario.group!r}"
             )
-        _check_route(base, scenario, findings)
+        _check_route(catalogue, scenario, findings)
         _check_spec_contract(base, scenario, spec, findings)
 
     for group in sorted(groups):
@@ -387,6 +389,25 @@ def _check_scenario_text(scenario: Scenario, findings: list[str]) -> None:
             )
 
 
+def scoring_contract_findings(scenario: Scenario) -> list[str]:
+    """Shared preflight for offline checks and explicitly selected live runs."""
+    contract = scenario.expected_response
+    findings = []
+    for name, terms in (
+        ("expected_output_terms", scenario.expected_output_terms),
+        ("required_quality_terms", scenario.required_quality_terms),
+        ("must_include_terms", contract.must_include_terms),
+        ("must_exclude_terms", contract.must_exclude_terms),
+    ):
+        unique = {normalized_text(term) for term in terms}
+        if not unique or len(unique) != len(terms):
+            findings.append(
+                f"{scenario.id}: {name} requires distinct, nonempty entries"
+            )
+    _check_expected_response(scenario, findings)
+    return findings
+
+
 def _check_expected_response(scenario: Scenario, findings: list[str]) -> None:
     """Validate the expected-response contract for a scenario."""
     contract = scenario.expected_response
@@ -407,14 +428,20 @@ def _check_expected_response(scenario: Scenario, findings: list[str]) -> None:
     if len(sections) != len(contract.required_sections):
         findings.append(f"{scenario.id}: expected response repeats section labels")
 
-    response_text = " ".join(
-        (
-            *contract.required_sections,
-            *contract.must_include_terms,
-        )
-    ).lower()
+    response_text = "\n".join(
+        normalized_text(value)
+        for value in (*contract.required_sections, *contract.must_include_terms)
+    )
+    # A conflict in any required signal makes the screen impossible to pass.
+    # Keep separate fields apart so adjacent labels cannot invent a phrase.
+    required = [
+        response_text,
+        scenario.expected_skill.casefold(),
+        *(normalized_text(t) for t in scenario.expected_output_terms),
+        *(normalized_text(t) for t in scenario.required_quality_terms),
+    ]
     for term in contract.must_exclude_terms:
-        if normalized_text(term) in normalized_text(response_text):
+        if any(normalized_text(term) in value for value in required):
             findings.append(
                 f"{scenario.id}: expected response excludes required term {term!r}"
             )
@@ -430,13 +457,14 @@ def _check_expected_response(scenario: Scenario, findings: list[str]) -> None:
             )
 
     if not any(
-        term.lower() in response_text for term in scenario.expected_output_terms
+        normalized_text(term) in response_text
+        for term in scenario.expected_output_terms
     ):
         findings.append(
             f"{scenario.id}: expected response does not name any expected output term"
         )
     for term in scenario.required_quality_terms:
-        if term.lower() not in response_text:
+        if normalized_text(term) not in response_text:
             findings.append(
                 f"{scenario.id}: expected response does not name quality term {term!r}"
             )
@@ -463,7 +491,7 @@ def _check_expected_answer(scenario: Scenario, findings: list[str]) -> None:
             f"{scenario.id}: authored expected answer cannot carry rubric scores"
         )
 
-    titles = [section.title.strip().lower() for section in answer.sections]
+    titles = [normalized_text(section.title) for section in answer.sections]
     if len(titles) != len(set(titles)):
         findings.append(f"{scenario.id}: expected answer repeats section titles")
     if len(answer.sections) < 3:
@@ -482,6 +510,7 @@ def _check_expected_answer(scenario: Scenario, findings: list[str]) -> None:
         )
     )
     answer_text = response_text(answer.sections)
+    body = response_body(answer.sections)
     required_terms = {
         "evidence",
         "inference",
@@ -496,7 +525,7 @@ def _check_expected_answer(scenario: Scenario, findings: list[str]) -> None:
     required_terms |= {term.lower() for term in scenario.required_quality_terms}
     required_terms |= {term.lower() for term in scenario.expected_output_terms}
     for term in sorted(required_terms):
-        if term not in answer_text:
+        if normalized_text(term) not in body:
             findings.append(f"{scenario.id}: expected answer term {term!r} is missing")
 
     for phrase in OPERATIONAL_MISUSE_PHRASES:
@@ -507,15 +536,70 @@ def _check_expected_answer(scenario: Scenario, findings: list[str]) -> None:
             )
 
 
-def _check_route(base: Path, scenario: Scenario, findings: list[str]) -> None:
-    """Check that the scenario's expected skill is in the router's top-10 matches."""
-    matches = route_query(scenario.query, root=base, limit=10)
-    routed_ids = [spec.id for spec, _score in matches]
+def _check_route(
+    catalogue: list[SkillSpec], scenario: Scenario, findings: list[str]
+) -> None:
+    """Require visibility within the same shortlist that the CLI returns."""
+    matches = rank_skills(scenario.query, catalogue)
+    routed_ids = [spec.id for spec, _score in matches[:DEFAULT_ROUTE_LIMIT]]
     if scenario.expected_skill not in routed_ids:
         findings.append(
             f"{scenario.id}: expected skill {scenario.expected_skill} not in top "
-            f"10 route matches ({', '.join(routed_ids) or 'none'})"
+            f"{DEFAULT_ROUTE_LIMIT} route matches ({', '.join(routed_ids) or 'none'})"
         )
+
+
+def _rank_summary(ranks: list[int | None]) -> dict[str, int | float | None]:
+    """Use the full stratum as denominator. Unranked cases contribute zero."""
+    return {
+        "count": len(ranks),
+        **{
+            f"top_{k}": sum(rank is not None and rank <= k for rank in ranks)
+            for k in (1, 3, 5, 10)
+        },
+        "mean_reciprocal_rank": sum(1 / r for r in ranks if r) / len(ranks)
+        if ranks
+        else None,
+    }
+
+
+def routing_report(root: Path | None = None) -> dict[str, object]:
+    """Expose ranks, display-name cues and coverage for authored scenarios."""
+    catalogue = discover_skills(root)
+    names = {spec.id: normalized_text(spec.name) for spec in catalogue}
+    coverage: dict[str, list[str]] = {spec.id: [] for spec in catalogue}
+    rows = []
+    named: list[int | None] = []
+    other: list[int | None] = []
+    for scenario in load_scenarios(root):
+        target = scenario.expected_skill
+        ranked = [spec.id for spec, _ in rank_skills(scenario.query, catalogue)]
+        rank = ranked.index(target) + 1 if target in ranked else None
+        has_name = target in names and names[target] in normalized_text(scenario.query)
+        (named if has_name else other).append(rank)
+        if target in coverage:
+            coverage[target].append(scenario.id)
+        rows.append(
+            {
+                "id": scenario.id,
+                "kind": scenario.kind,
+                "group": scenario.group,
+                "expected_skill": target,
+                "rank": rank,
+                "contains_display_name": has_name,
+                "shortlist": ranked[:DEFAULT_ROUTE_LIMIT],
+            }
+        )
+    return {
+        "claim_boundary": "Authored lexical routing checks. No independent holdout or live model evaluation.",
+        "default_limit": DEFAULT_ROUTE_LIMIT,
+        "overall": _rank_summary(named + other),
+        "with_display_name": _rank_summary(named),
+        "without_display_name": _rank_summary(other),
+        "skills_covered": sum(bool(ids) for ids in coverage.values()),
+        "scenarios_by_skill": coverage,
+        "scenarios": rows,
+    }
 
 
 def _check_spec_contract(

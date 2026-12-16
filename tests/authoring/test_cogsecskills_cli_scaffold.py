@@ -318,3 +318,17 @@ def test_cli_route_json_no_matches(tmp_path, capsys):
     payload = json.loads(out)
     assert payload["matches"] == []
     assert payload["count"] == 0
+
+
+def test_show_missing_spec_distinguishes_planned_from_implemented(tmp_path, capsys):
+    _seed_registry(
+        tmp_path,
+        _ROW,
+        "  - {id: sat.two, name: Two, group: sat, status: implemented, summary: s}",
+    )
+    assert main(["--root", str(tmp_path), "show", "sat.demo"]) == 0
+    assert json.loads(capsys.readouterr().out)["status"] == "planned"
+    scaffold_skill("sat.demo", root=tmp_path)
+    assert main(["--root", str(tmp_path), "show", "sat.two"]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["id"] == "sat.two" and "missing" in result["error"]

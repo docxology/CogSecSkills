@@ -24,6 +24,11 @@ def normalized_text(value: str) -> str:
     return " ".join(value.split()).casefold()
 
 
+def response_body(sections: Iterable[ResponseSection]) -> str:
+    """Only body content can satisfy a required term. Keep section boundaries."""
+    return "\n".join(normalized_text(section.body) for section in sections)
+
+
 def response_text(sections: Iterable[ResponseSection]) -> str:
     """Collect the actual answer headings and bodies, excluding metadata."""
     return normalized_text(
@@ -42,13 +47,14 @@ def response_contract_findings(
     """Check required headings and literal include/exclude terms in an answer."""
     answer = tuple(sections)
     titles = {normalized_text(section.title) for section in answer}
+    body = response_body(answer)
     text = response_text(answer)
     findings = []
     for title in required_sections:
         if normalized_text(title) not in titles:
             findings.append(f"{label}: required response section {title!r} is missing")
     for term in must_include_terms:
-        if normalized_text(term) not in text:
+        if normalized_text(term) not in body:
             findings.append(f"{label}: required response term {term!r} is missing")
     for term in must_exclude_terms:
         if normalized_text(term) in text:

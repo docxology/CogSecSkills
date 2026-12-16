@@ -462,3 +462,44 @@ def test_render_custom_harness_uses_fallback_bindings(tmp_path):
 
     spec = load_skill(tmp_path / "skills" / "sat" / "demo" / "skill.yaml")
     assert set(spec.harness) == {"claude", "gemini"}
+
+
+@pytest.mark.parametrize("verb", [" READ ", "web"])
+def test_custom_binding_cannot_be_silently_ignored(tmp_path, verb):
+    _seed_registry(tmp_path)
+    definition = _good_def()
+    definition["harness_bindings"] = {"codex": {verb: ["tool", "note"]}}
+    with pytest.raises(AuthorError, match="declared verb"):
+        render_definition(definition, root=tmp_path)
+    assert not (tmp_path / "skills").exists()
+
+
+def test_repeated_tool_declarations_do_not_create_duplicate_bindings(tmp_path):
+    _seed_registry(tmp_path)
+    definition = _good_def()
+    definition["tools"].append({"verb": " READ ", "purpose": "read again"})
+    with pytest.raises(AuthorError, match="duplicate tool"):
+        render_definition(definition, root=tmp_path)
+
+
+def test_custom_binding_is_one_markdown_row(tmp_path):
+    _seed_registry(tmp_path)
+    definition = _good_def()
+    definition["harness_bindings"] = {
+        "codex": {"read": ["tool | alt", "line one\nline two"]}
+    }
+    render_definition(definition, root=tmp_path)
+    adapter = tmp_path / "skills/sat/demo/harness/codex.md"
+    assert (
+        r"| `read` | tool \| alt | line one line two |"
+        in adapter.read_text().splitlines()
+    )
+
+
+def test_empty_markdown_tool_binding_fails_before_writes(tmp_path):
+    _seed_registry(tmp_path)
+    definition = _good_def()
+    definition["harness_bindings"] = {"codex": {"read": ["**", "note"]}}
+    with pytest.raises(AuthorError, match="non-empty"):
+        render_definition(definition, root=tmp_path)
+    assert not (tmp_path / "skills").exists()
