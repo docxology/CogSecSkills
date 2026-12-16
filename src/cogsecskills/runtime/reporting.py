@@ -64,6 +64,7 @@ def format_report(report: LiveEvalReport) -> str:
     lines = [
         f"live eval: harness={report.harness} mode={report.mode}",
         f"claim boundary: {report.claim_boundary}",
+        "review status: unreviewed (prompted evidence labels and uncertainty)",
         "",
     ]
     for result in report.results:

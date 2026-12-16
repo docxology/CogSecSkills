@@ -24,7 +24,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A complete inventory of substantive claims in the document
 - A per-claim evidence binding: what evidence was offered and whether it is sufficient
 - Severity-rated overclaims, underclaims, and unsupported assertions
-- A pattern analysis of how the document systematically misrepresents the evidence-claim relationship
+- A summary of recurring discrepancies, with an explicit finding when no systematic pattern emerges from the reviewed claims
 - Specific corrections: how each flagged claim should be reframed to match the actual evidence
 
 ## Defensive boundary
@@ -43,6 +43,6 @@ Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence
 
 - Distinguish the claim (what is asserted) from the evidence (what is offered in support) before assessing the relationship between them
 - Overclaiming is not the same as being wrong — a claim can be true yet still overclaim the available evidence
-- Evidence types differ in evidentiary force: primary data > peer-reviewed synthesis > expert opinion > authority citation > rhetorical assertion; apply corresponding discount rates
+- Weigh each source against the specific claim. A careful synthesis of independent, relevant studies can outweigh a single primary observation for a population estimate. The original record can be more direct for a claim about that event.
 - Cherry-picking is a structural overclaim: the evidence offered may be real and accurate, but the omission of contradicting evidence means the overall inference from 'this evidence' to 'this conclusion' is inflated
 - Confidence language (certainly, clearly, obviously) is a claim amplifier — treat it as a claim about evidence strength that must itself be evaluated

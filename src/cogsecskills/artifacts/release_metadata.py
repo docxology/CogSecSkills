@@ -74,17 +74,27 @@ def _git_info(root: Path) -> dict[str, Any]:
             text=True,
         )
 
-    head = run("rev-parse", "--short", "HEAD")
-    branch = run("branch", "--show-current")
-    status = run("status", "--short")
-    if head.returncode != 0 or status.returncode != 0:
-        return {
-            "available": False,
-            "branch": "",
-            "revision": "",
-            "dirty": False,
-            "status_lines": [],
-        }
+    unavailable = {
+        "available": False,
+        "branch": "",
+        "revision": "",
+        "dirty": False,
+        "status_lines": [],
+    }
+    try:
+        checkout = run("rev-parse", "--show-toplevel")
+        if (
+            checkout.returncode
+            or Path(checkout.stdout.rstrip("\n")).resolve() != root.resolve()
+        ):
+            return unavailable
+        head = run("rev-parse", "--short", "HEAD")
+        branch = run("branch", "--show-current")
+        status = run("status", "--short")
+    except OSError:
+        return unavailable
+    if head.returncode or branch.returncode or status.returncode:
+        return unavailable
     lines = [line for line in status.stdout.splitlines() if line.strip()]
     return {
         "available": True,

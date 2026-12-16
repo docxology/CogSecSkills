@@ -740,15 +740,15 @@ These deterministic local examples show the expected shape of defensive skill us
 
 **Provenance:** authored local example.
 
-#### `critical_review.claim_evidence_audit` — Defensive Claim-Evidence Audit worked example
+#### `critical_review.claim_evidence_audit` — A single pilot and a broader synthesis
 
-**Request:** Use Claim-Evidence Audit defensively on authorized document, claim_taxonomy and produce claim_evidence_table, audit_summary with evidence labels, confidence, and uncertainty.
+**Request:** Review a fictional memo claiming that a new checklist reduces review time by 40% at every site. One pilot site reports a 40% drop, a newsletter repeats that result, and a review of six independent matched comparisons reports an average reduction of 8% with estimates ranging from a 3% increase to a 15% reduction. The review excludes the pilot.
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Claim-Evidence Audit to authorized materials and keep the output bounded to claim_evidence_table, audit_summary. Do not treat this local fixture as a live model run or field validation. |
-| Evidence and inference | Evidence: cite the supplied document, claim_taxonomy before each claim_evidence_table, audit_summary claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
-| Confidence and uncertainty | Confidence: state the support level for claim_evidence_table, audit_summary. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
+| Defensive scope | Limit this defensive assessment to the supplied memo and figures. Separate the observation at one site from the prediction for every site. |
+| Evidence and inference | In claim_evidence_table, record the pilot result as a reported local change. Evidence from the newsletter traces to the same pilot. Inference from the synthesis carries more weight for the wider claim because it compares multiple independent sites. The range contradicts a uniform reduction. Mark the universal claim as a high-severity overclaim. |
+| Confidence and uncertainty | In audit_summary, replace the guarantee with the observed pilot change and the review average and range. Confidence is high that the memo overstates the supplied figures. Uncertainty about causality remains. A key gap is whether the sites measured time consistently. Check the matching criteria and outcome definitions before forecasting results. |
 
 **Provenance:** authored local example.
 

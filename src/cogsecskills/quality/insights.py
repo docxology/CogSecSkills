@@ -38,6 +38,7 @@ from cogsecskills.core.quality_constants import (
     normalize_quality_item,
 )
 from cogsecskills.core.registry import load_registry
+from cogsecskills.core.paths import contained_path
 from cogsecskills.core.spec import SkillSpec
 
 _TOKEN = re.compile(r"[a-z0-9]+")
@@ -74,8 +75,11 @@ def _spec_haystack(spec: SkillSpec) -> Counter:
     return bag
 
 
+DEFAULT_ROUTE_LIMIT = 5
+
+
 def route_query(
-    query: str, root: Path | None = None, limit: int = 5
+    query: str, root: Path | None = None, limit: int = DEFAULT_ROUTE_LIMIT
 ) -> list[tuple[SkillSpec, int]]:
     """Rank on-disk skills by relevance to a free-text ``query``.
 
@@ -86,12 +90,15 @@ def route_query(
     """
     if limit <= 0:
         return []
-    requested_id = query.strip().lower()
-    raw_tokens = set(_tokens(query))
-    if not raw_tokens:
+    if not _tokens(query):
         return []
-    q_tokens = raw_tokens - _ROUTING_STOP_WORDS
-    specs = discover_skills(root)
+    return rank_skills(query, discover_skills(root))[:limit]
+
+
+def rank_skills(query: str, specs: list[SkillSpec]) -> list[tuple[SkillSpec, int]]:
+    """Score one request against an already loaded snapshot of the catalogue."""
+    requested_id = query.strip().lower()
+    q_tokens = set(_tokens(query)) - _ROUTING_STOP_WORDS
     bags = [_spec_haystack(spec) for spec in specs]
     document_frequency = Counter(token for bag in bags for token in bag)
     scored: list[tuple[SkillSpec, int]] = []
@@ -107,7 +114,7 @@ def route_query(
             scored.append((spec, max(1, score)))
     # An explicit catalogue id is a stronger selection than token overlap.
     scored.sort(key=lambda pair: (pair[0].id != requested_id, -pair[1], pair[0].id))
-    return scored[:limit]
+    return scored
 
 
 def library_stats(root: Path | None = None) -> dict:
@@ -177,11 +184,22 @@ def doctor(root: Path | None = None, config: Config | None = None) -> list[dict]
         return findings
     specs: list[SkillSpec] = []
     for spec_path in sorted(tree.rglob(SPEC_FILENAME)):
-        spec = load_skill(spec_path)
+        try:
+            contained_path(tree.parent, spec_path.relative_to(tree.parent))
+            contained_path(tree, spec_path.relative_to(tree))
+            spec = load_skill(spec_path)
+            workflow = contained_path(skill_dir(spec_path), spec.workflow)
+            text = workflow.read_text(encoding="utf-8") if workflow.is_file() else ""
+        except (OSError, ValueError, RuntimeError) as exc:
+            findings.append(
+                {
+                    "skill_id": str(spec_path.relative_to(tree)),
+                    "level": "error",
+                    "message": f"quality check unavailable: {exc}",
+                }
+            )
+            continue
         specs.append(spec)
-        directory = skill_dir(spec_path)
-        workflow = directory / spec.workflow
-        text = workflow.read_text(encoding="utf-8") if workflow.is_file() else ""
         steps = _count_steps(text)
         anti = _count_anti_criteria(text)
         if spec.status == "implemented" and steps < cfg.min_workflow_steps:

@@ -113,12 +113,9 @@ is part of the same structural contract.
     `_safe_declared_path`.
   - The file at that path must exist (else: *"declared `<h>` adapter not
     found"*) and be readable.
-- [ ] **Each adapter binds every declared verb.** `_adapter_bound_verbs` reads
-  the adapter's Markdown table rows and collects the verb in each row's **first
-  column**. Every verb in `spec.verbs` (the distinct verbs across the spec's
-  tools) must appear among those bound verbs, or the adapter is reported as not
-  binding the missing verbs. This is the mechanism that makes "multiharness" a
-  proven property, not a hope.
+- [ ] **Each adapter binds every declared verb.** Provide exactly one
+  Markdown binding row per declared verb with a nonempty tool cell.
+  Missing, blank and repeated bindings fail structural validation.
 - [ ] **Multiharness verb support.** `check_conformance` (Part below) is also
   run inside `validate_skill`: if any configured harness cannot realise a verb
   the skill uses, that is an error. (Today every harness supports the full
@@ -135,11 +132,15 @@ is part of the same structural contract.
 
 ### How adapter verbs are extracted (`_adapter_bound_verbs`)
 
-For each line of the adapter that starts with `|`, the validator splits the
-Markdown row on `|`, strips backticks / `*` / `_` / spaces and lowercases the
-**first cell**, skips separator rows (cells made only of `-`), and tries to
-coerce that first cell to a `ToolVerb`. So the binding table's first column is
-the contract surface — it must list every neutral verb the skill declares:
+Use a leading pipe, the verb in the first column, and the binding in
+the second. A note in the third column cannot replace a tool. The validator
+ignores rows inside fenced examples and recognizes emphasis and inline code
+around a verb. This is a line-oriented check of the documented table form.
+It cannot verify that an installed tool exists or that its use is authorized.
+
+When authoring `harness_bindings`, use the canonical lower-case verb from the
+tool plan. The renderer folds multiline notes and escapes literal pipes so
+one binding stays on one row. Duplicate tool declarations fail preflight.
 
 ```markdown
 | Neutral verb | Claude Code tool | Notes |
@@ -191,10 +192,10 @@ connector policy, or application wrapper.
 - [ ] **Registry ids are well-formed.** Each entry's `id` must be
   `<group>.<slug>` using its own `group` (start with `"<group>."`, not equal to
   the bare prefix).
-- [ ] **`implemented` registry entries exist on disk (HARD).** For every
-  registry row whose status is `implemented`, a matching on-disk skill id must
-  exist — otherwise it is a hard error
-  (*"registry marks skill 'implemented' but no on-disk skill found"*).
+- [ ] **Implemented entries have an implemented spec.** A stub can accompany
+  a planned entry. A malformed spec is reported separately and validation
+  continues for readable siblings. The `report` field `on_disk_skills` counts
+  successfully loaded specs.
 - [ ] **Catalogued groups are defined in `groups.yaml`.** Library validation
   requires a nonempty group vocabulary; every registry entry's `group` must
   belong to it.

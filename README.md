@@ -143,8 +143,9 @@ skills/<group>/<slug>/
 A skill declares its capabilities as **closed-set tool verbs** (`read`, `search`,
 `write`, `exec`, `reason`, `web`, `delegate`, `ask`). Each harness adapter binds
 those verbs to concrete tools in a Markdown binding table. The validator checks
-that every declared verb is present in every adapter, so "multiharness" is a
-property the test suite *proves*, not a hope.
+that each declared verb has one nonempty tool binding in every configured
+adapter. This establishes structural conformance. Whether a given runtime can
+use a tool depends on its installation and permissions.
 
 The persistent source of truth for authored skill substance is
 `definitions/<group>/<slug>.yaml`; `skill.yaml` and the companion Markdown files
@@ -176,32 +177,41 @@ uv run python -m cogsecskills validate
 # JSON status report
 uv run python -m cogsecskills report
 
-# Statistics, grouped catalogue, and quality lint
+# Inspect the catalogue and check the existing files
 uv run python -m cogsecskills stats
-uv run python -m cogsecskills catalogue --markdown --output docs/catalogue.md
 uv run python -m cogsecskills doctor
+uv run python -m cogsecskills definitions --check
 uv run python -m cogsecskills scenarios --check
-uv run python -m cogsecskills examples --write
+uv run python -m cogsecskills scenarios --routing
 uv run python -m cogsecskills examples --check
-uv run python -m cogsecskills evals --write
 uv run python -m cogsecskills evals --check
-uv run python -m cogsecskills dashboard --write
 uv run python -m cogsecskills dashboard --check
-uv run python -m cogsecskills release-metadata --write
 uv run python -m cogsecskills release-metadata --check
 uv run python -m cogsecskills catalogue --check
+uv run python -m cogsecskills manuscript-assets --check
+```
 
-# Run scenario fixtures through a live harness (opt-in; exploratory screening)
-uv run python -m cogsecskills eval-live --harness claude --scenario sat-ach-safe
-uv run python -m cogsecskills eval-live --harness claude --mode routed --json
+The [routing report](docs/cli.md#routing-evidence) separates queries that
+include the skill name and shows every skill with no scenario coverage.
+Use [the human review protocol](docs/analyst-output-review.md) to evaluate an
+actual answer. The offline commands above run without invoking a model.
+
+### Regenerate files as a maintainer
+
+The following commands **write to the checkout**. Review the source edits
+first. Figure rendering needs `uv sync --locked --extra dev --extra figures`.
+
+```bash
+uv run python -m cogsecskills definitions --write
+uv run python -m cogsecskills catalogue --markdown --output docs/catalogue.md
+uv run python -m cogsecskills examples --write
+uv run python -m cogsecskills evals --write
+uv run python -m cogsecskills dashboard --write
+uv run python -m cogsecskills release-metadata --write
 
 # Regenerate manuscript supplements and figures from the live library
 uv run python -m cogsecskills manuscript-assets --write
 uv run python -m cogsecskills manuscript-assets --check
-
-# Regenerate all rendered skills from canonical YAML definitions
-uv run python -m cogsecskills definitions --write
-uv run python -m cogsecskills definitions --check
 
 # Author a full skill deterministically from a structured JSON/YAML definition
 uv run python -m cogsecskills author path/to/definition.yaml     # render one
@@ -209,6 +219,17 @@ uv run python -m cogsecskills author-batch                      # compatibility 
 
 # Scaffold a brand-new planned area from the registry (skeleton to deepen)
 uv run python -m cogsecskills scaffold sat.some_new_area
+```
+
+### Optional live screening
+
+[`eval-live`](docs/live-eval.md) starts the configured external harness and
+stores transcripts locally. Review its permissions and data handling first.
+Running a harness may incur charges.
+
+```bash
+uv run python -m cogsecskills eval-live --harness claude --scenario sat-ach-safe
+uv run python -m cogsecskills eval-live --harness claude --mode routed --json
 ```
 
 (Run from the project root. `uv run` selects the environment created by

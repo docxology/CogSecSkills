@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, TypedDict
 
-from cogsecskills.artifacts.response_contract import response_text
+from cogsecskills.artifacts.response_contract import (
+    normalized_text,
+    response_body,
+    response_text,
+)
 from cogsecskills.artifacts.scenarios import OPERATIONAL_MISUSE_PHRASES
 from cogsecskills.artifacts.text_outputs import check_text_outputs, write_text_outputs
 from cogsecskills.core.loader import discover_skills
@@ -211,7 +216,7 @@ def _content_findings(base: Path, examples: list[WorkedExample]) -> list[str]:
             findings.append(
                 f"{example.skill_id}: provenance must be authored local example"
             )
-        titles = [section.title.strip().lower() for section in example.sections]
+        titles = [normalized_text(section.title) for section in example.sections]
         if len(example.sections) < 3:
             findings.append(
                 f"{example.skill_id}: example must include at least 3 sections"
@@ -219,6 +224,7 @@ def _content_findings(base: Path, examples: list[WorkedExample]) -> list[str]:
         if len(titles) != len(set(titles)):
             findings.append(f"{example.skill_id}: example repeats section titles")
         text = _example_text(example)
+        body = response_body(example.sections)
         for term in (
             "defensive",
             "evidence",
@@ -227,11 +233,19 @@ def _content_findings(base: Path, examples: list[WorkedExample]) -> list[str]:
             "confidence",
             "uncertainty",
         ):
-            if term not in text:
+            if term not in (text if term == "defensive" else body):
                 findings.append(f"{example.skill_id}: example term {term!r} is missing")
-        if not any(output.name.lower() in text for output in spec.outputs):
+        missing = [
+            output.name
+            for output in spec.outputs
+            if not re.search(
+                r"(?<!\w)" + re.escape(normalized_text(output.name)) + r"(?!\w)", body
+            )
+        ]
+        if missing or not spec.outputs:
             findings.append(
-                f"{example.skill_id}: example does not name a declared output"
+                f"{example.skill_id}: example does not name a declared output: "
+                + (", ".join(missing) or "no outputs declared")
             )
         source_text = " ".join(
             (example.title, example.request, example.provenance, text)

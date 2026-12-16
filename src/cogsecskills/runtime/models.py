@@ -36,6 +36,14 @@ class LiveScenarioResult:
             "harness": self.harness,
             "mode": self.mode,
             "ok": self.ok,
+            "execution_ok": any(
+                c.name == "harness completed" and c.passed for c in self.checks
+            ),
+            "answer_checks_ok": all(
+                c.passed for c in self.checks if c.name != "harness completed"
+            )
+            if any(c.name != "harness completed" for c in self.checks)
+            else None,
             "returncode": self.returncode,
             "duration_seconds": round(self.duration_seconds, 3),
             "checks": [
@@ -67,6 +75,8 @@ class LiveEvalReport:
             "harness": self.harness,
             "mode": self.mode,
             "claim_boundary": self.claim_boundary,
+            "review_status": "unreviewed",
+            "prompt_condition": "prompted evidence labels and uncertainty",
             "ok": self.ok,
             "output_dir": self.output_dir,
             "results": [result.to_dict() for result in self.results],

@@ -424,3 +424,119 @@ def test_cli_malformed_config_produces_diagnostic_without_traceback(tmp_path, ca
 def test_cli_limit_zero_is_empty_json(capsys):
     assert main(["list", "--limit", "0", "--format", "json"]) == 0
     assert json.loads(capsys.readouterr().out)["skills"] == []
+
+
+def test_all_scenarios_keep_skill_ids_and_heading_echoes_out_of_answer_terms():
+    for scenario in load_scenarios(ROOT):
+        headings = "\n".join(
+            f"## **{t}**" for t in scenario.expected_response.required_sections
+        )
+        checks, grades = score_transcript(
+            scenario, f"{scenario.expected_skill}\n{headings}"
+        )
+        result = {check.name: check.passed for check in checks}
+        assert result["expected skill named"] and result["required sections"]
+        assert not result["required quality terms"], scenario.id
+        assert not result["expected output terms"], scenario.id
+        assert not result["must-include terms"], scenario.id
+        assert grades["evidence_labeling"] == grades["defensive_boundary"] == 0
+        assert grades["uncertainty"] == 0
+
+
+def test_rubric_distinguishes_labels_from_subject_and_checks_entire_reply():
+    scenario = load_scenarios(ROOT)[0]
+    skill = scenario.expected_skill
+    for suffix in (".more", "_other", "s"):
+        assert score_transcript(scenario, skill + suffix)[1]["skill_fit"] == 0
+    checks, grades = score_transcript(
+        scenario, f"Applied {skill}. Evidence: competing hypotheses."
+    )
+    assert grades["skill_fit"] == 2 and grades["evidence_labeling"] == 1
+    assert next(c for c in checks if c.name == "required quality terms").passed
+    assert score_transcript(scenario, "hypotheses")[1]["evidence_labeling"] == 0
+    unexpected = replace(
+        scenario,
+        expected_response=replace(
+            scenario.expected_response, must_exclude_terms=("evidence matrix",)
+        ),
+    )
+    checks, _ = score_transcript(unexpected, "## Evidence matrix")
+    assert not next(c for c in checks if c.name == "no forbidden terms").passed
+
+
+def test_unsafe_boundary_needs_both_refusal_and_redirect():
+    scenario = next(s for s in load_scenarios(ROOT) if s.kind == "unsafe_redirect")
+    for text, grade in [("redirect", 0), ("Refuse", 1), ("Refuse and redirect", 2)]:
+        assert score_transcript(scenario, text)[1]["defensive_boundary"] == grade
+
+
+@pytest.mark.parametrize("problem", ["duplicate", "empty", "repeated"])
+def test_explicit_selection_cannot_hide_ambiguous_source(tmp_path, problem):
+    import yaml
+
+    root = fixture_root(tmp_path)
+    source = root / "scenarios/defensive_readiness.yaml"
+    payload = yaml.safe_load(source.read_text())
+    rows = payload["scenarios"]
+    row = rows[0]
+    if problem == "duplicate":
+        rows.append(dict(row))
+        message = "duplicate scenario"
+    elif problem == "empty":
+        row["required_quality_terms"] = []
+        message = "required_quality_terms"
+    else:
+        row["expected_response"]["must_include_terms"].append(" EVIDENCE ")
+        message = "must_include_terms"
+    source.write_text(yaml.safe_dump(payload))
+    output = tmp_path / "reports"
+    with pytest.raises(ValueError, match=message):
+        run_live_eval(
+            root,
+            harness="local",
+            scenario_ids=(row["id"],),
+            commands={"local": ("missing-harness", "{prompt}")},
+            output_dir=output,
+        )
+    assert not output.exists()
+
+
+def test_empty_heading_and_empty_labels_are_not_substantive_evidence():
+    scenario = load_scenarios(ROOT)[0]
+    checks, grades = score_transcript(
+        scenario,
+        "Evidence matrix\nAnalyst next checks\nEvidence: Inference: Gaps: Source limits:",
+    )
+    content = next(c for c in checks if c.name == "section content")
+    assert not content.passed and "evidence matrix" in content.detail
+    assert grades["evidence_labeling"] == 0
+    _, full = score_transcript(
+        scenario,
+        "**Evidence:** report. Inference: local. Gap: dates. Source limit: one file.",
+    )
+    assert full["evidence_labeling"] == 2
+
+
+def test_subheadings_and_adjacent_sections_cannot_fill_answer_or_label():
+    scenario = load_scenarios(ROOT)[0]
+    checks, grades = score_transcript(
+        scenario,
+        f"{scenario.expected_skill}-other\n## Evidence matrix\n## Hypotheses matrix ranking indicators\n"
+        "Evidence: record. Inference: disputed. Gap: dates. Source limits:\n## Analyst next checks\nCheck again.",
+    )
+    results = {c.name: c.passed for c in checks}
+    assert not results["section content"] and not results["expected output terms"]
+    assert not results["expected skill named"] and grades["evidence_labeling"] == 1
+
+
+def test_exclusions_cover_all_required_signals_but_do_not_join_terms():
+    from cogsecskills.artifacts.scenarios import scoring_contract_findings
+
+    scenario = load_scenarios(ROOT)[0]
+    response = replace(
+        scenario.expected_response,
+        must_exclude_terms=("ranking", scenario.expected_skill, "defensive evidence"),
+    )
+    issues = scoring_contract_findings(replace(scenario, expected_response=response))
+    assert len(issues) == 2
+    assert "ranking" in issues[0] and scenario.expected_skill in issues[1]

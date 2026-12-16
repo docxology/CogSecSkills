@@ -1,13 +1,13 @@
 id: critical_review.claim_evidence_audit
-description: 'Claim-Evidence Audit is a structured review technique that walks through
+description: Claim-Evidence Audit is a structured review technique that walks through
   every substantive claim in a document, identifies the evidence offered in support,
   and renders a verdict on the strength and sufficiency of that support. It distinguishes
   overclaims (conclusions that exceed what the evidence can bear), underclaims (conclusions
   hedged beyond what strong evidence warrants), unsupported assertions (claims with
-  no evidence offered), and well-supported claims. In cognitive-security work, this
-  technique is a primary defense against epistemic manipulation: fabricated confidence,
-  cherry-picked data, and rhetorical amplification all fail a rigorous claim-evidence
-  audit.'
+  no evidence offered), and well-supported claims. It can flag unsupported confidence,
+  selective citation, and rhetorical amplification. Missing sources, undisclosed selection
+  criteria, and reviewer disagreement limit what the audit can establish about omitted
+  evidence or intent.
 tags:
 - cognitive-security
 - critical_review
@@ -80,8 +80,8 @@ what_it_produces:
 - A complete inventory of substantive claims in the document
 - 'A per-claim evidence binding: what evidence was offered and whether it is sufficient'
 - Severity-rated overclaims, underclaims, and unsupported assertions
-- A pattern analysis of how the document systematically misrepresents the evidence-claim
-  relationship
+- A summary of recurring discrepancies, with an explicit finding when no systematic
+  pattern emerges from the reviewed claims
 - 'Specific corrections: how each flagged claim should be reframed to match the actual
   evidence'
 key_discipline:
@@ -89,9 +89,9 @@ key_discipline:
   before assessing the relationship between them
 - Overclaiming is not the same as being wrong — a claim can be true yet still overclaim
   the available evidence
-- 'Evidence types differ in evidentiary force: primary data > peer-reviewed synthesis
-  > expert opinion > authority citation > rhetorical assertion; apply corresponding
-  discount rates'
+- Weigh each source against the specific claim. A careful synthesis of independent,
+  relevant studies can outweigh a single primary observation for a population estimate.
+  The original record can be more direct for a claim about that event.
 - 'Cherry-picking is a structural overclaim: the evidence offered may be real and
   accurate, but the omission of contradicting evidence means the overall inference
   from ''this evidence'' to ''this conclusion'' is inflated'
@@ -108,12 +108,15 @@ workflow_steps:
 - verbs:
   - reason
   title: Classify evidence type and quality
-  text: 'For each piece of offered evidence, classify its type (primary empirical
-    data, replicated study, single study, expert opinion, authority citation, anecdote,
-    rhetorical assertion) and note any quality concerns: sample size, replication
-    status, potential conflicts of interest, recency, or generalizability limits.
-    This classification sets the evidentiary ceiling for what the claim can legitimately
-    assert.'
+  text: 'Identify the study design or record behind each assertion. Compare the population,
+    dates, outcome and measurement with those in the claim. Check selection bias,
+    sample size, precision, conflicts of interest and independent replication. For
+    a synthesis, check inclusion criteria, study quality, heterogeneity and overlapping
+    samples. Count reports derived from one record as one evidence chain. Record unavailable
+    methods or contrary results and describe which conclusion would change if the
+    strongest source were removed.
+
+    '
 - verbs:
   - reason
   title: Assess claim-evidence sufficiency and render verdict

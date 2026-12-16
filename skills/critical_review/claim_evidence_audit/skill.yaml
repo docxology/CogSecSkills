@@ -5,15 +5,15 @@ version: 0.1.0
 status: implemented
 summary: Bind every claim to its supporting evidence; flag overclaims and unsupported
   assertions.
-description: 'Claim-Evidence Audit is a structured review technique that walks through
+description: Claim-Evidence Audit is a structured review technique that walks through
   every substantive claim in a document, identifies the evidence offered in support,
   and renders a verdict on the strength and sufficiency of that support. It distinguishes
   overclaims (conclusions that exceed what the evidence can bear), underclaims (conclusions
   hedged beyond what strong evidence warrants), unsupported assertions (claims with
-  no evidence offered), and well-supported claims. In cognitive-security work, this
-  technique is a primary defense against epistemic manipulation: fabricated confidence,
-  cherry-picked data, and rhetorical amplification all fail a rigorous claim-evidence
-  audit.'
+  no evidence offered), and well-supported claims. It can flag unsupported confidence,
+  selective citation, and rhetorical amplification. Missing sources, undisclosed selection
+  criteria, and reviewer disagreement limit what the audit can establish about omitted
+  evidence or intent.
 ageint_topic: adversarial-assurance
 tags:
 - cognitive-security

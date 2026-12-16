@@ -44,7 +44,11 @@ from cogsecskills.artifacts.release_metadata import (
     check_release_policy,
     write_release_metadata,
 )
-from cogsecskills.artifacts.scenarios import check_scenarios, scenario_summary
+from cogsecskills.artifacts.scenarios import (
+    check_scenarios,
+    routing_report,
+    scenario_summary,
+)
 from cogsecskills.authoring.author import (
     author_batch,
     load_definition_file,
@@ -58,6 +62,7 @@ from cogsecskills.core.locate import resolve_root
 from cogsecskills.core.registry import load_registry
 from cogsecskills.core.spec import SkillSpec
 from cogsecskills.quality.insights import (
+    DEFAULT_ROUTE_LIMIT,
     doctor,
     library_stats,
     render_catalogue_markdown,
@@ -121,10 +126,16 @@ def _cmd_show(args: argparse.Namespace) -> int:
     registry = load_registry(args.root)
     entry = registry.get(args.skill_id)
     if entry is not None:
-        print(json.dumps(entry.__dict__, indent=2))
-        print(f"\n(status={entry.status}: not yet built on disk)")
+        if entry.status == "implemented":
+            print(
+                json.dumps(
+                    {"id": entry.id, "error": "implemented skill is missing on disk"}
+                )
+            )
+            return 1
+        print(json.dumps({**entry.__dict__, "note": "not yet built on disk"}, indent=2))
         return 0
-    print(f"unknown skill id: {args.skill_id}")
+    print(json.dumps({"error": f"unknown skill id: {args.skill_id}"}))
     return 1
 
 
@@ -335,6 +346,17 @@ def _cmd_definitions(args: argparse.Namespace) -> int:
 
 
 def _cmd_scenarios(args: argparse.Namespace) -> int:
+    if args.routing:
+        try:
+            findings = check_scenarios(args.root)
+            report = routing_report(args.root)
+        except (ValueError, OSError) as exc:
+            findings = [str(exc)]
+            report = {}
+        print(
+            json.dumps({**report, "ok": not findings, "findings": findings}, indent=2)
+        )
+        return int(bool(findings))
     findings = check_scenarios(args.root)
     if findings:
         for finding in findings:
@@ -601,7 +623,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_route = sub.add_parser("route", help="rank skills matching a free-text need")
     p_route.add_argument("query")
-    p_route.add_argument("--limit", type=_nonnegative_integer, default=5)
+    p_route.add_argument(
+        "--limit", type=_nonnegative_integer, default=DEFAULT_ROUTE_LIMIT
+    )
     p_route.add_argument(
         "--format",
         choices=("text", "json"),
@@ -673,6 +697,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--check",
         action="store_true",
         help="fail if defensive scenario fixtures or referenced skills are stale",
+    )
+    p_scenarios.add_argument(
+        "--routing",
+        action="store_true",
+        help="show fixture ranks, name cues, skill coverage and validation findings as JSON",
     )
     p_scenarios.set_defaults(func=_cmd_scenarios)
     p_dashboard = sub.add_parser(

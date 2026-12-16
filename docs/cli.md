@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), `route` found no matching skill, `show` got an unknown id, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, or `author-batch` had at least one failed definition. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route` found no match, `show` got an unknown id or missing implemented spec, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, or `author-batch` had at least one failed definition. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -107,8 +107,7 @@ implemented  sat.issue_redefinition                            Issue Redefinitio
 ### `show` — show one skill
 
 Print a single skill as JSON. If the skill is built on disk, the on-disk spec is
-shown; otherwise the registry entry is shown with a note that it has not been
-built yet.
+shown. A planned entry without a rendered spec includes a `note` in the same JSON object.
 
 ```
 cogsecskills show <skill-id>
@@ -120,7 +119,8 @@ cogsecskills show <skill-id>
 
 The on-disk view includes `id`, `name`, `group`, `status`, `version`,
 `summary`, `tags`, `triggers`, `verbs`, `inputs`, `outputs`, and the `harness`
-adapter map. An unknown id prints `unknown skill id: <id>` and exits `1`.
+adapter map. An unknown id or a missing implemented spec returns a JSON
+object with an `error` and exits `1`.
 
 ```bash
 cogsecskills show sat.sorting
@@ -143,8 +143,7 @@ cogsecskills show sat.sorting
 }
 ```
 
-For a registry-only (not-yet-built) skill the output is the registry entry
-followed by `(status=...: not yet built on disk)`.
+A registry-only planned entry has `"note": "not yet built on disk"` and exits `0`.
 
 ---
 
@@ -162,7 +161,7 @@ cogsecskills validate
 Validation covers: per-skill structural completeness (every spec-declared
 companion file present, adapters binding every declared verb), multiharness
 conformance, and library/registry coherence (every on-disk skill catalogued;
-every `implemented` registry row present on disk). See
+every `implemented` registry row backed by an implemented spec). See
 [skill-contract.md](skill-contract.md) for the full contract.
 
 Each issue is printed as `SEVERITY  skill_id  message`, followed by an error /
@@ -359,9 +358,9 @@ canonical definitions are current
 
 Check the curated repository-local scenario fixtures under
 `scenarios/defensive_readiness.yaml`. The gate validates that each fixture routes
-to the expected implemented skill, names a safe defensive or unsafe redirect
+to the expected implemented skill within the default five results, names a safe defensive or unsafe redirect
 case, references declared output terms, declares an expected defensive response
-shape, carries a authored local expected-answer fixture, and points at skills
+shape, carries an authored local expected-answer fixture, and points at skills
 with the required quality, evidence, uncertainty, and refusal/redirect metadata.
 
 ```
@@ -370,6 +369,7 @@ cogsecskills scenarios --check
 
 | Flag | Meaning |
 | --- | --- |
+| `--routing` | Run the scenario checks and print the routing report as JSON. Exit 1 if any check fails. |
 | `--check` | Fail if scenario fixtures are missing, stale, unsafe in wording, poorly covered by group/kind, missing expected-response or expected-answer terms, or no longer match the referenced skill contract. |
 
 ```bash
@@ -379,6 +379,28 @@ cogsecskills scenarios --check
 ```
 scenario readiness fixtures are current: 28 scenarios across 7 groups; 28 expected answers checked
 ```
+
+#### Routing evidence
+
+```bash
+cogsecskills scenarios --routing > routing.json
+# Which cases need a human to choose beyond the first suggestion?
+jq '.scenarios[] | select(.rank != 1) | {id, expected_skill, rank, shortlist}' routing.json
+# Which skills lack any scenario?
+jq '.scenarios_by_skill | to_entries[] | select(.value == []) | .key' routing.json
+```
+
+`overall` gives counts within ranks 1, 3, 5 and 10. Mean reciprocal rank
+averages 1/rank over the entire set, counting each unranked target as zero.
+The rank is one-based and can extend beyond the visible shortlist.
+An unranked case has `rank: null`. An empty stratum has a null mean.
+
+`with_display_name` and `without_display_name` use a case-insensitive
+substring match with whitespace collapsed. The second group can still
+contain abbreviations or strong lexical cues. All queries and expected
+routes are authored fixtures. A skill with an empty list in
+`scenarios_by_skill` has no scenario as an expected target. It can still
+have a worked example and appear on another skill's shortlist.
 
 This is a deterministic repository gate. It does not call Claude, Codex,
 Hermes, custom harness runtimes, browsers, OSINT connectors, or live APIs; it
@@ -391,7 +413,9 @@ scenario use and describe the expected answer shape.
 
 Generate Markdown and JSON worked-example views from the source-owned
 `examples/skill-worked-examples.yaml` file. The source file contains one
-authored local fixture per skill. The generated outputs are deterministic
+authored local fixture per skill. Every declared output must appear as a
+distinct name in a section body. A heading or request alone cannot supply it.
+The generated outputs are deterministic
 examples, not live model transcripts or runtime certification.
 
 ```
@@ -571,8 +595,9 @@ cogsecskills route <query> [--limit N] [--format text|json]
 | `--format json` | Machine-readable JSON payload with `query`, `count`, and `matches` array. In JSON mode, no matches returns `{"matches": [], "count": 0}` and exit `0` (not `1`). |
 
 Each match is printed as `[score] id  name`, with an exact id match first and
-remaining matches in descending score order. **If nothing
-matches, prints `no skill matches: <query>` and exits `1`.**
+remaining matches in descending score order. With no matches, text mode
+prints `no skill matches: <query>` and exits `1`. In JSON mode use
+`jq -e '.count > 0'` to require a nonempty shortlist.
 
 ```bash
 cogsecskills route "detect manipulation in a message"
@@ -885,5 +910,7 @@ cogsecskills list --status implemented
 The `--check-policy` action checks actual runtime Git and archive policy without
 rewriting the committed local projection. Release tags (`v*`) run both local
 coherence and `--check-policy --mode release-candidate` before builds. A dirty
-checkout fails that candidate policy. This does not create a release or assert
+checkout fails that candidate policy. The library root must be the Git
+worktree root. An unpacked copy nested in an unrelated checkout cannot
+supply release provenance from its parent. This does not create a release or assert
 DOI archival; `public-archive` additionally requires a valid DOI declaration.

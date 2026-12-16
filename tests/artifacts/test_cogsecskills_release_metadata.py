@@ -197,3 +197,20 @@ def test_release_policy_rejects_unversioned_candidate(tmp_path):
         "git revision metadata is unavailable" == finding
         for finding in check_release_policy(root)
     )
+
+
+def test_archive_cannot_borrow_a_clean_parent_repository_revision(tmp_path):
+    from cogsecskills.artifacts.release_metadata import check_release_policy
+
+    _git(tmp_path, "init")
+    _git(tmp_path, "config", "user.email", "test@example.invalid")
+    _git(tmp_path, "config", "user.name", "Test")
+    (tmp_path / ".gitignore").write_text("archive/\n")
+    _git(tmp_path, "add", ".gitignore")
+    _git(tmp_path, "commit", "-m", "unrelated clean parent")
+    nested = tmp_path / "archive"
+    nested.mkdir()
+    root = _copy_release_fixture(nested)
+    assert write_release_metadata(root)["git_revision"] == ""
+    assert check_release_metadata(root) == []
+    assert "git revision metadata is unavailable" in check_release_policy(root)

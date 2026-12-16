@@ -6,6 +6,22 @@ follow semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `scenarios --routing` reports expected ranks, visible suggestions, name cues,
+  skill coverage and fixture validation findings in JSON.
+
+### Fixed
+
+- Checked scenario routing against the default five results. Separated answer
+  evidence from headings and skill names. Checked every worked-example output.
+- Rejected ambiguous scoring contracts and incomplete adapter bindings. Preserved
+  readable skills in diagnostics when a sibling has malformed YAML.
+- Kept `show` responses machine-readable for planned and missing skills. Prevented
+  nested source archives from borrowing another repository's release revision.
+- Revised Claim-Evidence Audit to weigh evidence against the specific claim.
+  Added a fictional pilot and synthesis example and an independent review protocol.
+
 ### Changed
 
 - **Tooling currency:** CI runs on `actions/checkout@v7` and

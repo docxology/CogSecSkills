@@ -91,7 +91,7 @@ def test_scenarios_route_no_match(tmp_path):
     )
     findings = check_scenarios(tmp_path)
     assert any(
-        "no-route: expected skill sat.x not in top 10 route matches (none)" in f
+        "no-route: expected skill sat.x not in top 5 route matches (none)" in f
         for f in findings
     )
 

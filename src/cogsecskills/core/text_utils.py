@@ -42,3 +42,8 @@ def as_text(value: object, *, field: str, path: Path) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{path}: {field} must be a non-empty string")
     return value.strip()
+
+
+def has_binding_target(value: str) -> bool:
+    """A tool cell must contain more than whitespace or Markdown emphasis."""
+    return bool("".join(value.split()).strip("`*_"))
