@@ -109,9 +109,11 @@ All 100 skills now have persistent canonical definitions under `definitions/`.
 deterministically from that source layer, and `definitions --check` proves the
 definitions and rendered files have not drifted.
 `python -m cogsecskills scenarios --check` adds a deterministic defensive
-readiness gate over curated safe-use and unsafe-redirect fixtures; it checks
-routing, local skill contracts, expected response-shape metadata, and authored
-expected-answer fixtures without calling external model runtimes.
+readiness gate. The [101 scenarios](scenarios/defensive_readiness.yaml) cover
+all 100 implemented skills with 73 defensive requests and 28 refusal and
+redirection cases. Every skill needs a distinct prompt, a match in the first
+five suggestions and an authored answer that meets its local contract.
+The check runs offline.
 `python -m cogsecskills examples --write` generates one worked defensive
 example per skill from `examples/skill-worked-examples.yaml`.
 `python -m cogsecskills evals --write` generates authored expected-answer
@@ -192,7 +194,7 @@ uv run python -m cogsecskills manuscript-assets --check
 ```
 
 The [routing report](docs/cli.md#routing-evidence) separates queries that
-include the skill name and shows every skill with no scenario coverage.
+include the skill name and maps every skill to its dedicated scenarios.
 Use [the human review protocol](docs/analyst-output-review.md) to evaluate an
 actual answer. The offline commands above run without invoking a model.
 

@@ -136,6 +136,31 @@ def test_dashboard_payload_findings_report_each_quality_gate(tmp_path):
     root = _copy_dashboard_fixture(tmp_path)
     payload = _dashboard_payload(root)
 
+    assert payload["summary"]["skills_with_scenarios"] == payload["summary"]["skills"]
+    assert all(row["scenario_ids"] for row in payload["skills"])
+    assert _payload_findings(payload) == []
+
+    # Total counts can stay unchanged even when a whole skill loses its case.
+    misplaced = deepcopy(payload)
+    only = next(row for row in misplaced["skills"] if len(row["scenario_ids"]) == 1)
+    scenario = next(
+        s for s in misplaced["scenarios"] if s["expected_skill"] == only["id"]
+    )
+    scenario["expected_skill"] = next(
+        row["id"] for row in misplaced["skills"] if row["id"] != only["id"]
+    )
+    defects = _payload_findings(misplaced)
+    assert "scenario coverage does not match the skill catalogue" in defects
+    assert "scenario coverage count does not match distinct target skills" in defects
+    assert "offline evaluations do not match scenario IDs and target skills" in defects
+
+    swapped = deepcopy(payload)
+    swapped["offline_evaluations"][0]["selected_skill"] = "sat.missing"
+    assert (
+        "offline evaluations do not match scenario IDs and target skills"
+        in _payload_findings(swapped)
+    )
+
     broken = deepcopy(payload)
     broken["summary"]["skills"] = 99
     broken["summary"]["groups"] = 6
@@ -160,7 +185,7 @@ def test_dashboard_payload_findings_report_each_quality_gate(tmp_path):
     for expected in (
         "expected 100 skills",
         "expected 7 groups",
-        "expected 28 scenario fixtures",
+        "expected at least one scenario fixture per skill",
         "expected 100 worked examples",
         "offline evaluation fixtures do not match",
         "not every scenario has an expected answer",

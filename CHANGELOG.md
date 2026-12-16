@@ -8,11 +8,17 @@ follow semantic versioning.
 
 ### Added
 
+- Added 73 dedicated cases with authored answers. All 100 skills now have
+  scenario coverage. The gate checks distinct queries and the dashboard
+  matches each scenario to its target skill and offline answer.
 - `scenarios --routing` reports expected ranks, visible suggestions, name cues,
   skill coverage and fixture validation findings in JSON.
 
 ### Fixed
 
+- Stabilized mean reciprocal rank across Python versions and fixture order.
+- Preserved the phrase “what if” during routing and recognized divergence
+  and convergence as cues for structured brainstorming.
 - Checked scenario routing against the default five results. Separated answer
   evidence from headings and skill names. Checked every worked-example output.
 - Rejected ambiguous scoring contracts and incomplete adapter bindings. Preserved

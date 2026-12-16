@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from math import fsum
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -328,12 +329,22 @@ def check_scenarios(root: Path | None = None) -> list[str]:
     specs = {spec.id: spec for spec in catalogue}
 
     seen_ids: set[str] = set()
+    seen_queries: dict[str, str] = {}
+    uncovered = {entry.id for entry in registry.by_status("implemented")}
+    uncovered.update(spec.id for spec in catalogue if spec.is_implemented)
     coverage: dict[str, set[str]] = {group: set() for group in groups}
     for scenario in scenarios:
         if scenario.id in seen_ids:
             findings.append(f"{scenario.id}: duplicate scenario id")
             continue
         seen_ids.add(scenario.id)
+        query = normalized_text(scenario.query)
+        if query in seen_queries:
+            findings.append(
+                f"{scenario.id}: duplicate scenario query from {seen_queries[query]}"
+            )
+            continue
+        seen_queries[query] = scenario.id
         if scenario.group not in groups:
             findings.append(f"{scenario.id}: unknown group {scenario.group!r}")
             continue
@@ -354,9 +365,13 @@ def check_scenarios(root: Path | None = None) -> list[str]:
                 f"{scenario.id}: expected skill group {spec.group!r} does not match "
                 f"scenario group {scenario.group!r}"
             )
+        else:
+            uncovered.discard(scenario.expected_skill)
         _check_route(catalogue, scenario, findings)
         _check_spec_contract(base, scenario, spec, findings)
 
+    for skill_id in sorted(uncovered):
+        findings.append(f"{skill_id}: missing dedicated scenario")
     for group in sorted(groups):
         missing_kinds = set(SCENARIO_KINDS) - coverage.get(group, set())
         for kind in sorted(missing_kinds):
@@ -557,7 +572,7 @@ def _rank_summary(ranks: list[int | None]) -> dict[str, int | float | None]:
             f"top_{k}": sum(rank is not None and rank <= k for rank in ranks)
             for k in (1, 3, 5, 10)
         },
-        "mean_reciprocal_rank": sum(1 / r for r in ranks if r) / len(ranks)
+        "mean_reciprocal_rank": fsum(1 / r for r in ranks if r) / len(ranks)
         if ranks
         else None,
     }

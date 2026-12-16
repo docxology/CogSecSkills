@@ -15,7 +15,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **See sample harness transcripts** | [`../examples/harness-smoke-transcripts.md`](../examples/harness-smoke-transcripts.md) — local non-secret transcript fixtures |
 | **See one worked example per group** | [`../examples/group-worked-examples.md`](../examples/group-worked-examples.md) — defensive output shapes across all seven groups |
 | **See one worked example per skill** | [`skill-worked-examples.md`](skill-worked-examples.md) — generated deterministic local examples for all 100 skills (regenerate: `cogsecskills examples --write`) |
-| **Review offline output fixtures** | [`evaluation-readiness.md`](evaluation-readiness.md) — generated 28-scenario offline review matrix (regenerate: `cogsecskills evals --write`) |
+| **Review offline output fixtures** | [`evaluation-readiness.md`](evaluation-readiness.md) — generated offline review matrix for every scenario (regenerate: `cogsecskills evals --write`) |
 | **Scan the evidence ladder** | [`quality-dashboard.md`](quality-dashboard.md) or [`quality-dashboard.html`](quality-dashboard.html) — generated 100-skill dashboard with quality, scenarios, offline evals, worked examples, harnesses, references, and claim-boundary status |
 | **Check release claims** | [`release-claim-matrix.md`](release-claim-matrix.md) — generated local release metadata and claim-boundary matrix |
 | **Review the visual contract** | [`DESIGN.md`](DESIGN.md) — print-first style rules for figures, cover, HTML dashboard, and manuscript tables |

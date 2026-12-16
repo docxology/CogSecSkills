@@ -21,7 +21,7 @@ Auto-assigned rubric scores are heuristic screening, not certified grades.
 # One scenario through the default Claude Code template
 uv run cogsecskills eval-live --harness claude --scenario sat-ach-safe
 
-# All 28 scenarios, JSON report, routed mode (tests routing too)
+# All scenarios, JSON report, routed mode (tests routing too)
 uv run cogsecskills eval-live --harness claude --mode routed --json
 ```
 

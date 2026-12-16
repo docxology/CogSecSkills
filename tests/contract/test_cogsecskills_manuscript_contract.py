@@ -323,7 +323,20 @@ def test_manuscript_describes_scenario_readiness_gate():
     assert "Evidence Ladder and Scenario Readiness Gate" in text
     assert "scenarios/defensive_readiness.yaml" in text
     assert "python -m cogsecskills scenarios --check" in text
-    assert "28 curated fixtures" in text
+    scenarios = yaml.safe_load(
+        _read(PROJECT_ROOT / "scenarios/defensive_readiness.yaml")
+    )["scenarios"]
+    assert f"{len(scenarios)} curated fixtures" in text
+    assert (
+        f"target all {len({s['expected_skill'] for s in scenarios})} implemented skills"
+        in text
+    )
+    ledger = yaml.safe_load(_read(MANUSCRIPT / "render-claim-ledger.yaml"))
+    assert [
+        item["value"]
+        for item in ledger["claims"]
+        if item["claim_id"] == "offline_scenario_count"
+    ] == [len(scenarios)]
     assert "python -m cogsecskills examples --check" in text
     assert "one authored local worked example per skill" in text
     assert "expected defensive response shape" in text
