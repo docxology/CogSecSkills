@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
 
 from cogsecskills.core.locate import resolve_root
 from cogsecskills.core.paths import contained_path
@@ -39,10 +38,6 @@ def load_skill(spec_path: Path) -> SkillSpec:
     try:
         raw = read_yaml(spec_path)
     except ValueError as exc:
-        if isinstance(exc.__cause__, yaml.YAMLError):
-            raise SpecError(
-                f"{spec_path}: invalid YAML: {exc.__cause__}"
-            ) from exc.__cause__
         raise SpecError(str(exc)) from exc
     try:
         return SkillSpec.from_mapping(raw)

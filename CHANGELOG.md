@@ -6,6 +6,18 @@ follow semantic versioning.
 
 ## [Unreleased]
 
+### Security
+
+- Added opt-in live-run limits for retained output, inherited environment
+  variables and scenario count. POSIX now drains both streams in memory.
+  Live commands receive no interactive input.
+- Bounded shared source reads, rejected ambiguous JSON and limited YAML
+  nesting and aliases. Kept syntax diagnostics free of source excerpts.
+- Preflighted batch promotion, protected staged definitions and replaced
+  generated text one file at a time. Dashboard formats share one payload.
+- Locked the project build backend, disabled persisted checkout credentials
+  in CI and checked wheel metadata and runtime dependency hashes.
+
 ### Added
 
 - Added 73 dedicated cases with authored answers. All 100 skills now have

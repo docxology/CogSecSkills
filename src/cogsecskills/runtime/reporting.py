@@ -83,14 +83,19 @@ def format_report(report: LiveEvalReport) -> str:
     lines.append("")
     lines.append(
         f"{total - failures}/{total} scenarios passed mechanical screening; "
-        f"transcripts under {report.output_dir}"
+        + (
+            "raw streams omitted"
+            if report.retention == "report-only"
+            else f"transcripts under {report.output_dir}"
+        )
     )
     return "\n".join(lines)
 
 
 def parse_live_eval_yaml(path: Path) -> list[dict[str, Any]]:
     """Load a persisted YAML live-eval report (helper for reviewers)."""
-    raw = read_yaml(path)
+    # A report can aggregate hundreds of individual checks.
+    raw = read_yaml(path, max_bytes=32 * 1024 * 1024)
     if (
         not isinstance(raw, dict)
         or not isinstance(raw.get("results"), list)

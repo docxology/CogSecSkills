@@ -15,7 +15,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-import yaml
 
 from cogsecskills.core.locate import resolve_root
 from cogsecskills.core.spec import SKILL_STATUSES, SpecError
@@ -111,10 +110,6 @@ def load_registry(root: Path | None = None) -> SkillRegistry:
     try:
         raw = read_yaml(skills_file)
     except ValueError as exc:
-        if isinstance(exc.__cause__, yaml.YAMLError):
-            raise SpecError(
-                f"{skills_file}: invalid YAML: {exc.__cause__}"
-            ) from exc.__cause__
         raise SpecError(str(exc)) from exc
     if not isinstance(raw, dict) or "skills" not in raw:
         raise SpecError(f"{skills_file}: expected top-level mapping with 'skills' key")
@@ -134,10 +129,6 @@ def load_registry(root: Path | None = None) -> SkillRegistry:
         try:
             graw = read_yaml(groups_file)
         except ValueError as exc:
-            if isinstance(exc.__cause__, yaml.YAMLError):
-                raise SpecError(
-                    f"{groups_file}: invalid YAML: {exc.__cause__}"
-                ) from exc.__cause__
             raise SpecError(str(exc)) from exc
         if graw is None:
             graw = {}

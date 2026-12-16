@@ -16,12 +16,15 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         python-version: [ "3.11", "3.12", "3.13", "3.14", "3.15" ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
@@ -30,57 +33,61 @@ jobs:
           # Cache uv downloads/wheels keyed on uv.lock across runs.
           enable-cache: true
 
-      - name: Install (uv sync from uv.lock; editable project install)
-        # --locked pins CI to the shipped lockfile (a stale lock fails loudly)
-        # instead of resolving fresh from PyPI. figures extra pulls
-        # matplotlib/seaborn/numpy so the figure-asset tests run for real
-        # (no skips) rather than failing on a missing import.
-        run: uv sync --locked --extra dev --extra figures
+      - name: Install locked dependencies and build backend
+        # Stage the backend from uv.lock before running project build hooks.
+        run: |
+          uv sync --locked --group build --extra dev --extra figures --no-install-project
+          uv sync --locked --group build --extra dev --extra figures --offline --no-build-isolation
 
       - name: Release candidate policy (tags; before builds)
         if: startsWith(github.ref, 'refs/tags/')
         run: |
-          uv run cogsecskills release-metadata --check
-          uv run cogsecskills release-metadata --check-policy --mode release-candidate
+          uv run --no-sync cogsecskills release-metadata --check
+          uv run --no-sync cogsecskills release-metadata --check-policy --mode release-candidate
 
       - name: Lint (ruff)
         run: |
-          uv run ruff check src/cogsecskills tests
-          uv run ruff format --check src/cogsecskills tests
+          uv run --no-sync ruff check src/cogsecskills tests
+          uv run --no-sync ruff format --check src/cogsecskills tests
 
       - name: Type check (mypy)
-        run: uv run mypy
+        run: uv run --no-sync mypy
 
       - name: Tests (pytest + coverage gate)
         # -n auto: pytest-xdist spreads the suite across the runner's cores;
         # pytest-cov combines worker data, so the 99% gate is unchanged.
-        run: uv run pytest -n auto --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99
+        run: uv run --no-sync pytest -n auto --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99
 
       - name: Validate skill library (0 errors)
-        run: uv run cogsecskills validate
+        run: uv run --no-sync cogsecskills validate
 
       - name: Quality lint (doctor)
-        run: uv run cogsecskills doctor
+        run: uv run --no-sync cogsecskills doctor
 
       - name: Coherence gates (no generated-file drift)
         run: |
-          uv run cogsecskills definitions --check
-          uv run cogsecskills scenarios --check
-          uv run cogsecskills examples --check
-          uv run cogsecskills evals --check
-          uv run cogsecskills dashboard --check
-          uv run cogsecskills release-metadata --check
-          uv run cogsecskills catalogue --check
-          uv run cogsecskills manuscript-assets --check
+          uv run --no-sync cogsecskills definitions --check
+          uv run --no-sync cogsecskills scenarios --check
+          uv run --no-sync cogsecskills examples --check
+          uv run --no-sync cogsecskills evals --check
+          uv run --no-sync cogsecskills dashboard --check
+          uv run --no-sync cogsecskills release-metadata --check
+          uv run --no-sync cogsecskills catalogue --check
+          uv run --no-sync cogsecskills manuscript-assets --check
 
       - name: Clean wheel smoke (outside the checkout)
         # The wheel contains the runner; the skill corpus stays in the checkout.
         # -I prevents the editable install and PYTHONPATH from masking missing
         # wheel modules or dependencies in this separate runtime-only venv.
         run: |
-          uv build --wheel --out-dir "$RUNNER_TEMP/cogsecskills-wheel"
+          uv build --wheel --offline --no-build-isolation --out-dir "$RUNNER_TEMP/cogsecskills-wheel"
+          uv run --no-sync python tests/contract/check_wheel.py "$RUNNER_TEMP"/cogsecskills-wheel/*.whl
           uv venv "$RUNNER_TEMP/cogsecskills-wheel-env" --python "${{ matrix.python-version }}"
-          uv pip install --python "$RUNNER_TEMP/cogsecskills-wheel-env/bin/python" "$RUNNER_TEMP"/cogsecskills-wheel/*.whl
+          uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file "$RUNNER_TEMP/runtime.txt" > /dev/null
+          python_bin="$RUNNER_TEMP/cogsecskills-wheel-env/bin/python"
+          uv pip install --python "$python_bin" --require-hashes -r "$RUNNER_TEMP/runtime.txt"
+          uv pip install --python "$python_bin" --offline --no-deps "$RUNNER_TEMP"/cogsecskills-wheel/*.whl
+          uv pip check --python "$python_bin"
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/cogsecskills-wheel-env/bin/python" -I -m cogsecskills --version
           "$RUNNER_TEMP/cogsecskills-wheel-env/bin/python" -I -m cogsecskills --root "$GITHUB_WORKSPACE" doctor

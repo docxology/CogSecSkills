@@ -21,7 +21,6 @@ from cogsecskills.authoring.author import (
     AuthorError,
     default_quality_fields,
     load_definition_file,
-    render_definition,
     rendered_definition_files,
 )
 from cogsecskills.authoring.schema import validate_definition_fields
@@ -36,6 +35,7 @@ from cogsecskills.core.quality_constants import (
     normalize_quality_item,
 )
 from cogsecskills.core.registry import RegistryEntry, load_registry
+from cogsecskills.core.outputs import write_text_files
 from cogsecskills.core.spec import SkillSpec, SpecError, ToolVerb
 
 DEFINITIONS_DIRNAME = "definitions"
@@ -267,19 +267,22 @@ def write_definitions(
 ) -> DefinitionWriteResult:
     """Write canonical definitions and render every definition-owned skill."""
     definitions = _definitions_for_write(root)
-    # Validate all sources before canonicalization can modify any file.
-    for skill_id, definition in sorted(definitions.items()):
-        definition_path(skill_id, root)
-        rendered_definition_files(definition, root=root, harnesses=harnesses)
+    # Stage once, so the bytes we publish are exactly the ones preflighted.
+    files: dict[Path, str] = {}
     written_defs: list[Path] = []
     rendered: list[str] = []
     for skill_id, definition in sorted(definitions.items()):
         path = definition_path(skill_id, root)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(canonical_definition_text(definition), encoding="utf-8")
+        outputs = rendered_definition_files(definition, root=root, harnesses=harnesses)
+        unknown = set(definition).difference(ALLOWED_DEFINITION_FIELDS)
+        if unknown:
+            names = ", ".join(sorted(map(repr, unknown)))
+            raise AuthorError(f"{skill_id}: unknown definition field(s) {names}")
+        files[path] = canonical_definition_text(definition)
+        files.update(outputs)
         written_defs.append(path)
-        render_definition(definition, root=root, harnesses=harnesses)
         rendered.append(skill_id)
+    write_text_files(files)
     return {"definitions": written_defs, "rendered": rendered}
 
 
@@ -389,7 +392,7 @@ def _definition_quality_findings(
     skill_id: str, definition: dict, entry: RegistryEntry | None = None
 ) -> list[str]:
     findings: list[str] = []
-    for key in sorted(set(definition) - set(ALLOWED_DEFINITION_FIELDS)):
+    for key in sorted(set(definition) - set(ALLOWED_DEFINITION_FIELDS), key=repr):
         findings.append(f"{skill_id}: unknown definition field {key!r}")
     for key in REQUIRED_DEFINITION_FIELDS:
         value = definition.get(key)

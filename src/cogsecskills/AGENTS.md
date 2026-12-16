@@ -12,8 +12,10 @@ and generator layer over declarative project data.
 - `core/locate.py` provides project-root discovery (`project_root`,
   `resolve_root`) — the shared helper replacing per-module `_project_root`.
 - `core/paths.py` owns path-component, harness-name, and physical containment
-  checks for declared sources and generated destinations; `core/yaml_io.py`
-  normalizes YAML read failures and rejects duplicate mapping keys.
+  checks for declared sources and generated destinations.
+- `core/source_io.py` bounds UTF-8 reads and parses JSON. `core/yaml_io.py`
+  limits nesting and aliases, normalizes YAML diagnostics and checks keys.
+  `core/outputs.py` preflights destinations and replaces text files individually.
 - `core/quality_constants.py` holds shared quality-policy constants used by both
   `quality/insights.py` and `authoring/definitions.py`.
 - `core/text_utils.py` holds shared `clean_cell` and `as_text` helpers used by

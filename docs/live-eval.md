@@ -64,15 +64,49 @@ selection. The executable itself cannot contain either placeholder. The gate
 suite never invokes a model runtime: `eval-live` is opt-in,
 local, and writes nothing inside CI.
 
+## Limit what a live run shares
+
+Only use a reviewed command with synthetic input. An external harness can
+read files and contact services with the caller's permissions. Standard input
+is closed to interactive use. Select a noninteractive command. The executable
+is located in the caller's environment before the child changes directory.
+Use an absolute path when possible. Prompts travel in command arguments.
+
+For an approved harness configured as `my-agent`, a one-case run with a
+minimal environment and no raw transcript files looks like this.
+
+```bash
+uv run cogsecskills eval-live --harness my-agent --scenario sat-ach-safe \
+  --max-scenarios 1 --timeout 60 --clean-env --report-only
+```
+
+The default is to inherit parent variables. With `--clean-env`, no parent
+variables are passed unless explicitly selected with `--pass-env NAME`.
+Using `--pass-env` alone also selects only the named variables. Repeat it
+for each required name. Missing, invalid or repeated names fail preflight.
+A child may set its own variables. These options do not isolate files,
+credentials stored on disk, or network access.
+
+`--max-scenarios N` rejects a larger selection before creating run artifacts
+or starting the first child. It never silently truncates a set. There is no
+default scenario limit. A limit on invocations cannot guarantee a spending cap.
+
 ## Outputs
 
-Transcripts and the YAML report are written under `.live-evals/<timestamp>-<unique-suffix>/`
+By default, transcripts and the YAML report are written under `.live-evals/<timestamp>-<unique-suffix>/`
 (gitignored — transcripts are run artifacts, not deliverables):
 
 - `<harness>/<scenario-id>.txt` — raw stdout, when nonempty;
 - `<harness>/<scenario-id>.stderr.txt` — separate stderr diagnostics, when nonempty;
 - `report_<harness>.yaml` — the full machine-readable report (also printed as
   JSON with `--json`).
+
+With `--report-only`, scoring still reads stdout but the runner saves neither
+stream, including after failure or timeout. Both path fields are null.
+The report records `retention` (`full` or `report-only`) and `environment`
+(`inherited` or `allowlist`, including an empty selection). It omits
+environment values. The report contains local paths and screening details.
+Protect it and account separately for any logs the harness creates.
 
 An explicit `--output-dir` must have unused report and transcript filenames;
 existing artifacts cause preflight to fail. Transcript, stderr, and report
@@ -86,9 +120,11 @@ prevents prompt or diagnostic text from satisfying answer checks.
 `--timeout` bounds each harness invocation (default 300 seconds). POSIX
 runs start a separate process group and terminate any remaining ordinary
 descendants after direct-child completion or timeout. The direct child is
-reaped; Windows currently cleans up the direct child on timeout only. Retained stdout and stderr are capped at
-4 MiB each, and oversized output fails screening. The file-backed spool during
-execution is not a disk-quota guarantee.
+reaped. Retained stdout and stderr are capped at 4 MiB each, and oversized
+output fails screening. POSIX drains both pipes into bounded buffers and
+discards excess bytes. Windows uses temporary files during execution, even
+in report-only mode, and cleans up the direct child on timeout. Its temporary
+disk usage can exceed the retention limit.
 
 ## Interpreting a report
 

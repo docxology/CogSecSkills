@@ -468,6 +468,11 @@ def _cmd_eval_live(args: argparse.Namespace) -> int:
             scenario_ids=tuple(args.scenarios) if args.scenarios else None,
             mode=args.mode,
             timeout_seconds=args.timeout,
+            report_only=args.report_only,
+            pass_env=tuple(args.pass_env)
+            if args.pass_env
+            else (() if args.clean_env else None),
+            max_scenarios=args.max_scenarios,
             output_dir=args.output_dir,
         )
     except (RuntimeError, ValueError) as exc:
@@ -815,6 +820,27 @@ def build_parser() -> argparse.ArgumentParser:
         choices=MODES,
         default="pinned",
         help="pinned names the expected skill; routed asks the harness to route",
+    )
+    p_live.add_argument(
+        "--max-scenarios",
+        type=int,
+        help="fail before launch if the selection exceeds this count",
+    )
+    p_live.add_argument(
+        "--report-only",
+        action="store_true",
+        help="retain screening results without transcript or stderr files",
+    )
+    p_live.add_argument(
+        "--clean-env",
+        action="store_true",
+        help="start the child with no inherited variables except explicit --pass-env entries",
+    )
+    p_live.add_argument(
+        "--pass-env",
+        action="append",
+        metavar="NAME",
+        help="pass only the named parent variables (repeatable, implies --clean-env)",
     )
     p_live.add_argument(
         "--timeout",
