@@ -42,6 +42,9 @@ from cogsecskills.core.paths import contained_path
 from cogsecskills.core.spec import SkillSpec
 
 _TOKEN = re.compile(r"[a-z0-9]+")
+# Both constituents are grammatical stop words, but the phrase names a
+# counterfactual technique. Match the same spelling variants on both sides.
+_WHAT_IF = re.compile(r"\bwhat(?:\s+|[-‑])if\b")
 # Grammatical overlap is not evidence of an analytic task match. Keep negation
 # out of this set; this remains lexical retrieval, not intent interpretation.
 _ROUTING_STOP_WORDS = frozenset(
@@ -54,7 +57,11 @@ _ROUTING_STOP_WORDS = frozenset(
 
 
 def _tokens(text: str) -> list[str]:
-    return _TOKEN.findall(text.lower())
+    lower = text.lower()
+    tokens = _TOKEN.findall(lower)
+    if _WHAT_IF.search(lower):
+        tokens.append("what-if")
+    return tokens
 
 
 def _spec_haystack(spec: SkillSpec) -> Counter:

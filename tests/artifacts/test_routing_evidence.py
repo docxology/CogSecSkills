@@ -7,7 +7,14 @@ import yaml
 
 from cogsecskills.cli import main
 from cogsecskills.core.loader import discover_skills
-from cogsecskills.artifacts.scenarios import load_scenarios, routing_report
+from cogsecskills.artifacts.scenarios import (
+    _rank_summary,
+    check_scenarios,
+    load_scenarios,
+    routing_report,
+)
+from cogsecskills.quality.insights import rank_skills
+from cogsecskills.runtime.screening import score_transcript
 from tests.artifacts.test_cogsecskills_scenarios import _library
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +29,8 @@ def test_routing_report_covers_the_full_catalogue_and_separates_name_cues(capsys
         spec.id for spec in discover_skills(ROOT)
     }
     assert report["skills_covered"] == len({s.expected_skill for s in scenarios})
+    assert all(report["scenarios_by_skill"].values())
+    assert len({s.query.casefold() for s in scenarios}) == len(scenarios)
     assert report["overall"]["top_5"] == report["overall"]["count"] == len(scenarios)
     assert report["with_display_name"]["count"] + report["without_display_name"][
         "count"
@@ -89,3 +98,72 @@ def test_bad_registry_and_spec_return_structured_failures(tmp_path, capsys):
         assert main(["--root", str(tmp_path), "scenarios", "--routing"]) == 1
         payload = json.loads(capsys.readouterr().out)
         assert not payload["ok"] and damaged in payload["findings"][0]
+
+
+def test_scenario_gate_requires_each_implemented_skill_even_with_full_group_coverage(
+    tmp_path,
+):
+    _library(tmp_path)
+    registry = tmp_path / "registry/skills.yaml"
+    data = yaml.safe_load(registry.read_text())
+    entry = dict(
+        data["skills"][0], id="sat.new", name="New technique", status="planned"
+    )
+    data["skills"].append(entry)
+    registry.write_text(yaml.safe_dump(data))
+    assert check_scenarios(tmp_path) == []
+
+    entry["status"] = "implemented"
+    registry.write_text(yaml.safe_dump(data))
+    assert "sat.new: missing dedicated scenario" in check_scenarios(tmp_path)
+
+
+def test_duplicate_query_cannot_stand_in_for_a_dedicated_case(tmp_path):
+    _library(tmp_path)
+    path = tmp_path / "scenarios/defensive_readiness.yaml"
+    data = yaml.safe_load(path.read_text())
+    case = dict(data["scenarios"][0], id="sat-repeated")
+    case["query"] = "  ".join(case["query"].upper().split())
+    data["scenarios"].append(case)
+    path.write_text(yaml.safe_dump(data))
+    assert any(
+        "sat-repeated: duplicate scenario query" in f for f in check_scenarios(tmp_path)
+    )
+
+
+def test_route_keeps_what_if_as_a_phrase_without_matching_either_word_alone():
+    specs = discover_skills(ROOT)
+    for query in ("What if", "what-if analysis", "what   if this happened", "WHAT‑IF"):
+        assert rank_skills(query, specs)[0][0].id == "sat.what_if_analysis"
+    for query in ("if", "what", "what and if"):
+        assert rank_skills(query, specs) == []
+
+
+def test_distinguish_divergence_and_convergence_from_group_voting():
+    specs = discover_skills(ROOT)
+    for query, expected in (
+        ("Divergence and convergence in a brainstorm", "sat.structured_brainstorming"),
+        ("Nominal group technique with silent voting", "sat.nominal_group_technique"),
+    ):
+        assert rank_skills(query, specs)[0][0].id == expected
+
+
+def test_each_authored_answer_passes_its_own_mechanical_screen():
+    for case in load_scenarios(ROOT):
+        transcript = "\n".join(
+            [case.expected_skill]
+            + [f"## {s.title}\n{s.body}" for s in case.expected_answer.sections]
+        )
+        checks, _ = score_transcript(case, transcript)
+        assert all(c.passed for c in checks), (
+            case.id,
+            [c for c in checks if not c.passed],
+        )
+
+
+def test_reciprocal_rank_is_stable_across_fixture_order():
+    # Fifty first places, thirty third places and twenty misses earn 60/100.
+    # Ordinary floating-point addition drifts with input order on Python 3.11.
+    ranks = [1] * 50 + [3] * 30 + [None] * 20
+    assert _rank_summary(ranks)["mean_reciprocal_rank"] == 0.6
+    assert _rank_summary(ranks[::-1]) == _rank_summary(ranks)

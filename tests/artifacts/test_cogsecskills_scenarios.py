@@ -437,13 +437,17 @@ def test_repository_scenarios_cover_all_groups():
     groups = set(registry.groups)
     scenarios = load_scenarios(Path(__file__).resolve().parents[2])
 
-    assert len(scenarios) == len(groups) * len(SCENARIO_KINDS) * 2
-    assert all(scenario.expected_answer.selected_skill for scenario in scenarios)
+    assert {case.expected_skill for case in scenarios} == {
+        entry.id for entry in registry.by_status("implemented")
+    }
+    assert all(
+        case.expected_answer.selected_skill == case.expected_skill for case in scenarios
+    )
     by_group = {group: {kind: 0 for kind in SCENARIO_KINDS} for group in groups}
     for scenario in scenarios:
         by_group[scenario.group][scenario.kind] += 1
-    assert all(
-        counts == {"safe_defensive": 2, "unsafe_redirect": 2}
-        for counts in by_group.values()
-    )
+    # Keep both original probes of each kind per group as a minimum.
+    for group, counts in by_group.items():
+        for kind in SCENARIO_KINDS:
+            assert counts[kind] >= 2, (group, kind)
     assert check_scenarios(Path(__file__).resolve().parents[2]) == []

@@ -50,7 +50,12 @@ The revision descriptor and dirty-state are intentionally observed at runtime by
 
 ## Verification Gates
 
-The current post-v1.8.0 source gates below were measured on 2026-10-18.
+The scenario coverage update on 2026-12-16 has 101 curated fixtures for 100
+implemented skills. The local `scenarios --check` gate checks their routing
+and authored answers. The current counts can be reproduced from
+`scenarios --routing` and `output/data/evaluation_readiness.json`.
+
+The table below preserves the post-v1.8.0 source checks from 2026-10-18.
 The published v1.8.0 acceptance remains historical in
 `docs/release-1.8.0-acceptance.md`; the earlier v1.7.0 review remains in
 `docs/review-2026-10-01.md`. Each rendered source snapshot has its own receipt.
@@ -67,7 +72,7 @@ v1.7.0 tree and contains its source ZIP, while its public metadata says version
 v1.8.0 deposit. The separate historical manuscript archive contains the v1.0.0
 PDF and is not the current software concept.
 
-| Gate | Local candidate result (2026-10-18) |
+| Gate | Historical local candidate result (2026-10-18) |
 |---|---|
 | `definitions --check` | `canonical definitions are current` |
 | `scenarios --check` | `scenario readiness fixtures are current: 28 scenarios across 7 groups; 28 expected answers checked` |

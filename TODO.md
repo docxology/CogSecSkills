@@ -4,7 +4,7 @@ Forward-only tracker for source-owned work. Keep history in completed changelog
 or commit messages; keep this file focused on the current state and next useful
 work.
 
-## Verified State (post-v1.8.0 local candidate, 2026-10-18)
+## Verified State (scenario coverage, 2026-12-16)
 
 The current source candidate has local checks recorded below. The v1.8.0
 rendered artifacts, hosted CI, GitHub assets and archive remain historical
@@ -15,12 +15,16 @@ review remains historical; publication identity is recorded in
 - Library gate: `validate` -> `0 error(s), 0 warning(s)`.
 - Quality gate: `doctor` -> `validation: 0 error(s); quality: 0 finding(s)`.
 - Definition gate: `definitions --check` -> `canonical definitions are current`.
-- Scenario gate: `scenarios --check` -> `28 scenarios across 7 groups; 28 expected answers checked`.
+- Scenario gate: `scenarios --check` -> `101 scenarios across 7 groups; 101 expected answers checked`.
 - Example gate: `examples --check` -> `worked examples are current`.
 - Eval gate: `evals --check` -> `offline evaluation fixtures are current`.
 - Dashboard gate: `dashboard --check` -> `quality dashboard is current`.
 - Release gate: `release-metadata --check` -> `release metadata is current (local mode)`.
 - Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.
+- Routing gate: `scenarios --routing` -> 100 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
+
+## Historical verification (2026-10-18 and earlier)
+
 - Test gate: `uv run pytest --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1291 passed in 103.27s`, `99.54% total coverage` with branch measurement enabled (Python 3.14.8, macOS).
 - Lint gate: `uv run ruff check src/cogsecskills tests` + `uv run ruff format --check src/cogsecskills tests` -> clean; 124 files already formatted.
 - Type gate: `uv run mypy` -> `Success: no issues found in 51 source files`; use `uv sync --locked --extra dev --extra figures` for the complete development environment.

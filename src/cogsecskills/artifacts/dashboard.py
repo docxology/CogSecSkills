@@ -193,6 +193,9 @@ def _dashboard_payload(root: Path | None = None) -> dict:
             "skills": len(rows),
             "groups": len(registry.groups),
             "scenarios": len(scenarios),
+            "skills_with_scenarios": sum(
+                bool(row["scenario_ids"]) for row in skill_rows
+            ),
             "worked_examples": len(examples),
             "offline_evaluations": len(evaluations),
             "expected_answers": len(
@@ -248,6 +251,7 @@ def _render_markdown(payload: dict) -> str:
         f"| Skills | {summary['skills']} |",
         f"| Groups | {summary['groups']} |",
         f"| Scenario fixtures | {summary['scenarios']} |",
+        f"| Skills with a dedicated scenario | {summary['skills_with_scenarios']} |",
         f"| Expected answers | {summary['expected_answers']} |",
         f"| Worked examples | {summary['worked_examples']} |",
         f"| Offline evaluation fixtures | {summary['offline_evaluations']} |",
@@ -394,7 +398,7 @@ def _render_html(payload: dict) -> str:
         for surface, checked, boundary in (
             (
                 "Scenario readiness",
-                "Routed safe and unsafe fixtures with expected answers",
+                f"{summary['skills_with_scenarios']} skills covered by routed safe and unsafe fixtures with expected answers",
                 "No live model runtime or field-effectiveness claim",
             ),
             (
@@ -732,8 +736,8 @@ def _payload_findings(payload: dict) -> list[str]:
         findings.append(f"expected 100 skills, found {summary['skills']}")
     if summary["groups"] != 7:
         findings.append(f"expected 7 groups, found {summary['groups']}")
-    if summary["scenarios"] != 28:
-        findings.append(f"expected 28 scenario fixtures, found {summary['scenarios']}")
+    if summary["scenarios"] < summary["skills"]:
+        findings.append("expected at least one scenario fixture per skill")
     if summary["worked_examples"] != 100:
         findings.append(
             f"expected 100 worked examples, found {summary['worked_examples']}"
@@ -749,6 +753,25 @@ def _payload_findings(payload: dict) -> list[str]:
     scenario_ids = {scenario["id"] for scenario in payload["scenarios"]}
     if len(scenario_ids) != summary["scenarios"]:
         findings.append("scenario ids are missing or duplicated")
+    targets = {s["id"]: s["expected_skill"] for s in payload["scenarios"]}
+    covered = set(targets.values())
+    if covered != {row["id"] for row in payload["skills"]} or any(
+        not row["scenario_ids"]
+        or any(targets.get(case_id) != row["id"] for case_id in row["scenario_ids"])
+        for row in payload["skills"]
+    ):
+        findings.append("scenario coverage does not match the skill catalogue")
+    if len(covered) != summary["skills_with_scenarios"]:
+        findings.append("scenario coverage count does not match distinct target skills")
+    evaluations = payload["offline_evaluations"]
+    if (
+        len(evaluations) != len(targets)
+        or {item["scenario_id"]: item["selected_skill"] for item in evaluations}
+        != targets
+    ):
+        findings.append(
+            "offline evaluations do not match scenario IDs and target skills"
+        )
     if any(not row["quality_capsule_present"] for row in payload["skills"]):
         findings.append("one or more skills are missing a quality capsule")
     if any(not row["worked_example_id"] for row in payload["skills"]):

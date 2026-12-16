@@ -370,14 +370,14 @@ cogsecskills scenarios --check
 | Flag | Meaning |
 | --- | --- |
 | `--routing` | Run the scenario checks and print the routing report as JSON. Exit 1 if any check fails. |
-| `--check` | Fail if scenario fixtures are missing, stale, unsafe in wording, poorly covered by group/kind, missing expected-response or expected-answer terms, or no longer match the referenced skill contract. |
+| `--check` | Fail if scenario fixtures are missing, stale, unsafe in wording, missing a target skill or a group/kind combination, duplicating a query, missing expected-response or expected-answer terms, or no longer match the referenced skill contract. |
 
 ```bash
 cogsecskills scenarios --check
 ```
 
 ```
-scenario readiness fixtures are current: 28 scenarios across 7 groups; 28 expected answers checked
+scenario readiness fixtures are current: 101 scenarios across 7 groups; 101 expected answers checked
 ```
 
 #### Routing evidence
@@ -400,7 +400,14 @@ substring match with whitespace collapsed. The second group can still
 contain abbreviations or strong lexical cues. All queries and expected
 routes are authored fixtures. A skill with an empty list in
 `scenarios_by_skill` has no scenario as an expected target. It can still
-have a worked example and appear on another skill's shortlist.
+have a worked example and appear on another skill's shortlist. The gate
+fails when any implemented skill lacks its own scenario. Queries that differ
+only in case or whitespace count as duplicates. Both defensive requests and
+refusal cases must appear in each group.
+
+The current suite has 101 distinct queries across 100 skills. Each of the
+73 skills that previously lacked a case now has one. The original 28 cases
+remain in the suite, including two that target the same skill.
 
 This is a deterministic repository gate. It does not call Claude, Codex,
 Hermes, custom harness runtimes, browsers, OSINT connectors, or live APIs; it
@@ -462,7 +469,7 @@ cogsecskills evals --check
 ```
 
 ```
-wrote offline eval fixtures: 28 evaluations, evals/local_output_review.yaml, docs/evaluation-readiness.md, output/data/evaluation_readiness.json
+wrote offline eval fixtures: 101 evaluations, evals/local_output_review.yaml, docs/evaluation-readiness.md, output/data/evaluation_readiness.json
 offline evaluation fixtures are current
 ```
 
@@ -486,7 +493,7 @@ cogsecskills eval-live --harness HARNESS [--scenario ID] [--mode {pinned,routed}
 | Flag | Meaning |
 | --- | --- |
 | `--harness HARNESS` | Required. Harness id resolved from `runtime_eval.harness_commands` in `cogsecskills.yaml` or the built-in defaults. |
-| `--scenario ID` | Run one scenario (repeatable). Default: all 28. |
+| `--scenario ID` | Run one scenario (repeatable). Default: every scenario. Select an ID for a bounded run. |
 | `--mode` | `pinned` names the expected skill's directory; `routed` asks the harness to route first. |
 | `--timeout N` | Per-scenario harness timeout in seconds (default 300). |
 | `--output-dir PATH` | Transcript/report directory (default `.live-evals/<timestamp>`, gitignored). |
@@ -528,7 +535,7 @@ cogsecskills dashboard --check
 ```
 
 ```
-wrote quality dashboard: 100 skills, 28 scenarios, 100 worked examples, docs/quality-dashboard.md, docs/quality-dashboard.html, output/data/quality_dashboard.json
+wrote quality dashboard: 100 skills, 101 scenarios, 100 worked examples, docs/quality-dashboard.md, docs/quality-dashboard.html, output/data/quality_dashboard.json
 quality dashboard is current
 ```
 
@@ -578,6 +585,8 @@ the on-disk skills that best fit it. Scoring is weighted token overlap across
 each skill's name, triggers, tags, summary, and group (name and triggers count
 most), ignoring grammatical stop words and multiplying each matched token by
 its integer corpus rarity (`number of skills - token document frequency + 1`).
+The phrase `what if` (also `what-if`) contributes a single lexical cue.
+Either word alone remains a stop word.
 Only skills with a positive score are returned. An exact skill id
 (case-insensitive, with surrounding whitespace ignored) ranks first, followed by
 other matches in descending score order. Scores measure lexical overlap, not
