@@ -21,6 +21,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Review the visual contract** | [`DESIGN.md`](DESIGN.md) — print-first style rules for figures, cover, HTML dashboard, and manuscript tables |
 | **Know the exact rules a skill must satisfy** | [`skill-contract.md`](skill-contract.md) — the conformance contract `validate` enforces |
 | **Add or deepen a skill** | [`authoring-skills.md`](authoring-skills.md) — canonical `definitions/`, `definitions --write|--check`, `author`, and `scaffold` |
+| **Find the CLI, Python, or harness interface** | [API and integration index](api/README.md) — maintained entry points and module boundaries |
 | **Use the command line** | [`cli.md`](cli.md) — every `cogsecskills` subcommand with examples |
 | **Configure the library** | [`configuration.md`](configuration.md) — `cogsecskills.yaml`, configurable harnesses, quality thresholds |
 | **Check curated defensive scenarios** | [`cli.md#scenarios--check-deterministic-defensive-readiness-fixtures`](cli.md#scenarios--check-deterministic-defensive-readiness-fixtures) — route and quality checks for safe-use and unsafe-redirect fixtures |
@@ -33,6 +34,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Prepare a release candidate** | [`release-checklist.md`](release-checklist.md) — source, style, type, manuscript, and human review gates |
 | **Browse all 100 skills** | [`catalogue.md`](catalogue.md) — generated index, grouped (regenerate: `cogsecskills catalogue --markdown --output docs/catalogue.md`) |
 | **Regenerate manuscript supplements and figures** | [`cli.md#manuscript-assets--generate-or-check-manuscript-supplements-and-figures`](cli.md#manuscript-assets--generate-or-check-manuscript-supplements-and-figures) — `manuscript-assets --write|--check` |
+| **Read the historical findings** | [Audit archive](audit/README.md) — original reports and follow-up dispositions |
 | **Learn the concepts** (the *why*) | [`ageint/`](ageint/README.md) — the AGEINT educational upstream + 7 topic primers |
 | **Work in this repo as an agent** | [`../AGENTS.md`](../AGENTS.md) — contributor rules for AI agents |
 | **See the ideal-state spec** | [`../ISA.md`](../ISA.md) — goals, criteria, decisions |
