@@ -46,7 +46,7 @@ skills/<group>/<slug>/
   SKILL.md            # harness-facing entry point (required)
   workflow.md         # the procedure (filename must match the spec's `workflow:`)
   harness/
-    claude.md         # default adapter; one adapter per configured harness
+    claude.adapter.md # default adapter; one adapter per configured harness
     codex.md
     hermes.md
     <name>.md         # optional configured harness adapter
@@ -82,6 +82,10 @@ than producing a half-built spec. Checklist:
 - [ ] **`harness` is a mapping of `harness -> path`.** A non-mapping `harness`
   field is rejected; absent, it defaults to `{}` (which then fails the
   per-harness adapter checks below for any configured harness).
+  Read the declared path relative to the skill directory. The generators
+  add `.adapter` before the extension for `claude` and `agents`, ignoring
+  case, to keep bindings distinct from repository instruction files. Explicit
+  paths in existing specs remain valid subject to the usual path checks.
 - [ ] **`inputs` / `outputs` entries are valid `SkillIO` mappings.** Each needs
   a non-empty `name`; `required`, when present, must be a real boolean (the
   string `"false"` is rejected, since coercing it would invert the channel's

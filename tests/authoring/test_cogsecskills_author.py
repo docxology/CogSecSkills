@@ -117,8 +117,14 @@ def test_render_adapters_bind_every_verb(tmp_path):
     _seed_registry(tmp_path)
     render_definition(_good_def(), root=tmp_path)
     directory = tmp_path / "skills" / "sat" / "demo"
+    paths = yaml.safe_load((directory / "skill.yaml").read_text())["harness"]
+    assert paths == {
+        "claude": "harness/claude.adapter.md",
+        "codex": "harness/codex.md",
+        "hermes": "harness/hermes.md",
+    }
     for harness in HARNESSES:
-        text = (directory / "harness" / f"{harness}.md").read_text(encoding="utf-8")
+        text = (directory / paths[harness]).read_text(encoding="utf-8")
         for verb in ("read", "reason", "write"):
             assert f"| `{verb}` |" in text
 
@@ -446,7 +452,9 @@ def test_render_honours_harness_binding_override(tmp_path):
     d = _good_def()
     d["harness_bindings"] = {"claude": {"read": ["MyReadTool", "custom note"]}}
     render_definition(d, root=tmp_path)
-    text = (tmp_path / "skills" / "sat" / "demo" / "harness" / "claude.md").read_text()
+    text = (
+        tmp_path / "skills" / "sat" / "demo" / "harness" / "claude.adapter.md"
+    ).read_text()
     assert "MyReadTool" in text and "custom note" in text
 
 

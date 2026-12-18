@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from cogsecskills.core.paths import adapter_filename
 from cogsecskills.core.loader import discover_skills, load_skill, skill_dir, skills_root
 from cogsecskills.core.registry import (
     RegistryEntry,
@@ -39,7 +40,7 @@ def _write_skill(
         lines += ["tools:", "  - verb: read", "    purpose: gather"]
     lines += [
         "harness:",
-        "  claude: harness/claude.md",
+        "  claude: harness/claude.adapter.md",
         "  codex: harness/codex.md",
         "  hermes: harness/hermes.md",
     ]
@@ -47,7 +48,7 @@ def _write_skill(
     (d / "SKILL.md").write_text("# skill\n", encoding="utf-8")
     (d / "workflow.md").write_text("# workflow\n", encoding="utf-8")
     for h in ("claude", "codex", "hermes"):
-        (d / "harness" / f"{h}.md").write_text(f"# {h}\n", encoding="utf-8")
+        (d / "harness" / adapter_filename(h)).write_text(f"# {h}\n", encoding="utf-8")
     return d
 
 

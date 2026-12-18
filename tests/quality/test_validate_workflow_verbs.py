@@ -49,12 +49,12 @@ def _make_skill(
         f"id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: planned\n"
         f"tools:\n{tool_lines}"
         f"workflow: {workflow_name}\n"
-        "harness:\n  claude: harness/claude.md\n",
+        "harness:\n  claude: harness/claude.adapter.md\n",
         encoding="utf-8",
     )
     (skills_dir / "SKILL.md").write_text("# Demo\n", encoding="utf-8")
     (skills_dir / workflow_name).write_text(workflow_text, encoding="utf-8")
-    (skills_dir / "harness" / "claude.md").write_text(
+    (skills_dir / "harness" / "claude.adapter.md").write_text(
         "| `read` | tool | note |\n", encoding="utf-8"
     )
     spec = SkillSpec.from_mapping(

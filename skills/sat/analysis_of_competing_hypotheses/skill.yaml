@@ -58,7 +58,7 @@ outputs:
   description: future observations that would shift the ranking
 workflow: workflow.md
 harness:
-  claude: harness/claude.md
+  claude: harness/claude.adapter.md
   codex: harness/codex.md
   hermes: harness/hermes.md
 references:

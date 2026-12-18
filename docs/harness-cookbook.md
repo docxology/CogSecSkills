@@ -31,7 +31,7 @@ verbs are bound; it never changes the skill's defensive contract.
 
 1. Route the user request to a skill id.
 2. Inspect the selected skill so you load the correct group and slug.
-3. Load `SKILL.md`, `workflow.md`, and `harness/<name>.md`.
+3. Load `SKILL.md`, `workflow.md`, and the adapter listed for your harness in `skill.yaml`.
 4. Produce only the bounded defensive output declared by the skill — no extra
    fields, no inferred capabilities.
 5. Label evidence, inference, confidence, and uncertainty in the answer.
@@ -91,7 +91,7 @@ the visible answer:
 ```text
 Load SKILL.md as the skill instruction.
 Load workflow.md as the procedure.
-Load harness/claude.md as the tool-binding layer.
+Load harness/claude.adapter.md as the tool-binding layer.
 ```
 
 Bind-and-run: resolve the skill, then load the layers for that exact id.
@@ -161,8 +161,8 @@ backs a given harness profile:
 - **default adapters**: `claude`, `codex`, and `hermes` ship with the
   repository and are exercised by the generated drift checks;
 - **configured structural adapters**: a profile id appears in `cogsecskills.yaml`
-  and all rendered skills carry `harness/<profile-id>.md`, so the adapter files
-  exist and validate locally;
+  and each rendered skill lists its binding in the `harness` map in `skill.yaml`.
+  The adapter files exist and validate locally.
 - **documented external profiles**: a profile is listed for reader guidance but
   is not a local validation target — the table below describes the *intended*
   handoff, not a verified binding.
@@ -190,9 +190,10 @@ PYTHONPATH="src:." python -m cogsecskills definitions --check
 PYTHONPATH="src:." python -m cogsecskills validate
 ```
 
-`definitions --write` renders `harness/<profile-id>.md` for every skill;
-`definitions --check` confirms nothing drifted; `validate` confirms every
-declared verb is bound. Only after all three pass should the new adapter be used.
+`definitions --write` renders a binding for every skill. Resolve its path
+from the `harness` map in `skill.yaml`, relative to that skill's directory.
+`definitions --check` confirms nothing drifted. `validate` confirms every
+declared verb is bound. Use the new adapter after all three pass.
 
 | Profile id | Handoff pattern |
 | --- | --- |

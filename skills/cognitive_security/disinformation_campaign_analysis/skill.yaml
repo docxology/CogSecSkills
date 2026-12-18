@@ -86,7 +86,7 @@ outputs:
     name, description of how it manifests in this campaign, and observed indicators'
 workflow: workflow.md
 harness:
-  claude: harness/claude.md
+  claude: harness/claude.adapter.md
   codex: harness/codex.md
   hermes: harness/hermes.md
 references:

@@ -67,7 +67,7 @@ profiles:
     display_name: JetBrains AI Assistant
     class: ide_agent
     recommended_config_name: jetbrains_ai
-    instruction_surface: AGENTS.md, CLAUDE.md, and other agent instruction files supported by the IDE.
+    instruction_surface: AGENTS.md where supported by the IDE.
     tool_surface: JetBrains AI Assistant and selected coding-agent capabilities.
     official_doc_url: https://www.jetbrains.com/help/ai-assistant/configure-agent-behavior.html
     claim_boundary: Profile example; IDE instruction compatibility is documented, but live agent behavior remains outside this repository's gates.
