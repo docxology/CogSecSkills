@@ -58,7 +58,7 @@ outputs:
     of its stated conclusions, and what narrower claim the evidence actually supports
 workflow: workflow.md
 harness:
-  claude: harness/claude.md
+  claude: harness/claude.adapter.md
   codex: harness/codex.md
   hermes: harness/hermes.md
 references:

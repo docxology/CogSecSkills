@@ -83,7 +83,7 @@ synchronized manuscript supplements and figures from the live library metadata.
 - [x] ISC-1: `registry/skills.yaml` enumerates exactly 100 skill areas across 7 groups.
 - [x] ISC-2: `registry/groups.yaml` defines the 7 workflow-subfolder groups; every entry's group is defined.
 - [x] ISC-3: 100 implemented skills exist on disk under `skills/<group>/<slug>/`.
-- [x] ISC-4: Each implemented skill has `skill.yaml`, `SKILL.md`, `workflow.md`, and `harness/{claude,codex,hermes}.md`.
+- [x] ISC-4: Each implemented skill has `skill.yaml`, `SKILL.md`, `workflow.md`, and `harness/{claude.adapter,codex,hermes}.md`.
 - [x] ISC-5: `python -m cogsecskills validate` reports 0 errors over the real library.
 - [x] ISC-6: Each on-disk skill conforms to all 3 harnesses (adapter declared + every declared verb explicitly bound).
 - [x] ISC-7: Runner package coverage ≥99%.

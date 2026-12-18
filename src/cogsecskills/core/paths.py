@@ -21,6 +21,18 @@ def validate_component(value: object, label: str) -> str:
     return value
 
 
+def adapter_filename(harness: str) -> str:
+    """Name a generated binding without creating an agent instruction file.
+
+    Harness identifiers cannot contain dots, so the extra suffix cannot
+    collide with the normal filename of another valid harness.
+    """
+    name = validate_component(harness, "harness name")
+    if name.casefold() in {"agents", "claude"}:
+        return f"{name}.adapter.md"
+    return f"{name}.md"
+
+
 def validate_harnesses(values: object) -> tuple[str, ...]:
     """Validate and normalize a non-empty, unique sequence of harness names."""
     if not isinstance(values, Sequence) or isinstance(values, (str, bytes)):

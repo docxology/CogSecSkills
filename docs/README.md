@@ -9,7 +9,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Replay static source verification** | [Static evidence verification](static-evidence-verification.md) — isolated local attribution checks |
 | **Read the maintained manuscript** | [Canonical manuscript](manuscript/README.md) — sections, bibliography, and render commands |
 | **Understand the design** | [`architecture.md`](architecture.md) — three artifacts, runner modules, harness model, authoring pipeline |
-| **Install into an agent harness** | [`harness-installation.md`](harness-installation.md) — clone, validate, route, and bind `SKILL.md`/`workflow.md`/`harness/<name>.md` |
+| **Install into an agent harness** | [`harness-installation.md`](harness-installation.md) — clone, validate, route, and bind `SKILL.md`/`workflow.md`/`harness/<adapter>.md` |
 | **Install as native Claude Code `/` skills** | [`claude-code-skills.md`](claude-code-skills.md) — flatten the `skills/` tree into `.claude/skills/` so skills appear in the Claude Code skill menu |
 | **Use harness-specific snippets** | [`harness-cookbook.md`](harness-cookbook.md) — Codex, Claude, Hermes, and custom-harness handoff patterns |
 | **See sample harness transcripts** | [`../examples/harness-smoke-transcripts.md`](../examples/harness-smoke-transcripts.md) — local non-secret transcript fixtures |
@@ -52,7 +52,7 @@ CogSecSkills/
 │   ├── skill.yaml           · generated harness-neutral spec
 │   ├── SKILL.md             · Claude Code native entry point
 │   ├── workflow.md          · the agentic procedure (verb-tagged steps)
-│   └── harness/{claude,codex,hermes}.md   · per-harness tool bindings
+│   └── harness/{claude.adapter,codex,hermes}.md   · per-harness tool bindings
 ├── scenarios/           CHECK — curated safe-use and unsafe-redirect fixtures
 ├── examples/            EXAMPLES — source worked examples, harness transcripts, group examples
 ├── docs/                TEACH — this folder + ageint/ upstream

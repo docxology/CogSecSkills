@@ -67,7 +67,9 @@ Changing this list is the **only** thing you do to add or remove a harness — n
 code change is needed:
 
 - **`definitions --write`, `scaffold`, `author`, and `author-batch`** generate one harness adapter
-  (`harness/<name>.md`) per entry in `harnesses`.
+  per entry in `harnesses`. Use the [spec's path mapping](skill-contract.md)
+  to locate each file. IDs matching an instruction filename use a separate
+  `.adapter.md` suffix.
 - **`validate`** requires each on-disk skill to declare an adapter for each
   configured harness, and checks that each harness supports every verb the
   skill uses.
@@ -174,7 +176,7 @@ No Python was edited at any step. The same three-step shape — *edit config →
 regenerate → validate* — applies to any profile id from the list above; only the
 name in step 1 changes. To **remove** a harness, delete its name from
 `harnesses:` and regenerate; `validate` then stops requiring that adapter, and
-the now-orphaned `harness/<name>.md` files can be cleaned up on the next render.
+the now-orphaned `harness/<adapter>.md` files can be cleaned up on the next render.
 
 ---
 

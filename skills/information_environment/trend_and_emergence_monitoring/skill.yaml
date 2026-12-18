@@ -69,7 +69,7 @@ outputs:
     assessment of organic vs. coordinated origin, and escalation/follow-on recommendations
 workflow: workflow.md
 harness:
-  claude: harness/claude.md
+  claude: harness/claude.adapter.md
   codex: harness/codex.md
   hermes: harness/hermes.md
 references:

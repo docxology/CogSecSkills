@@ -9,6 +9,7 @@ from pathlib import Path
 
 import yaml
 
+from cogsecskills.core.paths import adapter_filename
 from cogsecskills.artifacts.scenarios import check_scenarios
 from cogsecskills.authoring.author import render_definition
 
@@ -137,7 +138,7 @@ def test_spec_not_implemented(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.x\nname: X\ngroup: sat\nsummary: s\nstatus: stub\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
         encoding="utf-8",
     )
     (skills_dir / "SKILL.md").write_text("# X\n", encoding="utf-8")
@@ -148,7 +149,7 @@ def test_spec_not_implemented(tmp_path):
     )
     (skills_dir / "harness").mkdir()
     for h in ("claude", "codex", "hermes"):
-        (skills_dir / "harness" / f"{h}.md").write_text(
+        (skills_dir / "harness" / adapter_filename(h)).write_text(
             "| `read` | t | n |\n", encoding="utf-8"
         )
     sc = _safe_sc()
@@ -165,14 +166,14 @@ def test_workflow_missing(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.x\nname: X\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
         encoding="utf-8",
     )
     (skills_dir / "SKILL.md").write_text("# X\n", encoding="utf-8")
     # No workflow.md!
     (skills_dir / "harness").mkdir()
     for h in ("claude", "codex", "hermes"):
-        (skills_dir / "harness" / f"{h}.md").write_text(
+        (skills_dir / "harness" / adapter_filename(h)).write_text(
             "| `read` | t | n |\n", encoding="utf-8"
         )
     sc = _safe_sc()
@@ -189,7 +190,7 @@ def test_workflow_too_few_steps(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.x\nname: X\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
         encoding="utf-8",
     )
     (skills_dir / "SKILL.md").write_text("# X\n", encoding="utf-8")
@@ -200,7 +201,7 @@ def test_workflow_too_few_steps(tmp_path):
     )
     (skills_dir / "harness").mkdir()
     for h in ("claude", "codex", "hermes"):
-        (skills_dir / "harness" / f"{h}.md").write_text(
+        (skills_dir / "harness" / adapter_filename(h)).write_text(
             "| `read` | t | n |\n", encoding="utf-8"
         )
     sc = _safe_sc()
@@ -217,7 +218,7 @@ def test_adapter_missing(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.x\nname: X\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
         encoding="utf-8",
     )
     (skills_dir / "SKILL.md").write_text("# X\n", encoding="utf-8")
@@ -229,7 +230,7 @@ def test_adapter_missing(tmp_path):
     (skills_dir / "harness").mkdir()
     # Only create codex and hermes adapters — claude is missing
     for h in ("codex", "hermes"):
-        (skills_dir / "harness" / f"{h}.md").write_text(
+        (skills_dir / "harness" / adapter_filename(h)).write_text(
             "| `read` | t | n |\n", encoding="utf-8"
         )
     sc = _safe_sc()

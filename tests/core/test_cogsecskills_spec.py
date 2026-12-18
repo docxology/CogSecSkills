@@ -105,7 +105,7 @@ def test_skillspec_full_roundtrip():
             inputs=[{"name": "x", "required": True}],
             outputs=[{"name": "y"}],
             references=["r1"],
-            harness={"claude": "harness/claude.md"},
+            harness={"claude": "harness/claude.adapter.md"},
         )
     )
     assert spec.is_implemented
@@ -113,7 +113,7 @@ def test_skillspec_full_roundtrip():
     assert spec.triggers == ("single trigger",)
     assert spec.verbs == {ToolVerb.READ, ToolVerb.WRITE}
     assert spec.inputs[0].required is True
-    assert spec.harness["claude"] == "harness/claude.md"
+    assert spec.harness["claude"] == "harness/claude.adapter.md"
 
 
 @pytest.mark.parametrize("missing", ["id", "name", "group", "summary"])

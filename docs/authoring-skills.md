@@ -33,7 +33,7 @@ stragglers no matter how many skills are authored in parallel.
 
 This separation is why deepening is cheap: you never touch a generated file.
 Edit the definition, re-render, and the six conforming files follow. If you find
-yourself hand-editing a `SKILL.md` or a `harness/<name>.md`, stop — that change
+yourself hand-editing a `SKILL.md` or a `harness/<adapter>.md`, stop — that change
 belongs in the definition, and `definitions --check` will flag the drift.
 
 There are four ways to produce a skill. Prefer them in this order:
@@ -284,7 +284,7 @@ skills/sat/what_if_analysis/
 ├── SKILL.md
 ├── workflow.md
 └── harness/
-    ├── claude.md
+    ├── claude.adapter.md
     ├── codex.md
     └── hermes.md
 ```
@@ -293,7 +293,7 @@ The generated `skill.yaml` merges your definition with the registry-supplied
 `name`/`group`/`summary`/`ageint_topic` and sets `status: implemented`. The
 `workflow.md` carries each step you wrote, with its verb(s) noted in the
 heading, followed by the anti-criteria and the AGEINT upstream link. Each
-`harness/<name>.md` adapter binds your three verbs (`read`, `reason`, `write`)
+`harness/<adapter>.md` adapter binds your three verbs (`read`, `reason`, `write`)
 to that harness's concrete tools.
 
 After authoring, flip the registry status if it is still `planned`/`stub`

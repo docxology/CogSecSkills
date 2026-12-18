@@ -84,7 +84,7 @@ def test_definition_from_skill_empty_workflow_steps(tmp_path):
     )
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: implemented\n"
-        "tools:\n  - {verb: read, purpose: p}\nharness:\n  claude: harness/claude.md\n",
+        "tools:\n  - {verb: read, purpose: p}\nharness:\n  claude: harness/claude.adapter.md\n",
         encoding="utf-8",
     )
     spec = SkillSpec.from_mapping(
@@ -112,7 +112,7 @@ def test_definition_from_skill_empty_anti_criteria(tmp_path):
     )
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: implemented\n"
-        "tools:\n  - {verb: read, purpose: p}\nharness:\n  claude: harness/claude.md\n",
+        "tools:\n  - {verb: read, purpose: p}\nharness:\n  claude: harness/claude.adapter.md\n",
         encoding="utf-8",
     )
     spec = SkillSpec.from_mapping(
@@ -295,7 +295,7 @@ def test_definitions_for_write_planned_entry(tmp_path):
     )
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: planned\n"
-        "tools:\n  - {verb: read, purpose: p}\nharness:\n  claude: harness/claude.md\n",
+        "tools:\n  - {verb: read, purpose: p}\nharness:\n  claude: harness/claude.adapter.md\n",
         encoding="utf-8",
     )
     defs = _definitions_for_write(tmp_path)

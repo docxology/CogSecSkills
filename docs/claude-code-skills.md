@@ -3,7 +3,7 @@
 This guide installs the library as **native Claude Code skills** — the kind that
 appear in the `/` skill menu and are invoked through the Skill tool. It is the
 Claude-Code-specific complement to [`harness-installation.md`](harness-installation.md),
-which covers the generic "load `SKILL.md` + `workflow.md` + `harness/<name>.md`"
+which covers the generic "load `SKILL.md` + `workflow.md` + `harness/<adapter>.md`"
 pattern for any harness.
 
 ## Why a separate install step is needed
