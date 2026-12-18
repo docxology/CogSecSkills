@@ -45,7 +45,12 @@ from cogsecskills.authoring.schema import validate_definition_fields
 from cogsecskills.core.text_utils import clean_cell, yaml_scalar
 
 from cogsecskills.core.harness import HARNESSES
-from cogsecskills.core.paths import contained_path, skill_components, validate_harnesses
+from cogsecskills.core.paths import (
+    adapter_filename,
+    contained_path,
+    skill_components,
+    validate_harnesses,
+)
 from cogsecskills.core.registry import RegistryEntry, load_registry, registry_path
 from cogsecskills.core.spec import SkillSpec, SpecError, ToolVerb
 from cogsecskills.core.outputs import check_destination, write_text_files
@@ -395,7 +400,7 @@ def _skill_yaml(
             }
         ],
         "workflow": "workflow.md",
-        "harness": {h: f"harness/{h}.md" for h in harnesses},
+        "harness": {h: f"harness/{adapter_filename(h)}" for h in harnesses},
         "references": list(definition.get("references") or []),
         **quality,
     }
@@ -621,7 +626,7 @@ def rendered_definition_files(
         target / "workflow.md": _workflow_md(entry, definition, verbs),
     }
     for harness in targets:
-        files[target / "harness" / f"{harness}.md"] = _adapter_md(
+        files[target / "harness" / adapter_filename(harness)] = _adapter_md(
             harness, entry, definition, verbs
         )
     # Exercise the actual parser before any write rather than allowing a

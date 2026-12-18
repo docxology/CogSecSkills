@@ -176,7 +176,7 @@ skills/<group>/<slug>/
   SKILL.md            # harness-facing entry point (frontmatter + doc)
   workflow.md         # the agentic procedure, each step tagged with a tool verb
   harness/
-    claude.md         # default adapter: verb -> Claude Code tools
+    claude.adapter.md # default adapter: verb -> Claude Code tools
     codex.md          # default adapter: verb -> Codex tools
     hermes.md         # default adapter: verb -> Hermes function calls
     <name>.md         # optional configured harness adapter
@@ -250,7 +250,7 @@ deterministically.
                                           skill.yaml      (the neutral spec)
                                           SKILL.md        (Claude Code entry)
                                           workflow.md     (the procedure)
-                                          harness/claude.md
+                                          harness/claude.adapter.md
                                           harness/codex.md   <- one per harness
                                           harness/hermes.md
                                                   │

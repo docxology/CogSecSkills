@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from cogsecskills.core.paths import adapter_filename
 from cogsecskills.core.harness import (
     HARNESS_VERB_SUPPORT,
     HARNESSES,
@@ -26,7 +27,7 @@ def _spec(**overrides) -> SkillSpec:
         "summary": "s",
         "status": "implemented",
         "tools": [{"verb": "read", "purpose": "p"}],
-        "harness": {h: f"harness/{h}.md" for h in HARNESSES},
+        "harness": {h: f"harness/{adapter_filename(h)}" for h in HARNESSES},
     }
     data.update(overrides)
     return SkillSpec.from_mapping(data)
@@ -55,12 +56,12 @@ def _materialize(root: Path, spec: SkillSpec, *, omit: set[str] | None = None) -
     if "workflow.md" not in omit:
         (d / spec.workflow).write_text("# w\n", encoding="utf-8")
     for h in HARNESSES:
-        if f"{h}.md" not in omit:
+        if adapter_filename(h) not in omit:
             rows = "\n".join(
                 f"| `{tool.verb.value}` | {h}-tool | {tool.purpose} |"
                 for tool in spec.tools
             )
-            (d / "harness" / f"{h}.md").write_text(
+            (d / "harness" / adapter_filename(h)).write_text(
                 f"# {h}\n\n"
                 f"| Neutral verb | Tool | Notes |\n"
                 f"| --- | --- | --- |\n"
@@ -85,7 +86,7 @@ def test_check_conformance_ok():
 
 
 def test_conformance_missing_adapter_declaration():
-    spec = _spec(harness={"claude": "harness/claude.md"})  # codex/hermes absent
+    spec = _spec(harness={"claude": "harness/claude.adapter.md"})  # codex/hermes absent
     confs = check_conformance(spec)
     assert confs["claude"].has_adapter is True
     assert confs["codex"].has_adapter is False
@@ -126,7 +127,7 @@ def test_validate_skill_group_mismatch_errors(tmp_path):
     (d / "SKILL.md").write_text("# s\n", encoding="utf-8")
     (d / "workflow.md").write_text("# w\n", encoding="utf-8")
     for h in HARNESSES:
-        (d / "harness" / f"{h}.md").write_text(
+        (d / "harness" / adapter_filename(h)).write_text(
             "# h\n\n| Neutral verb | Tool | Notes |\n| --- | --- | --- |\n| `read` | tool | ok |\n",
             encoding="utf-8",
         )
@@ -157,7 +158,9 @@ def test_validate_skill_declared_paths_cannot_escape_directory(tmp_path):
 
 
 def test_validate_skill_undeclared_harness(tmp_path):
-    spec = _spec(harness={"claude": "harness/claude.md", "codex": "harness/codex.md"})
+    spec = _spec(
+        harness={"claude": "harness/claude.adapter.md", "codex": "harness/codex.md"}
+    )
     d = _materialize(tmp_path, spec)
     result = validate_skill(spec, d)
     assert any("does not declare a 'hermes'" in i.message for i in result.errors)
@@ -296,7 +299,9 @@ def test_validate_skill_adapter_missing_verb_binding(tmp_path):
     )
     d = _materialize(tmp_path, spec)
     # Replace the claude adapter with prose that binds no verbs.
-    (d / "harness" / "claude.md").write_text("# claude\n\nno table\n", encoding="utf-8")
+    (d / "harness" / "claude.adapter.md").write_text(
+        "# claude\n\nno table\n", encoding="utf-8"
+    )
     result = validate_skill(spec, d)
     assert any("does not bind declared tool verbs" in i.message for i in result.errors)
 
@@ -331,7 +336,7 @@ def test_validate_skill_slug_mismatch(tmp_path):
     (d / "SKILL.md").write_text("# s\n", encoding="utf-8")
     (d / "workflow.md").write_text("# w\n", encoding="utf-8")
     for h in HARNESSES:
-        (d / "harness" / f"{h}.md").write_text(
+        (d / "harness" / adapter_filename(h)).write_text(
             "| Neutral verb | Tool | Notes |\n| --- | --- | --- |\n| `read` | t | n |\n",
             encoding="utf-8",
         )

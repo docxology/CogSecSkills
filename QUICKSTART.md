@@ -83,7 +83,7 @@ skills/osint_integrity/claim_provenance_verification/workflow.md
 skills/osint_integrity/claim_provenance_verification/harness/codex.md
 ```
 
-Use `harness/claude.md`, `harness/codex.md`, or `harness/hermes.md` for the
+Use `harness/claude.adapter.md`, `harness/codex.md`, or `harness/hermes.md` for the
 default harnesses. If `cogsecskills.yaml` configures another harness, regenerate
 adapters with:
 

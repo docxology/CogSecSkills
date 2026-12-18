@@ -16,7 +16,7 @@ def test_adapter_read_failure_reported_as_unreadable(tmp_path):
     skills_dir = tmp_path / "skills" / "sat" / "demo"
     skills_dir.mkdir(parents=True)
     spec = _make_spec(skills_dir)
-    claude = skills_dir / "harness" / "claude.md"
+    claude = skills_dir / "harness" / "claude.adapter.md"
 
     claude.write_bytes(b"\xff")
     result = validate_skill(spec, skills_dir)

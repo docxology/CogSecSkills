@@ -161,7 +161,7 @@ Evidence: [`docs/harness-cookbook.md`](../docs/harness-cookbook.md), [`tests/con
 
 CLAUDE, contributor, package and CI floors agree at 99%.
 
-Evidence: [`CLAUDE.md`](../CLAUDE.md), [`tests/contract/test_cogsecskills_docs_contract.py`](../tests/contract/test_cogsecskills_docs_contract.py).
+Evidence: [earlier contributor guide](https://github.com/docxology/CogSecSkills/blob/c33cf87116cf132a85734b282be68143855828e0/CLAUDE.md) (current guidance in [AGENTS.md](../AGENTS.md)), [`tests/contract/test_cogsecskills_docs_contract.py`](../tests/contract/test_cogsecskills_docs_contract.py).
 
 ### DOCS-07
 

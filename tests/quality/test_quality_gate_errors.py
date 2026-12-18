@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 
+from cogsecskills.core.paths import adapter_filename
 from tests._support.quality_generated_outputs import (
     SkillSpec,
     SkillTool,
@@ -20,7 +21,7 @@ def test_validate_skill_missing_adapter_verbs(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n  - {verb: write, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
         encoding="utf-8",
     )
     (skills_dir / "SKILL.md").write_text("# Demo\n", encoding="utf-8")
@@ -30,7 +31,7 @@ def test_validate_skill_missing_adapter_verbs(tmp_path):
     harness_dir = skills_dir / "harness"
     harness_dir.mkdir()
     # Claude adapter only binds `read`, not `write`
-    (harness_dir / "claude.md").write_text(
+    (harness_dir / "claude.adapter.md").write_text(
         "| `read` | tool | note |\n", encoding="utf-8"
     )
     (harness_dir / "codex.md").write_text(
@@ -66,7 +67,7 @@ def test_validate_skill_unsupported_verbs(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n",
         encoding="utf-8",
     )
     (skills_dir / "SKILL.md").write_text("# Demo\n", encoding="utf-8")
@@ -76,7 +77,7 @@ def test_validate_skill_unsupported_verbs(tmp_path):
     harness_dir = skills_dir / "harness"
     harness_dir.mkdir()
     for h in ("claude", "codex", "hermes"):
-        (harness_dir / f"{h}.md").write_text(
+        (harness_dir / adapter_filename(h)).write_text(
             "| `read` | tool | note |\n", encoding="utf-8"
         )
     spec = SkillSpec.from_mapping(
@@ -112,7 +113,7 @@ def test_doctor_finds_few_workflow_steps(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n"
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n"
         "defensive_boundary: 'defensive use'\n"
         "misuse_redirect: 'refuse and redirect'\n"
         "evidence_requirements: ['label evidence and inference']\n"
@@ -136,7 +137,7 @@ def test_doctor_finds_few_workflow_steps(tmp_path):
     harness_dir = skills_dir / "harness"
     harness_dir.mkdir()
     for h in ("claude", "codex", "hermes"):
-        (harness_dir / f"{h}.md").write_text(
+        (harness_dir / adapter_filename(h)).write_text(
             "| `read` | tool | note |\n", encoding="utf-8"
         )
     cfg = Config.defaults()
@@ -163,7 +164,7 @@ def test_doctor_finds_missing_references(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n"
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n"
         "defensive_boundary: 'defensive use'\n"
         "misuse_redirect: 'refuse and redirect'\n"
         "evidence_requirements: ['label evidence and inference']\n"
@@ -185,7 +186,7 @@ def test_doctor_finds_missing_references(tmp_path):
     harness_dir = skills_dir / "harness"
     harness_dir.mkdir()
     for h in ("claude", "codex", "hermes"):
-        (harness_dir / f"{h}.md").write_text(
+        (harness_dir / adapter_filename(h)).write_text(
             "| `read` | tool | note |\n", encoding="utf-8"
         )
     cfg = Config(require_references=True)

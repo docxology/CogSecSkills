@@ -112,15 +112,15 @@ def test_harness_null_path_is_rejected_not_coerced():
 
 
 def test_harness_non_string_key_is_rejected():
-    data = _base_mapping() | {"harness": {1: "harness/claude.md"}}
+    data = _base_mapping() | {"harness": {1: "harness/claude.adapter.md"}}
     with pytest.raises(SpecError, match="harness.*string paths"):
         SkillSpec.from_mapping(data)
 
 
 def test_harness_valid_mapping_round_trips():
-    data = _base_mapping() | {"harness": {"claude": " harness/claude.md "}}
+    data = _base_mapping() | {"harness": {"claude": " harness/claude.adapter.md "}}
     spec = SkillSpec.from_mapping(data)
-    assert spec.harness == {"claude": "harness/claude.md"}
+    assert spec.harness == {"claude": "harness/claude.adapter.md"}
 
 
 # --- io entries: same null-coercion class --------------------------------------

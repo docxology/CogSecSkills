@@ -31,7 +31,7 @@ verbs are bound; it never changes the skill's defensive contract.
 
 1. Route the user request to a skill id.
 2. Inspect the selected skill so you load the correct group and slug.
-3. Load `SKILL.md`, `workflow.md`, and `harness/<name>.md`.
+3. Load `SKILL.md`, `workflow.md`, and the adapter listed for your harness in `skill.yaml`.
 4. Produce only the bounded defensive output declared by the skill — no extra
    fields, no inferred capabilities.
 5. Label evidence, inference, confidence, and uncertainty in the answer.
@@ -91,7 +91,7 @@ the visible answer:
 ```text
 Load SKILL.md as the skill instruction.
 Load workflow.md as the procedure.
-Load harness/claude.md as the tool-binding layer.
+Load harness/claude.adapter.md as the tool-binding layer.
 ```
 
 Bind-and-run: resolve the skill, then load the layers for that exact id.

@@ -45,13 +45,30 @@ def test_scaffold_creates_conforming_skill(tmp_path):
     # The scaffolded skill is structurally valid (stub status, all files present).
     result = validate_skill(spec, skill_yaml.parent)
     assert result.ok, [i.message for i in result.errors]
-    for harness in ("codex", "hermes"):
-        adapter = (skill_yaml.parent / "harness" / f"{harness}.md").read_text(
+    assert spec.harness["claude"] == "harness/claude.adapter.md"
+    for harness in ("claude", "codex", "hermes"):
+        adapter = (skill_yaml.parent / spec.harness[harness]).read_text(
             encoding="utf-8"
         )
         assert "| `read` |" in adapter
         assert "| `reason` |" in adapter
         assert "| `write` |" in adapter
+
+
+def test_scaffold_keeps_bindings_separate_from_instruction_files(tmp_path):
+    _seed_registry(tmp_path, _ROW)
+    created = scaffold_skill(
+        "sat.demo", root=tmp_path, harnesses=("CLAUDE", "Agents", "custom_harness")
+    )
+    spec = load_skill(tmp_path / "skills" / "sat" / "demo" / "skill.yaml")
+    assert spec.harness == {
+        "CLAUDE": "harness/CLAUDE.adapter.md",
+        "Agents": "harness/Agents.adapter.md",
+        "custom_harness": "harness/custom_harness.md",
+    }
+    assert {p.name for p in created if p.parent.name == "harness"} == {
+        Path(path).name for path in spec.harness.values()
+    }
 
 
 def test_scaffold_unknown_id(tmp_path):

@@ -15,7 +15,12 @@ from pathlib import Path
 import yaml
 
 from cogsecskills.core.harness import HARNESSES
-from cogsecskills.core.paths import contained_path, skill_components, validate_harnesses
+from cogsecskills.core.paths import (
+    adapter_filename,
+    contained_path,
+    skill_components,
+    validate_harnesses,
+)
 from cogsecskills.core.registry import RegistryEntry, load_registry, registry_path
 from cogsecskills.core.spec import SpecError
 from cogsecskills.core.text_utils import yaml_scalar
@@ -106,7 +111,7 @@ def _skill_yaml_payload(entry: RegistryEntry, harnesses: tuple[str, ...]) -> dic
             }
         ],
         "workflow": "workflow.md",
-        "harness": {h: f"harness/{h}.md" for h in harnesses},
+        "harness": {h: f"harness/{adapter_filename(h)}" for h in harnesses},
         "references": [],
     }
 
@@ -167,7 +172,7 @@ def scaffold_skill(
     written.append(workflow)
 
     for harness in targets:
-        adapter = target / "harness" / f"{harness}.md"
+        adapter = target / "harness" / adapter_filename(harness)
         adapter.write_text(_adapter_md(entry, harness), encoding="utf-8")
         written.append(adapter)
 

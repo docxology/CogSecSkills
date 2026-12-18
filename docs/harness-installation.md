@@ -41,10 +41,13 @@ harness adapter that matches its runtime:
 ```text
 SKILL.md                 skill description and when-to-use guidance
 workflow.md              harness-neutral procedure
-harness/<harness>.md     concrete adapter binding neutral verbs to tools
+harness/<adapter>.md     concrete adapter binding neutral verbs to tools
 ```
 
-Default adapters are provided for `claude`, `codex`, and `hermes`.
+Default adapters are provided for `claude`, `codex`, and `hermes`. Resolve
+each path relative to the skill directory using the `harness` mapping in
+`skill.yaml`. For example, `claude` maps to `harness/claude.adapter.md`
+and `codex` maps to `harness/codex.md`. Avoid constructing paths from IDs.
 
 For a concrete harness handoff, route a task, inspect the selected skill, then
 load the three local files together:
@@ -57,7 +60,7 @@ uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
 Begin with `SKILL.md` for method selection, expected outputs, and the defensive
 boundary. Load `workflow.md` for execution and interpretation, including
 evidence requirements, confidence, privacy, and failure modes. Read only the
-matching `harness/<name>.md` for tool bindings. Read `skill.yaml` for the full
+selected adapter for tool bindings. Read `skill.yaml` for the full
 technique description or a structured input or output contract.
 
 The scenario gate above confirms that
@@ -72,7 +75,7 @@ CogSecSkills uses three distinct labels so portability claims stay bounded:
 | Status | Meaning |
 | --- | --- |
 | default adapters | The repository ships `claude`, `codex`, and `hermes` adapters for every rendered skill. These are the default configured harnesses. |
-| configured structural adapters | A harness name is added to `cogsecskills.yaml`, `definitions --write` renders `harness/<name>.md`, and `validate` requires that adapter for every skill. |
+| configured structural adapters | A harness name is added to `cogsecskills.yaml`, `definitions --write` renders `harness/<adapter>.md`, and `validate` requires that adapter for every skill. |
 | documented external profiles | A named runtime or framework is listed as an integration candidate in `registry/harness_profiles.yaml`; it is not covered by local gates until configured, regenerated, reviewed, and validated. |
 
 The optional profile registry is documentation metadata, not runtime
