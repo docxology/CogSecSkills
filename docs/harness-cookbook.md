@@ -161,8 +161,8 @@ backs a given harness profile:
 - **default adapters**: `claude`, `codex`, and `hermes` ship with the
   repository and are exercised by the generated drift checks;
 - **configured structural adapters**: a profile id appears in `cogsecskills.yaml`
-  and all rendered skills carry `harness/<profile-id>.md`, so the adapter files
-  exist and validate locally;
+  and each rendered skill lists its binding in the `harness` map in `skill.yaml`.
+  The adapter files exist and validate locally.
 - **documented external profiles**: a profile is listed for reader guidance but
   is not a local validation target — the table below describes the *intended*
   handoff, not a verified binding.
@@ -190,9 +190,10 @@ PYTHONPATH="src:." python -m cogsecskills definitions --check
 PYTHONPATH="src:." python -m cogsecskills validate
 ```
 
-`definitions --write` renders `harness/<profile-id>.md` for every skill;
-`definitions --check` confirms nothing drifted; `validate` confirms every
-declared verb is bound. Only after all three pass should the new adapter be used.
+`definitions --write` renders a binding for every skill. Resolve its path
+from the `harness` map in `skill.yaml`, relative to that skill's directory.
+`definitions --check` confirms nothing drifted. `validate` confirms every
+declared verb is bound. Use the new adapter after all three pass.
 
 | Profile id | Handoff pattern |
 | --- | --- |

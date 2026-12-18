@@ -6,9 +6,13 @@ the overview and [`ISA.md`](ISA.md) for the ideal-state articulation.
 ## Start here
 
 Use this guide and the closest applicable folder guide. Start from the
-repository root with Python 3.11 or later and `uv`. Use the locked CI setup to
-stage the build backend, development tools and figure dependencies before
-installing the runner offline.
+repository root with Python 3.11 or later and `uv`. Full gateway tests use
+the checkout's own `.venv` interpreter, even when the test runner uses another
+environment. Use a separate development checkout for these tests if your
+workspace requires an external environment.
+
+Use the locked CI setup below to stage the build backend, development tools
+and figure dependencies before installing the runner offline.
 
 ```bash
 uv sync --locked --group build --extra dev --extra figures --no-install-project
