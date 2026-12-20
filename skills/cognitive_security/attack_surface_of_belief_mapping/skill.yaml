@@ -63,7 +63,7 @@ outputs:
     manipulation vectors most likely to target them, and prioritized defensive recommendations
 workflow: workflow.md
 harness:
-  claude: harness/claude.md
+  claude: harness/claude.adapter.md
   codex: harness/codex.md
   hermes: harness/hermes.md
 references:

@@ -139,7 +139,7 @@ cogsecskills show sat.sorting
   "verbs": ["read", "reason", "write"],
   "inputs": ["evidence_set", "sort_dimensions"],
   "outputs": ["..."],
-  "harness": {"claude": "harness/claude.md", "codex": "harness/codex.md", "hermes": "harness/hermes.md"}
+  "harness": {"claude": "harness/claude.adapter.md", "codex": "harness/codex.md", "hermes": "harness/hermes.md"}
 }
 ```
 
@@ -236,7 +236,7 @@ cogsecskills report
 
 Generate a conforming on-disk skill folder for a registry id. It reads the
 registry entry and writes the multiharness file set (`skill.yaml`, `SKILL.md`,
-`workflow.md`, and one `harness/<name>.md` adapter per configured harness),
+`workflow.md`, and one `harness/<adapter>.md` adapter per configured harness),
 pre-populated from the catalogue row with status `stub`. The structure conforms
 immediately; the author then deepens the content.
 
@@ -260,7 +260,7 @@ scaffolded 6 files for sat.example_technique:
   .../skills/sat/example_technique/skill.yaml
   .../skills/sat/example_technique/SKILL.md
   .../skills/sat/example_technique/workflow.md
-  .../skills/sat/example_technique/harness/claude.md
+  .../skills/sat/example_technique/harness/claude.adapter.md
   .../skills/sat/example_technique/harness/codex.md
   .../skills/sat/example_technique/harness/hermes.md
 ```

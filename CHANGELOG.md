@@ -42,6 +42,10 @@ follow semantic versioning.
 
 ### Changed
 
+- Consolidated contributor guidance in `AGENTS.md`. Generated Claude Code
+  bindings now live at `harness/claude.adapter.md`. Integrations that build
+  filenames from harness IDs should instead read the `harness` map in each
+  skill's spec. The three default IDs and tool bindings are unchanged.
 - **Tooling currency:** CI runs on `actions/checkout@v7` and
   `astral-sh/setup-uv@v10` (was `@v4` and `@v5`). No runtime dependency,
   lockfile, runner behavior, or skill contract changed.
@@ -49,7 +53,7 @@ follow semantic versioning.
 ### Fixed
 
 - **Docs:** the `docs/README.md` gate list now includes `catalogue --check`,
-  matching CI and `CLAUDE.md`.
+  matching CI and `AGENTS.md`.
 
 ## [1.8.0] - 2026-10-01
 

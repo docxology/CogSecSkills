@@ -55,7 +55,7 @@ outputs:
     and what additional corroboration is needed
 workflow: workflow.md
 harness:
-  claude: harness/claude.md
+  claude: harness/claude.adapter.md
   codex: harness/codex.md
   hermes: harness/hermes.md
 references:

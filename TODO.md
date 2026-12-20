@@ -41,7 +41,7 @@ review remains historical; publication identity is recorded in
 - Rerun `definitions --write` and `--check` after canonical skill-definition changes.
 - Rerun `scenarios --check` after scenario fixture or quality-field changes.
 - Rerun `examples --write` and `--check` after worked-example source changes.
-- Never hand-edit generated files; regenerate via the owning `--write` command (see `CLAUDE.md`).
+- Never hand-edit generated files; regenerate via the owning `--write` command (see `AGENTS.md`).
 - Preserve the defensive-only boundary; do not add offensive influence-operation playbooks.
 
 ## Discovered 2026-09-07 (session audit)
@@ -72,7 +72,7 @@ review remains historical; publication identity is recorded in
   version (`1.1.0`); the real `sat.sorting` version is `0.1.0`.
 - MINOR — cleared: the `cli.py` module usage example pointed at
   `docs/skill_catalogue.md`; the canonical generated path is
-  `docs/catalogue.md` (per `docs/cli.md` and `CLAUDE.md`).
+  `docs/catalogue.md` (per `docs/cli.md` and `AGENTS.md`).
 - MINOR — cleared: `ISA.md` still described the project as living at the
   private template sidecar (`projects/working/CogSecSkills`); updated to the
   canonical public-repository reality (`docxology/CogSecSkills`, CI + Zenodo,
@@ -83,7 +83,7 @@ review remains historical; publication identity is recorded in
   `uv sync` install blocks (README, QUICKSTART, docs/harness-installation)
   only run core-CLI gates afterward and are correct as-is.
 - MEDIUM — cleared: `catalogue` was the only generated output without a
-  `--check` drift gate (CLAUDE.md listed `docs/catalogue.md` as generated, CI
+  `--check` drift gate (the earlier contributor guide listed `docs/catalogue.md` as generated, CI
   gated the other eight surfaces); added `catalogue --check` (default target
   `docs/catalogue.md`, `--output` overrides) with contract tests and a CI
   coherence-gate step.
@@ -100,7 +100,7 @@ review remains historical; publication identity is recorded in
 - MINOR — cleared: three tests asserted only `len(findings) > 0` on
   deterministic error paths (unknown example skill id, definitions with no
   on-disk skill ×2); tightened to pin the exact finding strings.
-- MINOR — cleared: stale gate numbers survived in `CLAUDE.md` (">=90%"
+- MINOR — cleared: stale gate numbers survived in the earlier contributor guide (">=90%"
   coverage comment), `tests/AGENTS.md` and `src/cogsecskills/AGENTS.md`
   (`--cov-fail-under=97`); all aligned to 99.
 - MINOR — cleared: `ISA.md` frontmatter `progress:` and the timeless ISC-6/7/17

@@ -78,7 +78,7 @@ def test_collect_skill_rows_reports_undeclared_quality_fields(tmp_path):
     (skill_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: A demo area.\nstatus: stub\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n"
+        "harness:\n  claude: harness/claude.adapter.md\n"
         "negative_controls:\n  - 'Always be careful before acting.'\n",
         encoding="utf-8",
     )

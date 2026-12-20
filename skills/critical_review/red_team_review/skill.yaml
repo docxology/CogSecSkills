@@ -79,7 +79,7 @@ outputs:
     chains, followed by mitigations and an explicit go / no-go recommendation
 workflow: workflow.md
 harness:
-  claude: harness/claude.md
+  claude: harness/claude.adapter.md
   codex: harness/codex.md
   hermes: harness/hermes.md
 references:

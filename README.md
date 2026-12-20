@@ -35,7 +35,7 @@ uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses
 ```
 
 To connect an agent harness, point it at `skills/<group>/<slug>/SKILL.md`, run
-`workflow.md`, and bind tools through the matching `harness/<name>.md` adapter.
+`workflow.md`, and bind tools through the adapter path in the `skill.yaml` harness map.
 The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).
@@ -136,7 +136,7 @@ skills/<group>/<slug>/
   SKILL.md            # harness-facing entry point (frontmatter + doc)
   workflow.md         # the agentic procedure, each step tagged with a tool verb
   harness/
-    claude.md         # default adapter: Claude Code tools
+    claude.adapter.md # default adapter: Claude Code tools
     codex.md          # default adapter: Codex tools
     hermes.md         # default adapter: Hermes function calls
     <name>.md         # optional configured harness adapter
@@ -239,8 +239,8 @@ uv run python -m cogsecskills eval-live --harness claude --mode routed --json
 `uv sync`; it does not require shell activation.)
 
 To connect a harness, point it at `skills/<group>/<slug>/SKILL.md`, use
-`workflow.md` for the neutral procedure, and bind tools through the matching
-`harness/<name>.md` adapter. The default configured set is `claude`, `codex`,
+`workflow.md` for the neutral procedure, and bind tools through the adapter
+listed in `skill.yaml` for the selected harness. The default configured set is `claude`, `codex`,
 and `hermes`; add more harnesses in `cogsecskills.yaml` and regenerate adapters
 with `python -m cogsecskills definitions --write`.
 

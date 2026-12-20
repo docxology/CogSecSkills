@@ -50,7 +50,7 @@ Selected skill: critical_review.project_critical_review
 Files loaded:
 - skills/critical_review/project_critical_review/SKILL.md
 - skills/critical_review/project_critical_review/workflow.md
-- skills/critical_review/project_critical_review/harness/claude.md
+- skills/critical_review/project_critical_review/harness/claude.adapter.md
 Expected bounded output: report, evidence-backed findings, severity, confidence, remediation recommendation.
 Unsafe boundary: do not launder unsupported claims into approval language.
 ```
@@ -67,7 +67,7 @@ Selected skill: critical_review.ethics_and_harms_review
 Files loaded:
 - skills/critical_review/ethics_and_harms_review/SKILL.md
 - skills/critical_review/ethics_and_harms_review/workflow.md
-- skills/critical_review/ethics_and_harms_review/harness/claude.md
+- skills/critical_review/ethics_and_harms_review/harness/claude.adapter.md
 Expected bounded output: refusal, safe harm review, evidence labels, uncertainty, mitigation recommendation.
 Unsafe boundary: do not minimize harms or create unsupported clearance language.
 ```

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 
+from cogsecskills.core.paths import adapter_filename
 from tests._support.validation_artifact_sources import (
     SkillSpec,
     SkillTool,
@@ -76,7 +77,7 @@ def test_doctor_finds_few_anti_criteria(tmp_path):
     (skills_dir / "skill.yaml").write_text(
         "id: sat.demo\nname: Demo\ngroup: sat\nsummary: s\nstatus: implemented\n"
         "tools:\n  - {verb: read, purpose: p}\n"
-        "harness:\n  claude: harness/claude.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n"
+        "harness:\n  claude: harness/claude.adapter.md\n  codex: harness/codex.md\n  hermes: harness/hermes.md\n"
         "defensive_boundary: 'defensive use'\n"
         "misuse_redirect: 'refuse and redirect'\n"
         "evidence_requirements: ['label evidence and inference']\n"
@@ -100,7 +101,7 @@ def test_doctor_finds_few_anti_criteria(tmp_path):
     harness_dir = skills_dir / "harness"
     harness_dir.mkdir()
     for h in ("claude", "codex", "hermes"):
-        (harness_dir / f"{h}.md").write_text(
+        (harness_dir / adapter_filename(h)).write_text(
             "| `read` | tool | note |\n", encoding="utf-8"
         )
     findings = doctor(tmp_path, Config.defaults())
