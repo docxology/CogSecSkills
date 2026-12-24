@@ -16,7 +16,7 @@ authors:
 repository-code: https://github.com/docxology/CogSecSkills
 license: Apache-2.0
 doi: 10.5281/zenodo.21513316
-version: 1.8.0
+version: 1.9.0
 date-released: '2026-10-01'
 identifiers:
   - type: doi

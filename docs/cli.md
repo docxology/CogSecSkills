@@ -563,7 +563,7 @@ Exact git revision, branch, and dirty-state values are runtime observations,
 not drift-checked committed values.
 
 ```
-cogsecskills release-metadata (--write | --check | --check-policy) [--mode local|release-candidate|public-archive]
+cogsecskills release-metadata (--write | --check | --check-policy) [--mode local|release-candidate|public-archive] [--expected-version VERSION]
 ```
 
 | Flag | Meaning |
@@ -571,6 +571,7 @@ cogsecskills release-metadata (--write | --check | --check-policy) [--mode local
 | `--write` | Write `docs/release-claim-matrix.md` and `output/data/release_metadata.json`. |
 | `--check` | Fail if metadata is inconsistent or generated release metadata outputs are missing or stale. |
 | `--mode` | Select local, release-candidate, or public-archive strictness. |
+| `--expected-version` | Fail unless the package version matches the supplied release tag version; a leading `v` is accepted. |
 
 ```bash
 cogsecskills release-metadata --write
@@ -924,8 +925,9 @@ cogsecskills list --status implemented
 
 The `--check-policy` action checks actual runtime Git and archive policy without
 rewriting the committed local projection. Release tags (`v*`) run both local
-coherence and `--check-policy --mode release-candidate` before builds. A dirty
-checkout fails that candidate policy. The library root must be the Git
-worktree root. An unpacked copy nested in an unrelated checkout cannot
+coherence and `--check-policy --mode release-candidate --expected-version
+"$GITHUB_REF_NAME"` before builds. A dirty checkout or a tag that disagrees with
+the package version fails that candidate policy. The library root must be the
+Git worktree root. An unpacked copy nested in an unrelated checkout cannot
 supply release provenance from its parent. This does not create a release or assert
 DOI archival; `public-archive` additionally requires a valid DOI declaration.

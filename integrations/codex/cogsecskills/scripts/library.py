@@ -19,7 +19,7 @@ sys.path.insert(0, root + "/src")
 try:
     from cogsecskills.cli import main
 except ModuleNotFoundError as exc:
-    if exc.name not in {"yaml", "tomli"}:
+    if exc.name != "yaml":
         raise
     sys.exit(f"CogSecSkills gateway: missing {exc.name}. Run 'uv sync --locked' in {root}.")
 

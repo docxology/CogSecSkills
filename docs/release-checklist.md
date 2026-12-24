@@ -31,9 +31,10 @@ git diff --check
 ```
 
 After committing the generated source and before tagging, run
-`uv run cogsecskills release-metadata --check-policy --mode release-candidate`
+`uv run cogsecskills release-metadata --check-policy --mode release-candidate --expected-version "v<version>"`
 from the clean checkout. The `v*` tag CI repeats both coherence and runtime
-policy checks before builds; neither step publishes a release.
+policy checks, including the tag-to-package version match, before builds;
+neither step publishes a release.
 
 ## Style And Type Gates
 

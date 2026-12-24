@@ -220,13 +220,29 @@ def _metadata_payload(root: Path | None = None, *, mode: ReleaseMode = "local") 
     }
 
 
+def _normalize_expected_version(expected_version: str) -> str:
+    normalized = expected_version.strip()
+    return normalized[1:] if normalized.startswith("v") else normalized
+
+
 def _findings(
-    payload: dict, *, mode: ReleaseMode, runtime_git: Mapping[str, Any]
+    payload: dict,
+    *,
+    mode: ReleaseMode,
+    runtime_git: Mapping[str, Any],
+    expected_version: str | None = None,
 ) -> list[str]:
     findings: list[str] = []
     versions = payload["version"]
     if len(set(versions.values())) != 1 or not versions["pyproject"]:
         findings.append("version mismatch across pyproject, CITATION.cff, and CodeMeta")
+    if expected_version is not None:
+        expected = _normalize_expected_version(expected_version)
+        if expected != versions["pyproject"]:
+            findings.append(
+                f"release tag version {expected!r} does not match "
+                f"package version {versions['pyproject']!r}"
+            )
     repository = payload["repository"]
     for key in ("pyproject", "citation_cff", "codemeta"):
         if repository[key] != REPOSITORY_URL:
@@ -324,11 +340,19 @@ def write_release_metadata(
 
 
 def check_release_metadata(
-    root: Path | None = None, *, mode: ReleaseMode = "local"
+    root: Path | None = None,
+    *,
+    mode: ReleaseMode = "local",
+    expected_version: str | None = None,
 ) -> list[str]:
     base = resolve_root(root)
     payload = _metadata_payload(base, mode=mode)
-    findings = _findings(payload, mode=mode, runtime_git=_git_info(base))
+    findings = _findings(
+        payload,
+        mode=mode,
+        runtime_git=_git_info(base),
+        expected_version=expected_version,
+    )
     outputs = _expected_outputs(base, mode=mode)
     findings.extend(
         check_text_outputs(base, outputs, label="generated release metadata file")
@@ -337,7 +361,10 @@ def check_release_metadata(
 
 
 def check_release_policy(
-    root: Path | None = None, *, mode: ReleaseMode = "release-candidate"
+    root: Path | None = None,
+    *,
+    mode: ReleaseMode = "release-candidate",
+    expected_version: str | None = None,
 ) -> list[str]:
     """Check runtime release policy without changing committed local projections.
 
@@ -346,5 +373,8 @@ def check_release_policy(
     """
     base = resolve_root(root)
     return _findings(
-        _metadata_payload(base, mode=mode), mode=mode, runtime_git=_git_info(base)
+        _metadata_payload(base, mode=mode),
+        mode=mode,
+        runtime_git=_git_info(base),
+        expected_version=expected_version,
     )

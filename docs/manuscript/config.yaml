@@ -6,7 +6,7 @@
 paper:
   title: "CogSecSkills: Multiharness Cognitive Security Skill Library"
   subtitle: "A reproducible skills-system manuscript for defensive analytic tradecraft"
-  version: "1.8.0"
+  version: "1.9.0"
   date: "2026-10-01"
   cover:
     image: "../../figures/cogsecskills_cover_installation.png"
