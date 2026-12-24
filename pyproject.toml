@@ -19,12 +19,9 @@ keywords = [
     "intelligence-analysis", "osint", "skills", "multiharness",
 ]
 requires-python = ">=3.11"
-# The runner is deliberately lightweight: PyYAML is the only unconditional
-# runtime dependency. `tomli` is the stdlib `tomllib` backport and installs only
-# on Python 3.10, which predates `tomllib`; on >=3.11 nothing extra is pulled in.
+# The runner is deliberately lightweight: PyYAML is the only runtime dependency.
 dependencies = [
     "pyyaml>=6.0",
-    "tomli>=2.0; python_version < '3.11'",
 ]
 
 [project.optional-dependencies]
@@ -78,7 +75,7 @@ warn_redundant_casts = true
 # The optional `figures` extra (matplotlib/numpy/seaborn) is needed only
 # to regenerate figures, not to type-check the runner. When it is installed
 # alongside `dev`, mypy must not descend into those third-party stubs (numpy's
-# stubs use 3.12-only `type` statements that abort the 3.10-targeted check). The
+# stubs use 3.12-only `type` statements that abort the 3.11-targeted check). The
 # bare module names are listed alongside the wildcards so the override also fires
 # when a stub is imported as a top-level name.
 [[tool.mypy.overrides]]

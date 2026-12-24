@@ -2,7 +2,7 @@
 
 An optional ``cogsecskills.yaml`` at the project root overrides the defaults
 below. Everything has a sensible default, so the file is never required. YAML is
-used (not TOML) so there is no new dependency and Python 3.10 is supported.
+used (not TOML) so there is no new dependency.
 
 Example ``cogsecskills.yaml``::
 

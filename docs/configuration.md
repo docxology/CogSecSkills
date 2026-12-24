@@ -9,8 +9,7 @@ across seven groups (`sat`, `cognitive_security`, `critical_review`,
 **It is entirely optional.** Every setting has a sensible default, so the file
 is never required — with no `cogsecskills.yaml` present, the library uses
 `Config.defaults()` and behaves exactly as documented below. The file is YAML
-(not TOML) deliberately: it adds **no new dependency** and keeps Python 3.10
-supported.
+(not TOML) deliberately: it adds **no new dependency**.
 
 Two things this guide will not do, because the library does not do them: it
 never claims a generated adapter is verified outside this repository, and it

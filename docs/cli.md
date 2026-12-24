@@ -504,9 +504,10 @@ cogsecskills eval-live --harness HARNESS [--scenario ID] [--mode {pinned,routed}
 | `--output-dir PATH` | Transcript/report directory (default `.live-evals/<timestamp>-<unique-suffix>`, gitignored). |
 | `--json` | Print the full JSON report. |
 
-Exit `0` when every scenario passes mechanical screening, `1` when any fails,
-`2` on configuration errors (unknown scenario, no command template, harness
-executable missing). Each result reports deterministic checks (skill named,
+Exit `0` when every scenario passes mechanical screening, `1` when a scenario
+fails or preflight rejects the runtime configuration (unknown scenario, no
+command template, harness executable missing), and `2` when argparse rejects
+command-line syntax. Each result reports deterministic checks (skill named,
 quality terms, output terms, required sections, must-include terms, no
 forbidden terms, harness exit code) plus mechanical rubric screening over the
 five `analyst-output-review.md` dimensions — heuristic scores, not certified
@@ -619,11 +620,11 @@ cogsecskills route "detect manipulation in a message"
 
 ```
 skills matching 'detect manipulation in a message':
-  [ 20] cognitive_security.manipulation_technique_identification  Manipulation Technique Identification
-  [ 11] cognitive_security.emotional_manipulation_analysis  Emotional Manipulation Analysis
-  [ 11] cognitive_security.framing_and_priming_analysis   Framing & Priming Analysis
-  [ 11] sat.team_a_team_b                                 Team A / Team B
-  [ 10] cognitive_security.logical_fallacy_detection      Logical Fallacy Detection
+  [1104] cognitive_security.manipulation_technique_identification  Manipulation Technique Identification
+  [906] cognitive_security.emotional_manipulation_analysis  Emotional Manipulation Analysis
+  [630] information_environment.platform_affordance_risk_assessment  Platform Affordance Risk Assessment
+  [540] cognitive_security.propaganda_technique_classification  Propaganda Technique Classification
+  [540] information_environment.coordinated_inauthentic_behavior_detection  Coordinated Inauthentic Behavior Detection
 ```
 
 ---

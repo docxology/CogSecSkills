@@ -122,7 +122,7 @@ Bind-and-run: confirm the declared verbs before mapping, so the function layer
 covers every verb the workflow uses and adds none it does not.
 
 ```bash
-PYTHONPATH="src:." python -m cogsecskills show counterintelligence.elicitation_resistance
+PYTHONPATH="src:." python -m cogsecskills show counterintelligence.elicitation_attempt_recognition
 # harness/hermes.md must bind each declared verb; do not invent extra tools.
 ```
 

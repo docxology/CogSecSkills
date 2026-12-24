@@ -58,7 +58,7 @@ moment a definition, rendered skill, or adapter drifts."
 
 ## Constraints
 
-- Python ≥3.10, `uv`, pytest, no mocks (real temp dirs + real YAML).
+- Python ≥3.11, `uv`, pytest, no mocks (real temp dirs + real YAML).
 - Coverage gate ≥99% on `src/`; current measurements belong in
   [Verification](#verification), not copied into long-lived prose.
 - Canonical home is the public repository `docxology/CogSecSkills` (GitHub
