@@ -124,9 +124,7 @@ review remains historical; publication identity is recorded in
 ## Minor: CI Hardening
 
 - Maintain the `--cov-fail-under=99` CI gate and keep it in agreement with
-  `pyproject.toml` `fail_under` (raised from 90/97 on 2026-09-07; every matrix
-  leg measured locally: 99.91% on 3.10 with the `tomli` fallback branch taken,
-  99.93% on 3.11–3.14).
+  `pyproject.toml` `fail_under` across the supported Python 3.11–3.15 CI matrix.
 
 ## Minor: Build Metadata
 

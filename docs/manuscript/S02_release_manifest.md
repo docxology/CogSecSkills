@@ -12,7 +12,7 @@ public package publication, or empirical field validation.
 | Repository | `https://github.com/docxology/CogSecSkills` |
 | Citation metadata | `CITATION.cff` |
 | Code metadata | `codemeta.json` |
-| Package version | `1.8.0` |
+| Package version | `1.9.0` |
 | Declared manuscript base date | `2026-10-01` |
 | License | `Apache-2.0` |
 | Source revision | runtime-observed by `release-metadata --write`; not embedded in committed files |

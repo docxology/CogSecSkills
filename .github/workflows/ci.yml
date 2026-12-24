@@ -41,9 +41,11 @@ jobs:
 
       - name: Release candidate policy (tags; before builds)
         if: startsWith(github.ref, 'refs/tags/')
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
           uv run --no-sync cogsecskills release-metadata --check
-          uv run --no-sync cogsecskills release-metadata --check-policy --mode release-candidate
+          uv run --no-sync cogsecskills release-metadata --check-policy --mode release-candidate --expected-version "$RELEASE_TAG"
 
       - name: Lint (ruff)
         run: |

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import tomllib
 from pathlib import Path
 
 import yaml
@@ -196,6 +197,60 @@ def test_release_policy_rejects_unversioned_candidate(tmp_path):
     assert any(
         "git revision metadata is unavailable" == finding
         for finding in check_release_policy(root)
+    )
+
+
+def test_release_policy_matches_expected_tag_version(tmp_path):
+    from cogsecskills.artifacts.release_metadata import check_release_policy
+
+    root = _copy_release_fixture(tmp_path)
+    write_release_metadata(root)
+    _git(root, "init")
+    _git(root, "config", "user.email", "test@example.invalid")
+    _git(root, "config", "user.name", "Test")
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "release candidate")
+    version = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]["version"]
+
+    assert check_release_policy(root, expected_version=version) == []
+    assert check_release_policy(root, expected_version=f"v{version}") == []
+    findings = check_release_policy(root, expected_version="v0.0.0")
+    assert (
+        f"release tag version '0.0.0' does not match package version {version!r}"
+        in findings
+    )
+
+
+def test_cli_release_policy_rejects_mismatched_tag(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    root = _copy_release_fixture(tmp_path)
+    write_release_metadata(root)
+    _git(root, "init")
+    _git(root, "config", "user.email", "test@example.invalid")
+    _git(root, "config", "user.name", "Test")
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "release candidate")
+    version = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]["version"]
+    argv = [
+        "--root",
+        str(root),
+        "release-metadata",
+        "--check-policy",
+        "--mode",
+        "release-candidate",
+    ]
+
+    assert main([*argv, "--expected-version", f"v{version}"]) == 0
+    assert "release policy passes" in capsys.readouterr().out
+    assert main([*argv, "--expected-version", "v0.0.0"]) == 1
+    assert (
+        "release tag version '0.0.0' does not match package version"
+        in capsys.readouterr().out
     )
 
 

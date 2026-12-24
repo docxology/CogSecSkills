@@ -163,6 +163,24 @@ def test_gateway_missing_dependency_in_real_empty_venv(unprepared_gateway, tmp_p
     assert "Traceback" not in result.stderr
 
 
+def test_gateway_does_not_mask_removed_tomli_dependency(unprepared_gateway, tmp_path):
+    cli = tmp_path / CLI_PATH
+    cli.parent.mkdir(parents=True)
+    cli.write_text(
+        'raise ModuleNotFoundError("No module named \'tomli\'", name="tomli")\n',
+        encoding="utf-8",
+    )
+    copy_minimal_corpus(tmp_path)
+    subprocess.run(
+        [sys.executable, "-B", "-m", "venv", "--without-pip", str(tmp_path / ".venv")],
+        timeout=20,
+        check=True,
+    )
+    result = run_gateway(unprepared_gateway, tmp_path, "list")
+    assert result.returncode != 0
+    assert "missing tomli" not in result.stderr
+
+
 def test_every_catalogued_skill_is_reachable_by_exact_id():
     from cogsecskills.core.loader import discover_skills
     from cogsecskills.quality.insights import route_query

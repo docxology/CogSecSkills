@@ -444,9 +444,17 @@ def _cmd_release_metadata(args: argparse.Namespace) -> int:
         return 0
 
     findings = (
-        check_release_policy(args.root, mode=args.mode)
+        check_release_policy(
+            args.root,
+            mode=args.mode,
+            expected_version=args.expected_version,
+        )
         if args.check_policy
-        else check_release_metadata(args.root, mode=args.mode)
+        else check_release_metadata(
+            args.root,
+            mode=args.mode,
+            expected_version=args.expected_version,
+        )
     )
     if findings:
         for finding in findings:
@@ -798,6 +806,12 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("local", "release-candidate", "public-archive"),
         default="local",
         help="strictness level for git/archive metadata checks",
+    )
+    p_release.add_argument(
+        "--expected-version",
+        metavar="VERSION",
+        default=None,
+        help="fail unless the package version matches this release tag version",
     )
     p_release.set_defaults(func=_cmd_release_metadata)
     p_live = sub.add_parser(
