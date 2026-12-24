@@ -302,3 +302,51 @@ def test_future_protocols_are_marked_as_future_not_completed_validation():
         "Publication And DOI Readiness",
     ):
         assert phrase in protocols
+
+
+def _registry_skill_ids() -> tuple[set[str], set[str]]:
+    raw = yaml.safe_load(_read(PROJECT_ROOT / "registry" / "skills.yaml"))
+    ids = {str(row["id"]) for row in raw["skills"]}
+    groups = {str(row["group"]) for row in raw["skills"]}
+    return ids, groups
+
+
+def _current_state_markdown() -> list[Path]:
+    paths = [PROJECT_ROOT / "README.md", PROJECT_ROOT / "QUICKSTART.md"]
+    paths.extend(
+        path
+        for path in sorted((PROJECT_ROOT / "docs").rglob("*.md"))
+        if "audit" not in path.relative_to(PROJECT_ROOT / "docs").parts
+    )
+    return [path for path in paths if path.exists()]
+
+
+def test_documented_show_commands_reference_registry_skills():
+    ids, _ = _registry_skill_ids()
+    show_pattern = re.compile(r"cogsecskills show ([a-z_]+\.[a-z0-9_]+)")
+    missing = []
+    checked = 0
+    for path in _current_state_markdown():
+        for skill_id in show_pattern.findall(_read(path)):
+            checked += 1
+            if skill_id not in ids:
+                missing.append(f"{path.relative_to(PROJECT_ROOT)}: {skill_id}")
+    assert checked > 0
+    assert not missing, "Unknown skill ids in documented show commands:\n" + "\n".join(
+        missing
+    )
+
+
+def test_current_docs_reference_only_registry_skill_ids():
+    ids, groups = _registry_skill_ids()
+    backticked = re.compile(r"`([a-z_]+\.[a-z0-9_]+)`")
+    missing = []
+    for path in _current_state_markdown():
+        for candidate in backticked.findall(_read(path)):
+            if candidate.endswith(".md"):
+                continue
+            if candidate.split(".", 1)[0] in groups and candidate not in ids:
+                missing.append(f"{path.relative_to(PROJECT_ROOT)}: {candidate}")
+    assert not missing, "Unknown skill ids in current-state docs:\n" + "\n".join(
+        missing
+    )

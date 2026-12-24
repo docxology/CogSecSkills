@@ -314,7 +314,7 @@ Before committing a new or edited skill:
 5. Confirm `evidence_requirements` separates evidence from inference and
    `uncertainty_handling` keeps unknowns and alternatives open.
 
-The flagship `cognitive_security.red_team_review` skill is the reference for
+The flagship `critical_review.red_team_review` skill is the reference for
 this bar — its adversary model, attack-surface taxonomy, exploitability×impact
 rubric, and go/no-go output show the depth `doctor` is steering every skill
 toward.

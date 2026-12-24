@@ -30,8 +30,8 @@ The revision descriptor and dirty-state are intentionally observed at runtime by
 |---|---|
 | Python (local candidate checks) | `Python 3.14.8` |
 | uv (local candidate checks) | `uv 0.13.0` |
-| Python requirement | `>=3.10` |
-| Runtime dependencies | `pyyaml>=6.0`; `tomli>=2.0` on Python 3.10 |
+| Python requirement | `>=3.11` |
+| Runtime dependencies | `pyyaml>=6.0` |
 | Development gates | `pytest`, `pytest-cov`, `mypy`, `ruff` |
 | Lockfile | `uv.lock` present |
 
