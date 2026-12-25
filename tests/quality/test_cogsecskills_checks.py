@@ -31,6 +31,12 @@ def _patch_healthy(monkeypatch) -> None:
     )
     monkeypatch.setattr(checks, "doctor", lambda root, config: [])
     monkeypatch.setattr(checks, "check_definitions", lambda root, harnesses: [])
+    monkeypatch.setattr(checks, "check_playbooks", lambda root: [])
+    monkeypatch.setattr(
+        checks,
+        "playbook_summary",
+        lambda root: {"count": 20, "groups": 7, "steps": 83},
+    )
     monkeypatch.setattr(checks, "check_scenarios", lambda root: [])
     monkeypatch.setattr(
         checks,
@@ -54,10 +60,10 @@ def test_run_library_checks_all_pass(tmp_path, monkeypatch):
     report = run_library_checks(tmp_path)
     assert report.ok
     assert report.failed == ()
-    assert report.passed_count == 10
+    assert report.passed_count == 11
     payload = report.to_dict()
     assert payload["ok"] is True
-    assert payload["passed"] == 10
+    assert payload["passed"] == 11
     assert payload["failed"] == 0
     gates = payload["gates"]
     assert isinstance(gates, list)
@@ -66,6 +72,7 @@ def test_run_library_checks_all_pass(tmp_path, monkeypatch):
         "validate",
         "doctor",
         "definitions",
+        "playbooks",
         "scenarios",
         "examples",
         "evals",
@@ -94,6 +101,7 @@ def test_run_library_checks_aggregates_failures_and_exceptions(tmp_path, monkeyp
         ],
     )
     monkeypatch.setattr(checks, "check_definitions", lambda root, harnesses: ["drift"])
+    monkeypatch.setattr(checks, "check_playbooks", lambda root: ["bad playbook"])
     monkeypatch.setattr(checks, "check_scenarios", lambda root: ["bad scenario"])
     monkeypatch.setattr(
         checks,
@@ -118,6 +126,7 @@ def test_run_library_checks_aggregates_failures_and_exceptions(tmp_path, monkeyp
         "validate",
         "doctor",
         "definitions",
+        "playbooks",
         "scenarios",
         "examples",
         "evals",
@@ -129,9 +138,10 @@ def test_run_library_checks_aggregates_failures_and_exceptions(tmp_path, monkeyp
     assert "error: sat.x: broken" in failed["validate"].findings[0]
     assert "error: sat.x: thin" in failed["doctor"].findings[0]
     assert failed["definitions"].detail == "1 finding(s)"
+    assert failed["playbooks"].detail == "1 finding(s)"
     assert "examples gate failed: kaboom" in failed["examples"].detail
     payload = report.to_dict()
-    assert payload["failed"] == 10
+    assert payload["failed"] == 11
     assert payload["passed"] == 0
 
 

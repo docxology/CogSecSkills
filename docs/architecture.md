@@ -135,8 +135,9 @@ mirror the data flow above and form a clean dependency DAG (`core` ← `authorin
   (skeletons), and `install.py` (flatten rendered folders into a native Claude
   Code destination, preflight every target, refuse existing paths, and rewrite
   each `SKILL.md` frontmatter `name`).
-- **`quality/`** — prove conformance: `validate.py` (the contract gate) and
-  `insights.py` (route/stats/catalogue/doctor quality lint).
+- **`quality/`** — prove conformance: `validate.py` (the contract gate),
+  `insights.py` (route/stats/catalogue/doctor quality lint), and
+  `playbooks.py` (operational skill sequences and their validation gate).
 - **`artifacts/`** — generated views over the library: `scenarios.py`
   (defensive-readiness), `examples.py`, `evals.py`, `dashboard.py`,
   `release_metadata.py`, and the `manuscript_assets/` package (split into
@@ -167,7 +168,8 @@ Each module in detail:
 | [`locate.py`](../src/cogsecskills/core/locate.py) | Project-root discovery. First finds `registry/skills.yaml` above the current directory; then checks module ancestors for the same registry. Installed wheels can discover a library from its checkout. Pass `--root` when working from an unrelated directory or inspecting an incomplete checkout. |
 | [`quality_constants.py`](../src/cogsecskills/core/quality_constants.py) | Shared quality-policy constants (field names, generic-phrase lists, sensitive groups/terms, normalization helper) used by both `insights.py` and `definitions.py`. Prevents drift between the two quality-check modules. |
 | [`text_utils.py`](../src/cogsecskills/core/text_utils.py) | Shared text utilities (`clean_cell`, `as_text`) used by `evals.py`, `examples.py`, and `rows.py`. Prevents drift between the three artifact generators. |
-| [`insights.py`](../src/cogsecskills/quality/insights.py) | Affordances over the catalogue: `route_query` (rank skills for a free-text need), `library_stats` (counts by group/status/verb), `render_catalogue_markdown` (navigable index), `doctor` (quality lint vs configurable thresholds — depth, not conformance). |
+ | [`insights.py`](../src/cogsecskills/quality/insights.py) | Affordances over the catalogue: `route_query` (rank skills for a free-text need), `library_stats` (counts by group/status/verb), `render_catalogue_markdown` (navigable index), `doctor` (quality lint vs configurable thresholds — depth, not conformance). |
+| [`playbooks.py`](../src/cogsecskills/quality/playbooks.py) | Authored multi-skill sequences in `registry/playbooks.yaml`. Loads and validates steps against implemented skills, performs deterministic lexical matching, and renders step plans for the `playbooks` command and `check` gate. |
 | [`scenarios.py`](../src/cogsecskills/artifacts/scenarios.py) | Deterministic defensive-readiness checks. Loads curated safe-use and unsafe-redirect fixtures, confirms route matches, output terms, quality metadata, and refusal/redirect markers without calling external model runtimes. |
 | [`manuscript_assets.py`](../src/cogsecskills/artifacts/manuscript_assets/__init__.py) | Generated manuscript layer. Joins registry entries to live skill specs and writes `S10_skill_catalogue.md`, `S11_skill_metadata_matrix.md`, data exports, and eight figures under `output/figures/`; `check_assets` detects drift. |
 | [`cli.py`](../src/cogsecskills/cli.py) | Thin orchestrator. Parses args, calls the library API, prints results — `list`, `show`, `validate`, `report`, `route`, `plan`, `search`, `related`, `check`, `stats`, `groups`, `catalogue`, `doctor`, `definitions`, `scenarios`, `manuscript-assets`, `export`, `scaffold`, `author`, `author-batch`, and `install`. No business logic. |

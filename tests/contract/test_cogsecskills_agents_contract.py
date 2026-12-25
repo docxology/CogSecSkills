@@ -144,6 +144,7 @@ def test_cli_surface_keeps_documented_gate_commands():
         "author-batch",
         "route",
         "plan",
+        "playbooks",
         "related",
         "search",
         "check",

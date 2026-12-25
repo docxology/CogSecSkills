@@ -1,0 +1,473 @@
+# Operational playbooks — curated, deterministic sequences of existing skills.
+#
+# A playbook is a navigation and sequencing aid for a recurring defensive task.
+# It does not add new skill substance, change defensive boundaries, or certify
+# live harness performance. The `playbooks` validation gate checks every step
+# against an implemented skill id and every group against registry/groups.yaml.
+
+playbooks:
+  - id: verify_viral_claim
+    title: Verify a Viral Claim
+    group: information_environment
+    summary: Trace a viral assertion to its earliest source, grade the source and evidence, and report calibrated confidence.
+    triggers:
+      - verify a viral claim
+      - is this post true
+      - check a screenshot claim
+      - trace a rumor before sharing
+    tags:
+      - verification
+      - provenance
+      - social-media
+    steps:
+      - skill: osint_integrity.claim_provenance_verification
+        action: Trace the claim's wording to its earliest observed source and preserve exact excerpts.
+      - skill: osint_integrity.source_vetting
+        action: Grade source reliability and assess whether the assertion is independently corroborated.
+      - skill: osint_integrity.cross_source_corroboration
+        action: Look for independent confirmation or conflict, distinguishing shared copying from independent sourcing.
+      - skill: research_methods.analytic_confidence_assessment
+        action: State final confidence, unresolved gaps, and the next discriminating check.
+
+  - id: election_rumor_response
+    title: Election Rumor Response
+    group: information_environment
+    summary: Assess an election-related rumor's narrative role, monitor spread, verify the claim, and plan a proportionate response.
+    triggers:
+      - election rumor
+      - voting misinformation
+      - poll worker disinformation
+      - election claim response
+    tags:
+      - election
+      - disinformation
+      - public-response
+    steps:
+      - skill: cognitive_security.election_narrative_threat_assessment
+        action: Map the rumor's audience, spread mechanism, and likely harm before drafting a response.
+      - skill: information_environment.crisis_rumor_monitoring
+        action: Record current spread, velocity, and amplification signals with timestamps.
+      - skill: osint_integrity.claim_provenance_verification
+        action: Verify the central factual claim against official records and primary sources.
+      - skill: cognitive_security.counter_messaging_strategy
+        action: Draft a proportionate correction that leads with the true fact instead of repeating the false frame.
+
+  - id: agent_prompt_injection_audit
+    title: Agent Prompt-Injection Audit
+    group: cognitive_security
+    summary: Triage an indirect prompt-injection exposure across retrieval, tools, memory, and test coverage.
+    triggers:
+      - prompt injection audit
+      - agent tool abuse
+      - retrieved document hijack
+      - memory poisoning review
+    tags:
+      - agentic-ai
+      - prompt-injection
+      - security-review
+    steps:
+      - skill: cognitive_security.indirect_prompt_injection_triage
+        action: Identify untrusted content paths that can reach an agent's instruction or tool layer.
+      - skill: cognitive_security.agent_tool_manipulation_review
+        action: Review tool permissions, confirmation gates, and action scope for injection-driven abuse.
+      - skill: cognitive_security.agentic_memory_poisoning_review
+        action: Check long-term memory write, retrieval, and trust boundaries for persistent poisoning.
+      - skill: critical_review.prompt_injection_test_coverage_review
+        action: Assess whether red-team tests cover the identified entry points and failure modes.
+
+  - id: synthetic_media_triage
+    title: Synthetic Media Triage
+    group: cognitive_security
+    summary: Triage a suspected deepfake or synthetic voice/video artifact with provenance, forensic, and evidence-handling discipline.
+    triggers:
+      - deepfake triage
+      - synthetic video claim
+      - AI voice impersonation
+      - manipulated image check
+    tags:
+      - synthetic-media
+      - forensics
+      - deepfake
+    steps:
+      - skill: cognitive_security.deepfake_synthetic_media_triage
+        action: Screen the artifact for manipulation signals and state the limits of visual inspection.
+      - skill: osint_integrity.image_and_media_forensics_triage
+        action: Examine provenance metadata, compression history, and frame-level evidence.
+      - skill: osint_integrity.synthetic_media_chain_of_custody
+        action: Document custody, hashes, and handling so independent analysts can reproduce the assessment.
+      - skill: osint_integrity.claim_provenance_verification
+        action: Establish whether the claimed event or speaker is supported by independent sources.
+
+  - id: source_provenance_investigation
+    title: Source Provenance Investigation
+    group: osint_integrity
+    summary: Reconstruct a document's or claim's lineage through archives, custody records, and graph validation.
+    triggers:
+      - trace a document's origin
+      - provenance investigation
+      - who published this first
+      - archive and verify a claim
+    tags:
+      - provenance
+      - archives
+      - chain-of-custody
+    steps:
+      - skill: osint_integrity.claim_provenance_verification
+        action: Establish the earliest observed appearance and map downstream variants.
+      - skill: osint_integrity.web_archive_preservation_review
+        action: Capture or inspect archived copies, timestamps, and archive-chain reliability.
+      - skill: osint_integrity.chain_of_custody_documentation
+        action: Record collection and handling steps for the evidentiary artifacts.
+      - skill: osint_integrity.provenance_graph_validation
+        action: Validate that the provenance graph's edges are supported rather than assumed.
+
+  - id: executive_decision_brief
+    title: Executive Decision Brief
+    group: sat
+    summary: Clarify the decision, test assumptions, compare alternatives, and deliver a bounded executive brief.
+    triggers:
+      - executive decision brief
+      - help leaders decide
+      - decision memo
+      - strategic choice review
+    tags:
+      - decision-support
+      - brief
+      - assumptions
+    steps:
+      - skill: sat.customer_aims_checklist
+        action: Clarify audience, issue, message, and storyline for the decision-maker.
+      - skill: sat.key_assumptions_check
+        action: Surface and stress-test the load-bearing assumptions behind the choice.
+      - skill: sat.analysis_of_competing_hypotheses
+        action: Compare the leading options against diagnostic evidence rather than advocacy.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: Deliver a bottom-line-up-front brief with evidence, confidence, and unresolved risks.
+
+  - id: structured_analysis_sprint
+    title: Structured Analysis Sprint
+    group: sat
+    summary: Run a compact analytic sprint from question framing through hypotheses, diagnostics, and indicators.
+    triggers:
+      - structured analysis sprint
+      - run a full analytic method
+      - analytic workshop
+      - hard judgment under uncertainty
+    tags:
+      - sat
+      - workshop
+      - analysis-plan
+    steps:
+      - skill: sat.issue_redefinition
+        action: Restate the question and separate the decision from the background narrative.
+      - skill: sat.starbursting
+        action: Generate unknown questions across who, what, when, where, why, and how.
+      - skill: sat.multiple_hypothesis_generation
+        action: Build a complete, mutually distinct hypothesis set before selecting one.
+      - skill: sat.analysis_of_competing_hypotheses
+        action: Score evidence by consistency and diagnosticity across every hypothesis.
+      - skill: sat.indicators_generation
+        action: Define observable signposts that would strengthen or overturn the leading judgment.
+
+  - id: ai_model_release_review
+    title: AI Model Release Review
+    group: critical_review
+    summary: Review an AI model or system release across documentation, data, safety evidence, governance, and reproducibility.
+    triggers:
+      - model release review
+      - AI safety evaluation review
+      - model card assessment
+      - should we ship this model
+    tags:
+      - AI-governance
+      - model-review
+      - safety
+    steps:
+      - skill: critical_review.model_card_review
+        action: Check claimed capabilities, intended use, limitations, and evaluation coverage.
+      - skill: critical_review.dataset_bias_and_representation_review
+        action: Assess training and evaluation data coverage, construct validity, and subgroup risks.
+      - skill: critical_review.ai_safety_evaluation_review
+        action: Review whether safety tests match the deployment risk and are independently reproducible.
+      - skill: critical_review.ai_governance_policy_review
+        action: Map approval gates, monitoring duties, and accountability to the stated risk level.
+      - skill: critical_review.reproducibility_assessment
+        action: Check whether an external reviewer could reconstruct the stated evidence.
+
+  - id: benchmark_claim_review
+    title: Benchmark Claim Review
+    group: critical_review
+    summary: Evaluate whether a benchmark result is valid, uncontaminated, and sufficient for the claimed conclusion.
+    triggers:
+      - benchmark review
+      - leaderboard claim
+      - evaluation score check
+      - is this benchmark result valid
+    tags:
+      - benchmark
+      - measurement
+      - reproducibility
+    steps:
+      - skill: critical_review.benchmark_contamination_review
+        action: Check train/test leakage, public-example exposure, and tuning on the evaluation set.
+      - skill: critical_review.measurement_validity_review
+        action: Test whether the metric actually measures the claimed capability or outcome.
+      - skill: critical_review.statistical_validity_review
+        action: Review uncertainty intervals, multiple comparisons, and sampling assumptions.
+      - skill: critical_review.reproducibility_assessment
+        action: Assess whether the release provides enough detail to reproduce the result.
+
+  - id: research_evidence_synthesis
+    title: Research Evidence Synthesis
+    group: research_methods
+    summary: Synthesize a literature or evidence base with grading, uncertainty, and a traceable bottom line.
+    triggers:
+      - literature synthesis
+      - evidence review
+      - synthesize research
+      - what does the evidence say
+    tags:
+      - evidence-synthesis
+      - literature
+      - confidence
+    steps:
+      - skill: research_methods.structured_literature_synthesis
+        action: Define the question, search strategy, inclusion criteria, and evidence map.
+      - skill: research_methods.evidence_grading
+        action: Grade each included source by directness, quality, consistency, and precision.
+      - skill: research_methods.meta_analysis_appraisal
+        action: Evaluate pooled estimates, heterogeneity, and publication-bias risk when available.
+      - skill: research_methods.analytic_confidence_assessment
+        action: Assign calibrated confidence and identify the result most sensitive to assumptions.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: Deliver an executive bottom line with limitations and next evidence needed.
+
+  - id: survey_poll_interpretation
+    title: Survey and Poll Interpretation
+    group: research_methods
+    summary: Review a poll or survey result for question validity, sampling, weighting, and statistical uncertainty.
+    triggers:
+      - interpret a poll
+      - survey result review
+      - margin of error check
+      - poll methodology
+    tags:
+      - surveys
+      - polling
+      - statistics
+    steps:
+      - skill: research_methods.survey_and_poll_interpretation
+        action: Check question wording, mode, sample, weighting, and reporting boundaries.
+      - skill: critical_review.measurement_validity_review
+        action: Test whether the questionnaire measures the construct it claims to measure.
+      - skill: critical_review.statistical_validity_review
+        action: Assess margins of error, subgroup uncertainty, and multiple-comparison risk.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: Summarize what the poll supports and what it cannot establish.
+
+  - id: incident_postmortem
+    title: Incident Postmortem
+    group: critical_review
+    summary: Turn an incident into a defensible timeline, counterfactual analysis, and concrete corrective actions.
+    triggers:
+      - incident postmortem
+      - outage retrospective
+      - lessons learned review
+      - after-action report
+    tags:
+      - incident-response
+      - postmortem
+      - reliability
+    steps:
+      - skill: critical_review.incident_postmortem_review
+        action: Separate contributing factors, triggering events, and systemic conditions.
+      - skill: sat.chronologies_and_timelines
+        action: Build a reconciled timeline and flag unresolved gaps or clock mismatches.
+      - skill: critical_review.assumption_surfacing_review
+        action: Expose assumptions about detection, response, and operator authority.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: Write corrective actions with owners, evidence, and explicit verification triggers.
+
+  - id: vendor_supply_chain_review
+    title: Vendor and Supply-Chain Review
+    group: counterintelligence
+    summary: Assess vendor trust, supply-chain integrity, and threat exposure before onboarding or renewal.
+    triggers:
+      - vendor security review
+      - supply chain risk
+      - third party trust assessment
+      - software supplier review
+    tags:
+      - supply-chain
+      - vendor-risk
+      - trust
+    steps:
+      - skill: counterintelligence.supply_chain_trust_assessment
+        action: Map dependency, access, subcontractor, and trust assumptions for the vendor.
+      - skill: critical_review.supply_chain_integrity_review
+        action: Review artifact provenance, build controls, and integrity verification.
+      - skill: critical_review.threat_model_review
+        action: Identify plausible misuse and compromise paths against the actual integration.
+      - skill: research_methods.evidence_grading
+        action: Grade the evidence for each risk and record what the review does not establish.
+
+  - id: insider_risk_triage
+    title: Insider Risk Triage
+    group: counterintelligence
+    summary: Assess an insider concern with proportionality, evidence preservation, and explicit uncertainty.
+    triggers:
+      - insider threat triage
+      - suspicious employee report
+      - insider report review
+      - data exfiltration concern
+    tags:
+      - insider-risk
+      - triage
+      - investigation
+    steps:
+      - skill: counterintelligence.insider_report_triage
+        action: Classify the report, urgency, and appropriate investigative next step.
+      - skill: counterintelligence.insider_threat_indicator_review
+        action: Evaluate behavioral and technical indicators without inferring protected traits or intent.
+      - skill: counterintelligence.indicators_of_deception_analysis
+        action: Distinguish anomalies from deliberate deception and state alternative explanations.
+      - skill: osint_integrity.chain_of_custody_documentation
+        action: Preserve the report, logs, and handling trail for authorized reviewers.
+
+  - id: business_email_compromise_review
+    title: Business Email Compromise Review
+    group: counterintelligence
+    summary: Assess a suspected business email compromise using impersonation, deception, and confidence checks.
+    triggers:
+      - business email compromise
+      - BEC review
+      - CEO fraud message
+      - invoice impersonation
+    tags:
+      - email-security
+      - impersonation
+      - fraud
+    steps:
+      - skill: counterintelligence.business_email_compromise_review
+        action: Inspect the message chain, sender indicators, payment changes, and urgency cues.
+      - skill: counterintelligence.voice_and_video_impersonation_triage
+        action: Assess any voice or video confirmation for spoofing signs and verification gaps.
+      - skill: counterintelligence.indicators_of_deception_analysis
+        action: Weigh anomalous indicators against benign explanations and missing telemetry.
+      - skill: research_methods.analytic_confidence_assessment
+        action: State whether the evidence supports compromise, attempted fraud, or unresolved suspicion.
+
+  - id: platform_amplification_audit
+    title: Platform Amplification Audit
+    group: information_environment
+    summary: Examine how platform affordances and automation shape the reach and durability of a narrative.
+    triggers:
+      - amplification audit
+      - platform algorithm review
+      - coordinated inauthentic behavior review
+      - bot network check
+    tags:
+      - platforms
+      - amplification
+      - automation
+    steps:
+      - skill: information_environment.algorithmic_amplification_review
+        action: Identify ranking, recommendation, and distribution mechanics that amplify the content.
+      - skill: information_environment.coordinated_inauthentic_behavior_detection
+        action: Test for shared coordination patterns rather than treating every synchronized account as a bot.
+      - skill: information_environment.bot_and_automation_detection
+        action: Evaluate automation evidence with error rates and alternative explanations.
+      - skill: information_environment.transparency_report_review
+        action: Compare the platform's public transparency claims with the observed distribution evidence.
+
+  - id: narrative_ecosystem_review
+    title: Narrative Ecosystem Review
+    group: information_environment
+    summary: Map a narrative ecosystem, its competing stories, influence actors, and emerging shifts.
+    triggers:
+      - narrative ecosystem
+      - influence operation mapping
+      - narrative competition review
+      - trend emergence scan
+    tags:
+      - narratives
+      - influence-operations
+      - ecosystem
+    steps:
+      - skill: information_environment.narrative_ecosystem_mapping
+        action: Identify the main narratives, carriers, audiences, and cross-platform links.
+      - skill: information_environment.narrative_competition_analysis
+        action: Analyze framing contests, counter-narratives, and dominant interpretations.
+      - skill: cognitive_security.influence_operation_mapping
+        action: Map suspected influence networks while preserving attribution uncertainty.
+      - skill: information_environment.trend_and_emergence_monitoring
+        action: Track weak signals and state what would confirm or overturn an emerging trend judgment.
+
+  - id: health_claim_review
+    title: Public Health Claim Review
+    group: cognitive_security
+    summary: Assess a health-related misinformation claim with source quality, evidence grading, and calibrated reporting.
+    triggers:
+      - health misinformation check
+      - medical claim review
+      - vaccine rumor assessment
+      - public health claim
+    tags:
+      - health
+      - misinformation
+      - evidence
+    steps:
+      - skill: cognitive_security.health_misinformation_assessment
+        action: Characterize the claim's risk, spread pattern, and likely audience interpretation.
+      - skill: osint_integrity.source_vetting
+        action: Grade the cited source, date, authority, and whether it was accurately represented.
+      - skill: critical_review.claim_evidence_audit
+        action: Compare the claim statement with the strongest current evidence and qualified consensus.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: State what is known, uncertain, and what a reader should do instead of repeating the false claim.
+
+  - id: election_observation_osint
+    title: Election Observation OSINT
+    group: osint_integrity
+    summary: Verify a polling or election-integrity observation with collection planning, geolocation, timestamps, and source vetting.
+    triggers:
+      - election observation verification
+      - verify a polling station photo
+      - election incident OSINT
+      - timestamp and geolocation check
+    tags:
+      - elections
+      - OSINT
+      - geolocation
+    steps:
+      - skill: osint_integrity.collection_plan_design
+        action: Define the collection question, authorized scope, and preservation needs before gathering more material.
+      - skill: osint_integrity.geolocation_verification
+        action: Test the claimed location against visual, map, and environmental evidence.
+      - skill: osint_integrity.timestamp_timezone_verification
+        action: Reconcile timestamps, timezones, and device clocks with the claimed event window.
+      - skill: osint_integrity.source_vetting
+        action: Grade the collector's reliability and check whether the record is independently corroborated.
+
+  - id: public_ai_trust_audit
+    title: Public AI Trust Audit
+    group: critical_review
+    summary: Audit an AI deployment's transparency, oversight, harms, and assurance claims for public accountability.
+    triggers:
+      - AI trust audit
+      - deployment accountability review
+      - AI oversight assessment
+      - public sector AI review
+    tags:
+      - AI-governance
+      - transparency
+      - accountability
+    steps:
+      - skill: critical_review.human_ai_oversight_review
+        action: Check whether human review is meaningful, timely, and empowered to override the system.
+      - skill: critical_review.ethics_and_harms_review
+        action: Identify affected stakeholders and foreseeable harms under the stated use.
+      - skill: critical_review.ai_governance_policy_review
+        action: Map the written policy, operational controls, and accountability gaps.
+      - skill: critical_review.project_critical_review
+        action: Consolidate findings into prioritized conditions, residual risk, and follow-up checks.

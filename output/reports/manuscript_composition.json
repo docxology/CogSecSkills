@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "96502656c1c73b99ab15ffad7024cdf935ac617b0cd9a50125c1d5cd6ef07a37",
+  "binding_sha256": "24cdc418c53640bbffc2b3ee36bbc287db408afbe493937500ffe3c3ef6d7ce6",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "a0014561f33dce7ef99db5a8cee1db0b35f5a851f2123cd36bcdbd6596c2e76e",
-  "combined_size_bytes": 861860,
+  "combined_sha256": "a4429b9630ddda4df421923dc0466426e3ea908fa1d967d1474b219f1202d2aa",
+  "combined_size_bytes": 867059,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -39,8 +39,8 @@
     {
       "ordinal": 6,
       "path": "docs/manuscript/05_reproducibility.md",
-      "sha256": "6467efb94a84ee7dd7973676aa37c050ac5585a4adf71d2be64ab29ba58579ba",
-      "size_bytes": 6150
+      "sha256": "7d8e6e8b634e9033fb42379c2a531a6946b4da787df26923a5838a0aacbe7629",
+      "size_bytes": 6198
     },
     {
       "ordinal": 7,
@@ -63,47 +63,53 @@
     {
       "ordinal": 10,
       "path": "docs/manuscript/09_ergonomics_and_discovery.md",
-      "sha256": "53f154f92b649c9f13d33ea40e3123f65ddccdb04280c9e37b383001d77d6de1",
-      "size_bytes": 16238
+      "sha256": "ef884ca126db592e484be03f76cff16a73cd0094027ccbc0aabd696e9fe93673",
+      "size_bytes": 16376
     },
     {
       "ordinal": 11,
-      "path": "docs/manuscript/S01_source_surface.md",
-      "sha256": "88572900f58ac3f017f824a31364fe078f3c261fd9ad05bd5847284517df6387",
-      "size_bytes": 3967
+      "path": "docs/manuscript/10_operational_playbooks.md",
+      "sha256": "539a02b838cde930c3bad1b8197792f02c356713f673fa8e1c7895c19e2fd369",
+      "size_bytes": 4771
     },
     {
       "ordinal": 12,
+      "path": "docs/manuscript/S01_source_surface.md",
+      "sha256": "ce42012688533739f2de38234c74a02ee931f20cec38e7f6b30e91b36b6ac395",
+      "size_bytes": 3967
+    },
+    {
+      "ordinal": 13,
       "path": "docs/manuscript/S02_release_manifest.md",
       "sha256": "f8d1f25ec31b73e5999a95097e7b72a2278eea577eabaa295cf832e589652eb6",
       "size_bytes": 6008
     },
     {
-      "ordinal": 13,
+      "ordinal": 14,
       "path": "docs/manuscript/S10_skill_catalogue.md",
       "sha256": "a7b5a794da88264aa87c63c3281f1b9ebc166c35c2e151e1b8a202da2964c8e9",
       "size_bytes": 752452
     },
     {
-      "ordinal": 14,
+      "ordinal": 15,
       "path": "docs/manuscript/S11_skill_metadata_matrix.md",
       "sha256": "f9e29512208a0bf7f364360447cccb4043b0ed42c710441d8fe06f224d69a703",
       "size_bytes": 8445
     },
     {
-      "ordinal": 15,
+      "ordinal": 16,
       "path": "docs/manuscript/98_symbols_glossary.md",
       "sha256": "b76da283be6d4c409b94d32d8fb3a6f42290636fa3a6a685690a4deef5105305",
       "size_bytes": 2367
     },
     {
-      "ordinal": 16,
+      "ordinal": 17,
       "path": "docs/manuscript/99_references.md",
       "sha256": "97ca5cf33d03ce540add04391f9e6a58e0befe2cc0285f45c9346fddedef1907",
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "45dfbe06d1f9f4b70bac7e358f8f6d7a6aff04a228cc2a2270f8deb216ad7992",
+  "ordered_inputs_sha256": "1f109125e46690e336cdc5c8538490940343633927e8ff842e2d396ebcf807e2",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }

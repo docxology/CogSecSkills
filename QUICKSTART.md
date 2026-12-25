@@ -70,16 +70,20 @@ or read the Markdown mirror at `docs/quality-dashboard.md`.
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --limit 5 --details
 uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
+uv run python -m cogsecskills playbooks "verify a viral claim"
+uv run python -m cogsecskills playbooks --id verify_viral_claim
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification --markdown
 ```
 
 The search command matches skill names, triggers, tags, and metadata. The route
 command suggests candidate skills, and `--details` adds summary, path, and
-trigger detail. By default `show` prints the harness-neutral JSON contract;
-`show --markdown` prints the rendered `SKILL.md` entry point instead, including
-its inputs/outputs tables, procedure outline, quality gate, anti-criteria, and
-`Related skills` links.
+trigger detail. `playbooks` ranks the 20 authored multi-skill sequences in
+`registry/playbooks.yaml`; `--id` shows the ordered steps with a concrete action
+for each skill handoff. By default `show` prints the harness-neutral JSON
+contract; `show --markdown` prints the rendered `SKILL.md` entry point instead,
+including its inputs/outputs tables, procedure outline, quality gate,
+anti-criteria, and `Related skills` links.
 
 ## Install Native Skills (Claude Code, Codex, Hermes)
 

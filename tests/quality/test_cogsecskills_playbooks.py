@@ -1,0 +1,328 @@
+"""Tests for operational playbooks and their CLI surface."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+from cogsecskills.quality.playbooks import (
+    check_playbooks,
+    load_playbooks,
+    match_playbooks,
+    playbook_by_id,
+    playbook_summary,
+    playbooks_for_query,
+    render_playbook_text,
+)
+
+
+def _write_library(root: Path) -> None:
+    registry = root / "registry"
+    registry.mkdir(parents=True)
+    (registry / "groups.yaml").write_text(
+        "groups:\n"
+        "  - id: sat\n    title: Structured Analytic Techniques\n"
+        "  - id: osint_integrity\n    title: OSINT & Source Integrity\n",
+        encoding="utf-8",
+    )
+    (registry / "skills.yaml").write_text(
+        "skills:\n"
+        "  - {id: sat.ach, name: ACH, group: sat, status: implemented, summary: Test CH.}\n"
+        "  - {id: osint_integrity.claim_provenance_verification, name: Claim Provenance, "
+        "group: osint_integrity, status: implemented, summary: Trace claims.}\n"
+        "  - {id: osint_integrity.source_vetting, name: Source Vetting, "
+        "group: osint_integrity, status: implemented, summary: Grade sources.}\n"
+        "  - {id: research_methods.evidence_grading, name: Evidence Grading, "
+        "group: research_methods, status: implemented, summary: Grade evidence.}\n",
+        encoding="utf-8",
+    )
+    document = {
+        "playbooks": [
+            {
+                "id": "verify_claim",
+                "title": "Verify a Claim",
+                "group": "osint_integrity",
+                "summary": "Trace a claim and grade its source.",
+                "triggers": ["verify claim", "source check"],
+                "tags": ["verification", "provenance"],
+                "steps": [
+                    {
+                        "skill": "osint_integrity.claim_provenance_verification",
+                        "action": "Trace the claim to its earliest source.",
+                    },
+                    {
+                        "skill": "osint_integrity.source_vetting",
+                        "action": "Grade source reliability.",
+                    },
+                    {
+                        "skill": "research_methods.evidence_grading",
+                        "action": "Grade supporting evidence.",
+                    },
+                ],
+            },
+            {
+                "id": "analysis_sprint",
+                "title": "Analysis Sprint",
+                "group": "sat",
+                "summary": "Compare hypotheses in a short sprint.",
+                "triggers": ["run analysis sprint"],
+                "tags": ["sat", "analysis"],
+                "steps": [
+                    {"skill": "sat.ach", "action": "Score hypotheses."},
+                    {"skill": "sat.ach", "action": "Sensitivity check."},
+                    {"skill": "sat.ach", "action": "State indicators."},
+                ],
+            },
+        ]
+    }
+    (registry / "playbooks.yaml").write_text(
+        yaml.safe_dump(document, sort_keys=False), encoding="utf-8"
+    )
+
+
+def test_load_search_and_summary(tmp_path):
+    _write_library(tmp_path)
+    playbooks = load_playbooks(tmp_path)
+    assert [playbook.id for playbook in playbooks] == [
+        "verify_claim",
+        "analysis_sprint",
+    ]
+    assert check_playbooks(tmp_path) == []
+    assert playbook_summary(tmp_path) == {"count": 2, "groups": 2, "steps": 6}
+    assert playbook_by_id("verify_claim", tmp_path).title == "Verify a Claim"
+    assert "verify_claim" in render_playbook_text(playbooks[0])
+    matches = match_playbooks("verify a claim", root=tmp_path)
+    assert matches[0][0].id == "verify_claim"
+    assert match_playbooks("verify", root=tmp_path, group="sat") == []
+    assert playbooks_for_query(tmp_path, group="sat")[0][0].id == "analysis_sprint"
+
+
+def test_match_playbooks_empty_query_and_zero_limit(tmp_path):
+    _write_library(tmp_path)
+    assert match_playbooks("", root=tmp_path) == []
+    assert match_playbooks("claim", root=tmp_path, limit=0) == []
+    assert match_playbooks("zzzz-no-match", root=tmp_path) == []
+
+
+def test_check_playbooks_reports_invalid_structure(tmp_path):
+    _write_library(tmp_path)
+    path = tmp_path / "registry" / "playbooks.yaml"
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document["playbooks"][0]["id"] = "Bad ID"
+    document["playbooks"][1]["group"] = "missing_group"
+    document["playbooks"][1]["steps"][0]["skill"] = "sat.missing"
+    path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
+    findings = "\n".join(check_playbooks(tmp_path))
+    assert "lowercase letters" in findings
+    assert "unknown group" in findings
+    assert "unknown skill" in findings
+
+
+def test_cli_playbooks_list_show_query_json_and_errors(tmp_path, capsys):
+    from cogsecskills import cli
+
+    _write_library(tmp_path)
+    assert cli.main(["--root", str(tmp_path), "playbooks"]) == 0
+    assert "verify_claim" in capsys.readouterr().out
+
+    assert cli.main(["--root", str(tmp_path), "playbooks", "verify claim"]) == 0
+    assert "verify_claim" in capsys.readouterr().out
+
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--id", "verify_claim"]) == 0
+    out = capsys.readouterr().out
+    assert "1. osint_integrity.claim_provenance_verification" in out
+    assert "Trace the claim" in out
+
+    assert (
+        cli.main(
+            [
+                "--root",
+                str(tmp_path),
+                "playbooks",
+                "--id",
+                "verify_claim",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    import json
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["id"] == "verify_claim"
+    assert payload["step_count"] == 3
+
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--id", "missing"]) == 1
+    assert "unknown playbook id" in capsys.readouterr().err
+
+    assert cli.main(["--root", str(tmp_path), "playbooks", "no match here"]) == 1
+    assert "no playbook matches" in capsys.readouterr().out
+
+    assert (
+        cli.main(
+            [
+                "--root",
+                str(tmp_path),
+                "playbooks",
+                "verify claim",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["count"] == 1
+    assert payload["playbooks"][0]["score"] > 0
+
+
+def test_load_playbooks_raises_on_invalid_document(tmp_path):
+    path = tmp_path / "registry"
+    path.mkdir()
+    path.joinpath("playbooks.yaml").write_text("not: [valid", encoding="utf-8")
+    assert any("invalid YAML" in item for item in check_playbooks(tmp_path))
+    try:
+        load_playbooks(tmp_path)
+    except ValueError as exc:
+        assert "playbooks registry" in str(exc)
+    else:
+        raise AssertionError("invalid registry should raise")
+
+
+def test_cli_playbooks_check_text_json_and_failure(tmp_path, capsys):
+    from cogsecskills import cli
+
+    _write_library(tmp_path)
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--check"]) == 0
+    assert "playbook registry is current" in capsys.readouterr().out
+
+    assert (
+        cli.main(["--root", str(tmp_path), "playbooks", "--check", "--format", "json"])
+        == 0
+    )
+    import json
+
+    assert json.loads(capsys.readouterr().out)["ok"] is True
+
+    path = tmp_path / "registry" / "playbooks.yaml"
+    path.write_text("playbooks: []\n", encoding="utf-8")
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--check"]) == 0
+    capsys.readouterr()
+    _, findings = __import__(
+        "cogsecskills.quality.playbooks", fromlist=["_collect_playbooks"]
+    )._collect_playbooks(tmp_path)
+    assert findings == ()
+    path.write_text("bad: [", encoding="utf-8")
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--check"]) == 1
+    assert "FAIL" in capsys.readouterr().out
+
+
+def _valid_playbook(playbook_id: str = "valid") -> dict:
+    return {
+        "id": playbook_id,
+        "title": "Valid Playbook",
+        "group": "sat",
+        "summary": "A valid minimal playbook.",
+        "triggers": ["valid"],
+        "tags": ["sat"],
+        "steps": [
+            {"skill": "sat.ach", "action": "One"},
+            {"skill": "sat.ach", "action": "Two"},
+            {"skill": "sat.ach", "action": "Three"},
+        ],
+    }
+
+
+def test_check_playbooks_covers_structural_findings(tmp_path):
+    _write_library(tmp_path)
+    path = tmp_path / "registry" / "playbooks.yaml"
+    document = {
+        "playbooks": [
+            "not a mapping",
+            {"title": "Missing id"},
+            _valid_playbook("duplicate"),
+            _valid_playbook("duplicate"),
+            {
+                "id": "Bad ID",
+                "title": " ",
+                "group": 5,
+                "summary": "",
+                "triggers": [],
+                "tags": [],
+                "steps": "not a list",
+            },
+            {
+                "id": "mixed",
+                "title": "Mixed",
+                "group": "sat",
+                "summary": "Mixed step records.",
+                "triggers": "not a list",
+                "tags": ["sat", None],
+                "steps": [
+                    5,
+                    {"skill": " ", "action": "action"},
+                    {"skill": "sat.ach", "action": ""},
+                ],
+            },
+        ]
+    }
+    path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
+    findings = "\n".join(check_playbooks(tmp_path))
+    assert "playbook #1 must be a mapping" in findings
+    assert "playbook #2 is missing id" in findings
+    assert "playbook duplicate: duplicate id" in findings
+    assert "id must match lowercase letters" in findings
+    assert "missing title" in findings
+    assert "missing group" in findings
+    assert "missing summary" in findings
+    assert "needs at least one trigger" in findings
+    assert "needs at least one tag" in findings
+    assert "steps must contain 3-6 entries" in findings
+    assert "step 1 must be a mapping" in findings
+    assert "step 2 missing skill" in findings
+    assert "step 3 missing action" in findings
+
+
+def test_check_playbooks_handles_missing_and_wrong_root_shapes(tmp_path):
+    missing = check_playbooks(tmp_path)
+    assert any("missing" in item for item in missing)
+    (tmp_path / "registry").mkdir()
+    path = tmp_path / "registry" / "playbooks.yaml"
+    path.write_text("- not a mapping\n", encoding="utf-8")
+    assert "root must be a mapping" in check_playbooks(tmp_path)[0]
+    path.write_text("playbooks: {}\n", encoding="utf-8")
+    assert "must contain a playbooks list" in check_playbooks(tmp_path)[0]
+
+
+def test_check_playbooks_registry_and_group_fallbacks(tmp_path):
+    root = tmp_path / "repo"
+    (root / "registry").mkdir(parents=True)
+    (root / "definitions" / "sat").mkdir(parents=True)
+    (root / "definitions" / "sat" / "ach.yaml").write_text(
+        "id: sat.ach\n", encoding="utf-8"
+    )
+    (root / "registry" / "playbooks.yaml").write_text(
+        yaml.safe_dump({"playbooks": [_valid_playbook()]}, sort_keys=False),
+        encoding="utf-8",
+    )
+    # No groups.yaml or skills.yaml: both fall back to the definitions tree.
+    assert check_playbooks(root) == []
+    # groups.yaml as a plain mapping exercises the mapping-key fallback; the
+    # numeric key drives the non-string-key branch.
+    (root / "registry" / "groups.yaml").write_text(
+        "1: {title: ignored}\nsat: {title: SAT}\n", encoding="utf-8"
+    )
+    assert check_playbooks(root) == []
+    # groups list containing a string entry exercises the string branch.
+    (root / "registry" / "groups.yaml").write_text(
+        "groups:\n  - sat\n  - 7\n", encoding="utf-8"
+    )
+    assert check_playbooks(root) == []
+    # categories list and malformed registry skill file take exception path.
+    (root / "registry" / "groups.yaml").write_text(
+        "categories:\n  - {id: sat, title: SAT}\n", encoding="utf-8"
+    )
+    (root / "registry" / "skills.yaml").write_text("skills: [bad", encoding="utf-8")
+    assert check_playbooks(root) == []

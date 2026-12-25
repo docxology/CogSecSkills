@@ -11,6 +11,7 @@ Usage::
     python -m cogsecskills report
     python -m cogsecskills route "free text need" [--group G] [--limit N] [--details]
     python -m cogsecskills plan "free text need" [--group G] [--limit N] [--related-limit N] [--format F]
+    python -m cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--format F]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
     python -m cogsecskills related <skill-id> [--limit N] [--format F]
     python -m cogsecskills check
@@ -86,6 +87,15 @@ from cogsecskills.quality.insights import (
     render_catalogue_markdown,
     route_query,
     search_library,
+)
+from cogsecskills.quality.playbooks import (
+    DEFAULT_PLAYBOOK_LIMIT,
+    check_playbooks,
+    match_playbooks,
+    playbook_by_id,
+    playbook_summary,
+    playbooks_for_query,
+    render_playbook_text,
 )
 from cogsecskills.runtime_eval import (
     MODES,
@@ -406,6 +416,78 @@ def _cmd_plan(args: argparse.Namespace) -> int:
             print("     next:")
             for item in seed["related"]:
                 print(f"       - {item['skill_id']} — {item['name']}  ({item['path']})")
+    return 0
+
+
+def _cmd_playbooks(args: argparse.Namespace) -> int:
+    if getattr(args, "check", False):
+        findings = check_playbooks(args.root)
+        if args.format == "json":
+            print(
+                json.dumps(
+                    {"ok": not findings, "findings": findings},
+                    indent=2,
+                )
+            )
+            return 0 if not findings else 1
+        if findings:
+            for finding in findings:
+                print(f"FAIL  {finding}")
+            return 1
+        summary = playbook_summary(args.root)
+        print(
+            "playbook registry is current: "
+            f"{summary['count']} playbooks across {summary['groups']} groups; "
+            f"{summary['steps']} steps"
+        )
+        return 0
+    playbook_id = getattr(args, "playbook_id", None)
+    if playbook_id:
+        try:
+            playbook = playbook_by_id(playbook_id, args.root)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        if args.format == "json":
+            print(json.dumps(playbook.to_dict(include_steps=True), indent=2))
+            return 0
+        print(render_playbook_text(playbook))
+        return 0
+    if args.query:
+        matches = match_playbooks(
+            args.query,
+            root=args.root,
+            group=args.group,
+            limit=args.limit,
+        )
+    else:
+        matches = playbooks_for_query(
+            args.root,
+            group=args.group,
+            limit=args.limit,
+        )
+    if args.format == "json":
+        payload = {
+            "query": args.query,
+            "count": len(matches),
+            "playbooks": [
+                {**playbook.to_dict(), "score": score} for playbook, score in matches
+            ],
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+    if not matches:
+        if args.query:
+            print(f"no playbook matches: {args.query!r}")
+            return 1
+        print("no playbooks found")
+        return 0
+    for playbook, score in matches:
+        score_prefix = f"[{score:3}] " if args.query else ""
+        print(
+            f"{score_prefix}{playbook.id:32}  {playbook.group:22}  "
+            f"{len(playbook.steps)} steps  {playbook.title}"
+        )
     return 0
 
 
@@ -966,6 +1048,40 @@ def build_parser() -> argparse.ArgumentParser:
         help="output format (default: text)",
     )
     p_plan.set_defaults(func=_cmd_plan)
+
+    p_playbooks = sub.add_parser(
+        "playbooks",
+        help="list, search, or inspect operational multi-skill playbooks",
+    )
+    p_playbooks.add_argument(
+        "query",
+        nargs="?",
+        default=None,
+        help="optional free-text need used to rank playbooks",
+    )
+    p_playbooks.add_argument("--group", help="restrict results to one group")
+    p_playbooks.add_argument(
+        "--id",
+        dest="playbook_id",
+        help="show the full step sequence for one playbook",
+    )
+    p_playbooks.add_argument(
+        "--limit",
+        type=_nonnegative_integer,
+        default=DEFAULT_PLAYBOOK_LIMIT,
+    )
+    p_playbooks.add_argument(
+        "--check",
+        action="store_true",
+        help="validate the playbook registry against the library",
+    )
+    p_playbooks.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_playbooks.set_defaults(func=_cmd_playbooks)
 
     p_search = sub.add_parser(
         "search", help="search skill names, triggers, tags, and metadata"

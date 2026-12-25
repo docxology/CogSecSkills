@@ -75,7 +75,7 @@ Never patch a generated file by hand. Use the output header to find its owner.
 ```bash
 uv run --no-sync cogsecskills validate
 uv run --no-sync cogsecskills doctor
-for item in definitions scenarios examples evals dashboard release-metadata catalogue manuscript-assets
+for item in definitions playbooks scenarios examples evals dashboard release-metadata catalogue manuscript-assets
 do
   uv run --no-sync cogsecskills "$item" --check || exit 1
 done
