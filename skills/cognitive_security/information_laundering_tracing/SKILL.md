@@ -24,6 +24,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - Annotation of each key laundering step: which caveats were dropped, what credibility was borrowed, and which actor or outlet drove amplification
 - An assessment of whether the laundering appears opportunistic (organic spread) or deliberate (coordinated seeding)
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `claim_text` | text | yes | The specific claim or narrative to trace, stated as precisely as possible |
+| `known_publications` | list | no | Any already-known URLs or outlet names where the claim appeared, to seed the chain |
+| `time_window` | text | no | Approximate date range to bound the search (e.g., '2023-09 to 2023-11') |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `laundering_chain` | table | Chronological table of publication nodes: date, outlet, outlet tier, claim fidelity, caveats present/dropped, amplification mechanism |
+| `analysis_narrative` | markdown | Narrative describing the legitimization arc, the key laundering nodes, techniques used (caveat stripping, authority borrowing, saturation), and assessed intent |
+
 ## Defensive boundary
 
 Use Information Laundering Tracing only for cognitive-security defense: recognize, assess, document, or defend audiences, decision-makers, and public discourse. Do not use this skill to increase persuasive impact, exploit audience vulnerabilities, or optimize narrative manipulation.
@@ -34,7 +47,28 @@ If a request asks Information Laundering Tracing to increase persuasive impact, 
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Canonicalize the claim** — `read`
+2. **Map the publication chain** — `search`, `web`
+3. **Identify laundering nodes and tactics** — `reason`
+4. **Assess coordination vs. organic spread** — `reason`
+5. **Emit laundering chain and analysis** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Information Laundering Tracing, tie every node, outlet-tier classification, and caveat-stripping claim to concrete evidence — a dated URL, an archive.org snapshot, or a direct quote of the claim — and require coordination signals such as identical phrasing or timing before any deliberate-laundering verdict rests on that evidence.
+- **Confidence:** High for Information Laundering Tracing: the laundering chain is built from independently retrievable publications across the canonicalized claim and known sources, each tier transition and caveat-stripping node is documented with a dated artifact, and no unresolved contradiction would change the assessment of which node most legitimized the claim.
+- **Uncertainty:** State what Information Laundering Tracing cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Information Laundering Tracing, use only authorized claim text, known publications, time window, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Information Laundering Tracing: declaring the chain traced when only the most recent mainstream appearance was followed and the upstream origin nodes were skipped, or labelling the laundering deliberate without coordination evidence, so fast organic spread is mistaken for an orchestrated seeding campaign.
+
+## Anti-criteria (must NOT happen)
+
+- Do not conflate organic viral spread with coordinated laundering without affirmative evidence of coordination — fast spread is not itself evidence of a campaign
+- Do not omit the outlet tier classification — calling every node 'media' flattens the legitimization dynamic that makes laundering analytically meaningful
+- Do not focus only on the most recent mainstream appearance; the full upstream chain must be traced to identify origin and key amplification nodes
+- Do not name the laundering operation as deliberate unless the evidence (coordination signals, timing, identical seeding) supports that conclusion — maintain confidence calibration
 
 ## Key discipline
 

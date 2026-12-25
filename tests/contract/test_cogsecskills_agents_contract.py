@@ -143,6 +143,8 @@ def test_cli_surface_keeps_documented_gate_commands():
         "author",
         "author-batch",
         "route",
+        "search",
+        "check",
         "catalogue",
     } <= _subcommands()
 

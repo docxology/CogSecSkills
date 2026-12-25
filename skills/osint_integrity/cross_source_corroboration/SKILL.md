@@ -24,6 +24,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - An origin trace that identifies whether multiple reporting sources derive from a single original claim
 - A documented promotion decision that can be reviewed and overturned if new corroborating sources emerge
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `candidate_claim` | text | yes | The specific factual claim under evaluation, stated precisely enough to be confirmed or disconfirmed |
+| `source_list` | list | yes | All sources currently asserting or reporting the claim, with publication date, outlet, and URL or archive link |
+| `source_metadata` | table | no | Known information about each source's ownership, funding, editorial history, and past reliability |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `corroboration_assessment` | table | Source-by-source independence analysis showing origin tracing, common-root findings, and corroboration tier for each source |
+| `promotion_decision` | markdown | Binary promotion decision (promote / hold) with documented rationale, confidence level, and conditions for future promotion if currently held |
+
 ## Defensive boundary
 
 Use Cross-Source Corroboration only for OSINT integrity and source-verification defense: recognize, assess, document, or defend source provenance, privacy, chain of custody, and public-source accountability. Do not use this skill to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.
@@ -34,7 +47,26 @@ If a request asks Cross-Source Corroboration to dox, deanonymize, harass, bypass
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Characterize the claim and current source set** — `read`
+2. **Trace origins and assess source independence** — `search`, `reason`
+3. **Assess corroboration quality and detect amplification** — `reason`
+4. **Document assessment and promotion decision** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Cross-Source Corroboration, bind every entry in the corroboration assessment and the promotion decision to concrete evidence — each source's dated assertion, its traced origin, and any shared-phrasing or synchronized-timing signal — and treat a claim that rests on a single original origin as held rather than confirmed, because repetition without independent origination is not evidence of truth.
+- **Confidence:** High for Cross-Source Corroboration: at least two sources confirm the claim from genuinely distinct origins, origin tracing shows they do not collapse to a single wire report or controlling actor, no coordinated-amplification signal undermines their independence, and no unresolved contradiction would reverse the promote decision.
+- **Uncertainty:** State what Cross-Source Corroboration cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Cross-Source Corroboration, use only authorized candidate claim, source list, source metadata, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Cross-Source Corroboration: promoting a claim when multiple outlets sharing a single originating source were counted as independent confirmations, when manufactured consensus from timing or volume was mistaken for agreement, or when corroboration of a report's existence was conflated with corroboration of the underlying fact.
+
+## Anti-criteria (must NOT happen)
+
+- Do not treat multiple outlets reporting the same claim as independent corroboration if they can be traced to a single originating source
+- Do not promote a claim simply because pressure, timing, or volume creates a sense of consensus — manufactured consensus is a standard influence operation technique
+- Do not conflate corroboration of the existence of a report with corroboration of the underlying factual claim
 
 ## Key discipline
 

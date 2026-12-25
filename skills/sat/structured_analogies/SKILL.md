@@ -24,6 +24,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - an explicit mapping of where the current case is similar to and where it diverges from each precedent
 - confidence-weighted lessons and predictions qualified by the degree of analogy fit
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `current_situation` | text | yes | description of the present case to be analyzed by analogy |
+| `candidate_cases` | list | no | analyst-nominated historical cases to consider; if absent the agent identifies candidates |
+| `comparison_dimensions` | list | no | specific attributes to compare across cases (e.g., actor type, medium, timeline, outcome); if omitted the agent proposes dimensions |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `case_comparison_table` | table | selected historical cases compared to the current situation on each dimension, with similarity and dissimilarity ratings |
+| `lessons_and_predictions` | markdown | confidence-weighted lessons drawn from the case set, predicted trajectories, and noted limitations of the analogy |
+
 ## Defensive boundary
 
 Use Structured Analogies only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -34,7 +47,27 @@ If a request asks Structured Analogies to force a preferred conclusion, hide unc
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Characterize the current situation** — `read`
+2. **Identify and select candidate cases** — `search`, `reason`
+3. **Map similarities and dissimilarities** — `reason`
+4. **Derive lessons and bound confidence** — `reason`, `write`
+5. **Produce comparison table and analytic narrative** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Structured Analogies, bind every similarity rating, dissimilarity, and drawn lesson to concrete evidence from the current situation and each candidate case, citing the documented attribute or outcome that supports the comparison, and weight each prediction by how many cases and how close a fit the evidence actually provides.
+- **Confidence:** High for Structured Analogies: the lessons and predictions rest on multiple precedent cases selected by criteria fixed before their outcomes were examined, the comparison ratings hold when the single most relied-upon analogy is removed from the set, and no unresolved disanalogy would change the predicted trajectory for the current situation.
+- **Uncertainty:** State what Structured Analogies cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Structured Analogies, use only authorized current situation, candidate cases, comparison dimensions, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Structured Analogies: declaring the case comparison complete when cases were cherry-picked after their outcomes were known or a disconfirming precedent was excluded, so a single vivid analogy is over-extended and its key dissimilarities to the current situation go unexamined.
+
+## Anti-criteria (must NOT happen)
+
+- do not select cases after learning their outcomes in a way that biases toward cases that support the preferred conclusion
+- do not treat a close similarity on salient features as confirmation — check structural and contextual dissimilarities before drawing lessons
+- do not present a single historical case as 'the' analogy without showing the full comparison set and why others were excluded or downweighted
 
 ## Key discipline
 

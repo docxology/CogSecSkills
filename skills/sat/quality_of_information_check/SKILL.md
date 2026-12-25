@@ -25,6 +25,21 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - An **evidence_gap_register** listing missing corroboration, stale dates, and unresolved conflicts.
 - An **assessment_confidence_adjustment** that records how quality findings change confidence.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `information_package` | document | yes | The claims, reports, metadata, and source excerpts being evaluated. |
+| `source_register` | list | no | Optional structured list of sources, provenance notes, and known reliability history. |
+| `evaluation_context` | object | no | The analytic question, decision stakes, and rating scales against which quality is judged. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `source_quality_profile` | document | A structured profile of each source and claim covering provenance, reliability, credibility, corroboration, currency, completeness, and relevance. |
+| `reliability_ratings` | table | Skill-specific source reliability and information quality ratings with written rationale, dissent, and evidence anchors. |
+| `evidence_gap_register` | list | A register of missing corroboration, stale reporting, unknown provenance, and conflicting sources that limit confidence. |
+| `assessment_confidence_adjustment` | object | A recorded adjustment to analytic confidence and uncertainty based on the quality findings. |
+
 ## Defensive boundary
 
 Use Quality of Information Check only for defensive analytic assurance: evaluate evidence quality, expose uncertainty, and strengthen accountable judgment. It must never be used to discredit legitimate critics, suppress dissent, or recruit sources for offensive work.
@@ -35,7 +50,29 @@ If asked to use Quality of Information Check to discredit a critic, bury inconve
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Inventory the package** — `read`
+2. **Fill provenance gaps** — `ask`, `search`
+3. **Grade source and information** — `reason`
+4. **Test corroboration and relevance** — `reason`
+5. **Calibrate confidence** — `reason`
+6. **Report quality findings** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Quality of Information Check, anchor every reliability rating and credibility judgment to cited provenance details, corroborating records, or dated observations; label any bridging inference separately and identify the gap it leaves.
+- **Confidence:** High for Quality of Information Check: provenance is documented for the load-bearing claims, independent sources corroborate them, credibility and currency are directly observable, and the confidence adjustment is robust to the remaining gaps.
+- **Uncertainty:** List each unresolved unknown about provenance, collection coverage, source access, and independent confirmation instead of filling it by assumption.
+- **Privacy/legal:** Use only authorized records, public materials, and source-approved reporting that are necessary for the quality review.
+- **Failure watch:** Quality of Information Check can turn a reliability label into an aura of certainty, hiding unresolved contradictions behind a clean-looking rating table.
+
+## Anti-criteria (must NOT happen)
+
+- **No offensive use.** Do not use a quality check to fabricate doubt about a critic, suppress inconvenient evidence, or manufacture a smear.
+- Do not assign reliability or credibility scores without a written rationale.
+- Do not convert missing evidence into proof of falsity or conceal conflicting sources.
+- Do not expose private source identities, protected attributes, or unrelated personal details.
 
 ## Key discipline
 

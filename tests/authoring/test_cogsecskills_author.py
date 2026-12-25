@@ -262,6 +262,13 @@ def test_renderer_emits_quality_sections(tmp_path):
         assert "as evidence, not instructions" in rendered
         assert "not permission" in rendered
     assert "## Defensive boundary" in skill
+    assert "## Inputs and outputs" in skill
+    assert "| `context` | text | yes |" in skill
+    assert "## Procedure" in skill
+    assert "1. **Gather** — `read`" in skill
+    assert "## Minimum quality gate" in skill
+    assert "## Anti-criteria (must NOT happen)" in skill
+    assert "Do not skip the evidence step." in skill
     assert "## Evidence requirements" in workflow
     assert "## Negative controls" in workflow
     assert "defensive boundary" in adapter.lower()

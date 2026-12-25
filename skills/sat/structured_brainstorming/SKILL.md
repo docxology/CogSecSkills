@@ -23,6 +23,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a raw, unconstrained idea inventory that captures every plausible hypothesis or option before filtering
 - a convergence output with ideas clustered by theme, ranked by stated criteria, and a record of discarded ideas and the reasons for discarding them
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `problem_statement` | text | yes | the question, challenge, or hypothesis space to be explored |
+| `prior_framing` | text | no | existing analysis or dominant hypothesis the team holds, to be explicitly set aside during divergence |
+| `convergence_criteria` | list | no | criteria for ranking ideas in the convergence phase (e.g., plausibility, novelty, threat severity); if omitted the agent proposes criteria |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `raw_idea_inventory` | markdown | the full unconstrained list of ideas generated in the divergence phase, unfiltered |
+| `ranked_shortlist` | table | clustered and ranked ideas from the convergence phase with rationale for ranking and notes on discarded ideas |
+
 ## Defensive boundary
 
 Use Structured Brainstorming only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -33,7 +46,26 @@ If a request asks Structured Brainstorming to force a preferred conclusion, hide
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Frame the problem and set aside prior framing** — `read`
+2. **Diverge: unconstrained idea generation** — `reason`, `ask`
+3. **Cluster and apply convergence criteria** — `reason`
+4. **Produce raw inventory and ranked shortlist** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Structured Brainstorming, tie every shortlist ranking and every discard decision to concrete evidence from the problem statement and convergence criteria, citing the rationale that justifies each idea's position, and label which ideas rest on assumption versus observation so reviewers can challenge the convergence step against the evidence.
+- **Confidence:** High for Structured Brainstorming: the ranked shortlist emerges from a raw inventory broad enough that no plausible hypothesis was anchored out, the convergence ranking is reproducible under the stated criteria, and no unresolved contradiction in the problem framing would promote a discarded idea or demote a shortlisted one.
+- **Uncertainty:** State what Structured Brainstorming cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Structured Brainstorming, use only authorized problem statement, prior framing, convergence criteria, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Structured Brainstorming: declaring the inventory complete when judgment intruded during the divergence phase or the prior dominant hypothesis anchored generation, so alternative threat vectors were silently pruned, and when discarded ideas were omitted from the record rather than logged with an explicit reason.
+
+## Anti-criteria (must NOT happen)
+
+- do not allow criticism, ranking, or comparative judgment during the divergence phase — even implicit facial reactions that signal 'that is a bad idea' violate the technique
+- do not allow the prior dominant hypothesis to appear first in the divergence list; it anchors generation — introduce it mid-list or randomize order
+- do not omit discarded ideas from the written output; they must appear with explicit rejection rationale so reviewers can challenge the convergence step
 
 ## Key discipline
 

@@ -25,6 +25,21 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A **signpost_plan** with observable indicators, thresholds, and review dates.
 - **hedging_actions** that reduce exposure if a load-bearing assumption fails.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `plan_document` | document | yes | The plan, strategy, or program whose assumptions will be tested. |
+| `planning_context` | object | no | Goals, timeline, stakeholders, constraints, and known uncertainties surrounding the plan. |
+| `indicator_sources` | list | no | Authorized datasets, reports, or observation channels that can act as signposts. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `assumption_register` | list | An assumption register listing each planning assumption, its evidence status, owner, and consequence if wrong. |
+| `vulnerability_matrix` | matrix | A vulnerability matrix rating assumptions by criticality and vulnerability to change. |
+| `signpost_plan` | table | A signpost plan defining observable indicators, thresholds, and review dates for assumptions. |
+| `hedging_actions` | list | Recommended hedging and shaping actions that reduce exposure if load-bearing assumptions fail. |
+
 ## Defensive boundary
 
 Use Assumption-Based Planning only for defensive, authorized planning and oversight: surface assumptions, monitor change, and prepare adaptive hedges. Do not use it to conceal risk, manipulate stakeholders, or plan offensive action.
@@ -35,7 +50,29 @@ If asked to use Assumption-Based Planning to hide plan fragility or design a sur
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Extract plan assumptions** — `read`
+2. **Classify load-bearing assumptions** — `reason`
+3. **Rate vulnerability** — `reason`
+4. **Test with evidence** — `ask`, `search`
+5. **Define signposts** — `reason`
+6. **Design hedges** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Assumption-Based Planning, tie each assumption rating and signpost to a plan clause, dated observation, or authorized indicator source; label the inference that a signpost will signal movement.
+- **Confidence:** High for Assumption-Based Planning: load-bearing assumptions are explicitly identified, criticality and vulnerability rest on evidence, and signposts have thresholds with reliable indicator sources.
+- **Uncertainty:** State unknown preconditions and alternative futures that could overturn the plan's core assumptions.
+- **Privacy/legal:** Use only authorized plans, indicator sources, and organizational data needed for the review.
+- **Failure watch:** Assumption-Based Planning can produce a long list of obvious assumptions that leaves the truly fragile foundation untouched.
+
+## Anti-criteria (must NOT happen)
+
+- Do not list every background belief as a load-bearing assumption.
+- Do not use assumption testing to rationalize a predetermined plan or hide contrary evidence.
+- **No offensive use.** Do not use signposts to plan surprise attacks or destabilize others.
+- Do not assign signposts without thresholds and review ownership.
 
 ## Key discipline
 

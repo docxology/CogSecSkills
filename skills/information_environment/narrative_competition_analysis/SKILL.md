@@ -26,6 +26,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - Rhetorical analysis explaining each narrative's emotional and cognitive appeals
 - Identified vulnerabilities in each narrative — factual weaknesses, logical gaps, or audience mismatches — that can anchor counter-narrative strategy
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `narrative_corpus` | list | yes | A representative sample of texts, posts, or media items representing each competing narrative about the topic under analysis |
+| `topic_definition` | text | yes | The event, actor, policy, or situation that is the subject of narrative competition, with a defined time window |
+| `engagement_metrics` | table | no | Platform engagement data (shares, views, reactions) per narrative item, used to assess relative salience and audience reach |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `narrative_competition_map` | table | Structured comparison of competing narratives: core claim, emotional frame, target audience, propagation channels, estimated salience, rhetorical strengths, and identified vulnerabilities |
+| `competition_assessment_report` | markdown | Analytical report covering narrative dynamics, salience trends, resilience factors, and recommendations for monitoring or protective intervention |
+
 ## Defensive boundary
 
 Use Narrative Competition Analysis only for information-environment monitoring and platform-risk defense: recognize, assess, document, or defend platform integrity, narrative context, and authentic community behavior. Do not use this skill to amplify coordinated behavior, tune platform manipulation, or design inauthentic engagement.
@@ -36,7 +49,27 @@ If a request asks Narrative Competition Analysis to amplify coordinated behavior
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Collect and enumerate competing narratives** — `read`, `search`
+2. **Characterize each narrative using framing analysis** — `reason`
+3. **Assess salience, resilience, and competition dynamics** — `reason`
+4. **Produce the competition map and assessment report** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Narrative Competition Analysis, tie each narrative characterization, salience estimate, and identified rhetorical vulnerability to concrete evidence from the supplied narrative corpus and engagement metrics, citing the specific text excerpt or metric that supports it, and keep analytical findings separate from any recommended communications response.
+- **Confidence:** High for Narrative Competition Analysis: the narrative competition map characterizes each rival framing's core claim, emotional frame, and rhetorical devices from a representative corpus, the relative-salience ranking is corroborated by independent engagement and search-trend signals, and no unresolved contradiction would change the judgment of which narrative currently holds frame advantage.
+- **Uncertainty:** State what Narrative Competition Analysis cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Narrative Competition Analysis, use only authorized narrative corpus, topic definition, engagement metrics, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Narrative Competition Analysis: treating the corpus as a complete picture of the landscape when distinct narrative threads were never enumerated, salience was conflated with truth value, or a narrative's durability against debunking was left unassessed, so the comparison rests on an incomplete reading of the competing framings.
+
+## Anti-criteria (must NOT happen)
+
+- Do not conflate narrative salience with truth value — a highly salient narrative may be false, and a low-salience narrative may be accurate
+- Do not design counter-narrative messaging within this analytical workflow; this technique produces analysis, not communications products
+- Do not use audience characterizations to demean or stereotype the people who hold a narrative — the goal is understanding, not contempt
+- Do not treat narrative competition as zero-sum; sometimes the goal is to raise information quality across the ecosystem, not to 'win' for one side
 
 ## Key discipline
 

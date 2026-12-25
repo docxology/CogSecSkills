@@ -26,6 +26,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - an assessment of whether the available evidence supports the claimed context
 - a disposition to corroborate, escalate, or reject the specific claim
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `media_item` | text | yes | URL or file reference for the image, video, or audio clip to be triaged |
+| `accompanying_claim` | text | no | The narrative or claim the media is being used to support |
+| `source_account` | text | no | The account or outlet that published the media, for credibility cross-reference |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `triage_report` | markdown | Separate reuse, editing, and context findings with check status, confidence, and a recommendation to corroborate, escalate, or reject the specific claim. |
+
 ## Defensive boundary
 
 Use Image & Media Forensics Triage only for OSINT integrity and source-verification defense: recognize, assess, document, or defend source provenance, privacy, chain of custody, and public-source accountability. Do not use this skill to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.
@@ -36,7 +48,27 @@ If a request asks Image & Media Forensics Triage to dox, deanonymize, harass, by
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Capture claims and metadata** — `read`
+2. **Check for earlier appearances within scope** — `web`
+3. **Apply editing and context triage** — `reason`
+4. **Assign triage verdict and disposition** — `reason`, `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** Bind each triage observation to a specific preserved file or derivative, dated source result, or contextual comparison. For unperformed or no-hit checks, state the reason or coverage. Give separate evidence for editing, earlier circulation, and plausibility of the claimed event, location, or date.
+- **Confidence:** High for Image & Media Forensics Triage: a specific reuse, editing, or context conclusion rests on direct evidence with independently supported provenance or context and a documented comparison. Scope confidence to that conclusion and state what remains unknown about the other dimensions.
+- **Uncertainty:** State what Image & Media Forensics Triage cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Image & Media Forensics Triage, use only authorized media item, accompanying claim, source account, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Image & Media Forensics Triage: treating a single clean reverse-image result as proof of authenticity when the file may simply be unindexed, reading ELA artifacts in isolation from platform re-compression, or skipping the context-collapse check so recycled authentic media passes as original, mistaking the absence of found red flags for verified authenticity.
+
+## Anti-criteria (must NOT happen)
+
+- do not treat a single clean reverse-image result as proof of authenticity — the image may simply not be indexed yet
+- do not interpret ELA red flags in isolation from re-encoding history — social media platforms re-compress on upload, creating artifacts that mimic editing signatures
+- Check whether the caption or surrounding claims misrepresent the media even when there are no visible editing anomalies.
+- do not accept media as evidence without documenting which triage steps were completed and what each found
 
 ## Key discipline
 

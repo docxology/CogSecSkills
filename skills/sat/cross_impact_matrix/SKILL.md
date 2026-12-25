@@ -25,6 +25,21 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a leverage ranking distinguishing active drivers (high outgoing influence) from passive indicators (high incoming influence)
 - analytic narrative tying the structural findings to the focal analytic or planning question
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `driver_list` | list | yes | A set of 4–12 named drivers, trends, variables, or actors to be cross-analyzed (e.g., from a prior brainstorm or key-drivers step) |
+| `influence_scale` | text | no | Optional scoring convention: e.g., +2 (strong positive), +1 (weak positive), 0 (negligible), -1 (weak negative), -2 (strong negative), C (conditional) |
+| `focal_question` | text | yes | The analytic question or planning scenario for which interdependencies matter |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `cross_impact_matrix` | table | N×N matrix where cell (i,j) records the influence of driver i on driver j, scored and briefly annotated |
+| `loop_inventory` | markdown | Identified reinforcing and balancing feedback loops, with the chain of drivers forming each loop |
+| `leverage_ranking` | table | Drivers ranked by aggregate outgoing influence score (active) and incoming influence score (passive), identifying high-leverage and highly-sensitive variables |
+| `analytic_narrative` | markdown | Interpretation of the most significant loops and leverage points relative to the focal question |
+
 ## Defensive boundary
 
 Use Cross-Impact Matrix only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -35,7 +50,27 @@ If a request asks Cross-Impact Matrix to force a preferred conclusion, hide unce
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Establish the driver set** — `read`
+2. **Fill the matrix cell by cell** — `reason`
+3. **Identify feedback loops** — `reason`
+4. **Compute leverage rankings** — `reason`, `write`
+5. **Synthesize findings** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Cross-Impact Matrix, justify each cell's direction and magnitude with specific evidence about that pairwise relationship, record a deliberate zero as an assessed finding rather than an unexamined default, and tie the loop inventory and leverage ranking to the scored cells that produced them.
+- **Confidence:** High for Cross-Impact Matrix: each directional cell was assessed independently before any holistic reading, the identified loops and active-versus-passive leverage rankings follow from the row and column sums, the influence judgments are corroborated by multiple sources, and no unresolved contradiction would change the high-leverage drivers.
+- **Uncertainty:** State what Cross-Impact Matrix cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Cross-Impact Matrix, use only authorized driver list, influence scale, focal question, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Cross-Impact Matrix: assuming a relationship is negligible and skipping cells, treating the influence of driver i on j as symmetric with j on i, or reading the matrix as a forecast of trajectories rather than a map of structure, so unassessed or conflated cells distort the leverage ranking.
+
+## Anti-criteria (must NOT happen)
+
+- do not conflate the influence of i on j with the influence of j on i — they are separate cells and need not be symmetric
+- do not skip cells by assuming relationships are negligible without assessment — a zero score is a finding, not a default
+- do not use the matrix to predict outcomes directly — it maps structure, not trajectories; scenario development is the next step
 
 ## Key discipline
 

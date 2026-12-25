@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 from cogsecskills.core.config import Config
@@ -83,6 +84,70 @@ def _spec_haystack(spec: SkillSpec) -> Counter:
 
 
 DEFAULT_ROUTE_LIMIT = 5
+DEFAULT_SEARCH_LIMIT = 20
+
+
+@dataclass(frozen=True)
+class SearchHit:
+    """One ranked full-text search result."""
+
+    spec: SkillSpec
+    score: int
+    matched_fields: tuple[str, ...]
+
+
+def _search_fields(spec: SkillSpec) -> tuple[tuple[str, int, str], ...]:
+    return (
+        ("id", 8, spec.id.replace(".", " ").replace("_", " ")),
+        ("name", 6, spec.name),
+        ("triggers", 5, "\n".join(spec.triggers)),
+        ("tags", 4, "\n".join(spec.tags)),
+        ("summary", 3, f"{spec.summary}\n{spec.description}"),
+        ("references", 2, "\n".join(spec.references)),
+        ("group", 1, spec.group.replace("_", " ")),
+    )
+
+
+def search_library(
+    query: str,
+    root: Path | None = None,
+    *,
+    group: str | None = None,
+    limit: int = DEFAULT_SEARCH_LIMIT,
+) -> list[SearchHit]:
+    """Search skill metadata and rank matches by field-weighted token overlap.
+
+    The id and name carry the strongest weights, followed by triggers, tags,
+    summary/description, references, and group. A verbatim phrase match adds a
+    small bonus so an exact phrase outranks incidental token overlap.
+    """
+    if limit <= 0:
+        return []
+    query_tokens = set(_tokens(query)) - _ROUTING_STOP_WORDS
+    phrase = query.strip().lower()
+    if not query_tokens:
+        return []
+    hits: list[SearchHit] = []
+    for spec in discover_skills(root):
+        if group is not None and spec.group != group:
+            continue
+        score = 0
+        matched: list[str] = []
+        for field_name, weight, text in _search_fields(spec):
+            field_tokens = set(_tokens(text))
+            overlap = len(query_tokens & field_tokens)
+            phrase_hit = len(phrase) >= 3 and phrase in text.lower()
+            if overlap or phrase_hit:
+                score += weight * overlap + (weight + 4 if phrase_hit else 0)
+                matched.append(field_name)
+        if spec.id.lower() == phrase:
+            score += 100
+        if score > 0:
+            hits.append(
+                SearchHit(spec=spec, score=score, matched_fields=tuple(matched))
+            )
+    hits.sort(key=lambda hit: (-hit.score, hit.spec.id))
+    return hits[:limit]
 
 
 def route_query(

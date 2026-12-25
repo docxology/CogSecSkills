@@ -25,6 +25,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A **primary-source assessment**: whether the origin actually states the claim, and with what scope.
 - A **verdict**: verified / partially verified / unverified / false / unverifiable, with confidence and the single weakest link.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `claim` | string | yes | The public claim to verify, as stated or quoted by the requester. |
+| `starting_sources` | list | no | Optional URLs or citations where the requester encountered the claim. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `provenance_chain` | structured | Ordered list of sources from point-of-encounter back to origin, with links and timestamps. |
+| `verdict` | structured | Verified/partially/unverified/false/unverifiable with confidence and the single weakest link. |
+
 ## Defensive boundary
 
 Use Claim Provenance Verification only for OSINT integrity and source-verification defense: recognize, assess, document, or defend source provenance, privacy, chain of custody, and public-source accountability. Do not use this skill to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.
@@ -35,7 +47,32 @@ If a request asks Claim Provenance Verification to dox, deanonymize, harass, byp
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **State the claim atomically** — `read`, `reason`
+2. **Anchor the point of encounter** — `read`
+3. **Trace citations upstream to the origin** — `search`, `web`
+4. **Detect circular reporting** — `reason`
+5. **Assess the primary source directly** — `web`, `read`, `reason`
+6. **Seek independent corroboration** — `search`, `web`, `reason`
+7. **Record the provenance chain** — `write`
+8. **Issue the verdict** — `reason`, `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Claim Provenance Verification, tie every hop in the chain and the final verdict to concrete evidence — a dated URL, an outlet citation, or a primary-source excerpt showing its actual scope — and name the single weakest link, because a chain resting on uncorroborated repetition is a hypothesis, not a verified claim.
+- **Confidence:** High for Claim Provenance Verification: the provenance chain traces the atomic claim back to a reachable primary source whose scope genuinely supports it, at least one non-derivative source corroborates it independently of that origin, the chain is free of circular reporting, and no unresolved weak link would overturn the verdict.
+- **Uncertainty:** State what Claim Provenance Verification cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Claim Provenance Verification, use only authorized claim, starting sources, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Claim Provenance Verification: declaring a claim verified when repetition across many outlets was mistaken for corroboration, when tracing stopped at a secondary source that merely cited another secondary, or when scope drift from the primary source was never examined, so apparent confirmation reflects an incomplete trace rather than independent support.
+
+## Anti-criteria (must NOT happen)
+
+- **Do not treat volume of repetition as corroboration.** N outlets citing one unverified origin still constitute a single source.
+- **Do not stop at a secondary source that merely cites another secondary.** Trace to the origin or a documented dead end.
+- **Do not collapse scope silently.** If the claim drifted from the primary source, flag the drift explicitly.
+- **Do not count derivative sources as independent.** Shared wire copy, shared press releases, or re-syndications are one source, not several.
+- **Do not issue a verdict without naming the single weakest link.**
 
 ## Key discipline
 

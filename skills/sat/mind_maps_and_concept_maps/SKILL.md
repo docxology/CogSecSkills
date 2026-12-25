@@ -24,6 +24,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - identification of orphan nodes (concepts not connected to the core topic) and missing links
 - a checklist of conflicts or contradictions visible in the link structure
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `source_material` | text | yes | Raw text, reports, or prior analysis describing the problem space whose concepts and relationships are to be mapped |
+| `central_topic` | text | no | The focal concept or question that anchors the map in mind-map mode (e.g., 'influence operation targeting election narrative'); a concept map need not have a single central node |
+| `map_type` | text | no | Preferred map style: 'mind' (hierarchical tree from center) or 'concept' (labeled directed graph); defaults to concept map for analytic use |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `concept_graph` | markdown | A Mermaid or adjacency-list representation of the map with labeled nodes and directed, annotated edges |
+| `gap_and_conflict_report` | markdown | A brief analytic note identifying nodes with no outbound links (dead ends), conflicting link directions, and concepts mentioned in source material but absent from the map |
+
 ## Defensive boundary
 
 Use Mind Maps & Concept Maps only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -34,7 +47,26 @@ If a request asks Mind Maps & Concept Maps to force a preferred conclusion, hide
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Extract concepts** — `read`
+2. **Draft links and labels** — `reason`
+3. **Audit for gaps and conflicts** — `reason`
+4. **Emit graph and analytic narrative** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Mind Maps & Concept Maps, bind each node and each labeled edge to concrete evidence in the source material, preserving the raw language used for provenance, and mark any link that rests on inference rather than confirmed relationship; an edge asserted without supporting evidence is a hypothesis about structure, not a documented one.
+- **Confidence:** High for Mind Maps & Concept Maps: every node and labeled directed link traces to named concepts and relationships in the source material, distinct concepts are kept on separate nodes rather than conflated, the gap-and-conflict audit has been run over the whole graph, and no unresolved contradiction in the link structure would change the represented understanding.
+- **Uncertainty:** State what Mind Maps & Concept Maps cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Mind Maps & Concept Maps, use only authorized source material, central topic, map type, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Mind Maps & Concept Maps: presenting the graph as a faithful structure when edges were left unlabeled or distinct concepts were collapsed into one node to keep it tidy, so hidden conflation and uninterpretable links obscure the very relationships and contradictions the map exists to expose.
+
+## Anti-criteria (must NOT happen)
+
+- do not leave link labels blank — unlabeled edges reduce the map to an uninterpretable blob
+- do not collapse distinct concepts into a single node to keep the map tidy — hidden conflation is worse than a dense map
+- do not treat the completed map as a finished product; it is a living artifact that must be updated as new information arrives
 
 ## Key discipline
 

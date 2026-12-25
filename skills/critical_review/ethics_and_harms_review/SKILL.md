@@ -25,6 +25,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a transparency and consent gap analysis
 - a go/no-go recommendation with explicit conditions for release or further review
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `artifact` | text | yes | the project description, capability spec, dataset card, or publication to be reviewed |
+| `intended_use` | text | yes | the authors' stated purpose and target audience |
+| `deployment_context` | text | no | the environment, actors, and system in which the artifact will operate |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `harm_register` | table | rows = harm scenario; columns = harm type, affected party, likelihood, severity, mitigation, residual risk |
+| `ethics_assessment` | markdown | narrative covering ethical-framework analysis, dual-use findings, consent/transparency gaps, and go/no-go recommendation with conditions |
+
 ## Defensive boundary
 
 Use Ethics & Harms Review only for critical review and assurance: recognize, assess, document, or defend evidence quality, implementation integrity, and decision accountability. Do not use this skill to launder weak claims, fabricate review findings, or provide operational exploit guidance.
@@ -35,7 +48,28 @@ If a request asks Ethics & Harms Review to launder weak claims, fabricate review
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Ingest and scope** — `read`
+2. **Multi-framework harm identification** — `reason`
+3. **Dual-use and misuse path analysis** — `reason`
+4. **Mitigation design and residual-risk assessment** — `reason`, `write`
+5. **Produce harm register and recommendation** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Ethics & Harms Review, tie each harm scenario, mitigation, and residual-risk rating to concrete evidence from the artifact's capability boundaries, stated intended use, and deployment context, and treat a claimed mitigation as effective only when the evidence shows it is enforceable rather than aspirational.
+- **Confidence:** High for Ethics & Harms Review: each scenario in the harm register names a concrete affected party with likelihood and severity grounded in the artifact and its deployment context, at least two incommensurable ethical frameworks converge on the assessment, and no unresolved contradiction about a dual-use misuse path would change the go/no-go recommendation.
+- **Uncertainty:** State what Ethics & Harms Review cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Ethics & Harms Review, use only authorized artifact, intended use, deployment context, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Ethics & Harms Review: issuing a go recommendation when the harm register enumerated only harms to direct users and the dual-use misuse paths to third parties and society were never traced, so diffuse low-probability high-severity risks and meaningful capability uplift to adversaries are silently omitted from the assessment.
+
+## Anti-criteria (must NOT happen)
+
+- do not produce a harm register that lists only harms to direct users — third-party and societal harms are typically the most serious and must be enumerated
+- do not conflate a low-probability harm with a negligible harm — catastrophic low-probability risks require explicit treatment
+- do not issue a blanket go recommendation without stating specific mitigation conditions
+- do not treat 'others are already doing this' as an ethical justification — marginal uplift still requires assessment
 
 ## Key discipline
 

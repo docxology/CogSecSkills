@@ -57,11 +57,16 @@ uv run python -m cogsecskills route "verify a viral claim before sharing it" --l
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
 ```
 
-Begin with `SKILL.md` for method selection, expected outputs, and the defensive
-boundary. Load `workflow.md` for execution and interpretation, including
-evidence requirements, confidence, privacy, and failure modes. Read only the
-selected adapter for tool bindings. Read `skill.yaml` for the full
-technique description or a structured input or output contract.
+ Begin with `SKILL.md` for method selection, expected outputs, and the defensive
+ boundary. Load `workflow.md` for execution and interpretation, including
+ evidence requirements, confidence, privacy, and failure modes. Read only the
+ selected adapter for tool bindings. Read `skill.yaml` for the full
+ technique description or a structured input or output contract.
+ `SKILL.md` now carries inputs/outputs tables, a numbered procedure outline,
+ the minimum quality gate, and anti-criteria so it works as a self-contained
+ entry point. Print it with `show <skill-id> --markdown`. Use
+ `search "<keyword>" [--group G]` to browse metadata when a task description is
+ not yet clear, and `check` to run every repository gate in one pass.
 
 The scenario gate above confirms that
 curated safe-use and unsafe-redirect fixtures still route to expected skills and

@@ -23,6 +23,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A prioritized **policy_findings** document on clarity, scope, accountability, enforceability, and principle-to-control alignment.
 - A **control_gap_register** table mapping each gap to requirement text, owner role, evidence status, risk level, remediation, and confidence.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `governance_policy_document` | document | yes | The AI governance policy, charter, standard, or framework under review, including scope, roles, control requirements, and review or exception provisions. |
+| `control_implementation_evidence` | list | no | Evidence of implemented controls, approvals, logs, training records, or audit findings that show how policy requirements operate in practice. |
+| `organizational_context` | object | no | Organizational size, AI system inventory, risk appetite, regulatory setting, and reporting lines needed to judge proportionality and enforceability. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `policy_findings` | document | Prioritized findings on AI governance policy clarity, scope, accountability, control enforceability, and alignment between principles and practice. |
+| `control_gap_register` | table | A register of each policy control gap with requirement reference, owner role, evidence status, risk level, remediation suggestion, and confidence. |
+
 ## Defensive boundary
 
 Use AI Governance Policy Review only for defensive governance assurance: recognize, assess, document, or defend the clarity, enforceability, and accountability of an AI policy. Do not use this skill to weaken oversight, draft discriminatory rules, or issue binding legal compliance determinations.
@@ -33,7 +46,30 @@ If a request asks AI Governance Policy Review to write loopholes into an AI poli
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Map the policy structure** — `read`
+2. **Test clarity and definitions** — `reason`
+3. **Compare with recognized frameworks** — `reason`, `search`
+4. **Assess roles and enforceability** — `read`, `reason`
+5. **Evaluate exception and review mechanics** — `reason`
+6. **Write policy findings and control gap register** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For AI Governance Policy Review, anchor each finding to a quoted policy clause, named role, control requirement, or supplied implementation record, and label claims about real practice or compliance intent as inference.
+- **Confidence:** High for AI Governance Policy Review: scope, definitions, roles, controls, exception rules, and review mechanisms are explicit; implementation evidence confirms the most consequential controls; and framework mapping shows no material unexplained gap.
+- **Uncertainty:** State which policy provisions, implementation controls, or organizational roles remain unknown after reading the supplied AI Governance Policy Review inputs.
+- **Privacy/legal:** For AI Governance Policy Review, use only authorized policy text, implementation evidence, organizational context, and public framework guidance supplied for the assurance task.
+- **Failure watch:** AI Governance Policy Review: checking that policy principles sound reasonable while failing to test whether each principle maps to a measurable control, an owner, and a reporting path.
+
+## Anti-criteria (must NOT happen)
+
+- **No discriminatory rule design.** Do not draft policies that exclude or disadvantage a group or region.
+- **No rubber-stamp compliance.** Do not declare the policy compliant merely because it cites a framework.
+- **No legal advice.** Do not present the review as a legal opinion or binding compliance determination.
+- **No unowned principles.** Do not let a recommended control pass without a named owner role and review mechanism.
+- **No offensive misuse.** Do not draft rules that shield misconduct or obstruct legitimate oversight.
 
 ## Key discipline
 

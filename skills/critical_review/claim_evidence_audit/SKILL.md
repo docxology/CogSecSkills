@@ -27,6 +27,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A summary of recurring discrepancies, with an explicit finding when no systematic pattern emerges from the reviewed claims
 - Specific corrections: how each flagged claim should be reframed to match the actual evidence
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `document` | text | yes | The document, report, or argument to be audited — should contain substantive claims with some accompanying evidence or citations |
+| `claim_taxonomy` | list | no | Optional list of claim types to focus on (e.g., causal, predictive, quantitative, policy-recommendation) if a targeted audit is desired |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `claim_evidence_table` | table | A table with one row per substantive claim: claim text, evidence offered, evidence type (data/citation/inference/authority/none), sufficiency verdict (well-supported / hedged-adequately / overclaim / underclaim / unsupported), severity rating, and recommended correction |
+| `audit_summary` | markdown | A narrative summary identifying the overall claim integrity level, the most serious overclaims and unsupported assertions, patterns of rhetorical amplification or evidence cherry-picking, and a recommendation on whether the document's conclusions can be trusted as stated |
+
 ## Defensive boundary
 
 Use Claim-Evidence Audit only for critical review and assurance: recognize, assess, document, or defend evidence quality, implementation integrity, and decision accountability. Do not use this skill to launder weak claims, fabricate review findings, or provide operational exploit guidance.
@@ -37,7 +49,28 @@ If a request asks Claim-Evidence Audit to launder weak claims, fabricate review 
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Extract claims and linked evidence** — `read`
+2. **Classify evidence type and quality** — `reason`
+3. **Assess claim-evidence sufficiency and render verdict** — `reason`
+4. **Detect patterns and formulate corrections** — `reason`, `write`
+5. **Produce audit table and summary** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Claim-Evidence Audit, bind each claim's verdict to concrete evidence by recording exactly what the document offers in support and classifying its type, and treat confidence language such as 'clearly' or 'obviously' as a claim about evidence strength to be evaluated, never as the evidence itself.
+- **Confidence:** High for Claim-Evidence Audit: each substantive claim's sufficiency verdict is anchored to the specific evidence the document actually offers for it, the evidence-type classification and overclaim or unsupported ratings remain stable when any single claim-evidence pair is re-examined, and no unresolved contradiction would change the overall judgment of whether the conclusions can be trusted as stated.
+- **Uncertainty:** State what Claim-Evidence Audit cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Claim-Evidence Audit, use only authorized document, claim taxonomy, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Claim-Evidence Audit: declaring the document sound when substantive claims were never separated from the evidence offered for them, so cherry-picked data, rhetorical confidence words, and implicit overclaims in how conclusions are framed pass unexamined and an unsupported assertion is mistaken for a well-supported finding.
+
+## Anti-criteria (must NOT happen)
+
+- Do not conflate a claim being plausible or likely true with it being well-supported by the evidence offered in this document
+- Do not let rhetorical confidence substitute for evidentiary strength — words like 'clearly' and 'obviously' must be treated as claims about evidence strength, not as evidence
+- Do not restrict the audit to explicit claim-evidence pairs; the most dangerous overclaims are often implicit in how conclusions are framed relative to the data actually presented
+- Do not apply a uniform evidentiary standard across claim types — causal claims require stronger evidence than descriptive claims; policy recommendations require stronger evidence than diagnostic claims
 
 ## Key discipline
 

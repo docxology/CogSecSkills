@@ -24,6 +24,20 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - An **assumption audit** table pairing each identification assumption with its evidence and plausibility notes.
 - A **confounding diagnosis** ranking confounders, collider risks, selection paths, and measurement threats.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `study_design` | document | yes | The paper or protocol including sample, treatment, outcome, estimand, identification strategy, and results. |
+| `analysis_tables` | list | no | Regression tables, balance checks, event-study plots, robustness tests, or sensitivity analyses supplied with the study. |
+| `causal_claim` | string | yes | The causal statement under review, stated as a specific population, treatment contrast, outcome, and time horizon. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `causal_claim_review` | document | A bounded review covering the estimand, identification strategy, counterfactual, effect estimates, and robustness, with a rated causal interpretation. |
+| `assumption_audit` | table | A table of required assumptions such as ignorability, exclusion restriction, parallel trends, SUTVA, and continuity, with evidence and plausibility notes. |
+| `confounding_diagnosis` | list | Ranked findings on confounding, collider bias, selection, measurement error, and alternative mechanisms. |
+
 ## Defensive boundary
 
 Use Causal Inference Review only to defend evidence-based decision-making, study scrutiny, and honest separation of association from causation; never to engineer manipulative experiments or disguise a weak identification strategy.
@@ -34,7 +48,29 @@ If a caller seeks Causal Inference Review to manufacture a causal story from an 
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Recover the estimand and contrast** — `read`
+2. **Map the identification strategy** — `read`, `reason`
+3. **Check balance, first stage, and supporting evidence** — `search`, `reason`
+4. **Diagnose confounding and alternative mechanisms** — `reason`
+5. **Rate robustness and causal interpretation** — `reason`
+6. **Write the bounded review** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Causal Inference Review, bind every judgment about identification, counterfactual plausibility, confounding, and robustness to concrete evidence such as the design description, balance or event-study table, first-stage statistic, or falsification test, and label inference wherever an assumption is untested.
+- **Confidence:** High for Causal Inference Review: the estimand and counterfactual are explicit, the identification strategy is credible for the stated population, the load-bearing assumptions have direct evidence or valid falsification tests, and the causal claim would survive the most plausible confounding and selection challenge.
+- **Uncertainty:** State which counterfactual quantities and identification assumptions remain unknown or untestable given the study design.
+- **Privacy/legal:** Use only authorized study documents, analysis tables, and public or source-approved records; do not seek individual participant data or proprietary trial materials beyond the granted scope.
+- **Failure watch:** Causal Inference Review: treating a regression coefficient as self-interpreting, declaring an untestable identification assumption satisfied from one balance table, or ignoring a confounder that reverses the effect sign.
+
+## Anti-criteria (must NOT happen)
+
+- **No offensive causal manipulation.** Do not use this skill to design an experiment or instrumental variable strategy intended to deceive, coerce, or extract information from a population.
+- Do not equate statistical significance with a causal effect or treat a coefficient as self-interpreting.
+- Do not list an untestable assumption as satisfied because a balance table looks acceptable.
+- Do not propose a causal policy action beyond what the design identifies for the relevant population.
 
 ## Key discipline
 

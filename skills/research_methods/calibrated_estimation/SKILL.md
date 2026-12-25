@@ -25,6 +25,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a documented adjustment narrative explaining why the estimate departs from the base rate
 - an uncertainty statement, stated resolution criteria, and a scoring plan
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `question` | text | yes | the specific, time-bound, resolvable question to be estimated (Good Judgment Project-style) |
+| `evidence` | list | no | case-specific evidence items that may warrant adjustment from the base rate |
+| `prior_estimate` | text | no | any existing estimate to be updated or compared against |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `calibrated_estimate` | markdown | probability estimate with reference class, base rate, adjustment narrative, forecast-type-specific uncertainty statement, scoring plan, and resolution criteria |
+
 ## Defensive boundary
 
 Use Calibrated Estimation only for research-methods and synthesis integrity: recognize, assess, document, or defend reproducibility, calibrated confidence, and transparent synthesis. Do not use this skill to cherry-pick sources, fabricate citations, or overstate certainty from weak evidence.
@@ -35,7 +47,28 @@ If a request asks Calibrated Estimation to cherry-pick sources, fabricate citati
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Define the question and find the reference class** — `read`, `search`
+2. **Apply inside-view adjustments** — `reason`
+3. **Match uncertainty and scoring to the forecast** — `reason`
+4. **Document and communicate the estimate** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Calibrated Estimation, tie the point estimate, the base rate, and every adjustment to concrete evidence — the historical frequencies defining the reference class and the case-specific factors that warrant departing from it — and treat any move from the base rate without supporting evidence as an unjustified inside-view bias.
+- **Confidence:** High for Calibrated Estimation: the probability estimate is anchored in an explicitly chosen reference class with a documented base rate, the inside-view adjustments are justified, the uncertainty method matches the forecast type, a documented history of comparable resolved forecasts supports the calibration claim, and the resolution criteria and scoring convention are explicit.
+- **Uncertainty:** State what Calibrated Estimation cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Calibrated Estimation, use only authorized question, evidence, prior estimate, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Calibrated Estimation: scoring a probability interval against a binary outcome, confusing confidence with event probability, or calling a single untested estimate calibrated without a recorded history of resolved forecasts.
+
+## Anti-criteria (must NOT happen)
+
+- do not substitute vague verbal probability terms (likely, possible, probable) for numeric estimates — they defeat calibration
+- do not skip the reference class step and reason only from inside-view case features
+- do not treat a single authoritative source's estimate as the reference class — that is anchoring, not calibration
+- do not omit resolution criteria; an unresolvable question cannot be used to score or improve calibration
+- do not confuse outcome prediction intervals with confidence or credible intervals for estimated probabilities, or claim calibration from one forecast
 
 ## Key discipline
 

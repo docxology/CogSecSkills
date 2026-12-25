@@ -20,6 +20,13 @@ follow semantic versioning.
 
 ### Added
 
+- Added self-contained `SKILL.md` entry points across all 156 skills with
+  inputs/outputs tables, a numbered procedure outline, a minimum quality gate,
+  and anti-criteria directly in the entry point; `show --markdown` prints them.
+- Added `search` for field-weighted full-text discovery, `check` for one-command
+  validation and drift gating across all ten repository gates, `route --details`
+  for richer match context, and `search`/`show --markdown` support through the
+  Codex gateway.
 - Expanded the library from 100 to 156 implemented skills across the existing
   seven groups: 56 new canonical definitions, a dedicated defensive scenario
   for each new skill, and one worked example per skill. Added agentic-AI,

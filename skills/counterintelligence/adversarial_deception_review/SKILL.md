@@ -23,6 +23,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A **deception assessment** covering claim reliability, inconsistency signals, absent expected evidence, and competing explanations.
 - Ranked **verification priorities** identifying the checks that best discriminate genuine material from deception.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `claim_set` | document | yes | The claims, documents, or incident account under review, with the material to be tested. |
+| `expected_evidence` | object | no | Optional statement of what evidence should exist if the claims were true and the collection channels that could observe it. |
+| `adversary_context` | object | no | Optional contextual notes about the suspected actor's capabilities, prior deception, and the operational question at stake. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `deception_assessment` | document | A defensive assessment of each claim's reliability, inconsistency signals, missing expected evidence, and possible denial and deception explanations with confidence. |
+| `verification_priorities` | list | Ranked checks that would most efficiently discriminate genuine claims from deception, with information gaps and uncertainty. |
+
 ## Defensive boundary
 
 Use Adversarial Deception Review only for defensive counterintelligence: test supplied claims for deception indicators, document inconsistencies, and prioritize verification so defenders are not misled. Do not use it to fabricate disinformation, plant evidence, or design deceptive operations.
@@ -33,7 +46,30 @@ If a request asks Adversarial Deception Review to create deceptive material, pla
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Inventory claims and their stated support** — `read`
+2. **Compare against expected evidence** — `reason`
+3. **Test for inconsistency and too-perfect fit** — `reason`
+4. **Check independent corroboration** — `search`
+5. **Rank verification priorities** — `reason`
+6. **Produce deception assessment and priorities** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Adversarial Deception Review, map every inconsistency, reliability judgment, and missing-evidence claim to a specific supplied statement or artifact, and label the inference that favors deception over an ordinary error.
+- **Confidence:** High for Adversarial Deception Review: multiple independent inconsistencies and absent expected evidence converge, ordinary-error alternatives are weak, and the key artifacts are available for scrutiny.
+- **Uncertainty:** State what Adversarial Deception Review cannot resolve from the claim_set, such as whether an omission is deliberate deception or an innocent reporting gap.
+- **Privacy/legal:** For Adversarial Deception Review, use only the supplied claim_set, expected_evidence, and adversary_context authorized for the defensive question.
+- **Failure watch:** Adversarial Deception Review: treating every inconsistency as proof of deliberate deception, or assuming an adversary is behind an ordinary reporting failure without weighing alternatives.
+
+## Anti-criteria (must NOT happen)
+
+- **No offensive deception design.** Never create disinformation, fabricate documents, or design a deceptive operation.
+- **No planting or staging guidance.** Do not advise how to plant evidence or sharpen a cover story.
+- **No automatic deception verdict.** Do not treat adversary capability or a single anomaly as proof of deception.
+- **No amplification of suspect material.** Do not circulate unverified claims as fact while reviewing them.
+- **No person-level targeting.** Do not build dossiers or speculate about private individuals from weak evidence.
 
 ## Key discipline
 

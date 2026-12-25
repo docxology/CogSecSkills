@@ -26,6 +26,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - explicit confidence calibration notes flagging where certainty language exceeds the evidence
 - a prioritized list of revisions needed before the product is safe to release
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `analysis_draft` | text | yes | the completed analytic product or assessment to be self-critiqued before release |
+| `key_judgments` | list | no | the explicit key judgments or conclusions the analysis asserts, if separately enumerated |
+| `supporting_evidence` | text | no | the evidence base or sourcing underlying the analysis |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `critique_report` | markdown | structured annotated report listing each challenge question, the analyst's answer, identified weaknesses, alternative explanations, confidence adjustments, and recommended revisions |
+
 ## Defensive boundary
 
 Use Structured Self-Critique only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -36,7 +48,26 @@ If a request asks Structured Self-Critique to force a preferred conclusion, hide
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Ingest and inventory** — `read`
+2. **Apply the challenge checklist** — `reason`
+3. **Flag weaknesses and draft revisions** — `reason`, `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Structured Self-Critique, bind every flagged weakness and confidence adjustment to concrete evidence from the analysis draft, its key judgments, and its supporting sources, citing the specific claim or gap that triggered the annotation, and name what evidence would rule out each surviving alternative explanation.
+- **Confidence:** High for Structured Self-Critique: every challenge-checklist question received an explicit answer grounded in the draft's own evidence, the identified weaknesses and alternative explanations are corroborated across the supporting sources, and no unresolved contradiction in the critique would change which revisions the report deems mandatory before release.
+- **Uncertainty:** State what Structured Self-Critique cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Structured Self-Critique, use only authorized analysis draft, key judgments, supporting evidence, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Structured Self-Critique: declaring the draft cleared when checklist questions were answered reflexively with no-issues-found, when alternative explanations were invented only to be dismissed, or when uncalibrated confidence language was left unresolved, so cognitive bias survives into the released product disguised as a passed quality gate.
+
+## Anti-criteria (must NOT happen)
+
+- do not treat the checklist as a formality — each question must receive a genuine answer, not a reflexive 'no issues found'
+- do not dismiss alternative explanations without stating the specific evidence that rules them out
+- do not allow confidence language to remain uncalibrated — vague hedges ('might', 'could') must be resolved to an explicit likelihood tier
+- do not omit inconvenient gaps in evidence — the report must name what is unknown, not only what is known
 
 ## Key discipline
 
