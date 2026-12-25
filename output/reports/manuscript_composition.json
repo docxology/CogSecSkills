@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "2dbae782daf4eeaf298733694c8b11c5eff92c6cd8555e36a445bbd339d2bce2",
+  "binding_sha256": "96502656c1c73b99ab15ffad7024cdf935ac617b0cd9a50125c1d5cd6ef07a37",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "6735174b14e221863dc301f22cf03f46d317bbe63b27ed803f42a74891955061",
-  "combined_size_bytes": 861241,
+  "combined_sha256": "a0014561f33dce7ef99db5a8cee1db0b35f5a851f2123cd36bcdbd6596c2e76e",
+  "combined_size_bytes": 861860,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -63,8 +63,8 @@
     {
       "ordinal": 10,
       "path": "docs/manuscript/09_ergonomics_and_discovery.md",
-      "sha256": "e2312d0498a090b288910744d26ef884c37a99f2513dd70d840d8590939690c9",
-      "size_bytes": 15616
+      "sha256": "53f154f92b649c9f13d33ea40e3123f65ddccdb04280c9e37b383001d77d6de1",
+      "size_bytes": 16238
     },
     {
       "ordinal": 11,
@@ -75,8 +75,8 @@
     {
       "ordinal": 12,
       "path": "docs/manuscript/S02_release_manifest.md",
-      "sha256": "9daad9eb9a10774393375bffc014d4cfc843ffad4258effaaa42f0aee9959856",
-      "size_bytes": 6011
+      "sha256": "f8d1f25ec31b73e5999a95097e7b72a2278eea577eabaa295cf832e589652eb6",
+      "size_bytes": 6008
     },
     {
       "ordinal": 13,
@@ -103,7 +103,7 @@
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "c856b56acc2b420f28d34a47d559afce4f780910ba059a33db780ac90daa71da",
+  "ordered_inputs_sha256": "45dfbe06d1f9f4b70bac7e358f8f6d7a6aff04a228cc2a2270f8deb216ad7992",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }

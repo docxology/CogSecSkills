@@ -10,8 +10,9 @@ Usage::
     python -m cogsecskills validate
     python -m cogsecskills report
     python -m cogsecskills route "free text need" [--group G] [--limit N] [--details]
+    python -m cogsecskills plan "free text need" [--group G] [--limit N] [--related-limit N] [--format F]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
-    python -m cogsecskills related <skill-id> [--format F]
+    python -m cogsecskills related <skill-id> [--limit N] [--format F]
     python -m cogsecskills check
     python -m cogsecskills catalogue --markdown [--output docs/catalogue.md]
     python -m cogsecskills doctor
@@ -38,6 +39,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from cogsecskills.artifacts.dashboard import check_dashboard, write_dashboard
 from cogsecskills.artifacts.evals import check_evals, write_evals
@@ -67,7 +69,7 @@ from cogsecskills.authoring.install import (
     SUPPORTED_INSTALL_HARNESSES,
     install_skills,
 )
-from cogsecskills.authoring.relations import related_skill_map
+from cogsecskills.authoring.relations import EntriesInput, related_skill_map
 from cogsecskills.authoring.scaffold import scaffold_skill
 from cogsecskills.core.config import load_config
 from cogsecskills.core.loader import discover_skills, skills_root
@@ -284,6 +286,8 @@ def _cmd_related(args: argparse.Namespace) -> int:
         return 1
     relation_map = related_skill_map(definitions, load_registry(args.root).entries)
     related = relation_map.get(args.skill_id, ())
+    if args.limit is not None:
+        related = related[: args.limit]
     specs = {spec.id: spec for spec in discover_skills(args.root)}
     rows = []
     for related_id, name in related:
@@ -314,6 +318,94 @@ def _cmd_related(args: argparse.Namespace) -> int:
     for row in rows:
         print(f"  {row['skill_id']:48}  {row['name']}")
         print(f"        {row['path']}")
+    return 0
+
+
+def _related_rows(
+    skill_id: str,
+    definitions: dict[str, dict],
+    registry_entries: EntriesInput,
+    specs: dict[str, SkillSpec],
+    limit: int | None = None,
+) -> list[dict[str, str]]:
+    relation_map = related_skill_map(definitions, registry_entries)
+    related = relation_map.get(skill_id, ())
+    if limit is not None:
+        related = related[:limit]
+    rows: list[dict[str, str]] = []
+    for related_id, name in related:
+        spec = specs.get(related_id)
+        rows.append(
+            {
+                "skill_id": related_id,
+                "name": name,
+                "group": spec.group
+                if spec is not None
+                else related_id.split(".", 1)[0],
+                "summary": spec.summary if spec is not None else "",
+                "path": _skill_relative_doc(spec) if spec is not None else "",
+            }
+        )
+    return rows
+
+
+def _cmd_plan(args: argparse.Namespace) -> int:
+    matches = route_query(
+        args.query,
+        root=args.root,
+        limit=args.limit,
+        group=getattr(args, "group", None),
+    )
+    if not matches:
+        if args.format == "json":
+            print(
+                json.dumps(
+                    {"query": args.query, "count": 0, "seeds": []},
+                    indent=2,
+                )
+            )
+            return 0
+        print(f"no skill matches: {args.query!r}")
+        return 1
+    definitions = load_definitions(args.root)
+    registry = load_registry(args.root)
+    specs = {spec.id: spec for spec in discover_skills(args.root)}
+    seeds: list[dict[str, Any]] = []
+    for spec, score in matches:
+        seeds.append(
+            {
+                "skill_id": spec.id,
+                "name": spec.name,
+                "group": spec.group,
+                "score": score,
+                "path": _skill_relative_doc(spec),
+                "summary": spec.summary,
+                "related": _related_rows(
+                    spec.id,
+                    definitions,
+                    registry.entries,
+                    specs,
+                    args.related_limit,
+                ),
+            }
+        )
+    if args.format == "json":
+        print(
+            json.dumps(
+                {"query": args.query, "count": len(seeds), "seeds": seeds},
+                indent=2,
+            )
+        )
+        return 0
+    print(f"plan for {args.query!r}:")
+    for index, seed in enumerate(seeds, start=1):
+        print(f"  {index}. {seed['skill_id']} — {seed['name']} (score {seed['score']})")
+        print(f"     path: {seed['path']}")
+        print(f"     {seed['summary']}")
+        if seed["related"]:
+            print("     next:")
+            for item in seed["related"]:
+                print(f"       - {item['skill_id']} — {item['name']}  ({item['path']})")
     return 0
 
 
@@ -859,6 +951,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_route.add_argument("--group", help="restrict results to one group")
     p_route.set_defaults(func=_cmd_route)
 
+    p_plan = sub.add_parser(
+        "plan",
+        help="rank skills and show related handoffs as a starting plan",
+    )
+    p_plan.add_argument("query")
+    p_plan.add_argument("--limit", type=_nonnegative_integer, default=3)
+    p_plan.add_argument("--related-limit", type=_nonnegative_integer, default=3)
+    p_plan.add_argument("--group", help="restrict results to one group")
+    p_plan.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_plan.set_defaults(func=_cmd_plan)
+
     p_search = sub.add_parser(
         "search", help="search skill names, triggers, tags, and metadata"
     )
@@ -879,6 +987,7 @@ def build_parser() -> argparse.ArgumentParser:
         "related", help="show deterministic related skills for one skill"
     )
     p_related.add_argument("skill_id")
+    p_related.add_argument("--limit", type=_nonnegative_integer, default=None)
     p_related.add_argument(
         "--format",
         choices=("text", "json"),

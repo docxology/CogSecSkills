@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search` found no match, `related` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan` found no match, `related` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -649,6 +649,45 @@ skills matching 'detect manipulation in a message':
 
  ---
 
+### `plan` — combine routing with related handoffs
+
+Produce a small starting plan for a free-text need. It routes the query to the
+best-matching skills, then attaches each match's deterministic related skills
+so an agent can see both an entry point and immediate handoff options.
+
+```
+cogsecskills plan <query> [--limit N] [--related-limit N] [--group G] [--format text|json]
+```
+
+| Argument / flag | Meaning |
+| --- | --- |
+| `query` | The free-text need (quote multi-word queries). |
+| `--limit N` | Maximum seed skills to include in the plan. Default `3`. |
+| `--related-limit N` | Maximum related handoffs to attach to each seed. Default `3`. |
+| `--group G` | Restrict seed candidates to one taxonomy group. |
+| `--format text` | (default) Human-readable plan with scores, paths, summaries, and next-step links. |
+| `--format json` | JSON payload with `query`, `count`, and `seeds`; each seed includes `skill_id`, `name`, `group`, `score`, `path`, `summary`, and `related` entries. |
+
+Text mode exits `1` when no skill matches. JSON mode returns `count: 0` and
+exits `0` for automation. Plan output is deterministic lexical navigation, not
+an empirical workflow recommendation or authorization to use a related skill.
+
+```bash
+cogsecskills plan "trace a claim to its earliest source" --limit 1 --related-limit 2
+```
+
+```
+plan for 'trace a claim to its earliest source':
+  1. osint_integrity.claim_provenance_verification — Claim Provenance Verification (score 3464)
+     path: skills/osint_integrity/claim_provenance_verification/SKILL.md
+     Verify a public claim by tracing it to a primary source and corroborating independently.
+     next:
+       - cognitive_security.information_provenance_tracing — Information Provenance Tracing  (skills/cognitive_security/information_provenance_tracing/SKILL.md)
+       - osint_integrity.cross_source_corroboration — Cross-Source Corroboration  (skills/osint_integrity/cross_source_corroboration/SKILL.md)
+```
+
+---
+
 ### `search` — full-text discovery over skill metadata
 
 Search across skill ids, names, triggers, tags, summary/description,
@@ -705,12 +744,13 @@ mentions, shared non-generic tags, shared trigger/name tokens, and a
 same-group fallback; the list is capped and deterministically ordered.
 
 ```
-cogsecskills related <skill-id> [--format text|json]
+cogsecskills related <skill-id> [--limit N] [--format text|json]
 ```
 
 | Argument / flag | Meaning |
 | --- | --- |
 | `skill_id` | One skill id, `<group>.<slug>`. Unknown ids exit `1` with a message on stderr. |
+| `--limit N` | Maximum related skills to return; omit for the full deterministic list (capped at four). |
 | `--format text` | (default) Human-readable id, name, and entry-point path for each related skill. |
 | `--format json` | JSON payload with `skill_id`, `count`, and `related` entries (`skill_id`, `name`, `group`, `summary`, `path`). |
 

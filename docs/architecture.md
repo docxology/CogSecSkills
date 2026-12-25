@@ -170,7 +170,7 @@ Each module in detail:
 | [`insights.py`](../src/cogsecskills/quality/insights.py) | Affordances over the catalogue: `route_query` (rank skills for a free-text need), `library_stats` (counts by group/status/verb), `render_catalogue_markdown` (navigable index), `doctor` (quality lint vs configurable thresholds — depth, not conformance). |
 | [`scenarios.py`](../src/cogsecskills/artifacts/scenarios.py) | Deterministic defensive-readiness checks. Loads curated safe-use and unsafe-redirect fixtures, confirms route matches, output terms, quality metadata, and refusal/redirect markers without calling external model runtimes. |
 | [`manuscript_assets.py`](../src/cogsecskills/artifacts/manuscript_assets/__init__.py) | Generated manuscript layer. Joins registry entries to live skill specs and writes `S10_skill_catalogue.md`, `S11_skill_metadata_matrix.md`, data exports, and eight figures under `output/figures/`; `check_assets` detects drift. |
-| [`cli.py`](../src/cogsecskills/cli.py) | Thin orchestrator. Parses args, calls the library API, prints results — `list`, `show`, `validate`, `report`, `route`, `search`, `related`, `check`, `stats`, `groups`, `catalogue`, `doctor`, `definitions`, `scenarios`, `manuscript-assets`, `export`, `scaffold`, `author`, `author-batch`, and `install`. No business logic. |
+| [`cli.py`](../src/cogsecskills/cli.py) | Thin orchestrator. Parses args, calls the library API, prints results — `list`, `show`, `validate`, `report`, `route`, `plan`, `search`, `related`, `check`, `stats`, `groups`, `catalogue`, `doctor`, `definitions`, `scenarios`, `manuscript-assets`, `export`, `scaffold`, `author`, `author-batch`, and `install`. No business logic. |
 
 ## Anatomy of a skill (BUILD)
 
@@ -286,8 +286,10 @@ The related-skill relation map is deterministic and runs under
 It draws candidates from explicit skill mentions, shared tags, shared triggers,
 and a same-group fallback, excludes the skill itself, and caps the list at four
 links. These links are in-library navigation, not retrieval rankings or
-empirical evidence that one skill routes to another; `route`, `search`, and the
-scenario routing report remain the routing evidence surfaces.
+empirical evidence that one skill routes to another; `route`, `plan`, `search`,
+and the scenario routing report remain the routing evidence surfaces. The
+`plan` command composes `route` with this relation map for bounded handoff
+suggestions.
 
 ### Native harness install
 

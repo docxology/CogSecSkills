@@ -69,6 +69,7 @@ or read the Markdown mirror at `docs/quality-dashboard.md`.
 ```bash
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --limit 5 --details
+uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification --markdown
 ```
