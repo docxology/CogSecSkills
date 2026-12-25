@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - map carrier networks separately from narrative content — the same narrative can run on adversarial and organic carriers simultaneously
 - identify narrative vacuums (spaces where no credible narrative exists) because adversarial narratives fill them first
 - distinguish salience (reach and repetition) from resonance (emotional and identity fit) — high salience does not imply high resonance
+
+## Related skills
+
+- [Information Ecosystem Health Assessment](../../information_environment/information_ecosystem_health_assessment/SKILL.md)
+- [Narrative Competition Analysis](../../information_environment/narrative_competition_analysis/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)

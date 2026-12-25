@@ -6,7 +6,7 @@ Harness-neutral agentic procedure. Each step names the tool verb(s) it uses (see
 Determine who or what the source is, how close it sits to the events, what access it had, and whether it is primary, secondary, expert, or merely relaying others.
 
 ## Step 2 — Assess track record, motive, and independence (read, search)
-Check past accuracy, incentives to mislead, funding or affiliation signals, and whether the source is independent enough to corroborate anything.
+Check past accuracy, incentives to mislead, funding or affiliation signals, and whether the source originates the claim or merely relays others. Judge whether it is independent enough to corroborate anything.
 
 ## Step 3 — Assign the source-reliability letter (reason, write)
 Map proximity, track record, motive, and independence to A through F, then justify the letter in evidence-bound language.
@@ -17,10 +17,13 @@ Check whether the exact claim is confirmed by independent sources, plausible, an
 ## Step 5 — Assign the information-credibility number (reason, write)
 Map corroboration and plausibility to 1 through 6, naming confirming, contradicting, or absent evidence.
 
-## Step 6 — Preserve the two-axis distinction (write)
+## Step 6 — Record evidence provenance and confidence (reason, write)
+For each axis, record the specific evidence used, distinguish direct observation from inference, and state the confidence plus what evidence would change the grade. Keep source-reliability evidence separate from claim-credibility evidence so evidence for one axis cannot stand in for the other.
+
+## Step 7 — Preserve the two-axis distinction (write)
 State that the letter grades the source and the number grades this specific claim, then report the combined pair such as B2.
 
-## Step 7 — Bound downstream use (reason, write)
+## Step 8 — Bound downstream use (reason, write)
 Translate the combined grade into practical constraints, including whether the claim can be used, requires more corroboration, or should be withheld.
 
 ## Evidence requirements

@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Calibrate base rates to the platform and context before applying thresholds
 - Distinguish bots (fully automated) from cyborgs (human + automated) from coordinated humans — they require different responses
 - Report confidence levels honestly; avoid binary labels when evidence is ambiguous
+
+## Related skills
+
+- [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+- [Coordinated Inauthentic Behavior Detection](../../information_environment/coordinated_inauthentic_behavior_detection/SKILL.md)
+- [Synthetic Persona Detection](../../information_environment/synthetic_persona_detection/SKILL.md)

@@ -60,6 +60,10 @@ references:
   Analysis (3rd ed.). SAGE/CQ Press. Chapter on Quadrant Crunching.
 - Pherson, K. H. & Pherson, R. H. (2020). Critical Thinking for Strategic Intelligence
   (3rd ed.). SAGE/CQ Press.
+- Heuer, R. J. (1999). Psychology of Intelligence Analysis. Center for the Study of
+  Intelligence, Central Intelligence Agency.
+- 'U.S. Government, Central Intelligence Agency (2009). A Tradecraft Primer: Structured
+  Analytic Techniques for Improving Intelligence Analysis.'
 when_to_use:
 - the problem space is defined by two or more key variables whose outcomes are genuinely
   uncertain
@@ -95,6 +99,14 @@ workflow_steps:
     Document why these axes were chosen over alternatives.
 - verbs:
   - reason
+  title: Verify axis independence and define poles
+  text: Test that the axes are not correlated — if moving one pole mechanically forces
+    a pole on another axis, the matrix is not an independent combinatorial space,
+    so merge the axes or substitute a genuinely distinct uncertain variable. State
+    each pole as an observable condition with its evidence basis, so later plausibility
+    judgments attach to defined states rather than implicit labels.
+- verbs:
+  - reason
   title: Populate the matrix
   text: Construct an N×M table. For each cell, write a short scenario title and a
     one- to two-sentence narrative describing the world in which both axis poles co-occur.
@@ -104,13 +116,28 @@ workflow_steps:
 - verbs:
   - reason
   - write
-  title: Rate plausibility and identify indicators
+  title: Rate plausibility against evidence and identify indicators
   text: For each coherent cell assign a plausibility rating (High / Medium / Low)
-    with a brief evidence citation. Identify one to three observable indicators that
-    would confirm each scenario is unfolding. Note which cell(s) the current dominant
-    assessment inhabits, and flag any Medium or High plausibility alternatives it
-    ignores. Emit the matrix, narratives, and a summary of implications for the analytic
-    question.
+    anchored to cited evidence rather than to confidence in the base case. Identify
+    one to three observable indicators that would confirm each scenario is unfolding.
+    Note which cell(s) the current dominant assessment inhabits and flag any Medium
+    or High plausibility alternatives it ignores.
+- verbs:
+  - reason
+  title: Audit incoherent and neglected cells
+  text: Re-examine every cell labeled Incoherent to confirm the poles genuinely cannot
+    co-exist, distinguishing logical contradiction from mere discomfort. Interrogate
+    the Medium and High plausibility alternatives the dominant assessment ignores,
+    asking what evidence currently suppresses them and whether that evidence is sufficient
+    to justify neglect.
+- verbs:
+  - reason
+  - write
+  title: Test sensitivity and emit implications
+  text: Identify which specific piece of evidence would change a cell's plausibility
+    rating or move the dominant assessment to another cell, and record those revision
+    triggers alongside the confidence label. Emit the matrix, per-cell narratives,
+    neglected-cell findings, uncertainty labels, and the next discriminating check.
 anti_criteria:
 - do not allow the current dominant assessment to pre-filter cells as impossible without
   explicit incoherence reasoning

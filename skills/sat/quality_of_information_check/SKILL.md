@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Record absence of corroboration as a gap rather than as proof that a claim is false.
 - Preserve dissenting quality ratings and uncertainty when sources disagree.
 - Use the quality check to calibrate confidence, never to dismiss accountability or dissent.
+
+## Related skills
+
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
+- [Evidence Grading](../../research_methods/evidence_grading/SKILL.md)
+- [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
+- [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)

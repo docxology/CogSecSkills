@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - State legal basis explicitly: passive observation, publicly available data, and active elicitation each carry different legal and ethical burdens
 - Scope exclusions are as important as inclusions — what you will not collect defines the ethical boundary
 - Build in review checkpoints so that scope can be reassessed if the analytic question evolves
+
+## Related skills
+
+- [Ethics & Harms Review](../../critical_review/ethics_and_harms_review/SKILL.md)
+- [Counter-Messaging Strategy](../../cognitive_security/counter_messaging_strategy/SKILL.md)
+- [Epistemic Trust Repair Plan](../../cognitive_security/epistemic_trust_repair_plan/SKILL.md)
+- [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)

@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Placement must be plausible: a fake credentials file in an implausible location teaches attackers nothing and alerts on legitimate discovery
 - No legitimate user should ever access the decoy — design its naming, location, and context so only adversarial access is likely
 - Always obtain legal and policy sign-off before deployment; canary design in employee-accessible systems carries entrapment and labor-law considerations
+
+## Related skills
+
+- [Denial & Deception Detection](../../counterintelligence/denial_and_deception_detection/SKILL.md)
+- [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
+- [Prebunking & Inoculation Design](../../cognitive_security/prebunking_inoculation_design/SKILL.md)
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)

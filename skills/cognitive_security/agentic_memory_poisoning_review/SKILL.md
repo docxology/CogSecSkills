@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Keep memory inspection bounded to the authorized export; never query live stores or private user memories beyond scope.
 - Preserve contradicted and ambiguous entries in the record so that recovery decisions can be revisited.
 - Require rollback rehearsal or version evidence before claiming that remediation restores agent integrity.
+
+## Related skills
+
+- [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md)
+- [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
+- [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
+- [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)

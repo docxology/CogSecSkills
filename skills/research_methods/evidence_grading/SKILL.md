@@ -75,3 +75,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - high relevance cannot compensate for low quality — combine the two axes conservatively so that a low quality grade constrains the composite regardless of relevance, rather than treating relevance as offsetting quality
 - document the reasoning for each grade so a second analyst can reproduce or challenge it
 - gaps and absences in evidence are themselves data points that belong in the graded table
+
+## Related skills
+
+- [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md)
+- [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md)
+- [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)

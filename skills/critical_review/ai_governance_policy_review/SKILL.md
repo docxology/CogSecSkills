@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish design gaps in the policy text from operating gaps evidenced by missing controls, so remediation lands on the right owner.
 - Check proportionality and enforceability against the organizational context and applicable framework guidance, recording disagreements as gaps rather than legal conclusions.
 - Keep the review defensive and organizational: improve accountability and safeguards without designing discriminatory rules or weakening oversight.
+
+## Related skills
+
+- [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
+- [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md)

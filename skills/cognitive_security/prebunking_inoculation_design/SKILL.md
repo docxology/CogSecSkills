@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - calibrate the weakened dose: strong enough to be recognized as the real technique, weak enough not to persuade or traumatize
 - technique-based inoculation (against a rhetorical move, e.g., 'false expert') generalizes better across topics than issue-based inoculation (against a specific claim)
 - inoculation decays over time — design for booster delivery, especially before anticipated high-exposure events
+
+## Related skills
+
+- [Counter-Messaging Strategy](../../cognitive_security/counter_messaging_strategy/SKILL.md)
+- [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
+- [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md)
+- [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)

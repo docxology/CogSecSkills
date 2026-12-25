@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Verify against official and date-stamped sources before marking a claim false; track later corrections because official statements can change.
 - Distinguish rumor, speculation, confirmed fact, and falsehood, and do not leave an item unverified when authorities have clarified it.
 - Prioritize harm prevention and duty of care, and avoid amplifying a rumor by quoting its exact wording in public-facing correction content.
+
+## Related skills
+
+- [Signposts of Change](../../sat/signposts_of_change/SKILL.md)
+- [Rumor & Virality Assessment](../../cognitive_security/rumor_and_virality_assessment/SKILL.md)
+- [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
+- [Trend & Emergence Monitoring](../../information_environment/trend_and_emergence_monitoring/SKILL.md)

@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Weigh each source against the specific claim. A careful synthesis of independent, relevant studies can outweigh a single primary observation for a population estimate. The original record can be more direct for a claim about that event.
 - Cherry-picking is a structural overclaim: the evidence offered may be real and accurate, but the omission of contradicting evidence means the overall inference from 'this evidence' to 'this conclusion' is inflated
 - Confidence language (certainly, clearly, obviously) is a claim amplifier — treat it as a claim about evidence strength that must itself be evaluated
+
+## Related skills
+
+- [Model Card Review](../../critical_review/model_card_review/SKILL.md)
+- [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
+- [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)

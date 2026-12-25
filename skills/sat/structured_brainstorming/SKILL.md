@@ -48,8 +48,10 @@ If a request asks Structured Brainstorming to force a preferred conclusion, hide
 
 1. **Frame the problem and set aside prior framing** — `read`
 2. **Diverge: unconstrained idea generation** — `reason`, `ask`
-3. **Cluster and apply convergence criteria** — `reason`
-4. **Produce raw inventory and ranked shortlist** — `write`
+3. **Audit divergence coverage before convergence** — `reason`, `ask`
+4. **Cluster and apply convergence criteria** — `reason`
+5. **Challenge the ranking and test sensitivity** — `reason`
+6. **Produce raw inventory and ranked shortlist** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -72,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - no criticism, evaluation, or ranking is permitted during the divergence phase — deferral of judgment is the technique's core mechanism
 - quantity of ideas in divergence is a feature: more ideas reduce the probability that the best one was anchored out
 - every discarded idea from convergence must be recorded with an explicit reason — silent omission is how groupthink re-enters
+
+## Related skills
+
+- [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md)
+- [Morphological Analysis](../../sat/morphological_analysis/SKILL.md)
+- [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)
+- [Diagnostic Reasoning](../../sat/diagnostic_reasoning/SKILL.md)

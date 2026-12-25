@@ -81,6 +81,11 @@ references:
   Version 2.1. https://c2pa.org/specifications/specifications/2.1/index.html
 - Kent, K., Chevalier, S., Grance, T. & Dang, H. (2006). Guide to Integrating Forensic
   Techniques into Incident Response. NIST Special Publication 800-86.
+- ISO/IEC 27037:2012. Information technology — Security techniques — Guidelines for
+  identification, collection, acquisition and preservation of digital evidence. International
+  Organization for Standardization.
+- Farid, H. (2019). Image Forensics. Annual Review of Vision Science, 5, 549–573.
+  https://doi.org/10.1146/annurev-vision-091718-014827
 defensive_boundary: 'Use Synthetic Media Chain of Custody only for defensive OSINT
   integrity work: recognize, preserve, assess, or defend against deceptive synthetic
   media through documented handling and bounded analysis. Do not use this skill to

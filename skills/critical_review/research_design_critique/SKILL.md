@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - identify what the design cannot rule out, not just what it claims to demonstrate
 - distinguish between threats that are theoretical and threats for which the study provides positive evidence of bias
 - state the narrowest defensible claim the design supports; resist upgrading it to the author's preferred conclusion
+
+## Related skills
+
+- [Statistical Validity Review](../../critical_review/statistical_validity_review/SKILL.md)
+- [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Logical Coherence Review](../../critical_review/logical_coherence_review/SKILL.md)

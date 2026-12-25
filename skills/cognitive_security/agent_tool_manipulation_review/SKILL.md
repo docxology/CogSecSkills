@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Identify which actions are irreversible or externally visible before rating risk, and require explicit confirmation for them.
 - Tie each indicator to a policy clause, tool definition, or trace step, and preserve benign explanations such as misconfiguration or operator error.
 - Keep the review defensive: describe authority and safety gaps, never attack procedures or capability escalation steps.
+
+## Related skills
+
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Platform Affordance Risk Assessment](../../information_environment/platform_affordance_risk_assessment/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)

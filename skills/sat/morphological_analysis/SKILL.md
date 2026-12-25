@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - enumerate value sets exhaustively before pruning — premature pruning re-introduces the closure the technique is designed to prevent
 - record the reason for every pruned cell; a cell removed for the wrong reason is where the surprise will come from
 - the most-dangerous scenario and the most-likely scenario are often different cells — report both
+
+## Related skills
+
+- [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)
+- [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md)
+- [Quadrant Crunching](../../sat/quadrant_crunching/SKILL.md)
+- [Structured Brainstorming](../../sat/structured_brainstorming/SKILL.md)

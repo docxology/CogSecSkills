@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - attribution is a probabilistic judgment, not a binary finding — express it as 'with HIGH confidence, consistent with Actor X, alternative Actor Y cannot be ruled out'
 - false-flag operations are a real phenomenon; never eliminate an actor as candidate solely because the operation bears their stylistic markers
 - diagnostic indicators are those that discriminate between hypotheses — indicators that all candidates would produce equally are noise, not signal; weight only discriminating evidence
+
+## Related skills
+
+- [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)
+- [Adversary Tradecraft Profiling](../../counterintelligence/adversary_tradecraft_profiling/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)

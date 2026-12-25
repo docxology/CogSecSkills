@@ -14,14 +14,17 @@ Map emotional triggers, false dichotomies, out-group threat, manufactured consen
 ## Step 4 — Assess provenance and likely intent (read, search)
 Examine sources, timing, circulation samples, prior debunks, and corroborating signals. Distinguish organic spread from coordination with calibrated uncertainty.
 
-## Step 5 — Estimate reach and virality drivers (search, reason)
+## Step 5 — Separate information disorder type and live alternatives (reason, write)
+Classify the material as misinformation, disinformation, or malinformation only to the degree the evidence supports intent, label that classification with its confidence, and state the defensive alternative account that remains live rather than treating the type label as settled attribution.
+
+## Step 6 — Estimate reach and virality drivers (search, reason)
 Estimate observed spread and identify platform affordances, influencer nodes, emotional payload, or event timing that may drive circulation.
 
-## Step 6 — Rate harm potential and urgency (reason)
+## Step 7 — Rate harm potential and urgency (reason)
 Rate plausible harm to individuals, groups, institutions, or public safety, then state the evidence each rating rests on.
 
-## Step 7 — Recommend defensive responses (write)
-Write the assessment and prioritize strictly defensive responses such as prebunking, lateral-reading prompts, and protective counter-framing.
+## Step 8 — Recommend defensive responses (write)
+Write the assessment with its evidence limits and what evidence would change it, then prioritize strictly defensive responses such as prebunking, lateral-reading prompts, and protective counter-framing.
 
 ## Evidence requirements
 - For Narrative Threat Assessment, bind every captured claim, identified lever, classified technique, and harm rating to concrete evidence — a quoted passage held as object of study, an observed source, a circulation timestamp, or a prior debunk — and preserve credible alternatives wherever that evidence underdetermines intent or attribution.

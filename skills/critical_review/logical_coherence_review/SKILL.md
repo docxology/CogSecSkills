@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - surface hidden premises explicitly — the most dangerous logical gaps are the ones the author never stated
 - classify fallacies by type before assessing severity — formal fallacies invalidate the argument; informal fallacies weaken it but may not defeat it alone
 - equivocation on key terms is the most common source of apparent but spurious coherence — force explicit definition of contested terms before assessing inference
+
+## Related skills
+
+- [Logical Fallacy Detection](../../cognitive_security/logical_fallacy_detection/SKILL.md)
+- [Research Design Critique](../../critical_review/research_design_critique/SKILL.md)
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)

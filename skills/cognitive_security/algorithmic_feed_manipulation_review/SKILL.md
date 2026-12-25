@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat opacity and auditability as first-class risks because defenders cannot detect amplification they cannot observe.
 - Keep recommendations defensive and user-protective; never describe how actors could exploit ranking signals.
 - Preserve platform-user and affected-community perspectives, avoiding changes that simply shift harm elsewhere.
+
+## Related skills
+
+- [Algorithmic Amplification Review](../../information_environment/algorithmic_amplification_review/SKILL.md)
+- [Analytic Process Hardening](../../counterintelligence/analytic_process_hardening/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)

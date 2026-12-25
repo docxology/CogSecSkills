@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - derive indicators from actor logic and necessary preconditions, not just from what you hope to see
 - pair each indicator with at least one scenario it would undermine, not just one it confirms — avoid confirmation-only lists
 - assess collectability: an indicator that cannot be observed serves no monitoring function
+
+## Related skills
+
+- [Indicators Validation](../../sat/indicators_validation/SKILL.md)
+- [Signposts of Change](../../sat/signposts_of_change/SKILL.md)
+- [What-If Analysis](../../sat/what_if_analysis/SKILL.md)
+- [Alternative Futures (Scenarios)](../../sat/alternative_futures_scenarios/SKILL.md)

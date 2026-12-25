@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - record evidence quality for every edge; low-confidence links must be flagged rather than treated as equivalent to confirmed relationships
 - the most dangerous actor in an influence network is often a broker occupying a structural hole, not the loudest amplifier
 - always ask what the network looks like AFTER removing the top-ranked node — resilience analysis is as important as centrality ranking
+
+## Related skills
+
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+- [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)
+- [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)

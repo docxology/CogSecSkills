@@ -73,3 +73,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - corroboration from independent sources raises confidence; from correlated sources it does not
 - every unstated assumption that the conclusion requires is a confidence-reducing liability
 - confidence labels must be operationally defined so two analysts reach the same tier from the same inputs
+
+## Related skills
+
+- [Evidence Grading](../../research_methods/evidence_grading/SKILL.md)
+- [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md)
+- [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md)
+- [Probabilistic Forecasting Evaluation](../../research_methods/probabilistic_forecasting_evaluation/SKILL.md)

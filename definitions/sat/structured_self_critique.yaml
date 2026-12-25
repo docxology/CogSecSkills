@@ -84,29 +84,43 @@ key_discipline:
 workflow_steps:
 - verbs:
   - read
-  title: Ingest and inventory
-  text: 'Read the full analysis draft and extract: the key judgments (what is asserted),
-    the evidence cited in support, the assumptions made explicit or implicit, and
-    any alternative hypotheses mentioned. List them in a working inventory.'
+  title: Ingest and inventory the draft
+  text: Read the full analysis draft, key judgments, and supporting evidence. Extract
+    the key judgments, the evidence cited for each, assumptions made explicit or implicit,
+    alternatives mentioned, and confidence language used. Label observations, inferences,
+    and missing inputs separately, and list the inventory with source references for
+    each judgment.
 - verbs:
   - reason
-  title: Apply the challenge checklist
-  text: 'Work through the standard structured self-critique checklist sequentially:
-    (1) What are my key assumptions and could they be wrong? (2) Is the evidence reliable,
-    current, and source-diverse? (3) What alternative explanations exist and why were
-    they rejected? (4) Could the evidence be explained by deception or deliberate
-    manipulation? (5) Is my confidence language calibrated to the actual evidence
-    quality? (6) What would change my judgment — and is that indicator being monitored?
-    (7) What has been left out because it was inconvenient or hard to collect? Document
-    an honest answer to each.'
+  title: Apply the evidence and assumption checklist
+  text: 'Work through checklist items on assumptions, evidence reliability, currency,
+    source diversity, and alternative explanations. For each item, give an explicit
+    answer anchored to the draft: identify assumptions that could be wrong, sources
+    that may share common distortions, and alternatives that were rejected without
+    stated ruling evidence. Record each answer as supported, weak, or unresolved.'
 - verbs:
   - reason
+  title: Apply the deception, calibration, and completeness checklist
+  text: 'Answer the remaining challenges: could the evidence reflect deception or
+    deliberate manipulation; is confidence language calibrated to evidence quality;
+    what would change the judgment and is it monitored; and what inconvenient or hard-to-collect
+    evidence was omitted. Bind every flagged weakness to the specific claim or gap
+    that triggered it and name what evidence would rule out each surviving alternative.'
+- verbs:
+  - reason
+  title: Test the weakest link and calibrate confidence
+  text: Identify the weakest evidence link, the alternative most likely to overturn
+    the central judgment, and the next discriminating check. Convert vague hedges
+    into explicit likelihood tiers consistent with the evidence quality, and determine
+    which revisions are mandatory before release versus advisory caveats.
+- verbs:
   - write
-  title: Flag weaknesses and draft revisions
-  text: 'For each challenge question that revealed a weakness, write a specific annotation:
-    what the weakness is, how it affects the key judgment, and what revision or caveat
-    is needed. Produce the critique_report with all annotations, alternative framings,
-    and a prioritized revision list.'
+  title: Emit the prioritized critique report
+  text: Write the critique_report with an entry for each challenge question, the identified
+    weakness, its effect on the key judgment, and the required revision or caveat.
+    Include alternative framings, the prioritized revision list, calibration notes,
+    remaining uncertainties, and what the critique cannot determine from the supplied
+    evidence.
 anti_criteria:
 - do not treat the checklist as a formality — each question must receive a genuine
   answer, not a reflexive 'no issues found'

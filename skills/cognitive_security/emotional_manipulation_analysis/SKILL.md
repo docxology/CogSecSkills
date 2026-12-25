@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Map emotion to cognitive shortcut: every affective lever works by routing around a specific deliberative faculty — name which one
 - Distinguish legitimate emotional appeal (accurate pathos) from manipulation (emotion decoupled from or contradicting evidence)
 - Assess audience fit: the same lever may be inert for one demographic and highly effective for another — always specify target population
+
+## Related skills
+
+- [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Audience Vulnerability Segmentation](../../cognitive_security/audience_vulnerability_segmentation/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)

@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - assess beliefs across multiple independent vulnerability dimensions — a belief that scores high on only one dimension is far less exposed than one that scores high on all four
 - distinguish beliefs that are epistemically thin (poorly evidenced) from those that are identity-anchored (correcting them triggers backfire) — the defensive intervention is different for each type
 - focus on exposure, not just prevalence — a widely-held but well-evidenced belief is less dangerous to hold than a narrowly-held but epistemically fragile one that gatekeeps key decisions
+
+## Related skills
+
+- [Audience Vulnerability Segmentation](../../cognitive_security/audience_vulnerability_segmentation/SKILL.md)
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)

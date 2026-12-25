@@ -29,6 +29,9 @@ tools:
 - verb: reason
   purpose: systematically generate questions across all six interrogative categories
     and prioritize by analytic importance
+- verb: ask
+  purpose: elicit missing context or question categories from the analyst when an
+    interrogative is thin or scope is ambiguous
 - verb: write
   purpose: produce the question map organized by interrogative and ranked by priority
 inputs:
@@ -59,6 +62,10 @@ references:
   (3rd ed.). SAGE/CQ Press.
 - Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). SAGE/CQ Press.
+- 'U.S. Government, Central Intelligence Agency (2009). A Tradecraft Primer: Structured
+  Analytic Techniques for Improving Intelligence Analysis.'
+- 'Beebe, S. M., & Pherson, R. H. (2015). Cases in Intelligence Analysis: Structured
+  Analytic Techniques in Action (2nd ed.). CQ Press.'
 defensive_boundary: 'Use Starbursting only for structured analytic technique support:
   recognize, assess, document, or defend analytic rigor, alternative hypotheses, and
   calibrated judgment. Do not use this skill to force a preferred conclusion, hide

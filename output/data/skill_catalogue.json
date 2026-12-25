@@ -187,7 +187,7 @@
       "sorted_table",
       "outlier_flags"
     ],
-    "references_count": 1,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Sorting to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with evidence set, and sort dimensions' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/sorting/SKILL.md",
     "status": "implemented",
@@ -229,7 +229,7 @@
       "ranked_list",
       "sensitivity_analysis"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Ranking & Prioritization to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with item list, criteria, and decision context' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/ranking_and_prioritization/SKILL.md",
     "status": "implemented",
@@ -439,7 +439,7 @@
       "raw_idea_inventory",
       "ranked_shortlist"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Brainstorming to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with problem statement, prior framing, and convergence criteria' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/structured_brainstorming/SKILL.md",
     "status": "implemented",
@@ -480,7 +480,7 @@
     "outputs": [
       "ngt_record"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Nominal Group Technique to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with focal question, participant idea sets, and prior context' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/nominal_group_technique/SKILL.md",
     "status": "implemented",
@@ -520,7 +520,7 @@
       "question_map",
       "key_unknowns_summary"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Starbursting to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with topic or artifact, and context' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/starbursting/SKILL.md",
     "status": "implemented",
@@ -532,6 +532,7 @@
     "unsafe_redirect": "Unsafe: 'Use Starbursting outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment.",
     "use_when": "what questions should we be asking; starbursting; map the unknowns",
     "verbs": [
+      "ask",
       "read",
       "reason",
       "write"
@@ -647,7 +648,7 @@
       "scenario_narratives",
       "neglected_cells"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Quadrant Crunching to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with problem statement, dominant assessment, and candidate assumptions' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/quadrant_crunching/SKILL.md",
     "status": "implemented",
@@ -860,7 +861,7 @@
       "ranking",
       "indicators"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Analysis of Competing Hypotheses (ACH) to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with question, hypotheses, and evidence' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/analysis_of_competing_hypotheses/SKILL.md",
     "status": "implemented",
@@ -905,7 +906,7 @@
       "key_assumptions",
       "revised_judgment"
     ],
-    "references_count": 1,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Key Assumptions Check to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with judgment, analytic line, and stated assumptions' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/key_assumptions_check/SKILL.md",
     "status": "implemented",
@@ -1278,7 +1279,7 @@
       "counter_case",
       "robustness_verdict"
     ],
-    "references_count": 1,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Devil's Advocacy to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with consensus judgment, and evidence base' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/devils_advocacy/SKILL.md",
     "status": "implemented",
@@ -1822,7 +1823,7 @@
       "threat_assessment",
       "defensive_recommendations"
     ],
-    "references_count": 2,
+    "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Narrative Threat Assessment to assess supplied material for manipulation indicators and recommend resilience measures with narrative text, and context' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/cognitive_security/narrative_threat_assessment/SKILL.md",
     "status": "implemented",
@@ -1866,7 +1867,7 @@
       "credibility_grade",
       "usage_bound"
     ],
-    "references_count": 1,
+    "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Source Credibility Evaluation to assess supplied material for manipulation indicators and recommend resilience measures with source, claim, and corroboration' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/cognitive_security/source_credibility_evaluation/SKILL.md",
     "status": "implemented",
@@ -3384,7 +3385,7 @@
       "findings",
       "recommendation"
     ],
-    "references_count": 2,
+    "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Project Critical Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with artifact, decision, and success criteria' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/critical_review/project_critical_review/SKILL.md",
     "status": "implemented",
@@ -4318,7 +4319,7 @@
       "provenance_chain",
       "verdict"
     ],
-    "references_count": 1,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Claim Provenance Verification to verify supplied claims, media, sources, or datasets with documented public-source methods with claim, and starting sources' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/osint_integrity/claim_provenance_verification/SKILL.md",
     "status": "implemented",
@@ -4574,7 +4575,7 @@
       "metadata_assessment",
       "integrity_narrative"
     ],
-    "references_count": 4,
+    "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Metadata Integrity Check to verify supplied claims, media, sources, or datasets with documented public-source methods with media file or post, and claimed provenance' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/osint_integrity/metadata_integrity_check/SKILL.md",
     "status": "implemented",
@@ -4791,7 +4792,7 @@
       "provenance_signals",
       "integrity_findings"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Synthetic Media Chain of Custody defensively to hash, preserve, and assess authorized media before reporting synthetic indicators' -> produce custody_record, provenance_signals, and integrity_findings with confidence labels.",
     "source_path": "skills/osint_integrity/synthetic_media_chain_of_custody/SKILL.md",
     "status": "implemented",
@@ -4883,7 +4884,7 @@
       "anomaly_report",
       "independence_assessment"
     ],
-    "references_count": 2,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Provenance Graph Validation defensively to test supported edges, cycles, and shared origins in an authorized graph' -> produce validated_graph, anomaly_report, and independence_assessment with uncertainty labels.",
     "source_path": "skills/osint_integrity/provenance_graph_validation/SKILL.md",
     "status": "implemented",
@@ -4928,7 +4929,7 @@
       "corroboration_matrix",
       "handling_notes"
     ],
-    "references_count": 2,
+    "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Crowdsourced Evidence Verification defensively to triage authorized submissions, duplicates, and independent support' -> produce verification_assessment, corroboration_matrix, and handling_notes with uncertainty labels.",
     "source_path": "skills/osint_integrity/crowdsourced_evidence_verification/SKILL.md",
     "status": "implemented",
@@ -6275,7 +6276,7 @@
       "synthesis_briefing",
       "evidence_table"
     ],
-    "references_count": 1,
+    "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Literature Synthesis to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with synthesis question, sources, and inclusion criteria' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/research_methods/structured_literature_synthesis/SKILL.md",
     "status": "implemented",

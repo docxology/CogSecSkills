@@ -10,4 +10,6 @@ claims:
   - {claim_id: matrix_delegate_width, value: 0.095, artifact_path: src/cogsecskills/artifacts/manuscript_assets/tables.py}
   - {claim_id: sat_registry_entries, value: 42, artifact_path: registry/skills.yaml}
   - {claim_id: cognitive_security_registry_entries, value: 36, artifact_path: registry/skills.yaml}
+  - {claim_id: critical_review_registry_entries, value: 22, artifact_path: registry/skills.yaml}
+  - {claim_id: osint_integrity_registry_entries, value: 18, artifact_path: registry/skills.yaml}
   - {claim_id: offline_scenario_count, value: 157, artifact_path: output/data/evaluation_readiness.json}

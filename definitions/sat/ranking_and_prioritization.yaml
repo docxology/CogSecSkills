@@ -64,6 +64,10 @@ references:
   Analysis (3rd ed.). SAGE/CQ Press. Chapter on Ranking, Scoring, and Prioritizing.
 - Saaty, T. L. (1980). The Analytic Hierarchy Process. McGraw-Hill. (foundational
   pairwise-comparison method)
+- 'Saaty, T. L. (1990). How to make a decision: The analytic hierarchy process. European
+  Journal of Operational Research, 48(1), 9-26.'
+- 'Keeney, R. L., & Raiffa, H. (1993). Decisions with Multiple Objectives: Preferences
+  and Value Tradeoffs. Cambridge University Press.'
 when_to_use:
 - a group must allocate limited attention, resources, or response capacity across
   multiple competing items
@@ -99,21 +103,43 @@ workflow_steps:
     and its weight.
 - verbs:
   - reason
-  title: Score each item
-  text: 'For each item, assign a raw score (e.g., 1–5) on each criterion using a consistent,
-    pre-defined scale. For paired comparison: compare each item pair on each criterion
-    and record the winner. Compute total weighted scores. Flag any item that scores
-    near the median on all criteria — it may deserve reconsideration as a borderline
-    case.'
+  title: Verify criteria independence and fix scoring anchors
+  text: Check that criteria do not double-count the same underlying dimension (e.g.,
+    likelihood and probability), merging or replacing redundant criteria before scoring.
+    Define explicit scale anchors for every rating level (what constitutes a 1 versus
+    a 5) so all items are measured on one consistent ruler, and record the weights
+    and anchors before any item is scored.
 - verbs:
   - reason
+  title: Score each item against evidence
+  text: For each item, assign a raw score on each criterion using the pre-defined
+    scale, citing the evidence that supports the score rather than intuition. For
+    paired comparison, compare every item pair on each criterion, record the winner,
+    and check for non-transitive cycles (A > B, B > C, C > A) that would invalidate
+    a simple ordering. Compute total weighted scores and flag items that score near
+    the median on all criteria as borderline.
+- verbs:
+  - reason
+  title: Rank, sense-check, and resolve ties
+  text: Order items by total weighted score. Identify any placement that conflicts
+    strongly with subject-matter intuition and investigate the conflict — it is either
+    a criterion gap or an informative analytic finding. Resolve ties with an explicit
+    tie-break rule tied to the decision context, and document the rationale for top
+    and bottom placements.
+- verbs:
+  - reason
+  title: Run sensitivity and robustness checks
+  text: Vary each top weight by ±20% and also test dropping any single criterion that
+    carries a large weight, to identify items whose rank depends on one arbitrary
+    weight choice. Record rank reversals and fragile placements plainly; a ranking
+    that collapses under small weight changes must be labeled fragile rather than
+    presented as settled.
+- verbs:
   - write
-  title: Rank, sense-check, and emit
-  text: Order items by total weighted score. Identify any rank that conflicts strongly
-    with subject-matter intuition and investigate the conflict — it is either a criterion
-    gap or an informative analytic finding. Run a one-factor sensitivity sweep varying
-    each top weight by ±20% to identify rank-sensitive placements. Emit the scoring
-    matrix, ranked list, placement rationales, and sensitivity notes.
+  title: Emit scoring matrix, ranked list, and sensitivity notes
+  text: Produce the scoring matrix, ranked list with weights and placement rationales,
+    sensitivity and tie-break results, uncertainty labels, and the evidence that would
+    most likely overturn the top placement.
 anti_criteria:
 - do not define or adjust criteria after scoring has begun — this retroactively rationalizes
   a pre-held ranking

@@ -5,11 +5,20 @@ Harness-neutral agentic procedure. Each step names the tool verb(s) it uses (see
 ## Step 1 — Establish criteria and weights (read, ask)
 Read the item list and decision context. Identify two to five evaluation criteria (e.g., likelihood, impact, reversibility, time-sensitivity). Assign relative weights summing to 1.0. If weights cannot be derived from context, ask the analyst or decision maker to specify them explicitly. Document the rationale for each criterion and its weight.
 
-## Step 2 — Score each item (reason)
-For each item, assign a raw score (e.g., 1–5) on each criterion using a consistent, pre-defined scale. For paired comparison: compare each item pair on each criterion and record the winner. Compute total weighted scores. Flag any item that scores near the median on all criteria — it may deserve reconsideration as a borderline case.
+## Step 2 — Verify criteria independence and fix scoring anchors (reason)
+Check that criteria do not double-count the same underlying dimension (e.g., likelihood and probability), merging or replacing redundant criteria before scoring. Define explicit scale anchors for every rating level (what constitutes a 1 versus a 5) so all items are measured on one consistent ruler, and record the weights and anchors before any item is scored.
 
-## Step 3 — Rank, sense-check, and emit (reason, write)
-Order items by total weighted score. Identify any rank that conflicts strongly with subject-matter intuition and investigate the conflict — it is either a criterion gap or an informative analytic finding. Run a one-factor sensitivity sweep varying each top weight by ±20% to identify rank-sensitive placements. Emit the scoring matrix, ranked list, placement rationales, and sensitivity notes.
+## Step 3 — Score each item against evidence (reason)
+For each item, assign a raw score on each criterion using the pre-defined scale, citing the evidence that supports the score rather than intuition. For paired comparison, compare every item pair on each criterion, record the winner, and check for non-transitive cycles (A > B, B > C, C > A) that would invalidate a simple ordering. Compute total weighted scores and flag items that score near the median on all criteria as borderline.
+
+## Step 4 — Rank, sense-check, and resolve ties (reason)
+Order items by total weighted score. Identify any placement that conflicts strongly with subject-matter intuition and investigate the conflict — it is either a criterion gap or an informative analytic finding. Resolve ties with an explicit tie-break rule tied to the decision context, and document the rationale for top and bottom placements.
+
+## Step 5 — Run sensitivity and robustness checks (reason)
+Vary each top weight by ±20% and also test dropping any single criterion that carries a large weight, to identify items whose rank depends on one arbitrary weight choice. Record rank reversals and fragile placements plainly; a ranking that collapses under small weight changes must be labeled fragile rather than presented as settled.
+
+## Step 6 — Emit scoring matrix, ranked list, and sensitivity notes (write)
+Produce the scoring matrix, ranked list with weights and placement rationales, sensitivity and tie-break results, uncertainty labels, and the evidence that would most likely overturn the top placement.
 
 ## Evidence requirements
 - For Ranking & Prioritization, tie each raw score, weight, and final placement to concrete evidence about the item list and decision context, disclose the criteria and weights that produced the order, and report the sensitivity sweep so that any ranking fragile to small weight changes is flagged as material rather than presented as a settled conclusion.

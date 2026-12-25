@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>02_system_context.md.web</title>
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,27 +37,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -162,7 +143,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +187,91 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -188,11 +280,74 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "linebreak",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
-    inline: true,
+    inline: false,
     width: "100%",
     lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
   })
 });
 window.normalizeTemplateMathJaxAria = function () {
@@ -219,8 +374,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
         .then(async function () {
           var width = document.documentElement.clientWidth;
           try {
-            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
-            // state retains old container metrics and cannot reflow on zoom.
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
             await window.MathJax.startup.document.rerenderPromise(110);
             window.normalizeTemplateMathJaxAria();
             window.templateMathJaxReflowError = null;
@@ -243,8 +398,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -296,7 +450,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -305,7 +460,14 @@ pre > code.sourceCode > span {
   white-space: pre-wrap;
   word-break: break-word;
 }
-mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -316,15 +478,13 @@ mjx-container[display="true"] { max-width: 100%; overflow: visible; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; min-width: 100%; width: max-content; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 body {
@@ -337,8 +497,6 @@ body {
   background-color: #f8f8f8;
   color: #1a1a1a;
   overflow-wrap: break-word;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 main,
@@ -383,6 +541,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -390,6 +561,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -401,12 +579,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -443,6 +627,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -458,7 +648,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -477,8 +671,9 @@ table {
 
 .table-scroll > table {
   margin-block: 0;
-  min-width: 100%;
-  width: max-content;
+  display: table;
+  min-width: 0;
+  width: 100%;
 }
 
 figure {
@@ -487,7 +682,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -497,11 +696,30 @@ th {
   color: white;
 }
 
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -556,10 +774,18 @@ a:focus-visible {
   font-size: 1.1em;
 }
 
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
 mjx-container[display="true"] {
   display: block;
   max-width: 100%;
-  overflow: visible;
+  overflow-x: auto;
   padding-bottom: 0.25rem;
 }
 
@@ -571,8 +797,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -594,7 +819,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -610,10 +835,6 @@ mjx-container[display="true"] {
 @media (min-width: 1000px) {
   /* Wide figure links stay within the viewport but extend beyond the prose
      column. Do not clip their labels at the narrower body boundary. */
-  body {
-    overflow-x: visible;
-  }
-
   .figure-full-size-link {
     left: 50%;
     max-width: none;
@@ -642,20 +863,10 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 id="sec:system_context">Source Boundary and the Harness-Neutral
-Skill Contract</h1>
-<h2 id="repository-local-evidence-boundary">Repository-Local Evidence
-Boundary</h2>
-<p>CogSecSkills is a defensive skills library, not a live influence
-system, benchmark suite, or external claim engine. Its authoritative
-inputs are plain-text project files: the registry declares the
-catalogue, canonical definitions own skill substance and quality
-controls, rendered skill directories expose harness-facing interfaces,
-AGEINT documents provide the teaching context, and the Python package
-validates and reports on the library. The manuscript describes those
-local surfaces and the gates that keep them synchronized.</p>
-<h2 id="planbuildteach-source-surfaces">Plan/Build/Teach Source
-Surfaces</h2>
+<h1 data-number="3" id="sec:system_context"><span class="header-section-number">3</span> Source Boundary and the Harness-Neutral Skill Contract</h1>
+<h2 data-number="3.1" id="repository-local-evidence-boundary"><span class="header-section-number">3.1</span> Repository-Local Evidence Boundary</h2>
+<p>CogSecSkills is a defensive skills library, not a live influence system, benchmark suite, or external claim engine. Its authoritative inputs are plain-text project files: the registry declares the catalogue, canonical definitions own skill substance and quality controls, rendered skill directories expose harness-facing interfaces, AGEINT documents provide the teaching context, and the Python package validates and reports on the library. The manuscript describes those local surfaces and the gates that keep them synchronized.</p>
+<h2 data-number="3.2" id="planbuildteach-source-surfaces"><span class="header-section-number">3.2</span> Plan/Build/Teach Source Surfaces</h2>
 <p>The project uses three mutually reinforcing surfaces:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
@@ -672,22 +883,19 @@ Surfaces</h2>
 </thead>
 <tbody>
 <tr>
-<td><code>registry/skills.yaml</code> and
-<code>registry/groups.yaml</code></td>
+<td><code>registry/skills.yaml</code> and <code>registry/groups.yaml</code></td>
 <td>Plan</td>
 <td>What skills and groups are supposed to exist?</td>
 </tr>
 <tr>
 <td><code>definitions/&lt;group&gt;/&lt;slug&gt;.yaml</code></td>
 <td>Build source</td>
-<td>What does the skill do, when should it be used, and what defensive
-quality controls must it carry?</td>
+<td>What does the skill do, when should it be used, and what defensive quality controls must it carry?</td>
 </tr>
 <tr>
 <td><code>skills/&lt;group&gt;/&lt;slug&gt;/</code></td>
 <td>Build output</td>
-<td>What is actually rendered, and how does each skill bind to
-harnesses?</td>
+<td>What is actually rendered, and how does each skill bind to harnesses?</td>
 </tr>
 <tr>
 <td><code>docs/ageint/</code></td>
@@ -697,8 +905,7 @@ harnesses?</td>
 <tr>
 <td><code>src/cogsecskills/</code></td>
 <td>Verify and render</td>
-<td>Which checks, reports, routes, and manuscript assets are generated
-from the source surfaces?</td>
+<td>Which checks, reports, routes, and manuscript assets are generated from the source surfaces?</td>
 </tr>
 <tr>
 <td><code>tests/</code></td>
@@ -708,69 +915,23 @@ from the source surfaces?</td>
 </tbody>
 </table></div>
 <figure id="fig:plan-build-teach-flow">
-<a class="figure-full-size-link" href="../figures/cogsecskills_plan_build_teach_flow.png" target="_blank" rel="noopener" aria-label="Open full-size figure, cogsecskills_plan_build_teach_flow.png: Source-to-render flow"><img src="../figures/cogsecskills_plan_build_teach_flow.png"
-style="width:100.0%"
-alt="cogsecskills_plan_build_teach_flow.png: Source-to-render flow for the Plan, Build, and Teach surfaces. The figure proves that generated manuscript assets sit behind source-owned inputs and local gates; it does not prove field effectiveness." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>cogsecskills_plan_build_teach_flow.png:
-Source-to-render flow for the Plan, Build, and Teach surfaces. The
-figure proves that generated manuscript assets sit behind source-owned
-inputs and local gates; it does not prove field
-effectiveness.</figcaption>
+<a class="figure-full-size-link" href="../figures/cogsecskills_plan_build_teach_flow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 1, cogsecskills_plan_build_teach_flow.png: Source-to-render flow"><img src="../figures/cogsecskills_plan_build_teach_flow.png" style="width:100.0%" alt="Source-to-render flow for the Plan, Build, and Teach surfaces." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 1: cogsecskills_plan_build_teach_flow.png: Source-to-render flow for the Plan, Build, and Teach surfaces. The figure proves that generated manuscript assets sit behind source-owned inputs and local gates; it does not prove field effectiveness.</figcaption>
 </figure>
-<h2 id="harness-neutral-skill-specification">Harness-Neutral Skill
-Specification</h2>
+<h2 data-number="3.3" id="harness-neutral-skill-specification"><span class="header-section-number">3.3</span> Harness-Neutral Skill Specification</h2>
 <p>Each implemented skill declares a small, inspectable contract:</p>
 <ul>
-<li>identity fields: <code>id</code>, <code>name</code>,
-<code>group</code>, <code>status</code>, <code>version</code>,
-<code>summary</code>, and <code>ageint_topic</code>;</li>
+<li>identity fields: <code>id</code>, <code>name</code>, <code>group</code>, <code>status</code>, <code>version</code>, <code>summary</code>, and <code>ageint_topic</code>;</li>
 <li>routing fields: <code>tags</code> and <code>triggers</code>;</li>
 <li>capability fields: a closed set of tool verbs with purposes;</li>
 <li>interface fields: structured inputs and outputs;</li>
-<li>adapter fields: one harness adapter path per configured
-harness.</li>
+<li>adapter fields: one harness adapter path per configured harness.</li>
 </ul>
-<p>The default harness adapters translate the neutral verbs into Claude,
-Codex, and Hermes idioms while preserving the same workflow. The same
-contract also applies to any additional harness configured in
-<code>cogsecskills.yaml</code>. This keeps the library portable in the
-structural sense: a skill can be evaluated for conformance without
-executing any external service.</p>
-<p>For Codex and Hermes use, this means the adapter text is not a
-separate source of truth. It is a harness-facing binding layer that must
-list the same neutral verbs declared by the skill specification. If a
-skill declares <code>read</code>, <code>reason</code>, and
-<code>write</code>, each configured harness adapter must show how those
-verbs are realized in that harness. This is the smallest contract that
-makes the skill portable while still leaving each runtime free to
-express its own operational idiom.</p>
-<p>This contract is deliberately narrower than a general agent
-framework. ReAct-style work shows why reasoning and action are often
-interleaved, and Toolformer-style work shows why model interfaces to
-external tools matter [yao2022react; schick2023toolformer]. CogSecSkills
-does not attempt to train or evaluate a model to choose tools. It fixes
-a defensive, inspectable vocabulary of tool verbs and requires every
-configured harness adapter to bind that vocabulary before the skill is
-treated as conforming. The contribution is the validated interface
-layer: source-owned skill substance, closed neutral capabilities,
-harness-specific bindings, and local drift checks.</p>
-<h2 id="harness-profile-classes">Harness Profile Classes</h2>
-<p>The harness profile layer is descriptive, not executable. It records
-named external runtimes and framework families that a reader might
-target after cloning the repository, but the validation contract remains
-controlled only by the configured harness set. In this manuscript,
-<strong>default adapters</strong> means the committed
-<code>claude</code>, <code>codex</code>, and <code>hermes</code>
-adapters. <strong>Configured structural adapters</strong> means any
-harness id placed in <code>cogsecskills.yaml</code>, regenerated into
-every skill folder, and checked by <code>validate</code>.
-<strong>Documented external profiles</strong> means optional metadata
-rows in <code>registry/harness_profiles.yaml</code>; those rows do not
-certify live runtime behavior, connector safety, vendor support, or
-field outcomes. The profiles are not one standard: Gemini CLI context
-files, Copilot instruction and agent surfaces, Cursor/Cline-style rule
-systems, SDK frameworks, and MCP tool hosts each require
-product-specific review before use.</p>
+<p>The default harness adapters translate the neutral verbs into Claude, Codex, and Hermes idioms while preserving the same workflow. The same contract also applies to any additional harness configured in <code>cogsecskills.yaml</code>. This keeps the library portable in the structural sense: a skill can be evaluated for conformance without executing any external service.</p>
+<p>For Codex and Hermes use, this means the adapter text is not a separate source of truth. It is a harness-facing binding layer that must list the same neutral verbs declared by the skill specification. If a skill declares <code>read</code>, <code>reason</code>, and <code>write</code>, each configured harness adapter must show how those verbs are realized in that harness. This is the smallest contract that makes the skill portable while still leaving each runtime free to express its own operational idiom.</p>
+<p>This contract is deliberately narrower than a general agent framework. ReAct-style work shows why reasoning and action are often interleaved, and Toolformer-style work shows why model interfaces to external tools matter <span class="citation" data-cites="yao2022react schick2023toolformer">(<a href="manuscript__99_references.html#ref-yao2022react" role="doc-biblioref">Yao et al. 2022</a>; <a href="manuscript__99_references.html#ref-schick2023toolformer" role="doc-biblioref">Schick et al. 2023</a>)</span>. CogSecSkills does not attempt to train or evaluate a model to choose tools. It fixes a defensive, inspectable vocabulary of tool verbs and requires every configured harness adapter to bind that vocabulary before the skill is treated as conforming. The contribution is the validated interface layer: source-owned skill substance, closed neutral capabilities, harness-specific bindings, and local drift checks.</p>
+<h2 data-number="3.4" id="harness-profile-classes"><span class="header-section-number">3.4</span> Harness Profile Classes</h2>
+<p>The harness profile layer is descriptive, not executable. It records named external runtimes and framework families that a reader might target after cloning the repository, but the validation contract remains controlled only by the configured harness set. In this manuscript, <strong>default adapters</strong> means the committed <code>claude</code>, <code>codex</code>, and <code>hermes</code> adapters. <strong>Configured structural adapters</strong> means any harness id placed in <code>cogsecskills.yaml</code>, regenerated into every skill folder, and checked by <code>validate</code>. <strong>Documented external profiles</strong> means optional metadata rows in <code>registry/harness_profiles.yaml</code>; those rows do not certify live runtime behavior, connector safety, vendor support, or field outcomes. The profiles are not one standard: Gemini CLI context files, Copilot instruction and agent surfaces, Cursor/Cline-style rule systems, SDK frameworks, and MCP tool hosts each require product-specific review before use.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -788,28 +949,22 @@ product-specific review before use.</p>
 <tr>
 <td><code>gemini_cli</code></td>
 <td>terminal agent</td>
-<td>Candidate for a Gemini CLI-style local harness using
-product-specific context files after configuration and adapter
-review.</td>
+<td>Candidate for a Gemini CLI-style local harness using product-specific context files after configuration and adapter review.</td>
 </tr>
 <tr>
 <td><code>github_copilot</code></td>
 <td>IDE or cloud agent</td>
-<td>Candidate for Copilot repository, path-specific, agent, CLI,
-cloud-agent, or review surfaces whose support varies by product
-mode.</td>
+<td>Candidate for Copilot repository, path-specific, agent, CLI, cloud-agent, or review surfaces whose support varies by product mode.</td>
 </tr>
 <tr>
 <td><code>devin_local</code></td>
 <td>local agent</td>
-<td>Candidate for local-agent use with permissions, sandboxing, skills,
-and MCP controls.</td>
+<td>Candidate for local-agent use with permissions, sandboxing, skills, and MCP controls.</td>
 </tr>
 <tr>
 <td><code>devin_cascade</code></td>
 <td>IDE agent</td>
-<td>Candidate for Cascade/Devin Desktop AGENTS.md and rules
-surfaces.</td>
+<td>Candidate for Cascade/Devin Desktop AGENTS.md and rules surfaces.</td>
 </tr>
 <tr>
 <td><code>cursor</code></td>
@@ -819,14 +974,12 @@ surfaces.</td>
 <tr>
 <td><code>cline</code></td>
 <td>IDE agent</td>
-<td>Candidate for Cline- or Roo-style rule/skill surfaces and configured
-tool permissions.</td>
+<td>Candidate for Cline- or Roo-style rule/skill surfaces and configured tool permissions.</td>
 </tr>
 <tr>
 <td><code>aider</code></td>
 <td>terminal agent</td>
-<td>Candidate for read-only skill and convention files in a terminal
-pair-programming workflow.</td>
+<td>Candidate for read-only skill and convention files in a terminal pair-programming workflow.</td>
 </tr>
 <tr>
 <td><code>continue</code></td>
@@ -841,8 +994,7 @@ pair-programming workflow.</td>
 <tr>
 <td><code>openai_agents_sdk</code></td>
 <td>programmatic runtime</td>
-<td>Application-owned wrapper target with tools, approvals, guardrails,
-and state.</td>
+<td>Application-owned wrapper target with tools, approvals, guardrails, and state.</td>
 </tr>
 <tr>
 <td><code>langgraph</code></td>
@@ -852,8 +1004,7 @@ and state.</td>
 <tr>
 <td><code>microsoft_agent_framework</code></td>
 <td>programmatic runtime</td>
-<td>Agent or workflow integration target for .NET and Python
-applications.</td>
+<td>Agent or workflow integration target for .NET and Python applications.</td>
 </tr>
 <tr>
 <td><code>autogen</code></td>
@@ -873,23 +1024,20 @@ applications.</td>
 <tr>
 <td><code>mcp_host</code></td>
 <td>protocol host</td>
-<td>Tool and context transport profile, not a standalone model
-harness.</td>
+<td>Tool and context transport profile, not a standalone model harness.</td>
 </tr>
 <tr>
 <td><code>perplexity_research</code></td>
 <td>research companion</td>
-<td>Research-support profile unless wrapped by a local tool-executing
-application.</td>
+<td>Research-support profile unless wrapped by a local tool-executing application.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="formal-conformance-contract">Formal Conformance Contract</h2>
+<h2 data-number="3.5" id="formal-conformance-contract"><span class="header-section-number">3.5</span> Formal Conformance Contract</h2>
 <p>Let the closed neutral verb vocabulary be</p>
 <p><span class="math display">\[\begin{equation}
 \label{eq:tool-verb-set}
-V := \{\mathtt{read}, \mathtt{search}, \mathtt{write}, \mathtt{exec},
-\mathtt{reason}, \mathtt{web}, \mathtt{delegate}, \mathtt{ask}\}.
+V := \{\mathtt{read}, \mathtt{search}, \mathtt{write}, \mathtt{exec}, \mathtt{reason}, \mathtt{web}, \mathtt{delegate}, \mathtt{ask}\}.
 \end{equation}\]</span></p>
 <p>Let the default harness set be</p>
 <p><span class="math display">\[\begin{equation}
@@ -899,34 +1047,19 @@ H_0 := \{\mathtt{claude}, \mathtt{codex}, \mathtt{hermes}\}.
 <p>Let the configured harness set be</p>
 <p><span class="math display">\[\begin{equation}
 \label{eq:configured-harness-set}
-H_{\mathrm{cfg}} :=
-\operatorname{harnesses}(\mathtt{cogsecskills.yaml})\quad\text{with
-default }H_0.
+H_{\mathrm{cfg}} := \operatorname{harnesses}(\mathtt{cogsecskills.yaml})\quad\text{with default }H_0.
 \end{equation}\]</span></p>
-<p>For each implemented skill <code>s</code> in set <code>S</code>, the
-source specification can be read as</p>
+<p>For each implemented skill <code>s</code> in set <code>S</code>, the source specification can be read as</p>
 <p><span class="math display">\[\begin{equation}
 \label{eq:skill-spec-tuple}
-s = (id_s, name_s, group_s, status_s, version_s, summary_s, topic_s,
-tags_s, triggers_s, V_s, I_s, O_s, refs_s, Q_s, wf_s, A_s)
+s = (id_s, name_s, group_s, status_s, version_s, summary_s, topic_s, tags_s, triggers_s, V_s, I_s, O_s, refs_s, Q_s, wf_s, A_s)
 \end{equation}\]</span></p>
 <p>subject to</p>
 <p><span class="math display">\[\begin{equation}
 \label{eq:skill-conformance}
-V_s \subseteq V,\qquad \operatorname{dom}(A_s)=H_{\mathrm{cfg}},\qquad
-\forall h \in H_{\mathrm{cfg}}:\ V_s \subseteq B_{s,h}.
+V_s \subseteq V,\qquad \operatorname{dom}(A_s)=H_{\mathrm{cfg}},\qquad \forall h \in H_{\mathrm{cfg}}:\ V_s \subseteq B_{s,h}.
 \end{equation}\]</span></p>
-<p>Here <code>I_s</code> and <code>O_s</code> are the declared input and
-output schemas, <code>refs_s</code> is the per-skill metadata reference
-set, <code>Q_s</code> is the required quality-control bundle,
-<code>wf_s</code> is the workflow path, <code>A_s</code> maps each
-configured harness to exactly one adapter path, and <code>B_s,h</code>
-is the set of neutral verbs bound in harness <code>h</code> adapter
-table. Conformance consists of schema validity, registry-to-folder
-agreement, allowed-verb membership, required quality fields, workflow
-presence, adapter-path completeness for every harness in
-<code>H_cfg</code>, and adapter binding coverage for every declared verb
-in <code>V_s</code>.</p>
+<p>Here <code>I_s</code> and <code>O_s</code> are the declared input and output schemas, <code>refs_s</code> is the per-skill metadata reference set, <code>Q_s</code> is the required quality-control bundle, <code>wf_s</code> is the workflow path, <code>A_s</code> maps each configured harness to exactly one adapter path, and <code>B_s,h</code> is the set of neutral verbs bound in harness <code>h</code> adapter table. Conformance consists of schema validity, registry-to-folder agreement, allowed-verb membership, required quality fields, workflow presence, adapter-path completeness for every harness in <code>H_cfg</code>, and adapter binding coverage for every declared verb in <code>V_s</code>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -943,17 +1076,13 @@ in <code>V_s</code>.</p>
 <tbody>
 <tr>
 <td>Identity</td>
-<td><code>id</code>, <code>name</code>, <code>group</code>,
-<code>status</code>, <code>version</code></td>
-<td><code>id</code> must match <code>group.slug</code>; implemented
-skills must exist on disk.</td>
+<td><code>id</code>, <code>name</code>, <code>group</code>, <code>status</code>, <code>version</code></td>
+<td><code>id</code> must match <code>group.slug</code>; implemented skills must exist on disk.</td>
 </tr>
 <tr>
 <td>Routing</td>
-<td><code>tags</code>, <code>triggers</code>,
-<code>ageint_topic</code></td>
-<td>Used for navigation and AGEINT crosswalks, not empirical routing
-claims.</td>
+<td><code>tags</code>, <code>triggers</code>, <code>ageint_topic</code></td>
+<td>Used for navigation and AGEINT crosswalks, not empirical routing claims.</td>
 </tr>
 <tr>
 <td>Capability</td>
@@ -963,74 +1092,34 @@ claims.</td>
 <tr>
 <td>Interface</td>
 <td><code>inputs</code>, <code>outputs</code></td>
-<td>Names and descriptions must be declared in
-<code>skill.yaml</code>.</td>
+<td>Names and descriptions must be declared in <code>skill.yaml</code>.</td>
 </tr>
 <tr>
 <td>Provenance metadata</td>
 <td><code>refs</code></td>
-<td>Declared skill references; not the same as manuscript citation
-keys.</td>
+<td>Declared skill references; not the same as manuscript citation keys.</td>
 </tr>
 <tr>
 <td>Quality controls</td>
-<td><code>defensive_boundary</code>, <code>misuse_redirect</code>,
-<code>evidence_requirements</code>, <code>confidence_rubric</code>,
-<code>uncertainty_handling</code>,
-<code>privacy_legal_constraints</code>, <code>failure_modes</code>,
-<code>negative_controls</code></td>
-<td>Required by canonical definitions and surfaced in rendered skill
-files.</td>
+<td><code>defensive_boundary</code>, <code>misuse_redirect</code>, <code>evidence_requirements</code>, <code>confidence_rubric</code>, <code>uncertainty_handling</code>, <code>privacy_legal_constraints</code>, <code>failure_modes</code>, <code>negative_controls</code></td>
+<td>Required by canonical definitions and surfaced in rendered skill files.</td>
 </tr>
 <tr>
 <td>Harness mapping</td>
 <td><code>harness</code></td>
-<td>Every harness in <code>H_cfg</code> must resolve to an adapter file
-whose first-column binding table covers <code>V_s</code>.</td>
+<td>Every harness in <code>H_cfg</code> must resolve to an adapter file whose first-column binding table covers <code>V_s</code>.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="figure-guide-and-100-skill-taxonomy-snapshot">Figure Guide and
-100-Skill Taxonomy Snapshot</h2>
-<p>The manuscript figures are organized from overview to contract
-detail. The current registry groups the 100 implemented skills into
-seven taxonomy groups. Those groups are not claimed to be a complete or
-mutually exclusive theory of cognitive security; they are a defensive
-coverage map spanning information disorder, source integrity, deception
-and counterintelligence, structured analysis, research synthesis, and
-information-environment coordination
-[wardleDerakhshan2017informationDisorder; ukmod2023jdp200;
-lazer2018fakeNews; ferrara2016socialBots;
-bradshawHoward2019globalDisinformation]. The taxonomy count chart
-answers “how much of the library is in each group?” The skill grid
-answers “can I see all 100 areas at once?” The verb heatmap answers
-“which groups use which neutral capabilities?” The AGEINT crosswalk
-answers “which teaching topics motivate which implementation groups?”
-The Reference Density figure answers “where is declared source backing
-deepest?” The Harness Contract figure answers “does every group maintain
-adapter coverage for the configured harness set?” The flow figure ties
-those views back to the source surfaces and gates. The count and grid
-figures below are generated from the same ordered registry rows used by
-the supplemental catalogue, so the visual order and group membership
-remain synchronized with the source tree.</p>
+<h2 data-number="3.6" id="figure-guide-and-156-skill-taxonomy-snapshot"><span class="header-section-number">3.6</span> Figure Guide and 156-Skill Taxonomy Snapshot</h2>
+<p>The manuscript figures are organized from overview to contract detail. The current registry groups the 156 implemented skills into seven taxonomy groups. Those groups are not claimed to be a complete or mutually exclusive theory of cognitive security; they are a defensive coverage map spanning information disorder, source integrity, deception and counterintelligence, structured analysis, research synthesis, and information-environment coordination <span class="citation" data-cites="wardleDerakhshan2017informationDisorder ukmod2023jdp200 lazer2018fakeNews ferrara2016socialBots bradshawHoward2019globalDisinformation">(<a href="manuscript__99_references.html#ref-wardleDerakhshan2017informationDisorder" role="doc-biblioref">Wardle and Derakhshan 2017</a>; <a href="manuscript__99_references.html#ref-ukmod2023jdp200" role="doc-biblioref">Ministry of Defence 2023</a>; <a href="manuscript__99_references.html#ref-lazer2018fakeNews" role="doc-biblioref">Lazer et al. 2018</a>; <a href="manuscript__99_references.html#ref-ferrara2016socialBots" role="doc-biblioref">Ferrara et al. 2016</a>; <a href="manuscript__99_references.html#ref-bradshawHoward2019globalDisinformation" role="doc-biblioref">Bradshaw and Howard 2019</a>)</span>. The taxonomy count chart answers “how much of the library is in each group?” The skill grid answers “can I see all 156 areas at once?” The verb heatmap answers “which groups use which neutral capabilities?” The AGEINT crosswalk answers “which teaching topics motivate which implementation groups?” The Reference Density figure answers “where is declared source backing deepest?” The Harness Contract figure answers “does every group maintain adapter coverage for the configured harness set?” The flow figure ties those views back to the source surfaces and gates. The count and grid figures below are generated from the same ordered registry rows used by the supplemental catalogue, so the visual order and group membership remain synchronized with the source tree.</p>
 <figure id="fig:taxonomy-counts">
-<a class="figure-full-size-link" href="../figures/cogsecskills_taxonomy_counts.png" target="_blank" rel="noopener" aria-label="Open full-size figure, cogsecskills_taxonomy_counts.png: Ranked group-count chart"><img src="../figures/cogsecskills_taxonomy_counts.png"
-style="width:100.0%"
-alt="cogsecskills_taxonomy_counts.png: Ranked group-count chart for the 100 implemented skills. The figure proves the current registry distribution and declared reference depth by group; it does not measure group quality or operational security value." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>cogsecskills_taxonomy_counts.png: Ranked
-group-count chart for the 100 implemented skills. The figure proves the
-current registry distribution and declared reference depth by group; it
-does not measure group quality or operational security
-value.</figcaption>
+<a class="figure-full-size-link" href="../figures/cogsecskills_taxonomy_counts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 2, cogsecskills_taxonomy_counts.png: Ranked group-count chart"><img src="../figures/cogsecskills_taxonomy_counts.png" style="width:100.0%" alt="Ranked group-count chart for the 100 implemented skills." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 2: cogsecskills_taxonomy_counts.png: Ranked group-count chart for the 156 implemented skills. The figure proves the current registry distribution and declared reference depth by group; it does not measure group quality or operational security value.</figcaption>
 </figure>
 <figure id="fig:skill-grid">
-<a class="figure-full-size-link" href="../figures/cogsecskills_skill_grid.png" target="_blank" rel="noopener" aria-label="Open full-size figure, cogsecskills_skill_grid.png: Full-library atlas showing all 100 registry skills in source…"><img src="../figures/cogsecskills_skill_grid.png" style="width:100.0%"
-alt="cogsecskills_skill_grid.png: Full-library atlas showing all 100 registry skills in source order with taxonomy colors, boundaries, and source-order spans. The figure proves catalogue coverage and group ordering; it does not rank skills or indicate effectiveness." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>cogsecskills_skill_grid.png: Full-library
-atlas showing all 100 registry skills in source order with taxonomy
-colors, boundaries, and source-order spans. The figure proves catalogue
-coverage and group ordering; it does not rank skills or indicate
-effectiveness.</figcaption>
+<a class="figure-full-size-link" href="../figures/cogsecskills_skill_grid.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, cogsecskills_skill_grid.png: Full-library atlas showing all 156 registry skills in source…"><img src="../figures/cogsecskills_skill_grid.png" style="width:100.0%" alt="Full-library atlas showing all 100 registry skills in source order with taxonomy colors, boundaries, and source-order spans." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 3: cogsecskills_skill_grid.png: Full-library atlas showing all 156 registry skills in source order with taxonomy colors, boundaries, and source-order spans. The figure proves catalogue coverage and group ordering; it does not rank skills or indicate effectiveness.</figcaption>
 </figure>
 </main>
 </body>

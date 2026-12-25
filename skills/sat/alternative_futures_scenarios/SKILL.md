@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Each scenario must be internally coherent and plausible, not merely a best-case / worst-case / status-quo triplet
 - Indicators must discriminate between scenarios — a signal that is consistent with all scenarios has no diagnostic value
 - The technique's primary value is cognitive: holding multiple futures simultaneously forces the analyst off the single-outcome default
+
+## Related skills
+
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md)
+- [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
+- [Indicators Generation](../../sat/indicators_generation/SKILL.md)

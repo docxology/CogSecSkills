@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - **Disconfirm, don't confirm.** Rank by inconsistency, not consistency.
 - **Check detectability before using absence.** A missing predicted observation counts against a hypothesis only when adequate collection would probably have detected it. Otherwise record a collection gap, not disconfirmation.
 - **Sensitivity check.** Identify which one or two items, if wrong, flip the ranking.
+
+## Related skills
+
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+- [Indicators Generation](../../sat/indicators_generation/SKILL.md)
+- [Diagnostic Reasoning](../../sat/diagnostic_reasoning/SKILL.md)
+- [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)

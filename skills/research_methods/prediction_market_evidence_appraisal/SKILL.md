@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Report liquidity and trading costs beside every price; a thin book and wide spread make the last trade weak evidence.
 - Use longshot bias and calibration history as explicit checks instead of assuming market efficiency.
 - Distinguish market-implied probability from causal or policy truth; a resolved contract can still reward a narrow, ambiguous reading.
+
+## Related skills
+
+- [Meta-Analysis Appraisal](../../research_methods/meta_analysis_appraisal/SKILL.md)
+- [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md)
+- [Probabilistic Forecasting Evaluation](../../research_methods/probabilistic_forecasting_evaluation/SKILL.md)
+- [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)

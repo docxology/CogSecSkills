@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - map attack surfaces structurally — ask 'what would a sophisticated deceiver do at this node?' not 'do we trust our sources?'
 - controls must be proportionate — hardening every node equally creates analyst fatigue and degrades legitimate throughput; prioritize by adversary capability × consequence of manipulation
 - independence of review is the strongest single control: a reviewer who processed different sources and was not present during drafting catches the most
+
+## Related skills
+
+- [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md)
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)

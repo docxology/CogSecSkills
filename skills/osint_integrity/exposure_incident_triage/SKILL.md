@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Separate confirmed exposure from reported or unverified exposure and avoid inflating affected scope.
 - Prioritize protective actions for the most vulnerable people and high-risk account secrets first.
 - Route legal notification and law-enforcement decisions to authorized owners rather than making them unilaterally.
+
+## Related skills
+
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+- [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Platform Metadata Forensics](../../osint_integrity/platform_metadata_forensics/SKILL.md)

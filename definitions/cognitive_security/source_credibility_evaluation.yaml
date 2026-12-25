@@ -56,6 +56,14 @@ outputs:
   description: How the combined grade should constrain downstream use of the information.
 references:
 - NATO Admiralty Code (source reliability A–F / information credibility 1–6).
+- NATO Standard AJP-2.1, Allied Joint Doctrine for Intelligence Procedures — evaluation
+  of source reliability and information credibility.
+- Heuer, R. J. (1999). Psychology of Intelligence Analysis. Center for the Study of
+  Intelligence, Central Intelligence Agency.
+- 'Central Intelligence Agency (2009). A Tradecraft Primer: Structured Analytic Techniques
+  for Improving Intelligence Analysis. Center for the Study of Intelligence.'
+- Kent, S. (1949). Strategic Intelligence for American World Policy. Princeton University
+  Press.
 when_to_use:
 - Someone asks "how reliable is this source?" or "can I trust this report?"
 - A claim needs a defensible, auditable credibility rating before it is acted on.
@@ -85,7 +93,8 @@ workflow_steps:
   - search
   title: Assess track record, motive, and independence
   text: Check past accuracy, incentives to mislead, funding or affiliation signals,
-    and whether the source is independent enough to corroborate anything.
+    and whether the source originates the claim or merely relays others. Judge whether
+    it is independent enough to corroborate anything.
 - verbs:
   - reason
   - write
@@ -105,6 +114,14 @@ workflow_steps:
   title: Assign the information-credibility number
   text: Map corroboration and plausibility to 1 through 6, naming confirming, contradicting,
     or absent evidence.
+- verbs:
+  - reason
+  - write
+  title: Record evidence provenance and confidence
+  text: For each axis, record the specific evidence used, distinguish direct observation
+    from inference, and state the confidence plus what evidence would change the grade.
+    Keep source-reliability evidence separate from claim-credibility evidence so evidence
+    for one axis cannot stand in for the other.
 - verbs:
   - write
   title: Preserve the two-axis distinction

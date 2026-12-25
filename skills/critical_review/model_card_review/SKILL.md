@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish absent disclosure from demonstrated absence of a limitation, and record documentation gaps distinctly from factual contradictions.
 - Match the card's evidence to the actual deployment use context when supplied, without inventing deployment details when it is missing.
 - Keep the review defensive: improve transparency and bounded claims without drafting marketing copy or helping suppress known risks.
+
+## Related skills
+
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Claim-Evidence Audit](../../critical_review/claim_evidence_audit/SKILL.md)
+- [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)

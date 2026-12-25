@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Separate absence of expected evidence from evidence that disproves the claim; both must be explicit.
 - Consider ordinary error, partial collection, and source misunderstanding before concluding deliberate deception.
 - Do not treat the suspected adversary's capability or motive as proof that deception occurred.
+
+## Related skills
+
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)

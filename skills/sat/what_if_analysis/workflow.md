@@ -2,14 +2,20 @@
 
 Harness-neutral agentic procedure. Each step names the tool verb(s) it uses (see `skill.yaml` → `tools`); a harness adapter binds each verb.
 
-## Step 1 — Posit the scenario as fact (read)
-State the scenario in the past tense or as an accomplished fact: 'X has occurred.' Read the current context and baseline assumptions to understand what this scenario contradicts. Do not evaluate plausibility at this stage — accept the posit as given.
+## Step 1 — Posit the scenario and map the baseline (read)
+Read the scenario posit, current context, and time horizon. Restate the posit in the past tense as an accomplished fact so the backward-reasoning frame is active. Record the baseline assumptions it contradicts, separate observations from inferences, note missing inputs and evidence gaps, and suspend plausibility judgment during the generative phase.
 
-## Step 2 — Reason backward to preconditions and pathways (reason)
-Working from the assumed-true scenario, identify: (a) what conditions would have had to pre-exist for this to happen — political, technical, organizational, informational; (b) what causal pathways could have led from the current baseline to this event; (c) which of these pathways are most plausible given existing evidence. Then reason forward to map the immediate and second-order implications of the scenario: what happens next, who is affected, what decisions are forced.
+## Step 2 — Enumerate preconditions (reason)
+Working from the assumed-true scenario, identify what conditions would have had to pre-exist for it to occur — political, technical, organizational, informational, and resource conditions. Bind each precondition to concrete evidence from the context or label it as an assumption, and surface hidden assumption load in the current baseline.
 
-## Step 3 — Derive indicators and revise probability (reason, write)
-Identify the observable indicators that would be visible if the scenario is developing or has occurred — what signals should collectors or analysts watch for. Reassess the probability of the scenario in light of the precondition and pathway analysis: has working through the scenario revealed it is more or less plausible than initially assessed? Write the what_if_report covering all sections.
+## Step 3 — Map causal pathways from baseline to event (reason)
+Construct plausible causal pathways from the current baseline to the posited event. For each pathway, cite which existing evidence is consistent or contradictory, assess relative plausibility, and record which pathway has the weakest evidence link and which alternative pathway is most likely to overturn the analysis.
+
+## Step 4 — Forward-map implications and decision effects (reason)
+From the posited event, reason forward to immediate, second-order, and third-order implications: what happens next, which actors and systems are affected, and what decisions are forced. Distinguish direct effects from speculative cascades and note where prevailing mindset could still be filtering out disconfirming signals.
+
+## Step 5 — Derive indicators and revise probability (reason, write)
+Derive observable indicators that would show the scenario is developing or has occurred, prioritized for collection and tied to specific pathways. Reassess probability against the preconditions and pathways, justifying why the scenario deserves more or less weight than before on the surfaced evidence. Write the what_if_report covering posit, preconditions, pathways, implications, indicators, revised probability, and collection implications, with uncertainty labels and the next discriminating check.
 
 ## Evidence requirements
 - For What-If Analysis, bind every precondition, causal pathway, and indicator to concrete evidence from the scenario posit, current context, and time horizon, citing which existing evidence is consistent with each pathway, and justify the revised probability with the evidence the backward-reasoning surfaced rather than prevailing mindset.

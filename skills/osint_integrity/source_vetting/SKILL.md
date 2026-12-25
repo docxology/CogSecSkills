@@ -85,3 +85,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - motive analysis must consider not just obvious conflicts of interest but also cognitive biases, in-group loyalty, and reputational incentives that can distort reporting without conscious intent
 - treat corroboration from sources that share a common origin as a single evidence point, not as independent confirmation — source genealogy must be traced
 - document the vetting result in a retrievable record so the assessment compounds across sessions rather than being re-derived each time
+
+## Related skills
+
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+- [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md)
+- [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)

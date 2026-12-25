@@ -49,7 +49,9 @@ If a request asks Sorting to force a preferred conclusion, hide uncertainty, or 
 1. **Inventory the evidence** — `read`
 2. **Select and apply sort dimensions** — `reason`
 3. **Identify clusters and outliers** — `reason`, `write`
-4. **Produce sorted table and outlier flags** — `write`
+4. **Test the structure on alternative axes** — `reason`
+5. **Record analytic significance and next discrimination** — `reason`, `write`
+6. **Produce sorted table and outlier flags** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -72,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - choose sort dimensions before sorting to avoid unconsciously post-hoc selecting dimensions that confirm the current hypothesis
 - treat every outlier as analytically significant until explicitly ruled out
 - record which dimension was primary so reviewers can re-sort on alternative axes
+
+## Related skills
+
+- [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
+- [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
+- [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)
+- [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)

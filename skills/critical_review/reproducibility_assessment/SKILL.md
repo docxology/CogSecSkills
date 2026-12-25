@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - treat an undocumented seed, environment, or preprocessing step as a gap even if the result seems plausible — undocumented steps cannot be independently verified and create attack surfaces for manipulation
 - a result is not reproducible merely because the authors say it is — independent execution is required for direct reproduction
 - Record missing prerequisites or unavailable execution as not assessable. Reserve not reproduced for a comparable completed run that misses the agreed criterion. Label runs that needed material undocumented changes as assisted.
+
+## Related skills
+
+- [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
+- [Synthetic Media Provenance Review](../../cognitive_security/synthetic_media_provenance_review/SKILL.md)

@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Separate evidence about a health outcome from inferred intent, and never present absence of evidence as proof of harmlessness.
 - Assess direct and indirect harm, including delayed care and trust erosion, and flag urgent clinical risk for immediate escalation.
 - Avoid repeating false or dangerous instructions verbatim in correction guidance; state the accurate alternative first.
+
+## Related skills
+
+- [Claim-Evidence Audit](../../critical_review/claim_evidence_audit/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)

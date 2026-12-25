@@ -83,3 +83,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - contextual implausibility (the event couldn't have happened this way) can be more reliable than technical tell-tales that improve with each model generation
 - absence of tell-tales does not establish authenticity — state explicitly what cannot be ruled out at triage level
 - the C2PA/Content Credentials ecosystem is the emergent positive-provenance standard; check for it but do not treat absence as manipulation evidence
+
+## Related skills
+
+- [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)
+- [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
+- [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md)
+- [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)

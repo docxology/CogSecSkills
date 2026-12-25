@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat a missing UTC offset as unknown, and record each alternative zone that produces a plausible local time.
 - Check daylight-saving rules, zone changes, and historical offset revisions for the claimed place and date.
 - Distinguish timestamp precision from certainty; minute rounding and device clock skew limit event ordering.
+
+## Related skills
+
+- [Provenance Graph Validation](../../osint_integrity/provenance_graph_validation/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md)
+- [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)

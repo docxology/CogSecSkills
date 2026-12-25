@@ -73,3 +73,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - the Message must be a single declarative sentence the customer can act on — 'we assess that X' not 'this paper examines X'
 - the Audience field must name a role or position, not just an organization — the question is what decision they need to make
 - the Storyline should be derived from the Message and Audience, not from the analyst's preferred logical order
+
+## Related skills
+
+- [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)
+- [Assumption Surfacing Review](../../critical_review/assumption_surfacing_review/SKILL.md)
+- [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)

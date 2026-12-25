@@ -46,6 +46,11 @@ outputs:
 references:
 - Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). SAGE/CQ Press. Chapter 5 (Sorting).
+- 'A Tradecraft Primer: Structured Analytic Techniques for Improving Intelligence
+  Analysis (CIA Center for the Study of Intelligence, 2009).'
+- Tukey, J. W. (1977). Exploratory Data Analysis. Addison-Wesley.
+- 'Miles, M. B., Huberman, A. M., & Saldaña, J. (2014). Qualitative Data Analysis:
+  A Methods Sourcebook (3rd ed.). SAGE.'
 when_to_use:
 - the evidence base is large enough that key patterns are invisible without organization
 - an analyst suspects clustering or grouping effects that unaided review would miss
@@ -82,6 +87,22 @@ workflow_steps:
     Identify items that fall outside every cluster. For each outlier, write a brief
     note explaining what hypothesis could account for its anomalous position (e.g.,
     deception artifact, measurement error, genuine surprise).
+- verbs:
+  - reason
+  title: Test the structure on alternative axes
+  text: Re-sort the same inventory on an independently chosen secondary or alternative
+    dimension and compare whether the dominant clusters and flagged anomalies persist.
+    Where a cluster or outlier appears under only one axis, mark it axis-dependent
+    rather than treating an artifact of the chosen dimension as a stable finding.
+- verbs:
+  - reason
+  - write
+  title: Record analytic significance and next discrimination
+  text: For each cluster and outlier, state the competing explanations it could support
+    (deception artifact, measurement error, genuine surprise, collection gap), the
+    nearest discriminating check, and the confidence the evidence warrants. Attach
+    those notes to the sorted table and outlier flags so the structure feeds directly
+    into ACH or indicators validation without concealment of uncertainty.
 - verbs:
   - write
   title: Produce sorted table and outlier flags

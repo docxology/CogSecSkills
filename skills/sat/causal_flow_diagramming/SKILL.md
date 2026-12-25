@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Loop typing is automatic from polarity: count the number of negative (–) links in a closed loop; even count = reinforcing (R), odd count = balancing (B)
 - Delays are not decorative — a reinforcing loop with a long delay produces overshoot-and-collapse, not smooth growth; mark them explicitly
 - Scope discipline: every variable in the diagram should be measurable in principle; avoid variables that are concepts rather than quantities (use 'perceived credibility of source X' not 'trust')
+
+## Related skills
+
+- [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)
+- [Cross-Impact Matrix](../../sat/cross_impact_matrix/SKILL.md)
+- [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
+- [Incident Postmortem Review](../../critical_review/incident_postmortem_review/SKILL.md)

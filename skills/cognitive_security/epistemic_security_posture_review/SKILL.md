@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish closed epistemic loops (feedback tells the organization what it already believes) from open ones (evidence can overturn prior belief)
 - An attack surface is an exploitable dependency: any single point of information supply, any suppressed dissent channel, any unverified source chain
 - Rate vulnerability by adversarial incentive x exploitability x impact on decisions — not just by theoretical weakness
+
+## Related skills
+
+- [Information Ecosystem Health Assessment](../../information_environment/information_ecosystem_health_assessment/SKILL.md)
+- [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)

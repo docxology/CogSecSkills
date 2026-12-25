@@ -31,7 +31,9 @@ verbs are bound; it never changes the skill's defensive contract.
 
 1. Route the user request to a skill id (or `search` metadata when browsing).
 2. Inspect the selected skill so you load the correct group and slug; use
-   `show <id> --markdown` for the self-contained `SKILL.md` entry point.
+   `show <id> --markdown` for the self-contained `SKILL.md` entry point,
+   which also carries a deterministic `## Related skills` list of up to four
+   relative links to related skills.
 3. Load `SKILL.md`, `workflow.md`, and the adapter listed for your harness in `skill.yaml`.
 4. Produce only the bounded defensive output declared by the skill — no extra
    fields, no inferred capabilities.
@@ -85,6 +87,21 @@ the adapter refuses — see [Safe / Unsafe Boundary
 Behavior](#safe--unsafe-boundary-behavior).
 
 ## Claude
+
+For native Claude Code, the CLI installs the rendered skills into
+`.claude/skills/` (or `$HOME/.claude/skills/`), flattening and rewriting the
+frontmatter `name:` to a valid kebab-case `cogsec-<group>-<slug>` folder:
+
+```bash
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
+```
+
+The install preflights every destination, refuses existing skill targets
+(files, directories, or symlinks), a symlinked destination directory, and
+symlinked source paths, and writes nothing on `--dry-run`; see
+[`claude-code-skills.md`](claude-code-skills.md). Installed skills remain
+self-contained, including the `## Related skills` links.
 
 Claude loads the same three layers and keeps the chain-of-evidence discipline in
 the visible answer:

@@ -71,3 +71,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - declare failure as a fact, not a possibility — the phrase 'it has failed badly' licenses candor that 'it might fail' suppresses
 - rank causes by plausibility x impact, not by who raised them or how uncomfortable they are to hear
 - every failure mode must have a leading indicator — a premortem without indicators is not actionable
+
+## Related skills
+
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
+- [Team A / Team B](../../sat/team_a_team_b/SKILL.md)
+- [Alternative Futures (Scenarios)](../../sat/alternative_futures_scenarios/SKILL.md)

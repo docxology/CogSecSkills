@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Weigh electoral timing, since false procedural information near registration or voting deadlines can cause irreversible harm.
 - Avoid listing or profiling individual voters; keep audience analysis at community or role level and aggregate.
 - Preserve alternative explanations for spread, such as organic confusion or misunderstood rules, alongside coordination hypotheses.
+
+## Related skills
+
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)

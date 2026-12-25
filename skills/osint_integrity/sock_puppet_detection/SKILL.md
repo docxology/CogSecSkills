@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - compare the account against a baseline of authentic accounts in the same community to avoid applying inappropriate standards
 - temporal spikes correlated with political events are among the strongest early signals — capture them before accounts are deleted
 - coordinated behavior is more diagnostic than individual account properties — the network pattern is harder to fake than the account surface
+
+## Related skills
+
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Network Analysis](../../sat/network_analysis/SKILL.md)
+- [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)

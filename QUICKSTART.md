@@ -33,6 +33,7 @@ uv sync --extra figures        # or: python -m pip install -e ".[figures]"
 ## Validate The Local Library
 
 ```bash
+uv run python -m cogsecskills check   # every validation and generated-file gate
 uv run python -m cogsecskills validate
 uv run python -m cogsecskills doctor
 uv run python -m cogsecskills scenarios --check
@@ -66,12 +67,42 @@ or read the Markdown mirror at `docs/quality-dashboard.md`.
 ## Find And Inspect A Skill
 
 ```bash
-uv run python -m cogsecskills route "verify a viral claim before sharing it" --limit 5
+uv run python -m cogsecskills search "competing hypotheses" --group sat
+uv run python -m cogsecskills route "verify a viral claim before sharing it" --limit 5 --details
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
+uv run python -m cogsecskills show osint_integrity.claim_provenance_verification --markdown
 ```
 
-The route command suggests candidate skills. The show command prints the
-harness-neutral contract for the selected skill.
+The search command matches skill names, triggers, tags, and metadata. The route
+command suggests candidate skills, and `--details` adds summary, path, and
+trigger detail. By default `show` prints the harness-neutral JSON contract;
+`show --markdown` prints the rendered `SKILL.md` entry point instead, including
+its inputs/outputs tables, procedure outline, quality gate, anti-criteria, and
+`Related skills` links.
+
+## Install Native Claude Code Skills
+
+For Claude Code's `/` skill menu, use the native installer. It flattens each
+selected skill into a `cogsec-<group>-<slug>` folder, rewrites the `SKILL.md`
+frontmatter `name` to the kebab-case folder name, and preflights every
+destination. Existing folders, files, and symlinks are refused rather than
+overwritten.
+
+```bash
+# Preview the plan without writing anything
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
+
+# Install all skills, one group, or selected skill ids
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --group osint_integrity
+uv run python -m cogsecskills install --harness claude --dest .claude/skills \
+  --skill osint_integrity.claim_provenance_verification --skill sat.analysis_of_competing_hypotheses
+```
+
+For a personal install use `--dest "$HOME/.claude/skills"`. Add
+`--format json` for machine-readable output. See
+[`docs/claude-code-skills.md`](docs/claude-code-skills.md) for discovery
+locations and verification.
 
 ## Bind A Skill Into An Agent Harness
 
@@ -101,6 +132,7 @@ the neutral workflow.
 After skill, registry, scenario, or manuscript-source edits:
 
 ```bash
+uv run python -m cogsecskills check
 uv run python -m cogsecskills definitions --check
 uv run python -m cogsecskills scenarios --check
 uv run python -m cogsecskills examples --check

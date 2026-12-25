@@ -48,9 +48,11 @@ If a request asks Signposts of Change to force a preferred conclusion, hide unce
 
 ## Procedure
 
-1. **Map scenarios to divergence points** — `read`, `reason`
-2. **Derive and filter signposts** — `reason`
-3. **Build the matrix, set thresholds, and emit** — `reason`, `write`, `search`
+1. **Map scenarios and divergence points** — `read`
+2. **Derive and filter candidate signposts** — `reason`
+3. **Set thresholds and collection protocol** — `reason`
+4. **Check current signpost status** — `search`
+5. **Build matrix, update probabilities, and emit** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -75,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - observable means actually collectible from identified sources, not theoretically possible to observe
 - absence of an expected signpost is evidence — the update protocol must handle non-observation as a probabilistic signal, not a null
 - signpost thresholds must be set before collection begins; post-hoc threshold adjustment to protect the current assessment is a bias
+
+## Related skills
+
+- [Indicators Generation](../../sat/indicators_generation/SKILL.md)
+- [Indicators Validation](../../sat/indicators_validation/SKILL.md)
+- [What-If Analysis](../../sat/what_if_analysis/SKILL.md)
+- [Crisis Rumor Monitoring](../../information_environment/crisis_rumor_monitoring/SKILL.md)

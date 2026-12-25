@@ -49,8 +49,11 @@ If a request asks Ranking & Prioritization to force a preferred conclusion, hide
 ## Procedure
 
 1. **Establish criteria and weights** — `read`, `ask`
-2. **Score each item** — `reason`
-3. **Rank, sense-check, and emit** — `reason`, `write`
+2. **Verify criteria independence and fix scoring anchors** — `reason`
+3. **Score each item against evidence** — `reason`
+4. **Rank, sense-check, and resolve ties** — `reason`
+5. **Run sensitivity and robustness checks** — `reason`
+6. **Emit scoring matrix, ranked list, and sensitivity notes** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -75,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - weights must reflect the decision context, not the analyst's prior preference for the ranking outcome
 - paired comparison is preferred when the number of items is small (≤10) and criteria feel incommensurable; weighted scoring scales better
 - sensitivity analysis is not optional — a ranking that collapses under small weight changes deserves explicit acknowledgment
+
+## Related skills
+
+- [Structured Decision Matrix](../../sat/structured_decision_matrix/SKILL.md)
+- [Audience Vulnerability Segmentation](../../cognitive_security/audience_vulnerability_segmentation/SKILL.md)
+- [Analysis of Alternatives](../../sat/analysis_of_alternatives/SKILL.md)
+- [Risk Assessment Matrix](../../sat/risk_assessment_matrix/SKILL.md)

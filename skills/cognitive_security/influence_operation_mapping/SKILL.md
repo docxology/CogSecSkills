@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat attribution as a hypothesis under evidence, not a conclusion; always state the alternative explanations and what evidence would change the assessment
 - Distinguish coordinated inauthentic behavior from organic polarization — coordination indicators (timing, infrastructure, template reuse) must be empirical, not inferred from content alone
 - Document the evidence chain: every element of the map should link to a specific artifact, not to an inference chain from a single indicator
+
+## Related skills
+
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Network Analysis](../../sat/network_analysis/SKILL.md)
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)

@@ -2,14 +2,20 @@
 
 Harness-neutral agentic procedure. Each step names the tool verb(s) it uses (see `skill.yaml` → `tools`); a harness adapter binds each verb.
 
-## Step 1 — Ingest and inventory (read)
-Read the full analysis draft and extract: the key judgments (what is asserted), the evidence cited in support, the assumptions made explicit or implicit, and any alternative hypotheses mentioned. List them in a working inventory.
+## Step 1 — Ingest and inventory the draft (read)
+Read the full analysis draft, key judgments, and supporting evidence. Extract the key judgments, the evidence cited for each, assumptions made explicit or implicit, alternatives mentioned, and confidence language used. Label observations, inferences, and missing inputs separately, and list the inventory with source references for each judgment.
 
-## Step 2 — Apply the challenge checklist (reason)
-Work through the standard structured self-critique checklist sequentially: (1) What are my key assumptions and could they be wrong? (2) Is the evidence reliable, current, and source-diverse? (3) What alternative explanations exist and why were they rejected? (4) Could the evidence be explained by deception or deliberate manipulation? (5) Is my confidence language calibrated to the actual evidence quality? (6) What would change my judgment — and is that indicator being monitored? (7) What has been left out because it was inconvenient or hard to collect? Document an honest answer to each.
+## Step 2 — Apply the evidence and assumption checklist (reason)
+Work through checklist items on assumptions, evidence reliability, currency, source diversity, and alternative explanations. For each item, give an explicit answer anchored to the draft: identify assumptions that could be wrong, sources that may share common distortions, and alternatives that were rejected without stated ruling evidence. Record each answer as supported, weak, or unresolved.
 
-## Step 3 — Flag weaknesses and draft revisions (reason, write)
-For each challenge question that revealed a weakness, write a specific annotation: what the weakness is, how it affects the key judgment, and what revision or caveat is needed. Produce the critique_report with all annotations, alternative framings, and a prioritized revision list.
+## Step 3 — Apply the deception, calibration, and completeness checklist (reason)
+Answer the remaining challenges: could the evidence reflect deception or deliberate manipulation; is confidence language calibrated to evidence quality; what would change the judgment and is it monitored; and what inconvenient or hard-to-collect evidence was omitted. Bind every flagged weakness to the specific claim or gap that triggered it and name what evidence would rule out each surviving alternative.
+
+## Step 4 — Test the weakest link and calibrate confidence (reason)
+Identify the weakest evidence link, the alternative most likely to overturn the central judgment, and the next discriminating check. Convert vague hedges into explicit likelihood tiers consistent with the evidence quality, and determine which revisions are mandatory before release versus advisory caveats.
+
+## Step 5 — Emit the prioritized critique report (write)
+Write the critique_report with an entry for each challenge question, the identified weakness, its effect on the key judgment, and the required revision or caveat. Include alternative framings, the prioritized revision list, calibration notes, remaining uncertainties, and what the critique cannot determine from the supplied evidence.
 
 ## Evidence requirements
 - For Structured Self-Critique, bind every flagged weakness and confidence adjustment to concrete evidence from the analysis draft, its key judgments, and its supporting sources, citing the specific claim or gap that triggered the annotation, and name what evidence would rule out each surviving alternative explanation.

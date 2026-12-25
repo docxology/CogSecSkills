@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Document only behaviors and access patterns obtainable within legally authorized monitoring authorities; this tool is not a license to collect beyond those boundaries
 - Maintain separation between the security indicator review and any HR or disciplinary process — conflating them creates legal exposure and can contaminate both
 - Apply baseline-rate awareness: many indicators (e.g., working odd hours, accessing files outside normal scope) are common and benign in isolation; specificity requires pattern and context
+
+## Related skills
+
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+- [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)

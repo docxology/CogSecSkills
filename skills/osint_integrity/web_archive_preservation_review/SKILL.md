@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Record the exact archived URL, capture timestamp in UTC, archive engine, and access date for every cited snapshot.
 - Test replay of the substantive content rather than trusting an archive banner; note scripts, feeds, or images that failed.
 - Treat robots-excluded or login-gated pages as preservation gaps rather than silently substituting a different version.
+
+## Related skills
+
+- [Denial & Deception Detection](../../counterintelligence/denial_and_deception_detection/SKILL.md)
+- [Platform Metadata Forensics](../../osint_integrity/platform_metadata_forensics/SKILL.md)
+- [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)

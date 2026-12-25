@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish mutation (meaning changed across republications) from corruption (factual content altered) from decontextualization (authentic content placed in false context)
 - Assess source reliability independently from source earliness — the first source may itself be an anonymous or fabricated account
 - Record every step with a retrievable URL or archive link so the chain can be independently verified
+
+## Related skills
+
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)

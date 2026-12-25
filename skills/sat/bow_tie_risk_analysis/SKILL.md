@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Separate prevention barriers from mitigation barriers and check whether each is independent of others.
 - Treat escalation factors as barrier weakeners that require their own controls.
 - Record barrier evidence status; do not assume a procedure exists merely because it is documented.
+
+## Related skills
+
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+- [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md)

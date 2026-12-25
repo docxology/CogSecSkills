@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - treat every scope exclusion as an implicit assumption; make those assumptions explicit and then evaluate whether they are warranted
 - for each stated mitigation, ask whether it is actually implemented and testable — a paper mitigation is not a real control
 - in cognitive-security threat models, explicitly audit for social-engineering and influence-operation surfaces, which are systematically underrepresented in technically-oriented models
+
+## Related skills
+
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Research Design Critique](../../critical_review/research_design_critique/SKILL.md)
+- [Statistical Validity Review](../../critical_review/statistical_validity_review/SKILL.md)
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)

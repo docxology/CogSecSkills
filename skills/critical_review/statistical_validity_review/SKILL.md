@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - always ask: what was the Family-Wise Error Rate across all tests reported, and was it controlled?
 - check Type S (sign) and Type M (magnitude) error risk: a small noisy study can get the direction wrong at high rates even when the p-value passes threshold
 - separate the study's analysis plan (pre-specified) from its reported outcomes (post-hoc) — treat any divergence as a multiple-comparisons concern
+
+## Related skills
+
+- [Research Design Critique](../../critical_review/research_design_critique/SKILL.md)
+- [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)
+- [Replication and Multiverse Review](../../research_methods/replication_and_multiverse_review/SKILL.md)
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)

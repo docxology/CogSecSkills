@@ -50,8 +50,11 @@ If a request asks Quadrant Crunching to force a preferred conclusion, hide uncer
 ## Procedure
 
 1. **Select axes** — `read`, `reason`
-2. **Populate the matrix** — `reason`
-3. **Rate plausibility and identify indicators** — `reason`, `write`
+2. **Verify axis independence and define poles** — `reason`
+3. **Populate the matrix** — `reason`
+4. **Rate plausibility against evidence and identify indicators** — `reason`, `write`
+5. **Audit incoherent and neglected cells** — `reason`
+6. **Test sensitivity and emit implications** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -76,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - every cell must be examined on its own internal logic before assigning plausibility; dismiss only incoherent cells, never merely uncomfortable ones
 - the dominant assessment occupies exactly one cell; all other inhabited cells are alternatives deserving serious attention
 - plausibility ratings must be evidence-anchored, not confidence-anchored — high analyst confidence in the base case is not evidence against alternatives
+
+## Related skills
+
+- [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
+- [Argument Mapping](../../sat/argument_mapping/SKILL.md)
+- [Cross-Impact Matrix](../../sat/cross_impact_matrix/SKILL.md)
+- [Morphological Analysis](../../sat/morphological_analysis/SKILL.md)

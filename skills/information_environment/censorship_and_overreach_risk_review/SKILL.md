@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Apply necessity and proportionality analysis explicitly by stating the legitimate aim, the restriction, less restrictive alternatives, and the evidence linking them.
 - Distinguish overreach from lawful regulation and note when a restriction may be justified; do not treat every moderation decision as censorship.
 - State legal uncertainty and jurisdictional limits; this is a structured risk review, not a formal legal opinion.
+
+## Related skills
+
+- [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
+- [Algorithmic Amplification Review](../../information_environment/algorithmic_amplification_review/SKILL.md)
+- [Platform Affordance Risk Assessment](../../information_environment/platform_affordance_risk_assessment/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)

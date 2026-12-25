@@ -97,28 +97,42 @@ workflow_steps:
   - read
   - ask
   title: Establish teams and shared evidence
-  text: Confirm the two competing hypotheses (Team A and Team B) and the shared evidence
-    base. If the hypotheses are ambiguous or incompletely specified, use ask to clarify
-    before proceeding. Document the shared evidence inventory — both teams work from
-    exactly the same raw material.
+  text: Read the shared evidence, both hypotheses, and context. If the hypotheses
+    are ambiguous or incompletely specified, use ask to clarify which position is
+    Team A and which is Team B before proceeding. Document the shared evidence inventory
+    and note gaps or items available to only one side so both teams work from exactly
+    the same raw material.
 - verbs:
   - reason
-  title: Develop each team's strongest case
-  text: 'For Team A: construct the strongest honest argument for hypothesis A — which
-    evidence supports it most compellingly, what assumptions it requires, and what
-    would have to be true for it to be correct. Then do the same for Team B. Identify
-    the key diagnostic evidence — the evidence that most clearly discriminates between
-    the two hypotheses. Also identify what each team must concede: the evidence that
-    cuts against its own position.'
+  title: Develop Team A's strongest case
+  text: 'Construct the strongest honest argument for hypothesis A: which shared evidence
+    supports it most compellingly, what assumptions it requires, and what would have
+    to be true for it to be correct. Identify the evidence that most undermines hypothesis
+    A — what Team A must concede — and label points resting on assumption rather than
+    observed evidence.'
 - verbs:
   - reason
+  title: Develop Team B's strongest case and diagnostic evidence
+  text: Construct the strongest honest argument for hypothesis B with the same rigor,
+    including its required assumptions and concessions. Then isolate the diagnostic
+    evidence that discriminates between A and B, noting where each team interprets
+    the same item differently and where the evidentiary burden differs.
+- verbs:
+  - reason
+  title: Conduct structured rebuttal and stress-test the cases
+  text: Have each team answer the other's strongest points and acknowledged concessions
+    rather than restating its case. Test whether reweighting the most diagnostic evidence
+    item would reverse the apparent balance, and identify the weakest evidence link,
+    the alternative most likely to overturn the current read, and the next discriminating
+    check.
+- verbs:
   - write
-  title: Structure the debate and adjudicate
-  text: 'Present Team A''s core argument and Team B''s core argument in parallel.
-    Document the key points of evidentiary disagreement. Adjudicate: which hypothesis
-    is better supported by the diagnostic evidence? At what confidence level? What
-    residual uncertainties remain? What new evidence would most shift the balance?
-    Write the team_debate_summary.'
+  title: Adjudicate and emit the debate summary
+  text: Write the team_debate_summary presenting Team A and Team B cases in parallel,
+    key points of evidentiary disagreement, shared diagnostic evidence, and concessions.
+    Adjudicate which hypothesis is currently better supported with a calibrated confidence
+    level and residual uncertainties, state what new evidence would most shift the
+    balance, and preserve alternatives rather than splitting the difference.
 anti_criteria:
 - do not allow either team's case to be a strawman — each must represent the genuinely
   strongest available argument for its hypothesis

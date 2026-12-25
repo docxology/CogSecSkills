@@ -51,6 +51,12 @@ outputs:
     new collection that would resolve the dispute.
 references:
 - Heuer & Pherson (2014). Structured Analytic Techniques for Intelligence Analysis.
+- 'A Tradecraft Primer: Structured Analytic Techniques for Improving Intelligence
+  Analysis (CIA Center for the Study of Intelligence, 2009).'
+- 'Janis, I. L. (1982). Groupthink: Psychological Studies of Policy Decisions and
+  Fiascoes (2nd ed.). Houghton Mifflin.'
+- Schwenk, C. R. (1984). Devil's advocacy in managerial decision-making. Journal of
+  Management Studies, 21(2), 153–168.
 when_to_use:
 - A consensus or lead judgment has formed quickly, with little dissent, and you need
   to test whether it is robust or merely comfortable.

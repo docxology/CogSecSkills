@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish manipulation from legitimate persuasion: legitimate persuasion relies on accurate evidence, valid inference, and transparent intent; manipulation bypasses rational agency by exploiting bias, social pressure, or deception
 - Assess the targeted vulnerability, not just the technique — the same technique (appeal to social proof) exploits different vulnerabilities in different audiences; audience-specificity is analytically meaningful
 - Maintain the defensive frame: the output is a recognition and defense tool, not a how-to for deploying manipulation
+
+## Related skills
+
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)

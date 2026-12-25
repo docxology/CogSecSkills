@@ -20,6 +20,22 @@ follow semantic versioning.
 
 ### Added
 
+- Added deterministic `## Related skills` links to every rendered `SKILL.md`,
+  derived from explicit valid skill-id mentions, shared non-generic tags,
+  shared trigger/name tokens, and a same-group fallback; added the pure relation
+  scorer and tests.
+- Added `cogsecskills install --harness claude --dest DIR` with `--all`,
+  `--group`, repeatable `--skill`, `--dry-run`, and text/JSON output. Install
+  preflights missing files, unsafe paths, source symlinks, and destination
+  collisions before writing, flattens to native Claude Code folders, and
+  rewrites frontmatter names.
+- Deepened 23 weak skill definitions: all 156 canonical definitions now declare
+  at least 3 references and at least 4 workflow steps, with the weakest skill
+  workflows expanded to 5+ substantive, technique-accurate steps.
+- Added manuscript section `09_ergonomics_and_discovery.md`, updated manuscript
+  source inventories and evidence-ledger claims, and re-rendered the v1.9.0
+  local candidate as a validated 92-page PDF and 16-fragment HTML bundle; the
+  receipt is `docs/release-1.9.0-acceptance.md`.
 - Added self-contained `SKILL.md` entry points across all 156 skills with
   inputs/outputs tables, a numbered procedure outline, a minimum quality gate,
   and anti-criteria directly in the entry point; `show --markdown` prints them.
@@ -55,6 +71,8 @@ follow semantic versioning.
   nested source archives from borrowing another repository's release revision.
 - Revised Claim-Evidence Audit to weigh evidence against the specific claim.
   Added a fictional pilot and synthesis example and an independent review protocol.
+- **Docs:** the `docs/README.md` gate list now includes `catalogue --check`,
+  matching CI and `AGENTS.md`.
 
 ### Changed
 
@@ -65,11 +83,6 @@ follow semantic versioning.
 - **Tooling currency:** CI runs on `actions/checkout@v7` and
   `astral-sh/setup-uv@v10` (was `@v4` and `@v5`). No runtime dependency,
   lockfile, runner behavior, or skill contract changed.
-
-### Fixed
-
-- **Docs:** the `docs/README.md` gate list now includes `catalogue --check`,
-  matching CI and `AGENTS.md`.
 
 ## [1.8.0] - 2026-10-01
 

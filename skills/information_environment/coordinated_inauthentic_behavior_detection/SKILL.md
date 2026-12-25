@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Inauthentic means the behavior misrepresents its organized nature, not that the viewpoint expressed is wrong
 - Use temporal co-activity windows carefully: too narrow misses slow-rolling coordination, too wide captures organic convergence
 - Always distinguish the coordination finding from any attribution claim about who orchestrates it — these require separate evidence chains
+
+## Related skills
+
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+- [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
+- [Bot & Automation Detection](../../information_environment/bot_and_automation_detection/SKILL.md)
+- [Synthetic Persona Detection](../../information_environment/synthetic_persona_detection/SKILL.md)

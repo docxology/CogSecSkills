@@ -8,11 +8,17 @@ Read the problem statement. If prior analytic framing exists, note it explicitly
 ## Step 2 — Diverge: unconstrained idea generation (reason, ask)
 Generate every plausible idea, hypothesis, threat vector, or option, including low-probability ones. Defer all judgment. If idea flow is drying up early, ask the analyst: 'What would an adversary want us not to think of here?' and 'What assumption would have to be wrong for a completely different hypothesis to be correct?'
 
-## Step 3 — Cluster and apply convergence criteria (reason)
-Group ideas by theme or type. Apply the convergence criteria to rank clusters and individual ideas. Explicitly flag ideas that are novel but low-probability — they belong in the output even if not in the shortlist.
+## Step 3 — Audit divergence coverage before convergence (reason, ask)
+Before any evaluation begins, audit the raw inventory for breadth — check whether multiple distinct hypotheses, threat vectors, and actor perspectives are represented and whether evaluative language leaked into generation output. If the list is thin or clustered around one theme, ask the analyst the adversarial and assumption-reversal prompts again and extend the inventory first.
 
-## Step 4 — Produce raw inventory and ranked shortlist (write)
-Emit the complete raw idea inventory (divergence output) and the ranked shortlist table (convergence output). For every idea excluded from the shortlist, write a one-line reason. Note any idea suppressed by social or hierarchical pressure that re-emerged during the structured process.
+## Step 4 — Cluster and apply convergence criteria (reason)
+Group ideas by theme or type, then score clusters and individual ideas against the convergence criteria fixed before scoring. Label each idea as resting on observation versus assumption so reviewers can challenge the basis. Explicitly flag ideas that are novel but low-probability — they belong in the output even if not in the shortlist.
+
+## Step 5 — Challenge the ranking and test sensitivity (reason)
+Re-examine the top and bottom placements for anchoring toward the prior dominant hypothesis, and test whether reweighting one convergence criterion or adding one overlooked assumption would change the shortlist order. Note any idea suppressed by social or hierarchical pressure that re-emerged, and record the weakest evidence link behind the top-ranked idea.
+
+## Step 6 — Produce raw inventory and ranked shortlist (write)
+Emit the complete raw idea inventory (divergence output) and the ranked shortlist table (convergence output) with rationale for each placement. For every idea excluded from the shortlist, write a one-line reason. Include uncertainty labels, the sensitivity result, and the next discriminating check.
 
 ## Evidence requirements
 - For Structured Brainstorming, tie every shortlist ranking and every discard decision to concrete evidence from the problem statement and convergence criteria, citing the rationale that justifies each idea's position, and label which ideas rest on assumption versus observation so reviewers can challenge the convergence step against the evidence.

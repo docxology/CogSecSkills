@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat the earliest corroborated appearance found as a lower bound on how long the media has circulated. Require separate evidence to attribute an origin.
 - error-level analysis surfaces compression inconsistencies but produces false positives with social-media re-encoding — interpret cautiously
 - context collapse is cognitively harder to detect than pixel manipulation — invest time in whether the claim matches what the image physically shows
+
+## Related skills
+
+- [Geolocation Verification](../../osint_integrity/geolocation_verification/SKILL.md)
+- [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
+- [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
+- [Synthetic Media Provenance Review](../../cognitive_security/synthetic_media_provenance_review/SKILL.md)

@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - ask 'what would I see if this were deception?' before asking 'is this deception?' — absence of deception indicators is not evidence of their absence, only evidence you haven't looked
 - deception requires capability, motive, and opportunity; assess all three before rating plausibility
 - the most dangerous deception scenarios are those where the deceived party has already acted and is invested in the conclusion — look especially hard when the evidence confirms a strongly held prior
+
+## Related skills
+
+- [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
+- [Platform Metadata Forensics](../../osint_integrity/platform_metadata_forensics/SKILL.md)
+- [Web Archive Preservation Review](../../osint_integrity/web_archive_preservation_review/SKILL.md)
+- [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md)

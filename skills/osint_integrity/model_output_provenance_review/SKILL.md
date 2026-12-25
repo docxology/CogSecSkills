@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Check whether each citation exists, says what the output claims, and predates generation before crediting it.
 - Distinguish verbatim source support from model paraphrase and label every untraceable numeric or attribution detail as unsupported.
 - Preserve the original output bytes and note any retyping, summarization, or editing between generation and the copy under review.
+
+## Related skills
+
+- [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
+- [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)

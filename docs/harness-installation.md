@@ -62,11 +62,35 @@ uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
  evidence requirements, confidence, privacy, and failure modes. Read only the
  selected adapter for tool bindings. Read `skill.yaml` for the full
  technique description or a structured input or output contract.
- `SKILL.md` now carries inputs/outputs tables, a numbered procedure outline,
- the minimum quality gate, and anti-criteria so it works as a self-contained
- entry point. Print it with `show <skill-id> --markdown`. Use
+ `SKILL.md` is a self-contained entry point carrying source authority, when to
+ use, what it produces, inputs/outputs tables, the defensive boundary, misuse
+ redirect, a numbered procedure outline, the minimum quality gate,
+ anti-criteria, key discipline, and a deterministic `## Related skills` section
+ with up to four relative links derived from valid skill-id mentions, shared
+ non-generic tags, shared trigger/name tokens, and same-group fallback. Print it
+ with `show <skill-id> --markdown`. Use
  `search "<keyword>" [--group G]` to browse metadata when a task description is
  not yet clear, and `check` to run every repository gate in one pass.
+
+## Native Claude Code Install
+
+Claude Code discovers skills as `.claude/skills/<name>/SKILL.md` (or
+`~/.claude/skills/<name>/SKILL.md`). The CLI installs the rendered skills into
+that flattened layout, rewriting each installed `SKILL.md` frontmatter `name:`
+to `cogsec-<group-hyphens>-<slug-hyphens>`:
+
+```bash
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
+uv run python -m cogsecskills install --harness claude --dest "$HOME/.claude/skills" --group sat
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --skill sat.analysis_of_competing_hypotheses
+```
+
+`install` preflights every destination before writing, refuses existing skill
+targets (files, directories, or symlinks), a symlinked destination directory,
+and symlinked source paths, and writes nothing on `--dry-run`. See
+[`claude-code-skills.md`](claude-code-skills.md) for selectors, JSON output,
+verification, and manual fallback.
 
 The scenario gate above confirms that
 curated safe-use and unsafe-redirect fixtures still route to expected skills and

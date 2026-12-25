@@ -72,3 +72,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - use lateral-reading as the primary behavioral benchmark — does the audience leave a site to investigate it, not just read deeper into it
 - distinguish between declarative knowledge (knowing a checklist) and behavioral habit (actually applying it under cognitive load)
 - prioritize emotional override resistance — high-arousal content bypasses declarative literacy knowledge even in trained audiences
+
+## Related skills
+
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)

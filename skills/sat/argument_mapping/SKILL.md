@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Inferential connectors are often the weakest nodes; the word 'therefore' in prose frequently hides an unstated premise that must be surfaced
 - An argument map is complete only when every claim traces to an evidence leaf or is explicitly marked as an undefended assumption
 - In cognitive-security contexts, identify not just logical weaknesses but rhetorical load-bearing structures: claims that would be embarrassing to rebut publicly even if logically weak
+
+## Related skills
+
+- [Logical Fallacy Detection](../../cognitive_security/logical_fallacy_detection/SKILL.md)
+- [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md)
+- [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)
+- [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)

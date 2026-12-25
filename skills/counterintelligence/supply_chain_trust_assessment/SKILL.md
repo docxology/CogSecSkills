@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Rate access criticality from the data and systems actually reachable, not from contract labels alone.
 - Treat sub-tier and foreign ownership details as risk factors to investigate, never as automatic proof of untrustworthiness.
 - Keep the review proportionate and non-intrusive, relying on authorized records and disclosures.
+
+## Related skills
+
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)
+- [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md)
+- [Business Email Compromise Review](../../counterintelligence/business_email_compromise_review/SKILL.md)
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)

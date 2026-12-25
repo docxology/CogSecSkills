@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - use the classic reframing levers explicitly: broaden, narrow, invert, shift actor, shift time horizon, change unit of analysis, change success criterion
 - for each restatement, ask 'what assumption does this framing make that the original did not, and vice versa?' — the assumption delta is the analytical payoff
 - the goal is not to find a 'correct' framing but to make the choice of framing a conscious, reasoned decision rather than an inherited default
+
+## Related skills
+
+- [Emotional Manipulation Analysis](../../cognitive_security/emotional_manipulation_analysis/SKILL.md)
+- [Framing & Priming Analysis](../../cognitive_security/framing_and_priming_analysis/SKILL.md)
+- [Elicitation Attempt Recognition](../../counterintelligence/elicitation_attempt_recognition/SKILL.md)
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)

@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - distinguish between proximate misuse (the tool directly used for harm) and distal misuse (the tool enables a capability chain that causes harm)
 - apply at least two incommensurable ethical frameworks; agreement across frameworks strengthens confidence, disagreement flags genuine ethical tension requiring human judgment
 - do not conflate low-probability high-severity harms with low-probability low-severity ones — they require different responses
+
+## Related skills
+
+- [Collection Plan Design](../../osint_integrity/collection_plan_design/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+- [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)
+- [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md)

@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish absence of observed harmful behavior from demonstrated absence of capability, and label elicitation limits as coverage gaps rather than safety evidence.
 - Calibrate confidence by the strength of the protocol, grading reliability, and statistical support, preserving alternative explanations for weak results.
 - Keep the review defensive: identify what must be tested or disclosed, never supply operational prompts, harmful task recipes, or advice for weakening safeguards.
+
+## Related skills
+
+- [Prompt Injection Test Coverage Review](../../critical_review/prompt_injection_test_coverage_review/SKILL.md)
+- [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
+- [Model Card Review](../../critical_review/model_card_review/SKILL.md)

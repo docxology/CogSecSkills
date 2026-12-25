@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Blank cells are as analytically important as populated ones: they represent collection gaps or logical impossibilities that should be explained
 - Conflicting cells (same position, contradictory evidence) must be flagged and adjudicated, not averaged away
 - Rating schemes must be defined before filling the matrix; post-hoc scale adjustments introduce motivated reasoning
+
+## Related skills
+
+- [Cross-Impact Matrix](../../sat/cross_impact_matrix/SKILL.md)
+- [Structured Decision Matrix](../../sat/structured_decision_matrix/SKILL.md)
+- [Narrative Competition Analysis](../../information_environment/narrative_competition_analysis/SKILL.md)
+- [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md)

@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Pair every anomaly with a legitimate alternative explanation such as organizational management, accessibility tools, or scheduled posts before raising confidence.
 - Keep the analysis at the account-behavior and platform-context level; do not infer protected traits, residence, or legal identity.
 - State the base rate and sampling limits of the supplied observations before rating a synthetic-persona conclusion.
+
+## Related skills
+
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+- [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
+- [Coordinated Inauthentic Behavior Detection](../../information_environment/coordinated_inauthentic_behavior_detection/SKILL.md)
+- [Bot & Automation Detection](../../information_environment/bot_and_automation_detection/SKILL.md)

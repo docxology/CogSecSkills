@@ -84,3 +84,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - parasocial trust — the one-sided sense of relationship with media figures, influencers, or AI personas — transfers credibility without requiring reciprocal verification
 - distinguish trust-establishment (building from scratch) from trust-transfer (borrowing from a trusted anchor) from trust-exploitation (weaponizing existing trust) — each requires different defensive measures
 - trust architecture has network effects: a single compromised high-trust node can cascade credibility across many downstream actors
+
+## Related skills
+
+- [Supply Chain Trust Assessment](../../counterintelligence/supply_chain_trust_assessment/SKILL.md)
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+- [Source Vetting](../../osint_integrity/source_vetting/SKILL.md)
+- [Epistemic Trust Repair Plan](../../cognitive_security/epistemic_trust_repair_plan/SKILL.md)

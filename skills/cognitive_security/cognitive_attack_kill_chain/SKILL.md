@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - earlier kill-chain stages are always cheaper to disrupt — a campaign interdicted at reconnaissance or weaponization stage causes far less harm than one disrupted only after content has been delivered and exploited at scale
 - distinguish stage completion from impact: an adversary may have completed delivery without achieving exploitation if the content failed to resonate — do not conflate a completed stage with a successful one
 - be explicit about uncertainty: kill-chain stage assignments based on incomplete evidence should be marked as hypotheses, not facts, and collection gaps should be surfaced rather than papered over
+
+## Related skills
+
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)

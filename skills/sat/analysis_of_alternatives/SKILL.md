@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Separate criteria definition from option scoring to prevent post hoc justification.
 - Treat weights and scores as judgments subject to sensitivity testing.
 - Document why weaker options were excluded and record dissent.
+
+## Related skills
+
+- [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
+- [Ranking & Prioritization](../../sat/ranking_and_prioritization/SKILL.md)
+- [Structured Decision Matrix](../../sat/structured_decision_matrix/SKILL.md)
+- [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)

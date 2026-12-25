@@ -8,11 +8,17 @@ Read the topic statement or artifact. Define the boundaries: what is the subject
 ## Step 2 — Generate questions per interrogative (reason)
 Working through each interrogative in turn—Who, What, When, Where, Why, How—generate at least three to five questions per category. Include questions about absences, counterfactuals, and adversary intent. Do not attempt to answer any question at this stage.
 
-## Step 3 — Rate and prioritize (reason)
-For each question, estimate its analytic priority: how much would the answer change the assessment? Classify as High / Medium / Low. Flag questions that are currently unanswerable (collection gap) versus those answerable from existing sources.
+## Step 3 — Add absence, counterfactual, and adversary-intent questions (reason)
+For each interrogative, explicitly add questions about what is missing, what would falsify the current view, what an adversary would withhold or plant, and what change over time would matter. Absence questions (e.g., 'Why is X not mentioned?') must appear in at least two categories; treat a category with only presence questions as incomplete.
 
-## Step 4 — Produce the question map and key unknowns summary (write)
-Emit the full question table organized by interrogative with priority ratings. Write the key-unknowns summary highlighting the highest-priority unanswered questions and what analytic collection actions they imply.
+## Step 4 — Tie questions to evidence and rate priority (reason)
+For each question, cite the excerpt or gap that makes it pressing and estimate its analytic priority — how much would the answer change the assessment? Classify as High / Medium / Low, and flag questions that are currently unanswerable (collection gap) versus those answerable from existing sources.
+
+## Step 5 — Audit coverage and fill thin categories (reason, ask)
+Re-walk all six interrogatives and count substantive distinct questions per category. If a category has fewer than three questions or merely restates another category's questions, flag the thin category and, if the analyst holds additional context or scope, ask for it before generating the missing questions.
+
+## Step 6 — Produce the question map and key unknowns summary (write)
+Emit the full question table organized by interrogative with priority ratings. Write the key-unknowns summary highlighting the highest-priority unanswered questions, what answering each would reveal, and the next discriminating check they imply.
 
 ## Evidence requirements
 - For Starbursting, tie every question and every priority rating to concrete evidence from the topic statement or artifact and its context, citing the excerpt or gap that makes the question pressing, and justify with evidence why answering it would shift the assessment rather than asserting importance by intuition.

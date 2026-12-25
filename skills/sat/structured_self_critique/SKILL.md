@@ -48,9 +48,11 @@ If a request asks Structured Self-Critique to force a preferred conclusion, hide
 
 ## Procedure
 
-1. **Ingest and inventory** — `read`
-2. **Apply the challenge checklist** — `reason`
-3. **Flag weaknesses and draft revisions** — `reason`, `write`
+1. **Ingest and inventory the draft** — `read`
+2. **Apply the evidence and assumption checklist** — `reason`
+3. **Apply the deception, calibration, and completeness checklist** — `reason`
+4. **Test the weakest link and calibrate confidence** — `reason`
+5. **Emit the prioritized critique report** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -75,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - separate the two roles: the analyst who wrote the draft and the critic who challenges it must reason from different starting frames, even if they are the same person
 - alternative explanations must be genuinely considered — not invented and immediately dismissed
 - confidence language ('likely', 'almost certainly') must be anchored to an explicit probability range before the product is cleared
+
+## Related skills
+
+- [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md)
+- [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
+- [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
+- [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)

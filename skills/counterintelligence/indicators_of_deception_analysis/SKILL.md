@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Absence of deception indicators is not confirmation of accuracy — sophisticated deception is designed to pass these checks
 - A deception hypothesis requires a proposed adversary mechanism, not just anomalies; anomalies alone do not prove deception
 - Document null findings per component as explicitly as positive findings — the record protects against post-hoc rationalization
+
+## Related skills
+
+- [Denial & Deception Detection](../../counterintelligence/denial_and_deception_detection/SKILL.md)
+- [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md)
+- [Adversarial Deception Review](../../counterintelligence/adversarial_deception_review/SKILL.md)
+- [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)

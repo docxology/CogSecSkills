@@ -49,11 +49,12 @@ If a request asks Structured Literature Synthesis to cherry-pick sources, fabric
 
 1. **Define the synthesis question and scope** — `reason`, `write`
 2. **Gather and deduplicate sources** — `search`, `web`, `read`
-3. **Extract claims and findings per source** — `read`, `reason`
-4. **Cluster findings by theme** — `reason`
-5. **Identify agreements, conflicts, and gaps** — `reason`
-6. **Grade strength of evidence per theme** — `reason`
-7. **Write the BLUF synthesis** — `write`
+3. **Record the search and screening log** — `search`, `read`, `write`
+4. **Extract claims and findings per source** — `read`, `reason`
+5. **Cluster findings by theme** — `reason`
+6. **Identify agreements, conflicts, and gaps** — `reason`
+7. **Grade strength of evidence per theme** — `reason`
+8. **Write the BLUF synthesis** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -78,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - **Traceability.** Every synthesized statement maps back to specific sources.
 - **Honest conflict.** When sources disagree, the disagreement is reported as a first-class finding rather than smoothed over.
 - **Evidence grading.** Each theme carries an explicit strength grade so readers can weigh how certain the synthesis is.
+
+## Related skills
+
+- [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
+- [Evidence Grading](../../research_methods/evidence_grading/SKILL.md)
+- [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
+- [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)

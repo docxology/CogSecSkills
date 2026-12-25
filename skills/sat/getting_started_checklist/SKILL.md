@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - distinguish drivers (variables) from assumptions (things treated as true but unverified)
 - log prior judgments explicitly so anchoring bias can be recognized and controlled
 - the checklist is a living document — revisit it when new information reframes the problem
+
+## Related skills
+
+- [Framing & Priming Analysis](../../cognitive_security/framing_and_priming_analysis/SKILL.md)
+- [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
+- [Customer (AIMS) Checklist](../../sat/customer_aims_checklist/SKILL.md)
+- [Issue Redefinition](../../sat/issue_redefinition/SKILL.md)

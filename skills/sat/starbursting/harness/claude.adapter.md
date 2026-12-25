@@ -6,6 +6,7 @@ Binds the neutral `skill.yaml` tool verbs to Claude Code tools. Follow `../workf
 | --- | --- | --- |
 | `read` | `Read` / `Grep` | Read supplied material and locate local evidence. |
 | `reason` | private model reasoning | Apply the technique; expose concise rationale. |
+| `ask` | `AskUserQuestion` | Ask the user only for decisions you cannot resolve. |
 | `write` | `Write` / final response | Emit the structured product. |
 
 ## Invocation

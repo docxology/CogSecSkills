@@ -75,3 +75,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - look for behavioral coordination, not just content similarity — same message from 1000 accounts with identical posting cadence is more diagnostic than similar phrasing alone
 - anchor findings to observable signals (creation date spikes, follower-graph density, cross-platform account reuse) rather than inferred intent
 - assign confidence tiers and document which specific indicators drove each tier to support adversarial review of the conclusion
+
+## Related skills
+
+- [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Network Analysis](../../sat/network_analysis/SKILL.md)
+- [Trend & Emergence Monitoring](../../information_environment/trend_and_emergence_monitoring/SKILL.md)

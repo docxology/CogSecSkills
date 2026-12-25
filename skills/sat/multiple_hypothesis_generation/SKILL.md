@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - the set must be collectively exhaustive: always include a residual hypothesis ('none of the above / insufficient evidence') to avoid forcing a false choice
 - generate before evaluating — do not permit the likelihood of a hypothesis to influence whether it appears in the set
 - each hypothesis needs a unique distinguishing claim — without one it cannot be discriminated from its neighbors by any evidence
+
+## Related skills
+
+- [Analytic Process Hardening](../../counterintelligence/analytic_process_hardening/SKILL.md)
+- [Structured Brainstorming](../../sat/structured_brainstorming/SKILL.md)
+- [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)
+- [Diagnostic Reasoning](../../sat/diagnostic_reasoning/SKILL.md)

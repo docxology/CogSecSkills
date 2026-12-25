@@ -50,8 +50,10 @@ If a request asks Team A / Team B to force a preferred conclusion, hide uncertai
 ## Procedure
 
 1. **Establish teams and shared evidence** — `read`, `ask`
-2. **Develop each team's strongest case** — `reason`
-3. **Structure the debate and adjudicate** — `reason`, `write`
+2. **Develop Team A's strongest case** — `reason`
+3. **Develop Team B's strongest case and diagnostic evidence** — `reason`
+4. **Conduct structured rebuttal and stress-test the cases** — `reason`
+5. **Adjudicate and emit the debate summary** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -76,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - the debate must surface the strongest version of each case, not a strawman of the opposition
 - the moderator must force each team to acknowledge the evidence that most undermines its position before the debate closes
 - the output is not a compromise position — it is an honest adjudication of which hypothesis is better supported and why
+
+## Related skills
+
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
+- [Premortem Analysis](../../sat/premortem_analysis/SKILL.md)
+- [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)

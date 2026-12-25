@@ -6,6 +6,8 @@ The manuscript is generated and maintained from the same project surfaces that t
 
 This source-first method prevents the manuscript from becoming a parallel catalogue. If skill substance changes, `cogsecskills definitions --check` proves the rendered skill tree still matches canonical YAML. If a skill name, trigger, tool verb, input, output, reference count, harness adapter, or source path changes, `cogsecskills manuscript-assets --check` detects drift in the generated manuscript inputs.
 
+The rendered `SKILL.md` is treated as a self-contained entry point rather than a stub. It carries the source-authority boundary, applicability, promised products, input and output tables, defensive boundary, misuse redirect, numbered procedure outline, minimum quality gate, anti-criteria, key discipline, and harness links, while the full procedure detail remains in `workflow.md`. Its closing `Related skills` section is derived deterministically, without a model or embedding lookup: the renderer collects explicit skill-id references that resolve to implemented skills, shared non-generic tags, and shared trigger or name tokens, falls back to other skills in the same taxonomy group when no textual signal exists, excludes the skill itself, ignores unresolved ids, caps the list at four links, and breaks ties deterministically. Regenerating the tree therefore reproduces the same entry point. These links are metadata-derived navigation aids; they do not assert conceptual similarity, dependency, or authorization to apply a linked skill.
+
 ## Registry-to-Adapter Authoring Pipeline
 
 Skill implementation follows a conservative pipeline:

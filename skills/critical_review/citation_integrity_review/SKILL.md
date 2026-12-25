@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish four levels of citation failure: fabrication (source does not exist), distortion (source says the opposite or something different), selective quotation (source is accurate but stripped of qualifying context), and weak support (source is real and not distorted but does not specifically support this point)
 - Context stripping is often more dangerous than fabrication because it survives surface-level verification — always read the surrounding passage
 - Source laundering — citing a credible intermediary that itself misquotes the primary — requires tracing back to the primary source
+
+## Related skills
+
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
+- [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)

@@ -1,8 +1,8 @@
 # CogSecSkills CLI Reference
 
 The `cogsecskills` command-line interface is a thin orchestrator over the
-library API. It catalogues, validates, routes, scaffolds, authors, reports on,
-and generates manuscript assets from the skill library. Business logic lives
+library API. It catalogues, validates, routes, scaffolds, authors, installs,
+reports on, and generates manuscript assets from the skill library. Business logic lives
 in the `core/`, `authoring/`, `quality/`, `artifacts/`, and `runtime/` packages,
 with `runtime_eval.py` as the runtime facade. Artifact owners include definitions,
 scenarios, examples, evals, dashboard, release metadata, and the
@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search` found no match, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, or `author-batch` had at least one failed definition. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search` found no match, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -147,9 +147,16 @@ cogsecskills show sat.sorting
  A registry-only planned entry has `"note": "not yet built on disk"` and exits `0`.
 
 Pass `--markdown` to print the rendered `SKILL.md` for an on-disk skill instead
-of its JSON contract. That document now carries the self-contained entry point:
-inputs/outputs tables, a numbered procedure outline, the minimum quality gate,
-and anti-criteria, alongside the defensive boundary and harness links.
+of its JSON contract. Every rendered `SKILL.md` is a self-contained entry point
+whose sections include source authority, when to use, what it produces,
+inputs/outputs tables, the defensive boundary, misuse redirect, a numbered
+procedure outline, the minimum quality gate, anti-criteria, key discipline, and
+harness links.
+
+Every rendered `SKILL.md` also includes a deterministic `## Related skills`
+section. It lists up to four relative links to other skills, derived from
+explicit valid skill-id mentions, shared non-generic tags, and shared trigger or
+name tokens, with a same-group fallback when no textual signal exists.
 
 ```bash
 cogsecskills show sat.analysis_of_competing_hypotheses --markdown
@@ -940,6 +947,94 @@ cogsecskills export > skills.json
 
 ---
 
+### `install` — install skills into a native harness layout
+
+Copy selected rendered skills into a flattened, name-rewritten layout for a
+native harness. Currently `--harness claude` installs Claude Code skills. Each
+selected skill folder is copied whole (keeping `workflow.md` and `harness/`
+intact) into `<dest>/cogsec-<group-hyphens>-<slug-hyphens>/`, and the installed
+`SKILL.md` frontmatter `name:` is rewritten to that folder name so Claude Code
+accepts it. For example, `sat.analysis_of_competing_hypotheses` installs as
+`cogsec-sat-analysis-of-competing-hypotheses`.
+
+```
+cogsecskills install --harness claude --dest DIR
+                     (--all | --group GROUP | --skill ID [--skill ID ...])
+                     [--dry-run] [--format text|json]
+```
+
+| Argument / flag | Meaning |
+| --- | --- |
+| `--harness HARNESS` | Required. Only `claude` is supported: installs the native Claude Code skill layout. |
+| `--dest DIR` | Required destination directory, such as `.claude/skills` or `$HOME/.claude/skills`. Created on a real install after preflight; not created by `--dry-run`. |
+| `--all` | Select every implemented skill. |
+| `--group GROUP` | Select every implemented skill in one group (for example `sat`). |
+| `--skill ID` | Select one skill id, `<group>.<slug>`. Repeat `--skill` to select several skills. |
+| `--dry-run` | Preflight and report planned destinations without writing anything. |
+| `--format text` | (default) Human-readable summary. |
+| `--format json` | Machine-readable JSON payload. |
+
+Exactly one selector form is required: `--all`, `--group GROUP`, or one or more
+`--skill ID` values. Use the global `--root PATH` before the subcommand to point
+`install` at a different library checkout.
+
+**Preflight and collisions.** Before writing any skill, `install` resolves the
+selections and preflights every destination. It refuses an existing skill target
+file, directory, or symlink, a symlinked destination directory, and symlinked
+source paths. Any refusal exits `1`, reports `cogsecskills install: <message>`
+on stderr, and writes nothing. There is no overwrite flag; review, move, or
+remove the conflicting target, or choose a fresh `--dest`, before installing.
+A `--dry-run` performs the same preflight and writes nothing.
+
+Text mode prints `planned N skill(s) for claude in <dest>:` followed by one
+line per skill with the skill id padded to 48 characters and the destination
+path, `  <skill_id padded>  <path>` (or `installed N skill(s) for claude in
+<dest>:` after a real install). Use `--format json` for a machine-readable
+payload:
+
+```bash
+cogsecskills install --harness claude --dest .claude/skills \
+  --skill sat.analysis_of_competing_hypotheses --format json
+```
+
+```json
+{
+  "harness": "claude",
+  "dest": ".claude/skills",
+  "dry_run": false,
+  "count": 1,
+  "installed": [
+    {
+      "skill_id": "sat.analysis_of_competing_hypotheses",
+      "name": "cogsec-sat-analysis-of-competing-hypotheses",
+      "path": ".claude/skills/cogsec-sat-analysis-of-competing-hypotheses"
+    }
+  ]
+}
+```
+
+The payload carries the harness, destination, `dry_run` flag, `count`, and an
+`installed` array of destinations (`skill_id`, rewritten folder `name`, and
+`path`). On a dry run the array lists the planned destinations and `count`
+matches its length. Exit `0` on success (including a clean dry run), `1` for a
+rejected selector or group, unknown skill id, collision, or symlinked path, and
+`2` for an argparse usage error.
+
+```bash
+# Preview a personal install of the SAT group
+cogsecskills install --harness claude --dest "$HOME/.claude/skills" --group sat --dry-run
+
+# Install two specific skills into a project
+cogsecskills install --harness claude --dest .claude/skills \
+  --skill osint_integrity.claim_provenance_verification \
+  --skill sat.analysis_of_competing_hypotheses
+
+# Install the whole library
+cogsecskills install --harness claude --dest .claude/skills --all
+```
+
+---
+
 ## Common workflows
 
 **Add a new skill (from registry to deep, conforming files).**
@@ -992,6 +1087,13 @@ cogsecskills manuscript-assets --write
 cogsecskills manuscript-assets --check
 ```
 
+**Install skills into Claude Code.**
+
+```bash
+cogsecskills install --harness claude --dest .claude/skills --all --dry-run
+cogsecskills install --harness claude --dest .claude/skills --all
+```
+
 **Survey the library.**
 
 ```bash
@@ -1010,6 +1112,8 @@ cogsecskills list --status implemented
   format consumed by `definitions --write` and `author`.
 - [configuration.md](configuration.md) — `cogsecskills.yaml` harness set and
   `doctor` quality thresholds.
+- [claude-code-skills.md](claude-code-skills.md) — installing the library as
+  native Claude Code skills, including `install`, preflight, and verification.
 - [skill-contract.md](skill-contract.md) — the validation contract enforced by
   `validate` and `doctor`.
 - [catalogue.md](catalogue.md) — the generated catalogue (`catalogue --markdown`).

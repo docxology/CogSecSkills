@@ -49,9 +49,13 @@ If a request asks Metadata Integrity Check to dox, deanonymize, harass, bypass a
 
 ## Procedure
 
-1. **Extract all metadata fields** — `read`
-2. **Assess internal and external consistency** — `reason`
-3. **Assign confidence ratings and verdict** — `reason`, `write`
+1. **Preserve and extract all metadata fields** — `read`
+2. **Separate metadata layers and normalize values** — `read`, `reason`
+3. **Check structural tampering indicators** — `reason`
+4. **Assess internal consistency** — `reason`
+5. **Assess external consistency against claimed provenance** — `read`, `reason`
+6. **Explain absence and assess spoofing risk** — `reason`
+7. **Write metadata assessment and integrity narrative** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -76,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - cross-check multiple independent fields: a spoofed GPS coordinate rarely matches an authentic device model firmware timestamp
 - platform-assigned timestamps are more tamper-resistant than embedded EXIF but are still imperfect — both must be examined
 - internal consistency across metadata fields is evidence of authenticity; any single field in isolation is insufficient
+
+## Related skills
+
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+- [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)

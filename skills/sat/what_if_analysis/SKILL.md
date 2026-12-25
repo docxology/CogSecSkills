@@ -49,9 +49,11 @@ If a request asks What-If Analysis to force a preferred conclusion, hide uncerta
 
 ## Procedure
 
-1. **Posit the scenario as fact** — `read`
-2. **Reason backward to preconditions and pathways** — `reason`
-3. **Derive indicators and revise probability** — `reason`, `write`
+1. **Posit the scenario and map the baseline** — `read`
+2. **Enumerate preconditions** — `reason`
+3. **Map causal pathways from baseline to event** — `reason`
+4. **Forward-map implications and decision effects** — `reason`
+5. **Derive indicators and revise probability** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -76,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - generate preconditions before implications; understanding what had to be true is more generative than jumping to what happens next
 - do not allow prevailing mindset to intrude during the generative phase — suspend disbelief until the indicator and probability sections
 - the output must include observable indicators, otherwise the exercise produces no actionable collection or warning guidance
+
+## Related skills
+
+- [Indicators Generation](../../sat/indicators_generation/SKILL.md)
+- [Indicators Validation](../../sat/indicators_validation/SKILL.md)
+- [Signposts of Change](../../sat/signposts_of_change/SKILL.md)
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)

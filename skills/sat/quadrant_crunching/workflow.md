@@ -5,11 +5,20 @@ Harness-neutral agentic procedure. Each step names the tool verb(s) it uses (see
 ## Step 1 — Select axes (read, reason)
 Read the problem statement and dominant assessment. Identify the two assumptions (or variables) that are simultaneously most consequential for the outcome and most uncertain. Assign each a binary pair of poles (e.g., Actor X is capable / Actor X is not capable; Environment is permissive / Environment is restrictive). Document why these axes were chosen over alternatives.
 
-## Step 2 — Populate the matrix (reason)
+## Step 2 — Verify axis independence and define poles (reason)
+Test that the axes are not correlated — if moving one pole mechanically forces a pole on another axis, the matrix is not an independent combinatorial space, so merge the axes or substitute a genuinely distinct uncertain variable. State each pole as an observable condition with its evidence basis, so later plausibility judgments attach to defined states rather than implicit labels.
+
+## Step 3 — Populate the matrix (reason)
 Construct an N×M table. For each cell, write a short scenario title and a one- to two-sentence narrative describing the world in which both axis poles co-occur. If a cell is internally incoherent (i.e., the two poles cannot logically co-exist), label it Incoherent and explain why. Resist the urge to pre-filter cells as 'impossible' without explicit reasoning.
 
-## Step 3 — Rate plausibility and identify indicators (reason, write)
-For each coherent cell assign a plausibility rating (High / Medium / Low) with a brief evidence citation. Identify one to three observable indicators that would confirm each scenario is unfolding. Note which cell(s) the current dominant assessment inhabits, and flag any Medium or High plausibility alternatives it ignores. Emit the matrix, narratives, and a summary of implications for the analytic question.
+## Step 4 — Rate plausibility against evidence and identify indicators (reason, write)
+For each coherent cell assign a plausibility rating (High / Medium / Low) anchored to cited evidence rather than to confidence in the base case. Identify one to three observable indicators that would confirm each scenario is unfolding. Note which cell(s) the current dominant assessment inhabits and flag any Medium or High plausibility alternatives it ignores.
+
+## Step 5 — Audit incoherent and neglected cells (reason)
+Re-examine every cell labeled Incoherent to confirm the poles genuinely cannot co-exist, distinguishing logical contradiction from mere discomfort. Interrogate the Medium and High plausibility alternatives the dominant assessment ignores, asking what evidence currently suppresses them and whether that evidence is sufficient to justify neglect.
+
+## Step 6 — Test sensitivity and emit implications (reason, write)
+Identify which specific piece of evidence would change a cell's plausibility rating or move the dominant assessment to another cell, and record those revision triggers alongside the confidence label. Emit the matrix, per-cell narratives, neglected-cell findings, uncertainty labels, and the next discriminating check.
 
 ## Evidence requirements
 - For Quadrant Crunching, anchor each cell's coherence judgment, plausibility rating, and confirming indicators to concrete evidence rather than to confidence in the base case, document the evidentiary reason any cell is labeled incoherent, and bind the neglected-cell findings to specific evidence showing the dominant assessment's blind spot rather than asserting it.

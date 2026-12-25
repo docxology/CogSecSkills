@@ -2,14 +2,20 @@
 
 Harness-neutral agentic procedure. Each step names the tool verb(s) it uses (see `skill.yaml` → `tools`); a harness adapter binds each verb.
 
-## Step 1 — Map scenarios to divergence points (read, reason)
-Read the alternative scenarios or hypotheses. Identify the key decision nodes, behavioral commitments, or structural changes at which the trajectories diverge. These divergence points are the natural parents of signposts. For each divergence point, ask: what observable event, behavior, or signal would occur before this point if Scenario A is unfolding versus Scenario B? Document the divergence map.
+## Step 1 — Map scenarios and divergence points (read)
+Read the alternative scenarios or hypotheses and the current assessment baseline. Identify the key decision nodes, behavioral commitments, or structural changes at which trajectories diverge, and note what each scenario explicitly predicts versus what is assumed. Record missing inputs and label observations, assumptions, and inferences separately before deriving indicators.
 
-## Step 2 — Derive and filter signposts (reason)
-From each divergence point, derive one to three candidate signposts. For each candidate, check: (a) Is it observable from an identified collection source? (b) Is it discriminating — does it change probabilities differently across at least two scenarios? (c) Is it a leading indicator, not a confirming indicator that arrives only after the trajectory is already clear? Remove non-discriminating and non-observable candidates. Assign each signpost to a collection source and a check frequency.
+## Step 2 — Derive and filter candidate signposts (reason)
+From each divergence point, derive one to three candidate signposts. Test each candidate: (a) observability from an identified collection source, (b) discrimination — it changes expectations differently across at least two scenarios, and (c) leading quality — it appears before the trajectory is already undeniable. Discard non-discriminating or unobservable candidates, and record why each discarded candidate was rejected.
 
-## Step 3 — Build the matrix, set thresholds, and emit (reason, write, search)
-Construct the signpost matrix: signposts as rows, scenarios as columns, with Confirm / Neutral / Disconfirm in each cell. Set explicit observation thresholds (e.g., 'two independent reporting references within 30 days constitutes confirmation'). Write the update protocol: how scenario probabilities shift when a signpost fires or when an expected signpost is absent. If active monitoring mode is requested, search available sources for current signpost status and emit an initial scenario-probability update.
+## Step 3 — Set thresholds and collection protocol (reason)
+For each surviving signpost, assign a collection source, check frequency, and explicit confirmation threshold set before collection begins (e.g., two independent reporting references within 30 days). Define how absence of an expected signpost will be scored as probabilistic evidence, note observability ratings, and identify the weakest evidence link and the alternative scenario most likely to overturn the current judgment.
+
+## Step 4 — Check current signpost status (search)
+In active monitoring mode, search available sources for dated evidence on each signpost and record what was observed, what was searched and not found, and source reliability. Do not adjust thresholds after seeing results; flag any signpost whose status is uncertain or inferred rather than directly observed.
+
+## Step 5 — Build matrix, update probabilities, and emit (reason, write)
+Construct the signpost_matrix with Confirm, Neutral, or Disconfirm cells for each scenario and signpost. Apply the update protocol to shift scenario probabilities for signposts that fired or were expected and did not appear, preserving credible alternatives and uncertainty labels. Emit the matrix, collection_guidance, and update_protocol, stating what the evidence cannot determine and the next discriminating check.
 
 ## Evidence requirements
 - For Signposts of Change, tie each signpost, its confirm-neutral-disconfirm assignment, and its observation threshold to concrete evidence about the scenarios it discriminates and the collection source that makes it observable, and require the update protocol to act on the documented presence or evidenced absence of each indicator rather than on the analyst's prior expectation.

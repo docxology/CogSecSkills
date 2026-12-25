@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - compare against baseline — emergence is meaningful only relative to the established normal distribution in the space
 - apply the three-signal rule before escalating: corroborate an apparent signal across at least three independent content instances or sources to avoid single-post false alarms
 - classify emergence stage (seeding, early-growth, acceleration, plateau) — the appropriate countermeasure differs by stage
+
+## Related skills
+
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)

@@ -81,3 +81,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Require a separate evidence note for every score that departs from the rating anchor.
 - Distinguish a low-confidence score from a low-value option.
 - Preserve minority scores and show whether they change the ranking.
+
+## Related skills
+
+- [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
+- [Ranking & Prioritization](../../sat/ranking_and_prioritization/SKILL.md)
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Analysis of Alternatives](../../sat/analysis_of_alternatives/SKILL.md)

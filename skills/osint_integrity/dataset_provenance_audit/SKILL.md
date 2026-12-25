@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Absence of documentation is itself a finding; an undocumented dataset carries unknown risk that must be disclosed
 - Transformation history matters: each filter, merge, or re-labeling step can introduce bias or lose information that was present in the original
 - Licensing must be verified before analysis begins — using improperly licensed data can invalidate downstream findings and create legal liability
+
+## Related skills
+
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)
+- [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)

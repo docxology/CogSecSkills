@@ -31,7 +31,7 @@ This generated matrix view summarizes group sizes, tool-verb coverage, AGEINT cr
 \endhead
 \bottomrule
 \endfoot
-\texttt{sat} & 42 & 11 & 42 & 0 & 42 & 0 & 0 & 13\\
+\texttt{sat} & 42 & 11 & 42 & 0 & 42 & 0 & 0 & 14\\
 \texttt{cognitive\_\allowbreak{}security} & 36 & 16 & 36 & 0 & 36 & 4 & 0 & 6\\
 \texttt{critical\_\allowbreak{}review} & 22 & 11 & 22 & 3 & 22 & 1 & 0 & 0\\
 \texttt{osint\_\allowbreak{}integrity} & 18 & 12 & 18 & 7 & 18 & 5 & 0 & 1\\
@@ -47,7 +47,7 @@ This generated matrix view summarizes group sizes, tool-verb coverage, AGEINT cr
 <colgroup><col style="width:28%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
 <thead><tr><th scope="col">Group</th><th scope="col">read</th><th scope="col">search</th><th scope="col">write</th><th scope="col">exec</th><th scope="col">reason</th><th scope="col">web</th><th scope="col">delegate</th><th scope="col">ask</th></tr></thead>
 <tbody>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">sat</code></th><td style="vertical-align:top">42</td><td style="vertical-align:top">11</td><td style="vertical-align:top">42</td><td style="vertical-align:top">0</td><td style="vertical-align:top">42</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td><td style="vertical-align:top">13</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">sat</code></th><td style="vertical-align:top">42</td><td style="vertical-align:top">11</td><td style="vertical-align:top">42</td><td style="vertical-align:top">0</td><td style="vertical-align:top">42</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td><td style="vertical-align:top">14</td></tr>
 <tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">cognitive_security</code></th><td style="vertical-align:top">36</td><td style="vertical-align:top">16</td><td style="vertical-align:top">36</td><td style="vertical-align:top">0</td><td style="vertical-align:top">36</td><td style="vertical-align:top">4</td><td style="vertical-align:top">0</td><td style="vertical-align:top">6</td></tr>
 <tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">critical_review</code></th><td style="vertical-align:top">22</td><td style="vertical-align:top">11</td><td style="vertical-align:top">22</td><td style="vertical-align:top">3</td><td style="vertical-align:top">22</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
 <tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">osint_integrity</code></th><td style="vertical-align:top">18</td><td style="vertical-align:top">12</td><td style="vertical-align:top">18</td><td style="vertical-align:top">7</td><td style="vertical-align:top">18</td><td style="vertical-align:top">5</td><td style="vertical-align:top">0</td><td style="vertical-align:top">1</td></tr>

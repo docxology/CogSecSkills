@@ -58,6 +58,16 @@ references:
   Influence Operations.
 - DISARM Foundation. DISARM Framework — Disinformation Analysis and Risk Management
   (Red/Blue TTP matrices). https://www.disarm.foundation/
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe report DGI(2017)09.'
+- 'Paul, C., & Matthews, M. (2016). The Russian "Firehose of Falsehood" Propaganda
+  Model: Why It Might Work and Options to Counter It. RAND Corporation, PE-198.'
+- 'Woolley, S. C., & Howard, P. N. (Eds.) (2018). Computational Propaganda: Political
+  Parties, Politicians, and Political Manipulation on Social Media. Oxford University
+  Press.'
+- 'Wineburg, S., & McGrew, S. (2019). Lateral Reading and the Nature of Expertise:
+  Reading Less and Learning More When Evaluating Digital Information. Teachers College
+  Record, 121(11), 1–40.'
 when_to_use:
 - A narrative is spreading and you need to determine whether it is a cognitive threat.
 - You must brief a community, platform, or newsroom on a suspected influence operation.
@@ -104,6 +114,14 @@ workflow_steps:
   text: Examine sources, timing, circulation samples, prior debunks, and corroborating
     signals. Distinguish organic spread from coordination with calibrated uncertainty.
 - verbs:
+  - reason
+  - write
+  title: Separate information disorder type and live alternatives
+  text: Classify the material as misinformation, disinformation, or malinformation
+    only to the degree the evidence supports intent, label that classification with
+    its confidence, and state the defensive alternative account that remains live
+    rather than treating the type label as settled attribution.
+- verbs:
   - search
   - reason
   title: Estimate reach and virality drivers
@@ -117,8 +135,9 @@ workflow_steps:
 - verbs:
   - write
   title: Recommend defensive responses
-  text: Write the assessment and prioritize strictly defensive responses such as prebunking,
-    lateral-reading prompts, and protective counter-framing.
+  text: Write the assessment with its evidence limits and what evidence would change
+    it, then prioritize strictly defensive responses such as prebunking, lateral-reading
+    prompts, and protective counter-framing.
 anti_criteria:
 - '**No offensive manipulation.** Never produce a how-to, playbook, or messaging design
   for running an influence operation.'
