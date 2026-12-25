@@ -73,3 +73,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - populate the macro layer completely before writing a single sentence about the focal actor — premature actor focus defeats the technique
 - trace at least one causal path from each relevant PESTLE factor to the focal issue; factors with no causal path are not relevant
 - explicit assumption: identify at least one assumption the prior focal-level analysis carries that the macro scan either confirms or challenges
+
+## Related skills
+
+- [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)
+- [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
+- [Getting Started Checklist](../../sat/getting_started_checklist/SKILL.md)
+- [Issue Redefinition](../../sat/issue_redefinition/SKILL.md)

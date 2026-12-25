@@ -81,6 +81,12 @@ references:
   Response. CRC Press.'
 - Bellingcat. (2023). Online Investigation Toolkit (verification and open-source methods).
   https://www.bellingcat.com/resources/how-tos/
+- 'Silverman, C. (ed.) (2014). Verification Handbook: A Definitive Guide to Verifying
+  Digital Content for Emergency Coverage. European Journalism Centre. https://verificationhandbook.com/'
+- Palen, L. & Anderson, K. M. (2016). Crisis informatics—New data for extraordinary
+  times. Science, 353(6296), 224–225. https://doi.org/10.1126/science.aag2579
+- Silverman, C. (ed.) (2020). Verification Handbook for Disinformation and Media Manipulation.
+  European Journalism Centre.
 defensive_boundary: 'Use Crowdsourced Evidence Verification only for defensive OSINT
   integrity work: recognize, assess, verify, or defend the reliability and ethical
   handling of crowd-contributed material. Do not use this skill to identify, pressure,

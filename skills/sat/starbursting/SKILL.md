@@ -48,8 +48,10 @@ If a request asks Starbursting to force a preferred conclusion, hide uncertainty
 
 1. **Frame the topic** — `read`
 2. **Generate questions per interrogative** — `reason`
-3. **Rate and prioritize** — `reason`
-4. **Produce the question map and key unknowns summary** — `write`
+3. **Add absence, counterfactual, and adversary-intent questions** — `reason`
+4. **Tie questions to evidence and rate priority** — `reason`
+5. **Audit coverage and fill thin categories** — `reason`, `ask`
+6. **Produce the question map and key unknowns summary** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -72,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - generate questions before seeking any answers — answering prematurely closes down question generation
 - each interrogative (Who/What/When/Where/Why/How) must produce multiple questions, not just one
 - questions about absence are as important as questions about presence (e.g., 'Why is X NOT mentioned?')
+
+## Related skills
+
+- [Elicitation Attempt Recognition](../../counterintelligence/elicitation_attempt_recognition/SKILL.md)
+- [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)

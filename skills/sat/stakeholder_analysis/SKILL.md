@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Separate influence from legitimacy and interest to avoid equating loudness with stake.
 - Record relationship and position claims as evidence-bound estimates subject to revision.
 - Protect privacy by mapping groups and roles when person-level detail is unnecessary.
+
+## Related skills
+
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)

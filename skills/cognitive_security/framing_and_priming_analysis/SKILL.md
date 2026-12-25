@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Priming is cumulative and sequential — early word choices and juxtapositions load schema that interpret later content; map the sequence, not just individual items
 - Identify what is absent as rigorously as what is present — the frame's power often lies in what it makes invisible
 - Never correct a hostile frame by repeating it even to negate it — counter-frames must activate a competing schema, not reinforce the original one
+
+## Related skills
+
+- [Getting Started Checklist](../../sat/getting_started_checklist/SKILL.md)
+- [Counter-Messaging Strategy](../../cognitive_security/counter_messaging_strategy/SKILL.md)
+- [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
+- [Emotional Manipulation Analysis](../../cognitive_security/emotional_manipulation_analysis/SKILL.md)

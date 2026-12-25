@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - design for measurement validity: a metric that is easy to game by bad actors is worse than no metric
 - set benchmarks relative to baselines and comparable ecosystems, not absolute thresholds — resilience is comparative and dynamic
 - build in a 'bright line' alert threshold for each metric where a breach triggers a mandatory review, not just a dashboard update
+
+## Related skills
+
+- [Information Ecosystem Health Assessment](../../information_environment/information_ecosystem_health_assessment/SKILL.md)
+- [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
+- [Narrative Ecosystem Mapping](../../information_environment/narrative_ecosystem_mapping/SKILL.md)
+- [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)

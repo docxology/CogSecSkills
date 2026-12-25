@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Separate verifiable thread facts from inferences about intent, and state which observations are absent.
 - Require out-of-band verification before any change to payment instructions is accepted.
 - Preserve the original message and headers so the review remains auditable and the evidence is not altered.
+
+## Related skills
+
+- [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
+- [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+- [Supply Chain Trust Assessment](../../counterintelligence/supply_chain_trust_assessment/SKILL.md)

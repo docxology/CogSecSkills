@@ -24,6 +24,7 @@ Usage::
     python -m cogsecskills [--root PATH] scaffold <skill-id>
     python -m cogsecskills author <definition.(json|yaml)>
     python -m cogsecskills author-batch [--keep-defs]
+    python -m cogsecskills install --harness claude --dest DIR (--all | --group GROUP | --skill ID [--skill ID ...]) [--dry-run] [--format F]
     python -m cogsecskills eval-live --harness H [--scenario ID] [--mode M]
     python -m cogsecskills export
     python -m cogsecskills stats
@@ -57,6 +58,10 @@ from cogsecskills.authoring.author import (
     render_definition,
 )
 from cogsecskills.authoring.definitions import check_definitions, write_definitions
+from cogsecskills.authoring.install import (
+    SUPPORTED_INSTALL_HARNESSES,
+    install_skills,
+)
 from cogsecskills.authoring.scaffold import scaffold_skill
 from cogsecskills.core.config import load_config
 from cogsecskills.core.loader import discover_skills, skills_root
@@ -625,6 +630,26 @@ def _cmd_author_batch(args: argparse.Namespace) -> int:
     return 0 if not result["failed"] else 1
 
 
+def _cmd_install(args: argparse.Namespace) -> int:
+    result = install_skills(
+        args.dest,
+        root=args.root,
+        harness=args.harness,
+        all_skills=args.all,
+        group=args.group,
+        skill_ids=tuple(args.skills) if args.skills else None,
+        dry_run=args.dry_run,
+    )
+    if args.format == "json":
+        print(json.dumps(result.to_dict(), indent=2))
+        return 0
+    verb = "planned" if result.dry_run else "installed"
+    print(f"{verb} {result.count} skill(s) for {result.harness} in {result.dest}:")
+    for entry in result.installed:
+        print(f"  {entry.skill_id:48}  {entry.path}")
+    return 0
+
+
 def _spec_dict(spec: SkillSpec) -> dict:
     return {
         "id": spec.id,
@@ -719,6 +744,50 @@ def build_parser() -> argparse.ArgumentParser:
         help="do not delete _def.json after rendering",
     )
     p_batch.set_defaults(func=_cmd_author_batch)
+
+    p_install = sub.add_parser(
+        "install", help="install rendered skills into a harness-native skill directory"
+    )
+    p_install.add_argument(
+        "--harness",
+        required=True,
+        choices=SUPPORTED_INSTALL_HARNESSES,
+        help="target agent harness (only claude is supported today)",
+    )
+    p_install.add_argument(
+        "--dest",
+        required=True,
+        type=Path,
+        help="destination skills directory (e.g. .claude/skills)",
+    )
+    install_selector = p_install.add_mutually_exclusive_group(required=True)
+    install_selector.add_argument(
+        "--all",
+        action="store_true",
+        help="install every implemented on-disk skill",
+    )
+    install_selector.add_argument(
+        "--group", help="install every implemented skill in one group"
+    )
+    install_selector.add_argument(
+        "--skill",
+        action="append",
+        dest="skills",
+        metavar="ID",
+        help="skill id to install (repeatable)",
+    )
+    p_install.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="preflight and print planned destinations without writing",
+    )
+    p_install.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_install.set_defaults(func=_cmd_install)
 
     p_route = sub.add_parser("route", help="rank skills matching a free-text need")
     p_route.add_argument("query")

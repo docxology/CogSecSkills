@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Classify assumptions by load-bearing role: if this assumption is wrong, does the conclusion collapse (critical), weaken (supporting), or hold (peripheral)?
 - Assess evidentiary support independently of how confidently the assumption is stated — confident assertion is not evidence
 - Flag assumptions that adversaries could falsify cheaply or that rest on a single unverifiable source
+
+## Related skills
+
+- [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)
+- [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md)
+- [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)

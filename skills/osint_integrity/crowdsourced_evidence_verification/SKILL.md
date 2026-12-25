@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat identical files, framing, and wording as one cluster until independent provenance is shown.
 - Prefer direct first-hand media with intact metadata over summaries, screenshots, and forwarded accounts.
 - Document consent and handling constraints for every collection before reusing contributed material.
+
+## Related skills
+
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Provenance Graph Validation](../../osint_integrity/provenance_graph_validation/SKILL.md)
+- [Timestamp & Timezone Verification](../../osint_integrity/timestamp_timezone_verification/SKILL.md)
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)

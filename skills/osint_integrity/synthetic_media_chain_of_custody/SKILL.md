@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Keep original bytes untouched and analyze working copies; never annotate the source file in place.
 - Treat absent Content Credentials or watermarks as unknown, because stripping, re-encoding, and platform processing remove them.
 - Distinguish a detector score from proof of synthetic origin and record the model, threshold, and error profile of any classifier used.
+
+## Related skills
+
+- [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
+- [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+- [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)

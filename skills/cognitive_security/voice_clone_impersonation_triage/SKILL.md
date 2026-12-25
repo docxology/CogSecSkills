@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Prioritize harm reduction and urgency assessment before detailed technical speculation, especially when payment or disclosure is imminent.
 - Record benign explanations such as poor connection, compression, illness, replay, or a legitimate emergency request.
 - Provide only defensive verification and escalation guidance; never assist in producing convincing cloned voices.
+
+## Related skills
+
+- [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
+- [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
+- [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)
+- [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)

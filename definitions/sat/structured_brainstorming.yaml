@@ -60,6 +60,10 @@ references:
   Problem-Solving. Scribner.'
 - Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). SAGE/CQ Press.
+- 'Janis, I. L. (1982). Groupthink: Psychological Studies of Policy Decisions and
+  Fiascoes (2nd ed.). Houghton Mifflin.'
+- 'Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups: Toward
+  the solution of a riddle. Journal of Personality and Social Psychology, 53(3), 497-509.'
 when_to_use:
 - the problem space has not been rigorously scoped and unknown hypotheses may have
   been missed
@@ -99,17 +103,36 @@ workflow_steps:
     correct?'''
 - verbs:
   - reason
+  - ask
+  title: Audit divergence coverage before convergence
+  text: Before any evaluation begins, audit the raw inventory for breadth — check
+    whether multiple distinct hypotheses, threat vectors, and actor perspectives are
+    represented and whether evaluative language leaked into generation output. If
+    the list is thin or clustered around one theme, ask the analyst the adversarial
+    and assumption-reversal prompts again and extend the inventory first.
+- verbs:
+  - reason
   title: Cluster and apply convergence criteria
-  text: Group ideas by theme or type. Apply the convergence criteria to rank clusters
-    and individual ideas. Explicitly flag ideas that are novel but low-probability
-    — they belong in the output even if not in the shortlist.
+  text: Group ideas by theme or type, then score clusters and individual ideas against
+    the convergence criteria fixed before scoring. Label each idea as resting on observation
+    versus assumption so reviewers can challenge the basis. Explicitly flag ideas
+    that are novel but low-probability — they belong in the output even if not in
+    the shortlist.
+- verbs:
+  - reason
+  title: Challenge the ranking and test sensitivity
+  text: Re-examine the top and bottom placements for anchoring toward the prior dominant
+    hypothesis, and test whether reweighting one convergence criterion or adding one
+    overlooked assumption would change the shortlist order. Note any idea suppressed
+    by social or hierarchical pressure that re-emerged, and record the weakest evidence
+    link behind the top-ranked idea.
 - verbs:
   - write
   title: Produce raw inventory and ranked shortlist
   text: Emit the complete raw idea inventory (divergence output) and the ranked shortlist
-    table (convergence output). For every idea excluded from the shortlist, write
-    a one-line reason. Note any idea suppressed by social or hierarchical pressure
-    that re-emerged during the structured process.
+    table (convergence output) with rationale for each placement. For every idea excluded
+    from the shortlist, write a one-line reason. Include uncertainty labels, the sensitivity
+    result, and the next discriminating check.
 anti_criteria:
 - do not allow criticism, ranking, or comparative judgment during the divergence phase
   — even implicit facial reactions that signal 'that is a bad idea' violate the technique

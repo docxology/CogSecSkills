@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Quote the caller's request and compare it with known process and schedule facts; do not rely on voice or face familiarity alone.
 - Preserve available recordings, meeting metadata, and call logs before they are overwritten or deleted.
 - Treat apparent synthetic-media artifacts as indicators that require technical review, not proof of synthesis or of innocence.
+
+## Related skills
+
+- [Business Email Compromise Review](../../counterintelligence/business_email_compromise_review/SKILL.md)
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+- [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)

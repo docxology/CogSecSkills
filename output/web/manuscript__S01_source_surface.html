@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>S01_source_surface.md.web</title>
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,27 +37,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -162,7 +143,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +187,218 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -231,7 +450,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -240,7 +460,14 @@ pre > code.sourceCode > span {
   white-space: pre-wrap;
   word-break: break-word;
 }
-mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -251,15 +478,13 @@ mjx-container[display="true"] { max-width: 100%; overflow: visible; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; min-width: 100%; width: max-content; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 body {
@@ -272,8 +497,6 @@ body {
   background-color: #f8f8f8;
   color: #1a1a1a;
   overflow-wrap: break-word;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 main,
@@ -318,6 +541,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -325,6 +561,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -336,12 +579,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -378,6 +627,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -393,7 +648,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -412,8 +671,9 @@ table {
 
 .table-scroll > table {
   margin-block: 0;
-  min-width: 100%;
-  width: max-content;
+  display: table;
+  min-width: 0;
+  width: 100%;
 }
 
 figure {
@@ -422,7 +682,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -432,11 +696,30 @@ th {
   color: white;
 }
 
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -491,10 +774,18 @@ a:focus-visible {
   font-size: 1.1em;
 }
 
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
 mjx-container[display="true"] {
   display: block;
   max-width: 100%;
-  overflow: visible;
+  overflow-x: auto;
   padding-bottom: 0.25rem;
 }
 
@@ -506,8 +797,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -529,7 +819,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -545,10 +835,6 @@ mjx-container[display="true"] {
 @media (min-width: 1000px) {
   /* Wide figure links stay within the viewport but extend beyond the prose
      column. Do not clip their labels at the narrower body boundary. */
-  body {
-    overflow-x: visible;
-  }
-
   .figure-full-size-link {
     left: 50%;
     max-width: none;
@@ -577,11 +863,8 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 id="sec:source_surface">Supplemental Claim-Provenance Source
-Map</h1>
-<p>This supplement records the source surfaces that own manuscript
-claims. Use it as the quick provenance map before editing prose,
-generated supplements, figures, or verification statements.</p>
+<h1 data-number="11" id="sec:source_surface"><span class="header-section-number">11</span> Supplemental Claim-Provenance Source Map</h1>
+<p>This supplement records the source surfaces that own manuscript claims. Use it as the quick provenance map before editing prose, generated supplements, figures, or verification statements.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -596,8 +879,7 @@ generated supplements, figures, or verification statements.</p>
 <tbody>
 <tr>
 <td><code>registry/skills.yaml</code></td>
-<td>Catalogue plan: skill ids, names, groups, status, summaries, and
-AGEINT topics.</td>
+<td>Catalogue plan: skill ids, names, groups, status, summaries, and AGEINT topics.</td>
 </tr>
 <tr>
 <td><code>registry/groups.yaml</code></td>
@@ -605,13 +887,11 @@ AGEINT topics.</td>
 </tr>
 <tr>
 <td><code>skills/**/skill.yaml</code></td>
-<td>Skill build contract: triggers, verbs, inputs, outputs, references,
-and harness paths.</td>
+<td>Skill build contract: triggers, verbs, inputs, outputs, references, and harness paths.</td>
 </tr>
 <tr>
 <td><code>skills/**/SKILL.md</code></td>
-<td>Harness-facing one-skill description and “when to use”
-guidance.</td>
+<td>Harness-facing one-skill description and “when to use” guidance.</td>
 </tr>
 <tr>
 <td><code>skills/**/workflow.md</code></td>
@@ -619,13 +899,11 @@ guidance.</td>
 </tr>
 <tr>
 <td><code>skills/**/harness/*.md</code></td>
-<td>Adapter bindings for every configured harness; the default set is
-Claude, Codex, and Hermes.</td>
+<td>Adapter bindings for every configured harness; the default set is Claude, Codex, and Hermes.</td>
 </tr>
 <tr>
 <td><code>scenarios/defensive_readiness.yaml</code></td>
-<td>Curated safe-use, unsafe-redirect, expected response-shape, and
-expected-answer fixtures for deterministic scenario readiness.</td>
+<td>Curated safe-use, unsafe-redirect, expected response-shape, and expected-answer fixtures for deterministic scenario readiness.</td>
 </tr>
 <tr>
 <td><code>examples/skill-worked-examples.yaml</code></td>
@@ -633,9 +911,7 @@ expected-answer fixtures for deterministic scenario readiness.</td>
 </tr>
 <tr>
 <td><code>examples/</code></td>
-<td>Local non-secret harness smoke transcripts, group examples, and
-source worked examples; these are fixtures, not live runtime
-evidence.</td>
+<td>Local non-secret harness smoke transcripts, group examples, and source worked examples; these are fixtures, not live runtime evidence.</td>
 </tr>
 <tr>
 <td><code>docs/skill-worked-examples.md</code></td>
@@ -646,26 +922,20 @@ evidence.</td>
 <td>Generated machine-readable worked-example snapshot.</td>
 </tr>
 <tr>
-<td><code>docs/quality-dashboard.md</code> /
-<code>docs/quality-dashboard.html</code></td>
-<td>Generated Markdown and static HTML dashboard over all 100 skills,
-quality capsules, scenario coverage, worked-example coverage, harnesses,
-references, claim-boundary status, and verified-state rows.</td>
+<td><code>docs/quality-dashboard.md</code> / <code>docs/quality-dashboard.html</code></td>
+<td>Generated Markdown and static HTML dashboard over all 100 skills, quality capsules, scenario coverage, worked-example coverage, harnesses, references, claim-boundary status, and verified-state rows.</td>
 </tr>
 <tr>
 <td><code>output/data/quality_dashboard.json</code></td>
-<td>Generated machine-readable dashboard snapshot used for drift
-review.</td>
+<td>Generated machine-readable dashboard snapshot used for drift review.</td>
 </tr>
 <tr>
 <td><code>docs/claim-boundaries.md</code></td>
-<td>Reader-facing statement of what local gates prove and do not
-prove.</td>
+<td>Reader-facing statement of what local gates prove and do not prove.</td>
 </tr>
 <tr>
 <td><code>docs/connector-boundaries.md</code></td>
-<td>Optional OSINT/web connector boundaries before any live connector is
-wired.</td>
+<td>Optional OSINT/web connector boundaries before any live connector is wired.</td>
 </tr>
 <tr>
 <td><code>docs/analyst-output-review.md</code></td>
@@ -673,8 +943,7 @@ wired.</td>
 </tr>
 <tr>
 <td><code>docs/future-validation-protocols.md</code></td>
-<td>Future-only protocols for baseline comparison, analyst usability,
-connector readiness, and DOI/publication readiness.</td>
+<td>Future-only protocols for baseline comparison, analyst usability, connector readiness, and DOI/publication readiness.</td>
 </tr>
 <tr>
 <td><code>docs/release-checklist.md</code></td>
@@ -686,13 +955,11 @@ connector readiness, and DOI/publication readiness.</td>
 </tr>
 <tr>
 <td><code>src/cogsecskills/</code></td>
-<td>Parser, validator, authoring, insights, scenario checker, CLI, and
-manuscript asset generator.</td>
+<td>Parser, validator, authoring, insights, scenario checker, CLI, and manuscript asset generator.</td>
 </tr>
 <tr>
 <td><code>tests/</code></td>
-<td>Regression evidence for contract, CLI, configuration, insights,
-scenarios, and generated assets.</td>
+<td>Regression evidence for contract, CLI, configuration, insights, scenarios, and generated assets.</td>
 </tr>
 <tr>
 <td><code>CITATION.cff</code></td>
@@ -704,8 +971,7 @@ scenarios, and generated assets.</td>
 </tr>
 <tr>
 <td><code>pyproject.toml</code></td>
-<td>Package metadata, dependency declaration, and test/coverage
-configuration.</td>
+<td>Package metadata, dependency declaration, and test/coverage configuration.</td>
 </tr>
 <tr>
 <td><code>uv.lock</code></td>
@@ -724,26 +990,20 @@ configuration.</td>
 <td>Generated machine-readable catalogue exports.</td>
 </tr>
 <tr>
-<td><code>../figures/</code></td>
+<td><code>output/figures/</code></td>
 <td>Generated visualizations referenced by the manuscript.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="expansion-checklist">Expansion Checklist</h2>
+<h2 data-number="11.1" id="expansion-checklist"><span class="header-section-number">11.1</span> Expansion Checklist</h2>
 <ul>
-<li>Confirm which files are authored source and which are
-generated.</li>
+<li>Confirm which files are authored source and which are generated.</li>
 <li>Confirm which commands reproduce the current outputs.</li>
-<li>Confirm whether a value belongs in prose, a generated supplement, or
-a data export.</li>
+<li>Confirm whether a value belongs in prose, a generated supplement, or a data export.</li>
 <li>Confirm which external references need verified BibTeX entries.</li>
-<li>Confirm all manuscript citation keys resolve in
-<code>docs/manuscript/references.bib</code>.</li>
-<li>Confirm reproducibility instructions use
-<code>${PROJECT_ROOT}</code> and <code>${TEMPLATE_ROOT}</code> rather
-than author-local absolute paths.</li>
-<li>Confirm whether any private material must be summarized rather than
-quoted or copied.</li>
+<li>Confirm all manuscript citation keys resolve in <code>docs/manuscript/references.bib</code>.</li>
+<li>Confirm reproducibility instructions use <code>${PROJECT_ROOT}</code> and <code>${TEMPLATE_ROOT}</code> rather than author-local absolute paths.</li>
+<li>Confirm whether any private material must be summarized rather than quoted or copied.</li>
 </ul>
 </main>
 </body>

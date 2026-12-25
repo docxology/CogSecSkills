@@ -84,3 +84,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - inoculation requires a 'weakened dose' of the manipulation technique and an explicit warning label; never deploy inoculation content without the warning
 - measure amplification risk: if repeating the false claim to refute it will expose it to more people than currently know it, a non-amplifying frame (technique disclosure) is mandatory
 - never design counter-messaging that uses the same manipulation techniques as the target — it corrodes trust in the corrector and the correction
+
+## Related skills
+
+- [Prebunking & Inoculation Design](../../cognitive_security/prebunking_inoculation_design/SKILL.md)
+- [Collection Plan Design](../../osint_integrity/collection_plan_design/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Framing & Priming Analysis](../../cognitive_security/framing_and_priming_analysis/SKILL.md)

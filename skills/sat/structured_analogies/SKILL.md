@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - select cases using criteria stated before examining outcomes — post-hoc cherry-picking defeats the technique
 - dissimilarities carry equal analytic weight to similarities; a disconfirming case must be included
 - weight lessons by the number of cases supporting them and the closeness of fit, not by how vivid the single most compelling case is
+
+## Related skills
+
+- [Logical Fallacy Detection](../../cognitive_security/logical_fallacy_detection/SKILL.md)
+- [Code Security Review](../../critical_review/code_security_review/SKILL.md)
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)

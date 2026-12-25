@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>05_reproducibility.md.web</title>
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,27 +37,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -162,7 +143,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -210,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -244,7 +252,153 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -296,7 +450,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -305,7 +460,14 @@ pre > code.sourceCode > span {
   white-space: pre-wrap;
   word-break: break-word;
 }
-mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -316,15 +478,13 @@ mjx-container[display="true"] { max-width: 100%; overflow: visible; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; min-width: 100%; width: max-content; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 body {
@@ -337,8 +497,6 @@ body {
   background-color: #f8f8f8;
   color: #1a1a1a;
   overflow-wrap: break-word;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 main,
@@ -383,6 +541,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -390,6 +561,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -401,12 +579,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -443,6 +627,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -458,7 +648,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -477,8 +671,9 @@ table {
 
 .table-scroll > table {
   margin-block: 0;
-  min-width: 100%;
-  width: max-content;
+  display: table;
+  min-width: 0;
+  width: 100%;
 }
 
 figure {
@@ -487,7 +682,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -497,11 +696,30 @@ th {
   color: white;
 }
 
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -556,10 +774,18 @@ a:focus-visible {
   font-size: 1.1em;
 }
 
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
 mjx-container[display="true"] {
   display: block;
   max-width: 100%;
-  overflow: visible;
+  overflow-x: auto;
   padding-bottom: 0.25rem;
 }
 
@@ -571,8 +797,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -594,7 +819,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -610,10 +835,6 @@ mjx-container[display="true"] {
 @media (min-width: 1000px) {
   /* Wide figure links stay within the viewport but extend beyond the prose
      column. Do not clip their labels at the narrower body boundary. */
-  body {
-    overflow-x: visible;
-  }
-
   .figure-full-size-link {
     left: 50%;
     max-width: none;
@@ -642,14 +863,10 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 id="sec:reproducibility">Reproducibility, Local Verification, and
-Render Gates</h1>
-<h2 id="project-local-asset-and-validation-commands">Project-Local Asset
-and Validation Commands</h2>
-<p>Run project-local gates from a checked-out CogSecSkills project
-root:</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PROJECT_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${PROJECT_ROOT</span><span class="op">:-</span>/path/to/CogSecSkills<span class="va">}</span><span class="st">&quot;</span></span>
+<h1 data-number="6" id="sec:reproducibility"><span class="header-section-number">6</span> Reproducibility, Local Verification, and Render Gates</h1>
+<h2 data-number="6.1" id="project-local-asset-and-validation-commands"><span class="header-section-number">6.1</span> Project-Local Asset and Validation Commands</h2>
+<p>Run project-local gates from a checked-out CogSecSkills project root:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PROJECT_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${PROJECT_ROOT</span><span class="op">:-</span>/path/to/CogSecSkills<span class="va">}</span><span class="st">&quot;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${PROJECT_ROOT}</span><span class="st">&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--locked</span> <span class="at">--extra</span> dev <span class="at">--extra</span> figures</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills definitions <span class="at">--write</span></span>
@@ -670,124 +887,30 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills validate</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills report</span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills doctor</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest <span class="at">--cov</span><span class="op">=</span>cogsecskills <span class="at">--cov-report</span><span class="op">=</span>term-missing <span class="at">--cov-fail-under</span><span class="op">=</span>99</span></code></pre></div>
-<p><code>definitions --write</code> must run before rendering whenever
-skill substance or configured harnesses change.
-<code>definitions --check</code> should then pass before manuscript
-assets are regenerated. <code>scenarios --check</code> should pass
-before treating curated safe-use, unsafe-redirect, expected
-response-shape, and expected-answer fixtures as current.
-<code>examples --write</code> and <code>examples --check</code> keep the
-generated 100-skill worked-example views synchronized with their source
-YAML. <code>dashboard --write</code> should run after TODO, scenario,
-example, registry, or skill metadata changes, and
-<code>dashboard --check</code> should then pass before the Markdown,
-HTML, and JSON dashboard views are treated as current.
-<code>release-metadata --write</code> keeps committed release metadata
-deterministic by omitting exact git revision, branch, and dirty-state
-values from drift-checked files; those values are runtime observations
-used by stricter release modes. <code>manuscript-assets --write</code>
-must run before rendering whenever registry or rendered skill metadata
-changes. <code>manuscript-assets --check</code> should then pass with no
-findings; otherwise the committed manuscript sources and figures no
-longer match the live library.</p>
-<h2 id="template-markdownpdf-render-commands">Template Markdown/PDF
-Render Commands</h2>
-<p>Render and validate the manuscript with an installed sibling template
-checkout. The public combined-render APIs accept this checkout directly;
-no template project mirror or legacy
-<code>scripts/03_render_pdf.py</code> is required. Set the paths below,
-and use the template environment that already has its rendering
-dependencies installed (<code>--no-sync</code> preserves that
-environment).</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PROJECT_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${PROJECT_ROOT</span><span class="op">:-</span>/path/to/CogSecSkills<span class="va">}</span><span class="st">&quot;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">TEMPLATE_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${TEMPLATE_ROOT</span><span class="op">:-</span>/path/to/template<span class="va">}</span><span class="st">&quot;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${TEMPLATE_ROOT}</span><span class="st">&quot;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-sync</span> python <span class="at">-m</span> infrastructure.validation.cli markdown <span class="dt">\</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="va">${PROJECT_ROOT}</span><span class="st">/docs/manuscript&quot;</span> <span class="at">--repo-root</span> <span class="st">&quot;</span><span class="va">${PROJECT_ROOT}</span><span class="st">&quot;</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-sync</span> python <span class="at">-</span> <span class="op">&lt;&lt;&#39;PYRENDER&#39;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">from dataclasses import replace</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">from pathlib import Path</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">import os</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">import yaml</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">from infrastructure.rendering import RenderManager, RenderingConfig</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">from infrastructure.rendering.manuscript_discovery import discover_manuscript_files</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="st">project = Path(os.environ[&quot;PROJECT_ROOT&quot;]).resolve()</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="st">manuscript = project / &quot;docs&quot; / &quot;manuscript&quot;</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="st">source_config = yaml.safe_load((manuscript / &quot;config.yaml&quot;).read_text())</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="st">config = replace(</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="st">    RenderingConfig.from_project_config(source_config, env={}),</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="st">    manuscript_dir=str(manuscript), figures_dir=str(project / &quot;output/figures&quot;),</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="st">    output_dir=str(project / &quot;output&quot;), pdf_dir=str(project / &quot;output/pdf&quot;),</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="st">    web_dir=str(project / &quot;output/web&quot;),</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="st">)</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="st">manager = RenderManager(config)</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="st">sources = [p for p in discover_manuscript_files(manuscript) if p.suffix == &quot;.md&quot;]</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="st">print(manager.render_combined_pdf(sources, manuscript, &quot;CogSecSkills&quot;))</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="st">print(manager.render_combined_web(sources, manuscript, &quot;CogSecSkills&quot;))</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="op">PYRENDER</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="va">RENDER_MARKERS</span><span class="op">=</span><span class="st">&#39;References|Supplemental 100-Skill Catalogue&#39;</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="va">RENDER_MARKERS</span><span class="op">+=</span><span class="st">&#39;|Use when|Claim Provenance Verification|Taxonomy&#39;</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="va">RENDER_MARKERS</span><span class="op">+=</span><span class="st">&#39;|Reference Density|Harness Contract|Evidence Ladder&#39;</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="va">RENDER_MARKERS</span><span class="op">+=</span><span class="st">&#39;|Skill Worked Examples|Scenario Readiness|expected answers&#39;</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="va">RENDER_MARKERS</span><span class="op">+=</span><span class="st">&#39;|Quality Dashboard|Release Manifest&#39;</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="ex">pdftotext</span> <span class="st">&quot;</span><span class="va">${PROJECT_ROOT}</span><span class="st">/output/pdf/CogSecSkills_combined.pdf&quot;</span> <span class="at">-</span> <span class="dt">\</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="ex">rg</span> <span class="st">&quot;</span><span class="va">${RENDER_MARKERS}</span><span class="st">&quot;</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="va">LOG_ERRORS</span><span class="op">=</span><span class="st">&#39;Citation .*undefined|undefined references&#39;</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="va">LOG_ERRORS</span><span class="op">+=</span><span class="st">&#39;|LaTeX Warning: Reference.*undefined|Missing character&#39;</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="va">LOG_ERRORS</span><span class="op">+=</span><span class="st">&#39;|Package .* Error|File .* not found&#39;</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="ex">rg</span> <span class="at">-n</span> <span class="st">&quot;</span><span class="va">${LOG_ERRORS}</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">${PROJECT_ROOT}</span><span class="st">/output/pdf/_combined_manuscript.log&quot;</span></span></code></pre></div>
-<p>Rendering updates the combined PDF under <code>output/pdf/</code> and
-HTML under <code>output/web/</code>; the root
-<code>CogSecSkills.pdf</code> is a separately published copy and must be
-refreshed only after verifying the new combined PDF. Preserve the
-previous PDF or render a staged snapshot before replacing a release
-artifact.</p>
-<p>The final <code>rg</code> command is expected to produce no matches.
-A nonzero exit status from that command is acceptable when it means the
-searched error strings were absent. Avoid broad <code>not found</code>
-log searches because some LaTeX packages emit benign informational lines
-such as <code>pdfdraftmode not found</code>.</p>
-<h2 id="traceability-and-render-contract">Traceability and Render
-Contract</h2>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills check</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest <span class="at">--cov</span><span class="op">=</span>cogsecskills <span class="at">--cov-report</span><span class="op">=</span>term-missing <span class="at">--cov-fail-under</span><span class="op">=</span>99</span></code></pre></div>
+<p><code>definitions --write</code> must run before rendering whenever skill substance or configured harnesses change. <code>definitions --check</code> should then pass before manuscript assets are regenerated. <code>scenarios --check</code> should pass before treating curated safe-use, unsafe-redirect, expected response-shape, and expected-answer fixtures as current. <code>examples --write</code> and <code>examples --check</code> keep the generated 156-skill worked-example views synchronized with their source YAML. <code>dashboard --write</code> should run after TODO, scenario, example, registry, or skill metadata changes, and <code>dashboard --check</code> should then pass before the Markdown, HTML, and JSON dashboard views are treated as current. <code>release-metadata --write</code> keeps committed release metadata deterministic by omitting exact git revision, branch, and dirty-state values from drift-checked files; those values are runtime observations used by stricter release modes. <code>manuscript-assets --write</code> must run before rendering whenever registry or rendered skill metadata changes. <code>manuscript-assets --check</code> should then pass with no findings; otherwise the committed manuscript sources and figures no longer match the live library. <code>check</code> is the composite local gate: it runs the ten individual gates (<code>validate</code>, <code>doctor</code>, <code>definitions</code>, <code>scenarios</code>, <code>examples</code>, <code>evals</code>, <code>dashboard</code>, <code>release-metadata</code>, <code>catalogue</code>, and <code>manuscript-assets</code>) in a fixed order, reports each result independently, and exits non-zero if any gate fails. The individual commands remain useful for focused repair, while <code>report</code> and the pinned template render stay separate steps.</p>
+<p>For inspection and local harness trials, <code>uv run python -m cogsecskills search &lt;query&gt;</code> ranks skills by keyword across skill metadata, and <code>uv run python -m cogsecskills show &lt;skill-id&gt; --markdown</code> prints the self-contained rendered <code>SKILL.md</code> entry point that a harness would load. To preview a native Claude Code installation without writing files, run <code>uv run python -m cogsecskills install --harness claude --dest DIR --all --dry-run</code>; select a subset with <code>--group</code> or <code>--skill</code>, and request machine-readable output with <code>--format json</code>. Dropping <code>--dry-run</code> performs the same preflight before writing any destination.</p>
+<h2 data-number="6.2" id="pinned-template-render-and-validation"><span class="header-section-number">6.2</span> Pinned Template Render and Validation</h2>
+<p>Use a clean disposable checkout registered as <code>projects/working/CogSecSkills</code> in the pinned docxology/template workspace. Keep <code>docs/manuscript/</code> and its checked-in figure and evidence inputs available. From the Template checkout, run the combined PDF and HTML render followed by validation.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">TEMPLATE_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${TEMPLATE_ROOT</span><span class="op">:-</span>/path/to/template<span class="va">}</span><span class="st">&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${TEMPLATE_ROOT}</span><span class="st">&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-sync</span> python scripts/pipeline/stage_03_render.py <span class="at">--project</span> working/CogSecSkills</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-sync</span> python scripts/pipeline/stage_04_validate.py <span class="at">--project</span> working/CogSecSkills</span></code></pre></div>
+<p>The render writes <code>output/pdf/CogSecSkills_combined.pdf</code> and <code>output/web/index.html</code> in the disposable project. Validation checks the figure registry and manuscript evidence against local files. The separately published artifacts retain their own release identity.</p>
+<h2 data-number="6.3" id="traceability-and-render-contract"><span class="header-section-number">6.3</span> Traceability and Render Contract</h2>
 <ul>
-<li>Do not cite results that cannot be regenerated or directly
-traced.</li>
-<li>Keep generated outputs under <code>output/</code> and manuscript
-source under <code>docs/manuscript/</code>.</li>
-<li>Keep private data, credentials, and unpublished sensitive details
-out of the manuscript.</li>
-<li>Treat <code>scenarios/defensive_readiness.yaml</code> as a curated
-local fixture set for route, quality-contract, and expected-answer
-readiness, not as empirical validation.</li>
-<li>Treat <code>examples/skill-worked-examples.yaml</code>,
-<code>docs/skill-worked-examples.md</code>, and
-<code>output/data/skill_worked_examples.json</code> as deterministic
-local worked-example fixtures, not live model transcripts.</li>
-<li>Treat <code>docs/quality-dashboard.md</code> and
-<code>output/data/quality_dashboard.json</code> as generated navigation
-and drift surfaces, not as field-effectiveness evidence.</li>
-<li>Treat <code>docs/manuscript/S10_skill_catalogue.md</code>,
-<code>docs/manuscript/S11_skill_metadata_matrix.md</code>,
-<code>output/data/skill_catalogue.*</code>, and the eight
-<code>../figures/*.png</code> manuscript figures as generated from
-source-owned inputs.</li>
-<li>Record exact verification command results before making release or
-publication claims.</li>
-<li>Keep repository URL, version, license, source revision, environment
-versions, lockfile presence, figure inventory, and gate results current
-in <span class="citation"
-data-cites="sec:release_manifest">@sec:release_manifest</span> before
-representing the manuscript as a release snapshot
-[smith2016softwareCitation].</li>
+<li>Do not cite results that cannot be regenerated or directly traced.</li>
+<li>Keep generated outputs under <code>output/</code> and manuscript source under <code>docs/manuscript/</code>.</li>
+<li>Keep private data, credentials, and unpublished sensitive details out of the manuscript.</li>
+<li>Treat <code>scenarios/defensive_readiness.yaml</code> as a curated local fixture set for route, quality-contract, and expected-answer readiness, not as empirical validation.</li>
+<li>Treat <code>examples/skill-worked-examples.yaml</code>, <code>docs/skill-worked-examples.md</code>, and <code>output/data/skill_worked_examples.json</code> as deterministic local worked-example fixtures, not live model transcripts.</li>
+<li>Treat <code>docs/quality-dashboard.md</code> and <code>output/data/quality_dashboard.json</code> as generated navigation and drift surfaces, not as field-effectiveness evidence.</li>
+<li>Treat <code>docs/manuscript/S10_skill_catalogue.md</code>, <code>docs/manuscript/S11_skill_metadata_matrix.md</code>, <code>output/data/skill_catalogue.*</code>, and the eight <code>output/figures/*.png</code> manuscript figures as generated from source-owned inputs.</li>
+<li>Record exact verification command results before making release or publication claims.</li>
+<li>Keep repository URL, version, license, source revision, environment versions, lockfile presence, figure inventory, and gate results current in sec. <a href="manuscript__S02_release_manifest.html#sec:release_manifest">12</a> before representing the manuscript as a release snapshot <span class="citation" data-cites="smith2016softwareCitation">(<a href="manuscript__99_references.html#ref-smith2016softwareCitation" role="doc-biblioref">Smith et al. 2016</a>)</span>.</li>
 </ul>
-<p>The narrow PDF margin is part of the render contract because the
-generated catalogue and metadata matrix are table-heavy. Any future
-margin change should be checked in the rendered PDF, not only in
-Markdown, so long labels, figure captions, and long-table cells remain
-readable.</p>
+<p>The narrow PDF margin is part of the render contract because the generated catalogue and metadata matrix are table-heavy. Any future margin change should be checked in the rendered PDF, not only in Markdown, so long labels, figure captions, and long-table cells remain readable.</p>
 </main>
 </body>
 </html>

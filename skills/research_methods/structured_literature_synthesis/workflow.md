@@ -8,20 +8,23 @@ State the single question the synthesis must answer and write explicit inclusion
 ## Step 2 — Gather and deduplicate sources (search, web, read)
 Collect candidate sources where permitted, remove duplicate studies, mirrors, and reprints, and record what was excluded and why.
 
-## Step 3 — Extract claims and findings per source (read, reason)
-For each retained source, extract concrete claims, citations, tight paraphrases or necessary quotes, and a per-source quality grade.
+## Step 3 — Record the search and screening log (search, read, write)
+Document the sources and databases searched, queries or citation-chasing paths, screening decisions with reasons for exclusion, and counts at each stage so the corpus can be reproduced and mirrors are not mistaken for independent studies.
 
-## Step 4 — Cluster findings by theme (reason)
+## Step 4 — Extract claims and findings per source (read, reason)
+For each retained source, extract concrete claims, citations, tight paraphrases or necessary quotes, appraise methodological quality, risk of bias, and independence (shared authors, data, funders, or reprints), and assign a per-source quality grade.
+
+## Step 5 — Cluster findings by theme (reason)
 Group extracted claims into themes relevant to the synthesis question while preserving citation traceability for each claim.
 
-## Step 5 — Identify agreements, conflicts, and gaps (reason)
+## Step 6 — Identify agreements, conflicts, and gaps (reason)
 Mark where sources converge, where they conflict, and what the corpus does not answer. Treat gaps as first-class findings.
 
-## Step 6 — Grade strength of evidence per theme (reason)
+## Step 7 — Grade strength of evidence per theme (reason)
 Apply the evidence-strength rubric to each theme as a whole, weighing source count, quality, independence, and consistency.
 
-## Step 7 — Write the BLUF synthesis (write)
-Put the bottom line up front, then present themes, evidence grades, conflicts, gaps, and full citations with every synthesized statement traceable to the evidence table.
+## Step 8 — Write the BLUF synthesis (write)
+Put the bottom line up front, then present themes, evidence grades, conflicts, gaps, and full citations with every synthesized statement traceable to the evidence table. Report the search scope, screening counts, and main limitations so readers can judge the synthesis's reach.
 
 ## Evidence requirements
 - For Structured Literature Synthesis, map every synthesized statement, theme grade, and reported conflict to concrete evidence in the per-claim evidence table — a specific source citation with its quality grade — and treat any uncited statement or unanswered question as a labelled gap rather than a supported finding.

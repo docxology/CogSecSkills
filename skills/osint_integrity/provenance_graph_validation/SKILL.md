@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Check every edge's timestamp direction; a source cannot derive from a document created after it.
 - Collapse shared ancestry before claiming corroboration, and record the shared node that creates dependence.
 - Keep unresolved nodes visible in the graph instead of dropping them to make the structure look clean.
+
+## Related skills
+
+- [Timestamp & Timezone Verification](../../osint_integrity/timestamp_timezone_verification/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)

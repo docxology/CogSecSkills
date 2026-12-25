@@ -49,9 +49,10 @@ If a request asks Narrative Threat Assessment to increase persuasive impact, exp
 2. **Identify target audience and levers** — `reason`
 3. **Classify manipulation techniques** — `reason`
 4. **Assess provenance and likely intent** — `read`, `search`
-5. **Estimate reach and virality drivers** — `search`, `reason`
-6. **Rate harm potential and urgency** — `reason`
-7. **Recommend defensive responses** — `write`
+5. **Separate information disorder type and live alternatives** — `reason`, `write`
+6. **Estimate reach and virality drivers** — `search`, `reason`
+7. **Rate harm potential and urgency** — `reason`
+8. **Recommend defensive responses** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -76,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Keep the narrative as object of study, never restated as if true: label quotations as material under assessment, not endorsement.
 - Hold provenance and intent to calibrated confidence with explicit alternatives; never name an actor, sponsor, or intent the evidence underdetermines.
 - Keep the assessment population-level and defensive: never target, profile, or produce dossiers on individuals.
+
+## Related skills
+
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Network Analysis](../../sat/network_analysis/SKILL.md)

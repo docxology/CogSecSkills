@@ -48,9 +48,11 @@ If a request asks Red Hat Analysis to force a preferred conclusion, hide uncerta
 
 ## Procedure
 
-1. **Build the adversary frame** — `read`, `reason`
-2. **Develop adversary courses of action** — `reason`
-3. **Flag mirror imaging and emit findings** — `reason`, `write`
+1. **Inventory adversary anchor sources** — `read`
+2. **Build the adversary frame** — `read`, `reason`
+3. **Develop and score adversary courses of action** — `reason`
+4. **Stress-test the frame for mirror imaging** — `reason`
+5. **Emit findings with indicators and uncertainty** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -75,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - use the adversary's own stated goals, doctrinal documents, and behavioral history as primary anchors, not inferred intent
 - distinguish between what the adversary wants, what they believe, and what they can do — collapsing these produces mirror imaging
 - the most dangerous course of action is not necessarily the most probable; both must be separately assessed
+
+## Related skills
+
+- [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)

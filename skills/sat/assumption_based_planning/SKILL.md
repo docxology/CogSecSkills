@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Rank by criticality and vulnerability rather than treating every assumption equally.
 - Make every signpost observable with a threshold and review date.
 - Prefer hedging and shaping actions over waiting for a surprise to confirm the assumption failed.
+
+## Related skills
+
+- [Assumption Surfacing Review](../../critical_review/assumption_surfacing_review/SKILL.md)
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Argument Mapping](../../sat/argument_mapping/SKILL.md)
+- [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)

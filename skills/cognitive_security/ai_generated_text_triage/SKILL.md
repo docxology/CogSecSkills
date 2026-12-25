@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Actively collect counter-indicators and benign explanations, including translated prose, boilerplate, editing, and declared assistance.
 - Frame any conclusion as a likelihood for a specific claim and decision context, not a verdict about the author's character.
 - Never recommend or assist with rewriting text to evade detection or disguise authorship.
+
+## Related skills
+
+- [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+- [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)

@@ -68,6 +68,14 @@ harness:
   hermes: harness/hermes.md
 references:
 - NATO Admiralty Code (source reliability A–F / information credibility 1–6).
+- NATO Standard AJP-2.1, Allied Joint Doctrine for Intelligence Procedures — evaluation
+  of source reliability and information credibility.
+- Heuer, R. J. (1999). Psychology of Intelligence Analysis. Center for the Study of
+  Intelligence, Central Intelligence Agency.
+- 'Central Intelligence Agency (2009). A Tradecraft Primer: Structured Analytic Techniques
+  for Improving Intelligence Analysis. Center for the Study of Intelligence.'
+- Kent, S. (1949). Strategic Intelligence for American World Policy. Princeton University
+  Press.
 defensive_boundary: 'Use Source Credibility Evaluation only for cognitive-security
   defense: recognize, assess, document, or defend audiences, decision-makers, and
   public discourse. Do not use this skill to increase persuasive impact, exploit audience

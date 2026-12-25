@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - evaluate cross-feature interaction effects explicitly — recommendation algorithms plus pseudonymity plus virality produce non-additive risk
 - ground severity ratings in real precedent — documented abuse incidents prevent hypothetical risk inflation
 - distinguish platform design risk from policy enforcement failure — both matter but require different mitigations
+
+## Related skills
+
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Censorship & Overreach Risk Review](../../information_environment/censorship_and_overreach_risk_review/SKILL.md)
+- [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)

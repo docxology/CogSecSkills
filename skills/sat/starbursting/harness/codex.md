@@ -6,6 +6,7 @@ Binds the neutral `skill.yaml` tool verbs to Codex tools. Follow `../workflow.md
 | --- | --- | --- |
 | `read` | `shell` (`cat`, `rg`) | Read supplied files or stdin. |
 | `reason` | private model reasoning | Apply the technique with concise rationale. |
+| `ask` | prompt the caller | Surface a decision to the caller. |
 | `write` | `apply_patch` / stdout | Persist the product or return Markdown. |
 
 ## Invocation

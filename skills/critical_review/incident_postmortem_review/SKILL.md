@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Judge corrective actions by whether they address the causal mechanism and can be verified, not by whether they are listed or marked complete.
 - Check blamelessness by looking for system conditions and decision context, while preserving accountability for follow-through and honest reporting.
 - Keep the review defensive and learning-oriented: improve recurrence prevention without naming individuals for punishment or helping construct a cover story.
+
+## Related skills
+
+- [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
+- [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)

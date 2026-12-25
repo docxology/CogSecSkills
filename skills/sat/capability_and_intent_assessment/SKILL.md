@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat absence of observed intent as unknown, not proof of benign motives.
 - Keep each indicator attached to behavior and source; label inference and alternative explanation.
 - Avoid person-level dossiers and protect civil liberties in monitoring.
+
+## Related skills
+
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+- [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md)

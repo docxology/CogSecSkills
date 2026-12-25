@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Test whether the dataset supports the population and construct of the downstream claim before judging balance by aggregate proportions alone.
 - Record unknowns such as unreported group counts, annotator demographics, or collection exclusions instead of estimating them.
 - Keep the review defensive and population-level: describe representation and data-quality risks without profiling individuals or asserting legal discrimination findings.
+
+## Related skills
+
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
+- [Incident Postmortem Review](../../critical_review/incident_postmortem_review/SKILL.md)
+- [Model Card Review](../../critical_review/model_card_review/SKILL.md)

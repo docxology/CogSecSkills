@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Check organic-demand explanations such as audience size, timing, and external events before attributing exposure to algorithmic amplification.
 - Audit amplification at the content-category and system-behavior level; never use the review to tune content for greater reach or evade ranking penalties.
 - Document which platform metrics are unavailable or self-reported and state how that changes the confidence of amplification_findings.
+
+## Related skills
+
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+- [Censorship & Overreach Risk Review](../../information_environment/censorship_and_overreach_risk_review/SKILL.md)
+- [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)

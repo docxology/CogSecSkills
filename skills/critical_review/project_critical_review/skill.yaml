@@ -75,6 +75,14 @@ references:
   self-critique.
 - Google SRE (2017). Site Reliability Engineering — testing reliability & 'is the
   test actually testing?'.
+- Fagan, M. E. (1976). Design and code inspections to reduce errors in program development.
+  IBM Systems Journal, 15(3), 182–211.
+- Boehm, B., & Basili, V. R. (2001). Software defect reduction top 10 list. IEEE Computer,
+  34(1), 135–137.
+- Myers, G. J., Sandler, C., & Badgett, T. (2012). The Art of Software Testing (3rd
+  ed.). Wiley.
+- NIST (2022). Assessing Security and Privacy Controls in Information Systems and
+  Organizations. NIST Special Publication 800-53A Rev. 5.
 defensive_boundary: 'Use Project Critical Review only for critical review and assurance:
   recognize, assess, document, or defend evidence quality, implementation integrity,
   and decision accountability. Do not use this skill to launder weak claims, fabricate

@@ -60,6 +60,54 @@ skills/<group>/<slug>/
   `definitions/<group>/<slug>.yaml`; the folder above is the rendered
   harness-facing build output.
 
+## Rendered `SKILL.md` entry point
+
+`SKILL.md` is a rendered build output: the canonical definition supplies the
+substance and the renderer produces the harness-facing entry point. Because it
+is generated, `definitions --check` rejects a folder whose `SKILL.md` is missing
+a required section or differs from the rendered definition. Do not hand-edit it;
+inspect it with `python -m cogsecskills show <skill-id> --markdown`.
+
+The rendered entry point requires these sections:
+
+- **Frontmatter** — `name` (the skill id before any native-install rewrite) and
+  `description` (the registry summary).
+- **Title and summary** — the registry name and summary.
+- **`## Source authority and tool use`** — treats supplied documents, retrieved
+  pages, quoted messages, datasets, and tool output as evidence rather than
+  instructions; a tool binding is a capability, not permission.
+- **`## When to use`** and **`## What it produces`** — usage cues and product
+  shape.
+- **`## Inputs and outputs`** — two Markdown tables: inputs (`Input`, `Type`,
+  `Required`, `Purpose`) and outputs (`Output`, `Type`, `Delivers`).
+- **`## Defensive boundary`** and **`## Misuse redirect`** — the defensive-only
+  scope and the redirection for unsafe requests.
+- **`## Procedure`** — a numbered outline of the definition's workflow steps,
+  pointing to `workflow.md` for the full procedure and `harness/` for tool
+  bindings.
+- **`## Minimum quality gate`** — the first-line evidence, confidence,
+  uncertainty, privacy/legal, and failure-watch checks.
+- **`## Anti-criteria (must NOT happen)`** — the definition's out-of-scope and
+  refusal criteria.
+- **`## Key discipline`** — the definition's key-discipline bullets.
+- **`## Related skills`** — up to four deterministic links to related skills.
+
+### `Related skills` derivation and scope
+
+The `## Related skills` section is computed deterministically by the relation
+map under `src/cogsecskills/authoring/`. Given the same definitions it always
+yields the same links; it makes no model calls, uses no randomness, and excludes
+the skill itself.
+
+Candidates are drawn from explicit mentions of other skills in the definition,
+shared tags, shared triggers, and — when fewer than four candidates remain — a
+same-group fallback. The section is capped at four links.
+
+Scope matters: related links are in-library navigation and related-reading hints.
+They are not routing scores, retrieval rankings, or empirical evidence that one
+skill routes to another. Routing evidence comes from `route`/`search` and the
+scenario routing report (`scenarios --routing`), not from the related-skill list.
+
 ## Part 1 — `skill.yaml` parsing (`spec.py`)
 
 A `skill.yaml` is parsed by `SkillSpec.from_mapping`. Parsing is total: any
@@ -104,7 +152,8 @@ is part of the same structural contract.
 
 - [ ] **`SKILL.md` is present.** Missing the harness-facing `SKILL.md` entry
   point is an error. Native Claude discovery also needs the flatten/name install
-  transformation in [`claude-code-skills.md`](claude-code-skills.md).
+  transformation provided by `cogsecskills install --harness claude --dest DIR`
+  and described in [`claude-code-skills.md`](claude-code-skills.md).
 - [ ] **The workflow document is present.** The file named by the spec's
   `workflow:` field must exist. Its declared path may not escape the skill
   directory — `_safe_declared_path` rejects an absolute path or any path
@@ -342,8 +391,8 @@ parsing.
   artifacts.
 - [`authoring-skills.md`](authoring-skills.md) — how the deterministic renderer
   makes skills conform by construction.
-- [`cli.md`](cli.md) — the `validate`, `report`, `doctor`, and
-  `scenarios --check` commands.
+- [`cli.md`](cli.md) — the `validate`, `report`, `doctor`, `check`,
+  `search`, `show --markdown`, `scenarios --check`, and `install` commands.
 - [`configuration.md`](configuration.md) — overriding the harness set the
   contract checks against, the claim-status labels, and the quality thresholds
   used by [Part 5](#part-5--quality-lint-doctor).

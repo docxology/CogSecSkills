@@ -75,3 +75,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Mount the strongest real principled counter-case, not a straw man — the test only works if the challenge is credible.
 - Challenge for robustness, not contrarianism — the goal is to test whether the consensus holds, not to win.
 - Report the verdict honestly — if the consensus fails the challenge, say so and name the collection that would resolve the dispute.
+
+## Related skills
+
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Premortem Analysis](../../sat/premortem_analysis/SKILL.md)
+- [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)
+- [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)

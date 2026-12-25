@@ -62,6 +62,14 @@ harness:
   hermes: harness/hermes.md
 references:
 - GRADE / evidence-grading practice; PRISMA-style structured review.
+- 'Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement:
+  an updated guideline for reporting systematic reviews. BMJ, 372, n71.'
+- 'Guyatt, G. H., Oxman, A. D., Vist, G. E., et al. (2008). GRADE: an emerging consensus
+  on rating quality of evidence and strength of recommendations. BMJ, 336(7650), 924–926.'
+- Higgins, J. P. T., Thomas, J., Chandler, J., et al. (Eds.) (2019). Cochrane Handbook
+  for Systematic Reviews of Interventions (2nd ed.). Wiley.
+- Booth, A., Sutton, A., & Papaioannou, D. (2016). Systematic Approaches to a Successful
+  Literature Review (2nd ed.). Sage.
 defensive_boundary: 'Use Structured Literature Synthesis only for research-methods
   and synthesis integrity: recognize, assess, document, or defend reproducibility,
   calibrated confidence, and transparent synthesis. Do not use this skill to cherry-pick

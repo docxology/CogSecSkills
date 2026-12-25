@@ -34,15 +34,27 @@ uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
 uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdown
 uv run python -m cogsecskills check   # all validation and drift gates
+
+# Install native Claude Code skills into a destination directory (preflight first)
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
 ```
 
 To connect an agent harness, point it at `skills/<group>/<slug>/SKILL.md`, run
 `workflow.md`, and bind tools through the adapter path in the `skill.yaml` harness map.
-Each `SKILL.md` carries its inputs/outputs contract, numbered procedure outline,
-minimum quality gate, and anti-criteria so the entry point is self-contained.
+Each rendered `SKILL.md` is self-contained: it carries inputs/outputs tables, a
+numbered procedure outline, minimum quality gate, anti-criteria, and a
+deterministic `Related skills` section linking up to four related entries.
 The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).
+
+`cogsecskills install` flattens rendered skills into native Claude Code folders
+(`cogsec-<group>-<slug>`), rewrites each `SKILL.md` frontmatter `name`, and
+preflights every destination before writing. It refuses to overwrite an existing
+folder, file, or symlink. Select all skills with `--all`, one group with
+`--group GROUP`, or individual ids with repeated `--skill ID`; use `--dry-run`
+to preview the plan and `--format json` for machine-readable output.
 
 For discoverable Codex access to all 156 techniques, install the optional
 [Codex gateway](docs/harness-installation.md#discoverable-codex-gateway).
@@ -51,20 +63,24 @@ For discoverable Codex access to all 156 techniques, install the optional
 
 - **Manuscript:** [`CogSecSkills.pdf`](CogSecSkills.pdf) and
   [HTML](output/web/index.html). The manuscript's
-  [release manifest](docs/manuscript/S02_release_manifest.md) records its version,
-  environment, and local gate results. The sources are v1.8.0 dated 2026-10-01.
-  [Local acceptance](docs/release-1.8.0-acceptance.md) and the
-  [publication receipt](docs/release-1.8.0-publication.md) record the rendered
+  [release manifest](docs/manuscript/S02_release_manifest.md) records the current
+  local source candidate **v1.9.0** dated 2026-12-24, which is not yet published
+  or archived. Its local render and gate receipt is
+  [`docs/release-1.9.0-acceptance.md`](docs/release-1.9.0-acceptance.md).
+  The historical published **v1.8.0** manuscript (2026-10-01) is
+  recorded by its [local acceptance](docs/release-1.8.0-acceptance.md) and
+  [publication receipt](docs/release-1.8.0-publication.md), including rendered
   artifacts, exact release source, hosted CI, and archive verification.
   [The prior v1.7.0 review](docs/review-2026-10-01.md) preserves its own evidence
   and limits; use each release's receipt for later artifact identities.
 - **Software archive:** concept DOI
   [10.5281/zenodo.21513316](https://doi.org/10.5281/zenodo.21513316).
-  Published **v1.8.0** has version DOI
+  Historically published **v1.8.0** has version DOI
   [10.5281/zenodo.23090954](https://doi.org/10.5281/zenodo.23090954) and a
   [GitHub release](https://github.com/docxology/CogSecSkills/releases/tag/v1.8.0)
   with the verified manuscript, web bundle, source archive, and distributions.
-  The separate historical v1.0.0 manuscript archive has concept
+  The current v1.9.0 local source candidate has no version DOI, GitHub release,
+  or archive receipt. The separate historical v1.0.0 manuscript archive has concept
   [10.5281/zenodo.20804585](https://doi.org/10.5281/zenodo.20804585), version
   [10.5281/zenodo.20804586](https://doi.org/10.5281/zenodo.20804586).
   Citation metadata is in [`CITATION.cff`](CITATION.cff). The tag and retained
@@ -171,14 +187,23 @@ uv run python -m cogsecskills list
 uv run python -m cogsecskills list --group sat --status implemented
 uv run python -m cogsecskills list --limit 10 --format json
 
-# Inspect one skill
+# Inspect one skill (JSON spec, or the rendered SKILL.md entry point)
 uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses
+uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdown
 
-# Find the best skill for a free-text analytic need
-uv run python -m cogsecskills route "verify a viral claim before sharing it"
+# Search by names, triggers, tags, and metadata; or route a free-text need
+uv run python -m cogsecskills search "competing hypotheses" --group sat
+uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
+
+# Install native Claude Code skills (dry-run first; refuses collisions)
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
+uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
 
 # Validate the whole library (plan <-> build coherence + multiharness conformance)
 uv run python -m cogsecskills validate
+
+# Run every validation and generated-file drift gate together
+uv run python -m cogsecskills check
 
 # JSON status report
 uv run python -m cogsecskills report
@@ -298,8 +323,8 @@ runs against the real `skills/` tree: adding a malformed skill, or an
   those source surfaces.
 - Software release chain: concept DOI
   [10.5281/zenodo.21513316](https://doi.org/10.5281/zenodo.21513316).
-  [v1.8.0](https://zenodo.org/records/23090954) archives the immutable release
-  source; all 941 file payloads match its Git commit. The earlier
+  Historical [v1.8.0](https://zenodo.org/records/23090954) archives the immutable
+  release source; all 941 file payloads match its Git commit. The earlier
   [software record](https://zenodo.org/records/21520558) contains a source ZIP
   linked to the GitHub v1.7.0 tree, although its metadata says `1.0.0`.
 - Historical manuscript archive: **v1.0.0** on Zenodo — concept DOI

@@ -50,6 +50,14 @@ outputs:
   description: Per-claim extraction with source citation and quality grade.
 references:
 - GRADE / evidence-grading practice; PRISMA-style structured review.
+- 'Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement:
+  an updated guideline for reporting systematic reviews. BMJ, 372, n71.'
+- 'Guyatt, G. H., Oxman, A. D., Vist, G. E., et al. (2008). GRADE: an emerging consensus
+  on rating quality of evidence and strength of recommendations. BMJ, 336(7650), 924–926.'
+- Higgins, J. P. T., Thomas, J., Chandler, J., et al. (Eds.) (2019). Cochrane Handbook
+  for Systematic Reviews of Interventions (2nd ed.). Wiley.
+- Booth, A., Sutton, A., & Papaioannou, D. (2016). Systematic Approaches to a Successful
+  Literature Review (2nd ed.). Sage.
 when_to_use:
 - A decision or judgment needs to weigh a body of evidence, and a coherent, fully
   cited synthesis is required.
@@ -86,11 +94,21 @@ workflow_steps:
   text: Collect candidate sources where permitted, remove duplicate studies, mirrors,
     and reprints, and record what was excluded and why.
 - verbs:
+  - search
+  - read
+  - write
+  title: Record the search and screening log
+  text: Document the sources and databases searched, queries or citation-chasing paths,
+    screening decisions with reasons for exclusion, and counts at each stage so the
+    corpus can be reproduced and mirrors are not mistaken for independent studies.
+- verbs:
   - read
   - reason
   title: Extract claims and findings per source
   text: For each retained source, extract concrete claims, citations, tight paraphrases
-    or necessary quotes, and a per-source quality grade.
+    or necessary quotes, appraise methodological quality, risk of bias, and independence
+    (shared authors, data, funders, or reprints), and assign a per-source quality
+    grade.
 - verbs:
   - reason
   title: Cluster findings by theme
@@ -111,7 +129,8 @@ workflow_steps:
   title: Write the BLUF synthesis
   text: Put the bottom line up front, then present themes, evidence grades, conflicts,
     gaps, and full citations with every synthesized statement traceable to the evidence
-    table.
+    table. Report the search scope, screening counts, and main limitations so readers
+    can judge the synthesis's reach.
 anti_criteria:
 - Do **not** present a single source's claim as settled consensus.
 - Do **not** hide or smooth over conflicting findings.

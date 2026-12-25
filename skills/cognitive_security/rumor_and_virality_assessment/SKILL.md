@@ -83,3 +83,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - the first 2–6 hours after seeding are the highest-leverage counter-messaging window before sharing velocity compounds
 - assess network fit separately from content quality: a claim may be weak but perfectly structured for the target network's sharing norms
 - distinguish organic spread from coordinated amplification — the latter shows anomalously synchronized share timing and bot-signature accounts
+
+## Related skills
+
+- [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)
+- [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Crisis Rumor Monitoring](../../information_environment/crisis_rumor_monitoring/SKILL.md)

@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish elicitation from legitimate curiosity: elicitation escalates and re-probes when deflected; genuine curiosity does not
 - Never tip off the suspected elicitor during assessment — maintain normal affect while taking mental or written notes
 - Err toward reporting ambiguous cases to a security officer rather than self-resolving; the cost of a false positive is far lower than a missed contact
+
+## Related skills
+
+- [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)
+- [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
+- [Analytic Process Hardening](../../counterintelligence/analytic_process_hardening/SKILL.md)
+- [Starbursting](../../sat/starbursting/SKILL.md)

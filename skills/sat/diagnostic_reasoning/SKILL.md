@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - the key question is NOT 'is this consistent with H?' but 'how much more likely is this datum if H is true versus if H is false?' — the ratio is what matters
 - evaluate each hypothesis against the datum independently before comparing across hypotheses — avoid holistic pattern-matching
 - non-diagnostic evidence (equally likely under all hypotheses) should not change the ranking, no matter how striking it seems
+
+## Related skills
+
+- [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)
+- [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
+- [Narrative Ecosystem Mapping](../../information_environment/narrative_ecosystem_mapping/SKILL.md)
+- [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md)

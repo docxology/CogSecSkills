@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Velocity curves reveal injection events: sudden acceleration often marks amplification by a high-follower account or coordinated boost
 - Cross-community bridges are potentially high-impact propagation points — content that crosses ideological clusters can be harder to contain, though structural centrality alone is not proof of causal influence on spread
 - Network topology changes over time; snapshot analyses miss dynamic rewiring that happens during active operations
+
+## Related skills
+
+- [Network Analysis](../../sat/network_analysis/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)

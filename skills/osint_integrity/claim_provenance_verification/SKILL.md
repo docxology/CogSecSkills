@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - **Circular reporting is not corroboration.** Ten outlets that all cite one another back to a single unverified origin still constitute a single source, not independent confirmation.
 - **Independence is the test.** Corroboration only counts when it comes from a genuinely distinct origin, not from the same reporting chain or wire copy.
 - **Scope drift must be flagged.** Claims mutate as they are retold: a finding about a specific population, time, or margin is frequently restated as a universal, unconditional fact.
+
+## Related skills
+
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)

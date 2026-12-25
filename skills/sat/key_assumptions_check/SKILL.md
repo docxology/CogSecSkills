@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - **No free passes for comfort.** An assumption is not "solid" because it is familiar or comfortable; solidity must be earned with evidence.
 - **Load-bearing × uncertain = key.** A shaky assumption that nothing depends on is annoying, not dangerous; flag only the intersection.
 - **Expose the dependence.** A judgment that hides its assumptions overstates its certainty — rewrite it so the dependence is visible.
+
+## Related skills
+
+- [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)
+- [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
+- [Assumption Surfacing Review](../../critical_review/assumption_surfacing_review/SKILL.md)
+- [Argument Mapping](../../sat/argument_mapping/SKILL.md)

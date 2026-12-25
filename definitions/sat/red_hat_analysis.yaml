@@ -93,33 +93,49 @@ key_discipline:
 workflow_steps:
 - verbs:
   - read
+  title: Inventory adversary anchor sources
+  text: Read the adversary profile, situation context, and analytic question. Separate
+    what the adversary has stated or demonstrably done (doctrine, public statements,
+    past operations, organizational decisions) from what is inferred about their motives
+    or intentions. Record gaps in the profile — missing decision-history detail, unknown
+    resource constraints, or absent cultural context — and label each as a limitation
+    before constructing any frame.
+- verbs:
+  - read
   - reason
   title: Build the adversary frame
-  text: 'Read all available adversary profile information. Construct the adversary''s
-    internal worldview: their primary goals and how they prioritize among them; their
-    perceived constraints (resource, legal, normative, reputational); their risk tolerance
-    inferred from past behavior; the information environment they operate in; and
-    their organizational decision culture (centralized vs. distributed, risk-seeking
-    vs. risk-averse). Explicitly set aside your own evaluative frame at each step.'
+  text: 'From the anchored sources, reconstruct the adversary''s internal worldview:
+    prioritized goals, perceived constraints (resource, legal, normative, reputational),
+    risk tolerance inferred from behavioral history, information environment, and
+    decision culture (centralized vs. distributed, risk-seeking vs. risk-averse).
+    Tie each element of the frame to a specific source item or mark it as a labeled
+    inference, and set aside your own evaluative frame at each step.'
 - verbs:
   - reason
-  title: Develop adversary courses of action
-  text: 'From inside the adversary''s frame, identify the options available to them
-    in the current situation. For each plausible option, trace the internal decision
-    logic: what goal it serves, what risk it carries from their perspective, and what
-    they would need to believe for it to be their preferred choice. Identify the Most
-    Probable COA and the Most Dangerous COA separately. Note where these diverge —
-    divergence is analytically important.'
+  title: Develop and score adversary courses of action
+  text: 'From inside the adversary''s frame, enumerate options available in the current
+    situation. For each plausible option, trace the internal decision logic: which
+    goal it serves, the risk it carries from their perspective, the beliefs it requires,
+    and the evidence that would support or contradict their adopting it. Identify
+    the Most Probable COA and the Most Dangerous COA separately and note where they
+    diverge, labeling assumptions versus observed behavioral evidence.'
+- verbs:
+  - reason
+  title: Stress-test the frame for mirror imaging
+  text: Interrogate each COA for mirror-imaging assumptions — places where adversary
+    behavior is explained by how we would act. State the projected assumption, the
+    evidence for and against it, and an alternative explanation grounded in the adversary's
+    own logic. Identify the weakest evidence link in the frame, the alternative most
+    likely to overturn each COA, and the next discriminating check or collection item.
 - verbs:
   - reason
   - write
-  title: Flag mirror imaging and emit findings
-  text: 'Review the current analytic line for mirror-imaging assumptions: places where
-    adversary behavior is being explained by reference to how we would behave. For
-    each flag, state the assumption, the evidence for and against it, and an alternative
-    adversary-logic explanation. Emit the adversary frame, COAs with internal reasoning,
-    and the mirror-imaging flag list. Include indicators that would confirm or disconfirm
-    each COA.'
+  title: Emit findings with indicators and uncertainty
+  text: Write the adversary_frame, courses_of_action, and mirror_imaging_flags. For
+    every COA include the internal reasoning chain and concrete observable indicators
+    that would confirm or disconfirm it. Preserve uncertainty labels, state what the
+    analysis cannot determine from supplied evidence, and preserve credible alternative
+    interpretations rather than collapsing to a single narrative.
 anti_criteria:
 - do not evaluate adversary options by our own values or risk calculus — an action
   that seems irrational from our frame may be optimal from theirs

@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Name fallacies precisely using their recognized taxonomy (not just 'bad reasoning') — precision enables the person being briefed to recognize the pattern elsewhere
 - Assess severity: a fatal fallacy undermines the whole argument; a minor one weakens one sub-claim — over-calling everything 'fatal' destroys calibration
 - Distinguish formal fallacies (invalid logical form regardless of content) from informal fallacies (invalid due to content, context, or relevance), as the remedies differ
+
+## Related skills
+
+- [Logical Coherence Review](../../critical_review/logical_coherence_review/SKILL.md)
+- [Argument Mapping](../../sat/argument_mapping/SKILL.md)
+- [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+- [Propaganda Technique Classification](../../cognitive_security/propaganda_technique_classification/SKILL.md)

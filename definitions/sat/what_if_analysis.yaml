@@ -95,29 +95,45 @@ key_discipline:
 workflow_steps:
 - verbs:
   - read
-  title: Posit the scenario as fact
-  text: 'State the scenario in the past tense or as an accomplished fact: ''X has
-    occurred.'' Read the current context and baseline assumptions to understand what
-    this scenario contradicts. Do not evaluate plausibility at this stage — accept
-    the posit as given.'
+  title: Posit the scenario and map the baseline
+  text: Read the scenario posit, current context, and time horizon. Restate the posit
+    in the past tense as an accomplished fact so the backward-reasoning frame is active.
+    Record the baseline assumptions it contradicts, separate observations from inferences,
+    note missing inputs and evidence gaps, and suspend plausibility judgment during
+    the generative phase.
 - verbs:
   - reason
-  title: Reason backward to preconditions and pathways
-  text: 'Working from the assumed-true scenario, identify: (a) what conditions would
-    have had to pre-exist for this to happen — political, technical, organizational,
-    informational; (b) what causal pathways could have led from the current baseline
-    to this event; (c) which of these pathways are most plausible given existing evidence.
-    Then reason forward to map the immediate and second-order implications of the
-    scenario: what happens next, who is affected, what decisions are forced.'
+  title: Enumerate preconditions
+  text: Working from the assumed-true scenario, identify what conditions would have
+    had to pre-exist for it to occur — political, technical, organizational, informational,
+    and resource conditions. Bind each precondition to concrete evidence from the
+    context or label it as an assumption, and surface hidden assumption load in the
+    current baseline.
+- verbs:
+  - reason
+  title: Map causal pathways from baseline to event
+  text: Construct plausible causal pathways from the current baseline to the posited
+    event. For each pathway, cite which existing evidence is consistent or contradictory,
+    assess relative plausibility, and record which pathway has the weakest evidence
+    link and which alternative pathway is most likely to overturn the analysis.
+- verbs:
+  - reason
+  title: Forward-map implications and decision effects
+  text: 'From the posited event, reason forward to immediate, second-order, and third-order
+    implications: what happens next, which actors and systems are affected, and what
+    decisions are forced. Distinguish direct effects from speculative cascades and
+    note where prevailing mindset could still be filtering out disconfirming signals.'
 - verbs:
   - reason
   - write
   title: Derive indicators and revise probability
-  text: 'Identify the observable indicators that would be visible if the scenario
-    is developing or has occurred — what signals should collectors or analysts watch
-    for. Reassess the probability of the scenario in light of the precondition and
-    pathway analysis: has working through the scenario revealed it is more or less
-    plausible than initially assessed? Write the what_if_report covering all sections.'
+  text: Derive observable indicators that would show the scenario is developing or
+    has occurred, prioritized for collection and tied to specific pathways. Reassess
+    probability against the preconditions and pathways, justifying why the scenario
+    deserves more or less weight than before on the surfaced evidence. Write the what_if_report
+    covering posit, preconditions, pathways, implications, indicators, revised probability,
+    and collection implications, with uncertainty labels and the next discriminating
+    check.
 anti_criteria:
 - do not soften the posit to 'what if this might happen' — the scenario must be stated
   as fact to activate the backward-reasoning discipline

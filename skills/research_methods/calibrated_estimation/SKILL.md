@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - express uncertainty numerically; vague words like 'likely' carry idiosyncratic interpretations across recipients
 - calibration is measured over many forecasts — log predictions before resolution, compare forecast probabilities with observed frequencies, and score accuracy with a declared proper scoring rule; a single forecast cannot establish calibration
 - distinguish uncertainty about an estimated probability from an interval predicting a numeric outcome; do not score an interval around a probability by checking whether the binary outcome zero or one lies inside it
+
+## Related skills
+
+- [Probabilistic Forecasting Evaluation](../../research_methods/probabilistic_forecasting_evaluation/SKILL.md)
+- [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md)
+- [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md)
+- [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)

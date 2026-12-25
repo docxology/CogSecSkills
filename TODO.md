@@ -4,13 +4,15 @@ Forward-only tracker for source-owned work. Keep history in completed changelog
 or commit messages; keep this file focused on the current state and next useful
 work.
 
-## Verified State (expanded catalogue, 2026-12-24)
+## Verified State (total improvements round, 2026-12-24)
 
-The current source candidate has local checks recorded below. The v1.8.0
+The current v1.9.0 source candidate has local checks recorded below. The v1.8.0
 rendered artifacts, hosted CI, GitHub assets and archive remain historical
 release evidence; no new release or archive is asserted. The prior v1.7.0
 review remains historical; publication identity is recorded in
 [`docs/release-1.8.0-publication.md`](docs/release-1.8.0-publication.md).
+The current candidate's local source and render acceptance is recorded in
+[`docs/release-1.9.0-acceptance.md`](docs/release-1.9.0-acceptance.md).
 
 - Library gate: `validate` -> `0 error(s), 0 warning(s)`.
 - Quality gate: `doctor` -> `validation: 0 error(s); quality: 0 finding(s)`.
@@ -23,8 +25,10 @@ review remains historical; publication identity is recorded in
 - Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.
 - Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
 - Composite gate: `check` -> `10/10 gates passed`.
-- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1632 passed`, `99.27% total coverage` with branch measurement enabled.
-- Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 54 source files`.
+- Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; native Claude Code install preflights collisions and supports dry-run.
+- Manuscript render: 92-page PDF and 16-fragment HTML rendered from 16 source files; template validation all 9 checks passed; PDF contains 156/156 exact skill identifiers.
+- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1679 passed`, `99.41% total coverage` with branch measurement enabled.
+- Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 56 source files`.
 
 ## Historical verification (2026-10-18 and earlier)
 

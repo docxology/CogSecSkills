@@ -75,3 +75,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - map what is required by the activity's logic, not only what has been observed — gaps in the map are collection requirements
 - distinguish irreversible steps (choke points that confirm commitment) from reversible preparatory steps
 - every step must have at least one observable indicator — steps with no indicator are collection gaps, not confirmed blanks
+
+## Related skills
+
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Argument Mapping](../../sat/argument_mapping/SKILL.md)
+- [Chronologies & Timelines](../../sat/chronologies_and_timelines/SKILL.md)
+- [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)

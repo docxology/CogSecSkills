@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - distinguish technique identification (what rhetorical move is this) from intent attribution (who made this and why) — the former is evidential, the latter is inferential and must be labeled as such
 - note co-deployed technique interactions: bandwagon amplifies name-calling; glittering generalities prime transfer — the combination is more potent than the sum
 - apply the IPA and extended-taxonomy labels consistently before adding idiosyncratic labels — interoperability across analysts requires shared vocabulary
+
+## Related skills
+
+- [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)
+- [Logical Fallacy Detection](../../cognitive_security/logical_fallacy_detection/SKILL.md)
+- [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md)
+- [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)

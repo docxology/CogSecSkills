@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat audiences as capable reasoners; do not exploit emotion, inflame outrage, or isolate critics.
 - Define indicators that measure institutional behavior and audience confidence without overclaiming causal success.
 - Preserve uncertainty about how much trust can be restored, and note which communities may reasonably decline engagement.
+
+## Related skills
+
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+- [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md)
+- [Source Vetting](../../osint_integrity/source_vetting/SKILL.md)
+- [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)

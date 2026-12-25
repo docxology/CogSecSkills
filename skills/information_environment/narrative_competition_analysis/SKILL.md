@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Frame early: the first credible narrative to occupy cognitive space has a structural advantage (illusory truth effect, continued influence effect)
 - Assess durability, not just current salience — a narrative's ability to survive debunking is a separate dimension from its current spread
 - Identify the narrative's core emotional appeal before designing any counter-measure; attacking the facts while ignoring the emotional frame rarely works
+
+## Related skills
+
+- [Narrative Ecosystem Mapping](../../information_environment/narrative_ecosystem_mapping/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)

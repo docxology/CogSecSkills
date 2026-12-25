@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Never treat the triage as a finding of misconduct; route to the authorized program and let it investigate.
 - Check immediate-safety and data-loss concerns before routine processing.
 - Minimize personal data and exclude protected traits from the severity rationale.
+
+## Related skills
+
+- [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
+- [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md)
+- [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)

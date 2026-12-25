@@ -77,6 +77,8 @@ references:
 - 'W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation. https://www.w3.org/TR/prov-o/'
 - 'Moreau, L. & Groth, P. (2013). Provenance: An Introduction to PROV. Morgan & Claypool
   Publishers.'
+- W3C (2013). PROV-Overview. W3C Working Group Note. https://www.w3.org/TR/prov-overview/
+- W3C (2013). Constraints of the PROV Data Model. W3C Recommendation. https://www.w3.org/TR/prov-constraints/
 defensive_boundary: 'Use Provenance Graph Validation only for defensive OSINT integrity
   work: recognize, assess, validate, or defend claims about source derivation, independence,
   and evidence lineage. Do not use this skill to map private personal networks, deanonymize

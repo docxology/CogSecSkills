@@ -53,7 +53,8 @@ If a request asks Project Critical Review to launder weak claims, fabricate revi
 4. **CONSTRUCTIVE pass** — `reason`
 5. **Classify findings** — `reason`
 6. **Verify-the-verifier** — `exec`, `read`
-7. **Deliver the BLUF report** — `write`
+7. **Bind recommendation to decision bar and residual risk** — `reason`, `write`
+8. **Deliver the BLUF report** — `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -81,3 +82,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - **Calibrate severity and confidence separately.** Severity is "how bad if true"; confidence is "how sure are we" — keep them independent.
 - **The constructive pass does not launder the critical pass.** Strengths are reported in addition to, never instead of, the defects.
 - **Verify gate claims.** Bind any credited result to the exact reviewed source, command, environment, and actual output. Record the commit and any reviewed patch or snapshot digest.
+
+## Related skills
+
+- [Claim-Evidence Audit](../../critical_review/claim_evidence_audit/SKILL.md)
+- [Model Card Review](../../critical_review/model_card_review/SKILL.md)
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)

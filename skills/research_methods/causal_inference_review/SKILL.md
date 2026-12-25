@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Interrogate the identification strategy against its untestable assumptions and name which assumption carries the most weight.
 - Distinguish statistical association, predictive fit, and causal effect; a precise estimate can rest on a mistaken counterfactual.
 - Check whether confounding, collider, selection, or measurement problems could produce the reported sign before crediting the mechanism.
+
+## Related skills
+
+- [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
+- [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)
+- [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
+- [Claim-Evidence Audit](../../critical_review/claim_evidence_audit/SKILL.md)

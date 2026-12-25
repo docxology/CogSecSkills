@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Each transfer event (person A to person B, local to cloud storage) must be logged as its own row
 - Volatile web content must be archived to a persistent store (Wayback Machine, local WARC) before any hash is considered meaningful
 - A gap in custody is not automatically disqualifying but must be explicitly acknowledged and explained
+
+## Related skills
+
+- [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+- [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)

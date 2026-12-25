@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Examine oracle and judge validity before counting a blocked case as resistance, including refusals mislabeled as failures and benign outputs mislabeled as success.
 - Separate observed test results from inferred coverage; an untested vector is a gap, never a pass.
 - Keep the review defensive: identify missing test categories and safer test designs without writing attack payloads or evasion guidance.
+
+## Related skills
+
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md)
+- [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
+- [Indirect Prompt Injection Triage](../../cognitive_security/indirect_prompt_injection_triage/SKILL.md)

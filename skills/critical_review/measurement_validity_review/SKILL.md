@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Bind every validity or reliability claim to reported evidence and population; label extrapolation to a new setting or subgroup as inference.
 - Treat unreported item content, missing factor structure, and unknown rater training as gaps, not as acceptable defaults.
 - Keep the review defensive: improve measurement and reporting quality without crafting a measure to yield a desired finding or helping game a metric.
+
+## Related skills
+
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Model Card Review](../../critical_review/model_card_review/SKILL.md)
+- [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)
+- [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)

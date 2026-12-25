@@ -22,6 +22,9 @@ tools:
 - verb: reason
   purpose: systematically generate questions across all six interrogative categories
     and prioritize by analytic importance
+- verb: ask
+  purpose: elicit missing context or question categories from the analyst when an
+    interrogative is thin or scope is ambiguous
 - verb: write
   purpose: produce the question map organized by interrogative and ranked by priority
 inputs:
@@ -47,6 +50,10 @@ references:
   (3rd ed.). SAGE/CQ Press.
 - Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). SAGE/CQ Press.
+- 'U.S. Government, Central Intelligence Agency (2009). A Tradecraft Primer: Structured
+  Analytic Techniques for Improving Intelligence Analysis.'
+- 'Beebe, S. M., & Pherson, R. H. (2015). Cases in Intelligence Analysis: Structured
+  Analytic Techniques in Action (2nd ed.). CQ Press.'
 when_to_use:
 - a new topic, actor, or operation is being scoped and analysts may not yet know what
   they do not know
@@ -83,17 +90,33 @@ workflow_steps:
     this stage.
 - verbs:
   - reason
-  title: Rate and prioritize
-  text: 'For each question, estimate its analytic priority: how much would the answer
-    change the assessment? Classify as High / Medium / Low. Flag questions that are
-    currently unanswerable (collection gap) versus those answerable from existing
-    sources.'
+  title: Add absence, counterfactual, and adversary-intent questions
+  text: For each interrogative, explicitly add questions about what is missing, what
+    would falsify the current view, what an adversary would withhold or plant, and
+    what change over time would matter. Absence questions (e.g., 'Why is X not mentioned?')
+    must appear in at least two categories; treat a category with only presence questions
+    as incomplete.
+- verbs:
+  - reason
+  title: Tie questions to evidence and rate priority
+  text: For each question, cite the excerpt or gap that makes it pressing and estimate
+    its analytic priority — how much would the answer change the assessment? Classify
+    as High / Medium / Low, and flag questions that are currently unanswerable (collection
+    gap) versus those answerable from existing sources.
+- verbs:
+  - reason
+  - ask
+  title: Audit coverage and fill thin categories
+  text: Re-walk all six interrogatives and count substantive distinct questions per
+    category. If a category has fewer than three questions or merely restates another
+    category's questions, flag the thin category and, if the analyst holds additional
+    context or scope, ask for it before generating the missing questions.
 - verbs:
   - write
   title: Produce the question map and key unknowns summary
   text: Emit the full question table organized by interrogative with priority ratings.
-    Write the key-unknowns summary highlighting the highest-priority unanswered questions
-    and what analytic collection actions they imply.
+    Write the key-unknowns summary highlighting the highest-priority unanswered questions,
+    what answering each would reveal, and the next discriminating check they imply.
 anti_criteria:
 - do not answer questions during the generation phase — answering during generation
   anchors and prunes the question space

@@ -87,3 +87,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - coordination signals matter as much as content: synchronized timing, cross-amplification, identical text variants, and inauthentic behavior patterns are often more diagnostic than content alone
 - be explicit about alternative explanations: spontaneous viral misinformation can mimic coordinated campaigns; state what would distinguish them
 - attribution confidence must be explicitly rated on a scale (Low/Moderate/High) with stated basis — never assert attribution without stating the evidence
+
+## Related skills
+
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
+- [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)

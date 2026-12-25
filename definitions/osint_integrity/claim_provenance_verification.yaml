@@ -52,6 +52,10 @@ outputs:
     the single weakest link.
 references:
 - First Draft / Bellingcat verification practice (provenance, source, date, location).
+- 'W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation. https://www.w3.org/TR/prov-o/'
+- 'Silverman, C. (ed.) (2014). Verification Handbook: A Definitive Guide to Verifying
+  Digital Content for Emergency Coverage. European Journalism Centre. https://verificationhandbook.com/'
+- Caulfield, M. A. (2017). Web Literacy for Student Fact-Checkers. Pressbooks. https://webliteracy.pressbooks.com/
 when_to_use:
 - Someone asks "is this true?" about a circulating statistic, quote, or report.
 - A claim is widely repeated but you cannot tell where it actually came from.

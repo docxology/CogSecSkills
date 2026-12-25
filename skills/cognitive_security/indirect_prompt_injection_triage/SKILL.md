@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish an observed indicator from an inference about intent and from speculation about impact.
 - Always record benign alternatives, such as legitimate template text, documentation quotes, or authorized test fixtures.
 - Prefer containment and escalation over definitive attribution while the pipeline trace is incomplete.
+
+## Related skills
+
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+- [Prompt Injection Test Coverage Review](../../critical_review/prompt_injection_test_coverage_review/SKILL.md)
+- [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)
+- [Voice Clone Impersonation Triage](../../cognitive_security/voice_clone_impersonation_triage/SKILL.md)

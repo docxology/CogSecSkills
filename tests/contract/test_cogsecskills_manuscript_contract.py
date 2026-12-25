@@ -403,3 +403,42 @@ def test_docs_do_not_call_generated_skill_yaml_the_source_of_truth():
     assert "canonical YAML under ``definitions/`` owns" in _read(
         PROJECT_ROOT / "src" / "cogsecskills" / "core" / "spec.py"
     )
+
+
+def test_manuscript_describes_ergonomics_discovery_and_entry_point_contract():
+    section = MANUSCRIPT / "09_ergonomics_and_discovery.md"
+    assert section.is_file()
+    text = _read(section)
+    assert _section_headings([section]) == {
+        "09_ergonomics_and_discovery.md": (
+            "Ergonomics, Discovery, and Installation",
+            "sec:ergonomics_discovery",
+        )
+    }
+    assert "python -m cogsecskills search" in text
+    assert "python -m cogsecskills route" in text
+    assert "python -m cogsecskills check" in text
+    assert "python -m cogsecskills install --harness claude" in text
+    assert "show <skill_id> --markdown" in text
+    assert "## The Self-Contained `SKILL.md` Entry Point" in text
+    for component in (
+        "Source authority and tool use",
+        "When to use",
+        "What it produces",
+        "Inputs and outputs",
+        "Defensive boundary",
+        "Misuse redirect",
+        "Minimum quality gate",
+        "Anti-criteria (must NOT happen)",
+        "Key discipline",
+    ):
+        assert component in text
+    assert "## Related skills" in text
+    assert "up to four" in text
+    assert "shared non-generic tags" in text
+    assert "same-group fallback" in text
+    assert "dry run" in text and "preflight" in text
+    assert "not empirical validation" in text
+    assert "does not establish field effectiveness" in text
+    assert "09_ergonomics_and_discovery.md" in _read(MANUSCRIPT / "README.md")
+    assert "sec:ergonomics_discovery" in _read(MANUSCRIPT / "SYNTAX.md")

@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat unreported data provenance as a gap that lowers confidence in the result, not as clean evidence.
 - Consider temporal leakage, benchmark reuse across model families, and tuning on test feedback alongside direct text overlap.
 - Keep the review defensive: assess leakage and recommend cleaner evaluation practice without helping hide contamination or optimize against benchmark items.
+
+## Related skills
+
+- [Prompt Injection Test Coverage Review](../../critical_review/prompt_injection_test_coverage_review/SKILL.md)
+- [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Reproducibility Assessment](../../critical_review/reproducibility_assessment/SKILL.md)

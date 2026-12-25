@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - use directed arrows to record WHO acts on WHOM or WHAT causes WHAT, not mere association
 - distinguish 'is a', 'causes', 'depends on', and 'contradicts' as distinct link types
 - after drafting, check every leaf node: if it has no outbound links, ask whether it is truly terminal or whether reasoning stopped prematurely
+
+## Related skills
+
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
+- [Argument Mapping](../../sat/argument_mapping/SKILL.md)
+- [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)

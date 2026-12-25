@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - separate WHAT IS KNOWN (sourced, dated) from WHAT IS INFERRED — never merge them in the same row
 - record confidence level per event, not just the event itself — a low-confidence date poisons downstream causal claims
 - a gap in the record is itself a datum: note it explicitly rather than silently skipping it
+
+## Related skills
+
+- [Process & Gantt Mapping](../../sat/process_and_gantt_mapping/SKILL.md)
+- [Logical Fallacy Detection](../../cognitive_security/logical_fallacy_detection/SKILL.md)
+- [Prebunking & Inoculation Design](../../cognitive_security/prebunking_inoculation_design/SKILL.md)
+- [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)

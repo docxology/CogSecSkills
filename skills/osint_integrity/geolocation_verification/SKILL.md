@@ -75,3 +75,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - never anchor to the claimed location first; start landmark-agnostic and let features converge
 - shadow angle and vegetation season are independent physical constraints — a shadow inconsistent with the claimed date/time or location is a strong disconfirming signal that must be reconciled (possible tampering, wrong time, or wrong place), but it is not by itself a standalone falsifier of either the date or the location
 - document every reference source and feature match so the conclusion is reproducible
+
+## Related skills
+
+- [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)

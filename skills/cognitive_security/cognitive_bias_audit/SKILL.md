@@ -82,3 +82,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - rate distortion magnitude by domain stakes and logical path-dependence, not by how uncomfortable the bias sounds
 - pair every identified bias with a debiasing action that is actually feasible for this analyst in this context
 - the taxonomy should cover: availability/representativeness/anchoring (heuristic biases), confirmation bias and its variants, mirror-imaging, groupthink and social proof, motivated reasoning and politicization, projection bias, and satisficing
+
+## Related skills
+
+- [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
+- [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
+- [Structured Self-Critique](../../sat/structured_self_critique/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)

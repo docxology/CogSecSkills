@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Prefer earliest available publication records and independent corroboration over metadata alone, and record search coverage.
 - Keep provenance findings calibrated as non-forensic judgments, preserving alternative explanations and unknown chain segments.
 - Never invent issuer verification, timestamp assurance, or authenticity conclusions the supplied records do not support.
+
+## Related skills
+
+- [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+- [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)

@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Record exact identifiers and collection time with the item; counts and rankings change after collection and may not replay.
 - Distinguish platform-issued timestamps from client-rendered local times, edits, and deleted-content placeholders.
 - Never treat a field that is absent from a screenshot or truncated export as proof the platform never recorded it.
+
+## Related skills
+
+- [Denial & Deception Detection](../../counterintelligence/denial_and_deception_detection/SKILL.md)
+- [Web Archive Preservation Review](../../osint_integrity/web_archive_preservation_review/SKILL.md)
+- [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md)
+- [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)

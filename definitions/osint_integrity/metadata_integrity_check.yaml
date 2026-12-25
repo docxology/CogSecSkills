@@ -52,6 +52,10 @@ references:
 - First Draft News (2019). Visual Verification Guide, Chapter on Metadata. firstdraftnews.org.
 - Berghel, H. (2007). Hiding Data, Forensics, and Anti-Forensics. Communications of
   the ACM, 50(4).
+- 'Camera & Imaging Products Association / JEITA (2019). Exchangeable Image File Format
+  for Digital Still Cameras: Exif Version 2.32 (JEITA CP-3451C / CIPA DC-008).'
+- 'Adobe Systems (2012). XMP Specification Part 1: Data Model, Serialization, and
+  Core Properties. Adobe Systems Incorporated.'
 when_to_use:
 - a file or image is submitted as evidence and its origin, date, or authorship needs
   verification
@@ -80,35 +84,78 @@ key_discipline:
 workflow_steps:
 - verbs:
   - read
-  title: Extract all metadata fields
-  text: Extract the full metadata payload using appropriate tooling (ExifTool for
+  title: Preserve and extract all metadata fields
+  text: Record a hash of the supplied file or capture the post state before analysis,
+    then extract the full metadata payload using appropriate tooling (ExifTool for
     files; platform API or third-party inspection tools for posts). Capture embedded
-    fields (EXIF DateTimeOriginal, GPS coordinates, CameraModel, Software, Author,
-    ModifyDate) and platform-assigned fields (upload timestamp, account creation date,
-    server-generated ID). Record which fields are present, which are absent, and which
-    were added by the platform rather than the originating device.
+    EXIF, XMP, IPTC, container, and stream-level fields (DateTimeOriginal, OffsetTime,
+    GPS coordinates and GPSDateStamp, Make/Model, Software/ProcessingSoftware, Author,
+    ModifyDate) plus platform-assigned fields (upload timestamp, account creation
+    date, server-generated ID). Record which fields are present, which are absent,
+    which extractor and version produced each value, and which fields were added by
+    the platform rather than the originating device.
+- verbs:
+  - read
+  - reason
+  title: Separate metadata layers and normalize values
+  text: 'Organize observations by source layer: originating-device fields, software-added
+    processing fields, container or platform-assigned fields, and externally supplied
+    claims. Normalize timestamps to UTC while keeping raw values and offsets, normalize
+    GPS coordinates to a stated datum and verify hemisphere signs, and record units
+    and character encodings. Keep the raw and normalized values side by side so later
+    comparisons rest on explicit transformations rather than silent adjustments.'
 - verbs:
   - reason
-  title: Assess internal and external consistency
-  text: 'Check for internal consistency: do DateTimeOriginal, GPS timestamp, and file
-    ModifyDate tell the same story? Does the CameraModel match the software version?
-    Does the GPS coordinate match the claimed location? Then check external consistency
-    against the claimed provenance: does the embedded date match when the event is
-    alleged to have occurred? Flag any field that contradicts the claim or another
-    field. Assess each inconsistency for whether it is better explained by legitimate
-    causes (platform re-encoding, timezone conversion error, device clock drift) or
-    by manipulation.'
+  title: Check structural tampering indicators
+  text: Inspect for signs of selective editing or splicing before comparing semantics.
+    Look for an embedded EXIF thumbnail that does not match the main image, offsets
+    or field lengths that suggest appended or rewritten segments, contradictory XMP
+    history versus EXIF timestamps, editing-software tags inconsistent with camera
+    metadata, zeroed or truncated fields beside residual traces, and impossible device
+    model, firmware, or image-dimension combinations. Record each indicator with its
+    location and competing benign explanations such as transcoding.
+- verbs:
+  - reason
+  title: Assess internal consistency
+  text: 'Cross-check fields against one another: do DateTimeOriginal, OffsetTime,
+    GPSDateStamp, and file ModifyDate tell one coherent story in a consistent timezone?
+    Do Make/Model, focal length, exposure, and dimensions match the claimed device?
+    Does GPS position agree with any stated location or scene landmarks? Does Software/ProcessingSoftware
+    indicate legitimate re-encoding or unexplained mutation? Assess each discrepancy
+    for whether it is better explained by legitimate causes (platform re-encoding,
+    timezone conversion error, device clock drift, rollover) or by manipulation, and
+    flag unresolved fields.'
+- verbs:
+  - read
+  - reason
+  title: Assess external consistency against claimed provenance
+  text: Compare embedded and platform-assigned metadata against the claimed provenance
+    and independent public evidence — event timing, geolocation and landmarks, weather
+    or news records, corroborating media from other sources, and platform upload timestamps.
+    Flag every field that contradicts the claim or external evidence, and note where
+    metadata is merely consistent rather than distinctive; do not treat agreement
+    as authentication.
+- verbs:
+  - reason
+  title: Explain absence and assess spoofing risk
+  text: For each missing or stripped field, distinguish routine platform stripping
+    and transcoding from deliberate pre-upload sanitization using residual traces
+    (retained XMP/IPTC blocks, container padding, partial headers, platform metadata
+    carried forward). Assign each key field a status — corroborates claim, neutral,
+    contradicts claim, or absent — and weigh spoofing risk, noting that single-field
+    edits are common while coherent multi-field forgery is harder yet still feasible.
+    Identify the weakest link, the most likely alternative explanation, and the next
+    discriminating check.
 - verbs:
   - reason
   - write
-  title: Assign confidence ratings and verdict
-  text: 'For each key metadata field, assign a confidence rating: corroborates claim,
-    neutral (consistent but not distinctive), contradicts claim, or absent (stripped
-    or never present). Assess the overall spoofing risk: single-field edits are common;
-    coherent multi-field spoofing is harder and rarer. Render an overall integrity
-    verdict — consistent, inconsistent, or insufficient — with a plain-language narrative
-    explaining what the metadata establishes and what additional corroboration is
-    required before evidential use.'
+  title: Write metadata assessment and integrity narrative
+  text: Produce the field-by-field metadata_assessment table with each value, source
+    layer, raw and normalized form, status, and risk note, then render an overall
+    integrity verdict — consistent, inconsistent, or insufficient — in the integrity_narrative.
+    State plainly what the metadata does and does not establish, label observations
+    versus inferences, explain absences, and specify the additional corroboration
+    required before evidential use.
 anti_criteria:
 - do not treat any single metadata field as definitive — GPS coordinates, timestamps,
   and author fields are all trivially editable

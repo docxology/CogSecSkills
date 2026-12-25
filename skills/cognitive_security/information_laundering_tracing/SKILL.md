@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Classify each node by outlet credibility tier before assessing the laundering leap — a Tier-3 tabloid → Tier-2 partisan blog is a smaller leap than Tier-2 → Tier-1 mainstream
 - Mark where caveats ('alleged', 'unverified', 'according to anonymous source') were present and when they were stripped — caveat removal is the signature of laundering
 - Distinguish saturation laundering (dozens of low-credibility citations overwhelming search results) from blue-check laundering (a single high-credibility outlet canonizing the claim)
+
+## Related skills
+
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+- [Disinformation Attribution](../../counterintelligence/disinformation_attribution/SKILL.md)
+- [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)

@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - every factual claim in the body must cite a source or be labeled as an assumption — unlabeled inferences are invisible liabilities
 - caveats and countervailing evidence belong in the report body, not as an afterthought or footnote
 - descending order of importance: each paragraph should matter less than the one before it, so truncation at any point leaves the most important content intact
+
+## Related skills
+
+- [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md)
+- [Evidence Grading](../../research_methods/evidence_grading/SKILL.md)
+- [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)

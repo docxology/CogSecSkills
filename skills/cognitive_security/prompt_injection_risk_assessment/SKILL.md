@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Rate impact by the most consequential capability reachable from the exposure, including tool calls, memory writes, and data disclosure.
 - Avoid authoring or reproducing adversarial payloads; describe exposure classes and defensive controls only.
 - State what architecture, configuration, or runtime behavior remains unverified and how confidence would change with that evidence.
+
+## Related skills
+
+- [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+- [Indirect Prompt Injection Triage](../../cognitive_security/indirect_prompt_injection_triage/SKILL.md)
+- [Prompt Injection Test Coverage Review](../../critical_review/prompt_injection_test_coverage_review/SKILL.md)
+- [Algorithmic Amplification Review](../../information_environment/algorithmic_amplification_review/SKILL.md)

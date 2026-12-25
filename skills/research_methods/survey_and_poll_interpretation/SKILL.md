@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Interpret every percentage with its questionnaire wording and response categories; wording changes are a first-class finding, not a footnote.
 - Treat margin of error as a sampling-error statement under a design, not a total error budget; coverage and nonresponse uncertainty still apply.
 - Compare subgroups only when their unweighted sample sizes and standard errors support the contrast.
+
+## Related skills
+
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+- [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md)
+- [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
+- [Causal Inference Review](../../research_methods/causal_inference_review/SKILL.md)

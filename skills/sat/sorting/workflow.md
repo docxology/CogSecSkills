@@ -11,7 +11,13 @@ Choose one primary and at least one secondary sort dimension. Assign each eviden
 ## Step 3 — Identify clusters and outliers (reason, write)
 Name each dominant cluster and characterize what it represents analytically. Identify items that fall outside every cluster. For each outlier, write a brief note explaining what hypothesis could account for its anomalous position (e.g., deception artifact, measurement error, genuine surprise).
 
-## Step 4 — Produce sorted table and outlier flags (write)
+## Step 4 — Test the structure on alternative axes (reason)
+Re-sort the same inventory on an independently chosen secondary or alternative dimension and compare whether the dominant clusters and flagged anomalies persist. Where a cluster or outlier appears under only one axis, mark it axis-dependent rather than treating an artifact of the chosen dimension as a stable finding.
+
+## Step 5 — Record analytic significance and next discrimination (reason, write)
+For each cluster and outlier, state the competing explanations it could support (deception artifact, measurement error, genuine surprise, collection gap), the nearest discriminating check, and the confidence the evidence warrants. Attach those notes to the sorted table and outlier flags so the structure feeds directly into ACH or indicators validation without concealment of uncertainty.
+
+## Step 6 — Produce sorted table and outlier flags (write)
 Emit the sorted table with cluster labels and the outlier-flag list. Record which dimensions were used and invite re-sorting on alternatives.
 
 ## Evidence requirements

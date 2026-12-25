@@ -89,3 +89,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - rank vulnerabilities by exploitability times impact, never by how uncomfortable they are to surface or by the seniority of whoever introduced them
 - the red team's job is to find failure modes, not to balance them against strengths — balance is for the final synthesis, not the red team phase
 - distinguish vulnerabilities that are inherent to the approach from those that are remediable — remediable ones get mitigations, inherent ones plus any high-exploitability high-impact chain that mitigations cannot fully close feed the go/no-go call
+
+## Related skills
+
+- [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
+- [Premortem Analysis](../../sat/premortem_analysis/SKILL.md)
+- [Team A / Team B](../../sat/team_a_team_b/SKILL.md)
+- [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)

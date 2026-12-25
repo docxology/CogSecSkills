@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat Brier score and logarithmic score as proper scoring rules and report them with the number of resolved forecasts, not as standalone proof of skill.
 - Separate calibration from resolution and sharpness so an uninformative base-rate forecaster is not mistaken for a skilled one.
 - Compare against a reference class or base rate; calibration on a narrow question set does not generalize to other reference classes.
+
+## Related skills
+
+- [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md)
+- [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md)
+- [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md)
+- [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)

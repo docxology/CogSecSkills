@@ -52,8 +52,9 @@ If a request asks Source Credibility Evaluation to increase persuasive impact, e
 3. **Assign the source-reliability letter** — `reason`, `write`
 4. **Assess the specific claim independently** — `read`, `search`, `reason`
 5. **Assign the information-credibility number** — `reason`, `write`
-6. **Preserve the two-axis distinction** — `write`
-7. **Bound downstream use** — `reason`, `write`
+6. **Record evidence provenance and confidence** — `reason`, `write`
+7. **Preserve the two-axis distinction** — `write`
+8. **Bound downstream use** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
@@ -76,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - The **letter** judges the *source* — its history, position, access, and incentives — independent of this specific claim.
 - The **number** judges *this specific claim* — whether independent evidence confirms, contradicts, or is absent for it.
+
+## Related skills
+
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
+- [Adversarial Deception Review](../../counterintelligence/adversarial_deception_review/SKILL.md)

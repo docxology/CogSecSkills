@@ -23,6 +23,7 @@ from cogsecskills.authoring.author import (
     load_definition_file,
     rendered_definition_files,
 )
+from cogsecskills.authoring.relations import related_skill_map
 from cogsecskills.authoring.schema import validate_definition_fields
 from cogsecskills.core.loader import discover_skills, skills_root
 from cogsecskills.core.locate import resolve_root
@@ -267,13 +268,16 @@ def write_definitions(
 ) -> DefinitionWriteResult:
     """Write canonical definitions and render every definition-owned skill."""
     definitions = _definitions_for_write(root)
+    related_map = related_skill_map(definitions, load_registry(root).entries)
     # Stage once, so the bytes we publish are exactly the ones preflighted.
     files: dict[Path, str] = {}
     written_defs: list[Path] = []
     rendered: list[str] = []
     for skill_id, definition in sorted(definitions.items()):
         path = definition_path(skill_id, root)
-        outputs = rendered_definition_files(definition, root=root, harnesses=harnesses)
+        outputs = rendered_definition_files(
+            definition, root=root, harnesses=harnesses, related=related_map
+        )
         unknown = set(definition).difference(ALLOWED_DEFINITION_FIELDS)
         if unknown:
             names = ", ".join(sorted(map(repr, unknown)))
@@ -503,6 +507,7 @@ def check_definitions(
             valid_fields[skill_id] = definition
     findings.extend(_reused_negative_control_findings(valid_fields))
     findings.extend(_reused_quality_field_findings(valid_fields))
+    related_map = related_skill_map(definitions, registry.entries)
 
     for skill_id, definition in sorted(definitions.items()):
         expected_path = definition_path(skill_id, root)
@@ -526,7 +531,10 @@ def check_definitions(
             continue
         try:
             rendered = rendered_definition_files(
-                definition, root=root, harnesses=harnesses
+                definition,
+                root=root,
+                harnesses=harnesses,
+                related=related_map,
             )
         except (AuthorError, SpecError, ValueError) as exc:
             findings.append(f"{skill_id}: cannot render definition: {exc}")

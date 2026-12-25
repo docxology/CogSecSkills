@@ -37,10 +37,12 @@ filled from the registry, not the definition):
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import TypeAlias
 
 import yaml
+from cogsecskills.authoring.relations import RelatedSkillMap, related_skill_map
 from cogsecskills.authoring.schema import validate_definition_fields
 from cogsecskills.core.text_utils import clean_cell, yaml_scalar
 
@@ -505,9 +507,39 @@ def _source_authority() -> str:
     )
 
 
-def _skill_md(entry: RegistryEntry, definition: dict) -> str:
+def _related_skills_section(related: Sequence[tuple[str, str]]) -> str:
+    lines: list[str] = []
+    for skill_id, display_name in related:
+        group, separator, slug = skill_id.partition(".")
+        if not separator or not group or not slug:
+            continue
+        lines.append(f"- [{display_name}](../../{group}/{slug}/SKILL.md)")
+    if not lines:
+        return ""
+    return "## Related skills\n\n" + "\n".join(lines) + "\n"
+
+
+def _related_map_for_definition(
+    skill_id: str,
+    definition: dict,
+    root: Path | None,
+    entries: tuple[RegistryEntry, ...],
+) -> RelatedSkillMap:
+    # Imported lazily because definitions imports this module at module scope.
+    from cogsecskills.authoring.definitions import load_definitions
+
+    definitions = load_definitions(root)
+    definitions[skill_id] = definition
+    return related_skill_map(definitions, entries)
+
+
+def _skill_md(
+    entry: RegistryEntry,
+    definition: dict,
+    related: Sequence[tuple[str, str]] = (),
+) -> str:
     quality = quality_fields(entry, definition)
-    return (
+    text = (
         f"---\n"
         f"name: {entry.id}\n"
         f"description: {yaml_scalar(entry.summary)}\n"
@@ -536,6 +568,10 @@ def _skill_md(entry: RegistryEntry, definition: dict) -> str:
         f"## Key discipline\n\n"
         f"{_bullets(definition.get('key_discipline'), 'bind every finding to evidence')}\n"
     )
+    related_section = _related_skills_section(related)
+    if related_section:
+        return text + "\n" + related_section
+    return text
 
 
 def _workflow_md(entry: RegistryEntry, definition: dict, verbs: list[str]) -> str:
@@ -658,21 +694,31 @@ def _adapter_md(
 
 
 def render_definition(
-    definition: dict, root: Path | None = None, harnesses: tuple[str, ...] | None = None
+    definition: dict,
+    root: Path | None = None,
+    harnesses: tuple[str, ...] | None = None,
+    related: Mapping[str, Sequence[tuple[str, str]]] | None = None,
 ) -> list[Path]:
     """Render a structured definition into the conforming skill files.
 
     ``harnesses`` overrides the default harness set (resolve it from
     ``cogsecskills.yaml`` via :func:`cogsecskills.config.load_config`); an adapter
-    is generated for each, binding every declared verb.
+    is generated for each, binding every declared verb. ``related`` optionally
+    supplies the cross-skill map; when omitted it is built from canonical
+    definitions on disk plus this in-flight definition.
     """
-    files = rendered_definition_files(definition, root=root, harnesses=harnesses)
+    files = rendered_definition_files(
+        definition, root=root, harnesses=harnesses, related=related
+    )
     write_text_files(files)
     return list(files)
 
 
 def rendered_definition_files(
-    definition: dict, root: Path | None = None, harnesses: tuple[str, ...] | None = None
+    definition: dict,
+    root: Path | None = None,
+    harnesses: tuple[str, ...] | None = None,
+    related: Mapping[str, Sequence[tuple[str, str]]] | None = None,
 ) -> dict[Path, str]:
     """Return the files ``render_definition`` would write, without mutating disk."""
     if not isinstance(definition, dict):
@@ -699,11 +745,18 @@ def rendered_definition_files(
     except ValueError as exc:
         raise AuthorError(str(exc)) from exc
 
+    related_map = (
+        related
+        if related is not None
+        else _related_map_for_definition(skill_id, definition, root, registry.entries)
+    )
     base = registry_path(root).parents[1]
     target = base / "skills" / group / slug
     files = {
         target / "skill.yaml": _skill_yaml(entry, definition, verbs, targets),
-        target / "SKILL.md": _skill_md(entry, definition),
+        target / "SKILL.md": _skill_md(
+            entry, definition, related_map.get(skill_id, ())
+        ),
         target / "workflow.md": _workflow_md(entry, definition, verbs),
     }
     for harness in targets:

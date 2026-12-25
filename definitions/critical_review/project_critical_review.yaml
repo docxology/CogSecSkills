@@ -63,6 +63,14 @@ references:
   self-critique.
 - Google SRE (2017). Site Reliability Engineering — testing reliability & 'is the
   test actually testing?'.
+- Fagan, M. E. (1976). Design and code inspections to reduce errors in program development.
+  IBM Systems Journal, 15(3), 182–211.
+- Boehm, B., & Basili, V. R. (2001). Software defect reduction top 10 list. IEEE Computer,
+  34(1), 135–137.
+- Myers, G. J., Sandler, C., & Badgett, T. (2012). The Art of Software Testing (3rd
+  ed.). Wiley.
+- NIST (2022). Assessing Security and Privacy Controls in Information Systems and
+  Organizations. NIST Special Publication 800-53A Rev. 5.
 when_to_use:
 - A decision is imminent — ship, merge, fund, publish, deprecate — and a wrong call
   would be costly.
@@ -162,6 +170,13 @@ workflow_steps:
     impact. Record the source binding, environment, command, exit status, output,
     and skipped checks. Record an empty or skipped gate as unverified. If prerequisites
     are missing, inspect available receipts or code and mark execution unrun.
+- verbs:
+  - reason
+  - write
+  title: Bind recommendation to decision bar and residual risk
+  text: Map each critical and high finding to the stated decision bar, distinguish
+    blocking conditions from explicitly accepted risks, and state what evidence would
+    change the recommendation and what conditions would make a GO conditional.
 - verbs:
   - write
   title: Deliver the BLUF report

@@ -6,6 +6,7 @@ Binds the neutral `skill.yaml` tool verbs to Hermes tools. Follow `../workflow.m
 | --- | --- | --- |
 | `read` | `fs.read` / context payload | Read supplied files or prompt payload. |
 | `reason` | private model reasoning | Apply the technique in-turn; expose only concise rationale. |
+| `ask` | clarify turn | Ask the caller to resolve an ambiguity. |
 | `write` | `fs.write` / final message | Write the product or return it. |
 
 ## Invocation

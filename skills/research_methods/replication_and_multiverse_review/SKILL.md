@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Treat specification curve and multiverse choices as the analytic space; report how many defensible paths support the headline and how many do not.
 - Distinguish a preregistered test from a post hoc robustness narrative, and record deviations from the plan.
 - Assess whether robustness findings transfer across samples, sites, and measures rather than within one dataset's resampling.
+
+## Related skills
+
+- [Statistical Validity Review](../../critical_review/statistical_validity_review/SKILL.md)
+- [Research Design Critique](../../critical_review/research_design_critique/SKILL.md)
+- [Causal Inference Review](../../research_methods/causal_inference_review/SKILL.md)
+- [Meta-Analysis Appraisal](../../research_methods/meta_analysis_appraisal/SKILL.md)

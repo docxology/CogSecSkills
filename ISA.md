@@ -3,7 +3,7 @@ project: CogSecSkills
 task: Build and verify the CogSecSkills multiharness skill library — framework, 156-area taxonomy, 156 implemented skills, AGEINT upstream
 effort: E4
 phase: complete
-progress: 156/156 implemented skills; 2026-12-24 local source candidate — 1632 local tests, 99.27% total coverage with branch measurement enabled, all ten repository gates passing via `check`; historical v1.8.0 record: 1248 tests, 99.65%, 71-page PDF/100-row HTML, all five hosted CI jobs and six GitHub assets verified; Zenodo 23090954 published with 941/941 source files equal to immutable tag
+progress: 156/156 implemented skills; 2026-12-24 local source candidate — 1679 local tests, 99.41% total coverage with branch measurement enabled, all ten repository gates passing via `check`, and a validated 92-page PDF/16-fragment HTML manuscript render; historical v1.8.0 record: 1248 tests, 99.65%, 71-page PDF/100-row HTML, all five hosted CI jobs and six GitHub assets verified; Zenodo 23090954 published with 941/941 source files equal to immutable tag
 mode: algorithm
 started: 2026-06-18
 updated: 2026-12-24

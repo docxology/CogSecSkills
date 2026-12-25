@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - apply the counterfactual: for each indicator, enumerate every scenario under which it would appear, not just the target scenario
 - distinguish true-positive traps (indicators that look confirmatory but appear under all outcomes) from genuinely diagnostic signals
 - coverage check: ensure every scenario has at least two high-diagnosticity indicators or flag it as a coverage gap
+
+## Related skills
+
+- [Indicators Generation](../../sat/indicators_generation/SKILL.md)
+- [Signposts of Change](../../sat/signposts_of_change/SKILL.md)
+- [What-If Analysis](../../sat/what_if_analysis/SKILL.md)
+- [Provenance Graph Validation](../../osint_integrity/provenance_graph_validation/SKILL.md)

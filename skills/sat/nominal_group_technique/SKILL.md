@@ -73,3 +73,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - no discussion is allowed during the silent generation phase — verbal cues before votes anchor everyone to the first speaker
 - ideas are listed and numbered without authorship attribution before voting begins
 - each participant votes independently on a fixed budget of points; tally only after all votes are cast
+
+## Related skills
+
+- [Code Security Review](../../critical_review/code_security_review/SKILL.md)
+- [Causal Inference Review](../../research_methods/causal_inference_review/SKILL.md)
+- [Indicators Generation](../../sat/indicators_generation/SKILL.md)
+- [Mind Maps & Concept Maps](../../sat/mind_maps_and_concept_maps/SKILL.md)

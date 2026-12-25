@@ -2,14 +2,20 @@
 
 Harness-neutral agentic procedure. Each step names the tool verb(s) it uses (see `skill.yaml` → `tools`); a harness adapter binds each verb.
 
-## Step 1 — Build the adversary frame (read, reason)
-Read all available adversary profile information. Construct the adversary's internal worldview: their primary goals and how they prioritize among them; their perceived constraints (resource, legal, normative, reputational); their risk tolerance inferred from past behavior; the information environment they operate in; and their organizational decision culture (centralized vs. distributed, risk-seeking vs. risk-averse). Explicitly set aside your own evaluative frame at each step.
+## Step 1 — Inventory adversary anchor sources (read)
+Read the adversary profile, situation context, and analytic question. Separate what the adversary has stated or demonstrably done (doctrine, public statements, past operations, organizational decisions) from what is inferred about their motives or intentions. Record gaps in the profile — missing decision-history detail, unknown resource constraints, or absent cultural context — and label each as a limitation before constructing any frame.
 
-## Step 2 — Develop adversary courses of action (reason)
-From inside the adversary's frame, identify the options available to them in the current situation. For each plausible option, trace the internal decision logic: what goal it serves, what risk it carries from their perspective, and what they would need to believe for it to be their preferred choice. Identify the Most Probable COA and the Most Dangerous COA separately. Note where these diverge — divergence is analytically important.
+## Step 2 — Build the adversary frame (read, reason)
+From the anchored sources, reconstruct the adversary's internal worldview: prioritized goals, perceived constraints (resource, legal, normative, reputational), risk tolerance inferred from behavioral history, information environment, and decision culture (centralized vs. distributed, risk-seeking vs. risk-averse). Tie each element of the frame to a specific source item or mark it as a labeled inference, and set aside your own evaluative frame at each step.
 
-## Step 3 — Flag mirror imaging and emit findings (reason, write)
-Review the current analytic line for mirror-imaging assumptions: places where adversary behavior is being explained by reference to how we would behave. For each flag, state the assumption, the evidence for and against it, and an alternative adversary-logic explanation. Emit the adversary frame, COAs with internal reasoning, and the mirror-imaging flag list. Include indicators that would confirm or disconfirm each COA.
+## Step 3 — Develop and score adversary courses of action (reason)
+From inside the adversary's frame, enumerate options available in the current situation. For each plausible option, trace the internal decision logic: which goal it serves, the risk it carries from their perspective, the beliefs it requires, and the evidence that would support or contradict their adopting it. Identify the Most Probable COA and the Most Dangerous COA separately and note where they diverge, labeling assumptions versus observed behavioral evidence.
+
+## Step 4 — Stress-test the frame for mirror imaging (reason)
+Interrogate each COA for mirror-imaging assumptions — places where adversary behavior is explained by how we would act. State the projected assumption, the evidence for and against it, and an alternative explanation grounded in the adversary's own logic. Identify the weakest evidence link in the frame, the alternative most likely to overturn each COA, and the next discriminating check or collection item.
+
+## Step 5 — Emit findings with indicators and uncertainty (reason, write)
+Write the adversary_frame, courses_of_action, and mirror_imaging_flags. For every COA include the internal reasoning chain and concrete observable indicators that would confirm or disconfirm it. Preserve uncertainty labels, state what the analysis cannot determine from supplied evidence, and preserve credible alternative interpretations rather than collapsing to a single narrative.
 
 ## Evidence requirements
 - For Red Hat Analysis, anchor the adversary frame, each course of action, and its internal reasoning chain to concrete evidence — the adversary's documented goals, past behavior, and situation context — and for every mirror-imaging flag state the evidence for and against the projected assumption, treating any adversary motive asserted without such evidence as inference to be labeled rather than fact.

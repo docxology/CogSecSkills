@@ -82,3 +82,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Input validation must be applied at trust boundaries, not assumed from upstream callers — trace data from the outermost input surface to each usage site
 - Rate severity from plausible reachability and impact in the stated deployment. Rate confidence separately from the strength of the supporting evidence.
 - Record a dependency advisory as a lead until the resolved version, advisory applicability, and relevant deployment conditions are established.
+
+## Related skills
+
+- [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md)
+- [Supply Chain Trust Assessment](../../counterintelligence/supply_chain_trust_assessment/SKILL.md)
+- [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)

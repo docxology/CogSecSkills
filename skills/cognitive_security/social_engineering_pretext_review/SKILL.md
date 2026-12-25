@@ -80,3 +80,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Verify claimed identity through an independently known channel, never through a number, address, or link provided by the requester.
 - Consider benign explanations such as genuine urgency, process exceptions, unfamiliar tools, or poor communication before rating intent.
 - Minimize and redact personal, financial, and access secrets in all written findings; preserve only what response requires.
+
+## Related skills
+
+- [Elicitation Attempt Recognition](../../counterintelligence/elicitation_attempt_recognition/SKILL.md)
+- [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
+- [Business Email Compromise Review](../../counterintelligence/business_email_compromise_review/SKILL.md)
+- [Voice Clone Impersonation Triage](../../cognitive_security/voice_clone_impersonation_triage/SKILL.md)

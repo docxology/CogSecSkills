@@ -76,3 +76,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - distinguish stable signatures (consistent across operations under pressure) from adaptive camouflage (one-off deceptions); the former is probative, the latter is noise
 - profile the behavior, not the identity — capabilities and habits leave evidence even when attribution is uncertain
 - flag collection gaps explicitly; a profile derived from only visible operations systematically misses the techniques used when the adversary evades detection
+
+## Related skills
+
+- [Disinformation Attribution](../../counterintelligence/disinformation_attribution/SKILL.md)
+- [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+- [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
+- [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)

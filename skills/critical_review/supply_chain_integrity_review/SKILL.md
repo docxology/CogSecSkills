@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Include models, datasets, and build tools alongside code packages in the inventory; AI supply chains fail through untracked artifacts too.
 - Check pinning, update, and response practices for both freshness and integrity, avoiding assumptions that automatic updates are always safer.
 - Keep the review defensive: identify trust gaps and stronger verification practices without helping tamper with artifacts, publish malicious packages, or circumvent verification and access controls.
+
+## Related skills
+
+- [Supply Chain Trust Assessment](../../counterintelligence/supply_chain_trust_assessment/SKILL.md)
+- [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+- [Code Security Review](../../critical_review/code_security_review/SKILL.md)
+- [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)

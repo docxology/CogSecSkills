@@ -79,3 +79,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Report dimension-level results instead of a single composite score that can mask localized harms or measurement gaps.
 - Include structural conditions such as press freedom, source plurality, and platform accessibility when assessing resilience to manipulation.
 - Keep recommendations proportionate and defensive; never propose surveillance, censorship, or manipulation of the assessed community.
+
+## Related skills
+
+- [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
+- [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
+- [Narrative Ecosystem Mapping](../../information_environment/narrative_ecosystem_mapping/SKILL.md)
+- [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)

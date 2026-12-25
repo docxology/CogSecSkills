@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - assess each cell (i→j) independently before looking at the full matrix — premature holistic framing biases individual cells
 - distinguish direction (positive/negative) from magnitude — a strong negative relationship is as important as a strong positive one
 - row sums reveal active drivers; column sums reveal sensitive/dependent variables — both matter for intervention design
+
+## Related skills
+
+- [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
+- [Causal Flow Diagramming](../../sat/causal_flow_diagramming/SKILL.md)
+- [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+- [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)

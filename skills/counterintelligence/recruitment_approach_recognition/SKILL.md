@@ -77,3 +77,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Distinguish legitimate professional networking, mentorship, and consulting from tasking or secrecy pressure.
 - Protect the person approached from blame and avoid acting in ways that alert a suspected sponsor.
 - Report through authorized security channels and never engage or test the contact independently.
+
+## Related skills
+
+- [Elicitation Attempt Recognition](../../counterintelligence/elicitation_attempt_recognition/SKILL.md)
+- [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)
+- [Business Email Compromise Review](../../counterintelligence/business_email_compromise_review/SKILL.md)
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)

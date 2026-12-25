@@ -64,6 +64,10 @@ harness:
   hermes: harness/hermes.md
 references:
 - First Draft / Bellingcat verification practice (provenance, source, date, location).
+- 'W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation. https://www.w3.org/TR/prov-o/'
+- 'Silverman, C. (ed.) (2014). Verification Handbook: A Definitive Guide to Verifying
+  Digital Content for Emergency Coverage. European Journalism Centre. https://verificationhandbook.com/'
+- Caulfield, M. A. (2017). Web Literacy for Student Fact-Checkers. Pressbooks. https://webliteracy.pressbooks.com/
 defensive_boundary: 'Use Claim Provenance Verification only for OSINT integrity and
   source-verification defense: recognize, assess, document, or defend source provenance,
   privacy, chain of custody, and public-source accountability. Do not use this skill

@@ -74,3 +74,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Trace each source's claim back to its original assertion; corroboration requires independent origination, not independent repetition
 - Coordinated amplification (bot networks, state media ecosystems, astroturfing) is designed to defeat corroboration — look for identical phrasing, synchronized timing, and shared network infrastructure
 - A hold decision is not a rejection — it is a documented waiting state pending additional independent evidence
+
+## Related skills
+
+- [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+- [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+- [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)

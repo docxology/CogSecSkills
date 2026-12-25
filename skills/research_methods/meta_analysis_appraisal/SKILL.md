@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Read every effect size in its outcome scale and coded direction; do not compare pooled numbers across incompatible scales.
 - Treat heterogeneity and publication bias as findings to be reported, never as nuisance to be smoothed away.
 - Quote GRADE certainty only alongside the specific downgrade domains and the directness of the evidence.
+
+## Related skills
+
+- [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md)
+- [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md)
+- [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
+- [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)

@@ -81,3 +81,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Rate inherent risk before residual risk, then justify any reduction with control evidence.
 - Use ranges or confidence labels when likelihood is uncertain rather than choosing a false point estimate.
 - Keep highest-consequence risks visible even when their likelihood is low.
+
+## Related skills
+
+- [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+- [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+- [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md)
+- [Bow Tie Risk Analysis](../../sat/bow_tie_risk_analysis/SKILL.md)

@@ -78,3 +78,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - Examine automation bias, alert fatigue, and confirmation pressure as design risks, not operator failings.
 - Record missing caseload data, override logs, or competence requirements as gaps rather than assuming oversight works.
 - Keep the review defensive and operator-respectful: strengthen review quality, override ability, and escalation without designing coercion or blaming individuals.
+
+## Related skills
+
+- [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)
+- [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
+- [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md)
+- [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)

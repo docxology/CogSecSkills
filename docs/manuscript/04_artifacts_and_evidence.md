@@ -45,6 +45,14 @@ for example, `osint_integrity.claim_provenance_verification` appears as Claim
 Provenance Verification, with its use conditions, neutral verbs, AGEINT topic,
 reference count, and source path generated from the live skill metadata.
 
+## Self-Contained Skill Entry Points and Composite Verification
+
+Every implemented skill renders a `SKILL.md` entry point that is readable on its own: it carries source-authority guidance, when-to-use conditions, promised products, input and output tables, the defensive boundary, the misuse redirect, a numbered procedure outline, the minimum quality gate, anti-criteria, key discipline, and harness links. `python -m cogsecskills show <skill_id> --markdown` prints that entry point exactly as a harness would read it, while `python -m cogsecskills search <query>` performs keyword discovery over skill metadata and `route` ranks candidates for a described need.
+
+Each rendered entry point also closes with a deterministic `## Related skills` section listing up to four relative links. Candidates come from explicit valid skill-id references, shared non-generic tags, shared trigger or name tokens, and a same-group fallback; the skill itself is excluded and ties are broken deterministically, so regenerating the tree reproduces the same list. Related-skill links are a metadata-derived handoff aid, not a dependency graph, recommendation, or authorization to widen the defensive boundary of the originating skill.
+
+`python -m cogsecskills check` is the composite local gate: it runs the ten individual gates (`validate`, `doctor`, `definitions`, `scenarios`, `examples`, `evals`, `dashboard`, `release-metadata`, `catalogue`, and `manuscript-assets`) in a fixed order, reports each result independently, and exits non-zero if any gate fails. It verifies local source, rendered-tree, generated-view, and quality coherence; it does not execute a live harness, certify a vendor runtime, or establish field effectiveness. The individual `--check` commands remain available for focused repair.
+
 ## Per-Skill Quality Audit and Anti-Boilerplate Checks
 
 The skill-quality surface is now source-owned rather than a prose-only governance promise. Every canonical definition must carry the same required quality bundle: defensive boundary, misuse redirect, evidence requirements, confidence rubric, uncertainty handling, privacy/legal constraints, failure modes, and negative controls. The renderer places those fields into the skill files, while `definitions --check`, `doctor`, and the pytest contract suite check that the rendered tree and manuscript views remain synchronized with the definitions.

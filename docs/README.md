@@ -10,7 +10,8 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Read the maintained manuscript** | [Canonical manuscript](manuscript/README.md) — sections, bibliography, and render commands |
 | **Understand the design** | [`architecture.md`](architecture.md) — three artifacts, runner modules, harness model, authoring pipeline |
 | **Install into an agent harness** | [`harness-installation.md`](harness-installation.md) — clone, validate, route, and bind `SKILL.md`/`workflow.md`/`harness/<adapter>.md` |
-| **Install as native Claude Code `/` skills** | [`claude-code-skills.md`](claude-code-skills.md) — flatten the `skills/` tree into `.claude/skills/` so skills appear in the Claude Code skill menu |
+| **Install as native Claude Code `/` skills** | [`claude-code-skills.md`](claude-code-skills.md) and `cogsecskills install --harness claude --dest DIR` — flatten rendered skills into `.claude/skills/` with preflight collision refusal and `SKILL.md` name rewriting; preview with `--dry-run` |
+| **Discover, inspect, or check from the CLI** | [`cli.md`](cli.md) — `search`, `route --details`, `show --markdown`, `check`, and native `install` (`--all`, `--group`, `--skill`) |
 | **Use harness-specific snippets** | [`harness-cookbook.md`](harness-cookbook.md) — Codex, Claude, Hermes, and custom-harness handoff patterns |
 | **See sample harness transcripts** | [`../examples/harness-smoke-transcripts.md`](../examples/harness-smoke-transcripts.md) — local non-secret transcript fixtures |
 | **See one worked example per group** | [`../examples/group-worked-examples.md`](../examples/group-worked-examples.md) — defensive output shapes across all seven groups |
@@ -20,6 +21,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Check release claims** | [`release-claim-matrix.md`](release-claim-matrix.md) — generated local release metadata and claim-boundary matrix |
 | **Review the visual contract** | [`DESIGN.md`](DESIGN.md) — print-first style rules for figures, cover, HTML dashboard, and manuscript tables |
 | **Know the exact rules a skill must satisfy** | [`skill-contract.md`](skill-contract.md) — the conformance contract `validate` enforces |
+| **Understand the rendered entry point** | [`skill-contract.md#rendered-skillmd-entry-point`](skill-contract.md#rendered-skillmd-entry-point) — required `SKILL.md` sections, inputs/outputs tables, quality gate, and deterministic `Related skills` links |
 | **Add or deepen a skill** | [`authoring-skills.md`](authoring-skills.md) — canonical `definitions/`, `definitions --write|--check`, `author`, and `scaffold` |
 | **Find the CLI, Python, or harness interface** | [API and integration index](api/README.md) — maintained entry points and module boundaries |
 | **Use the command line** | [`cli.md`](cli.md) — every `cogsecskills` subcommand with examples |
@@ -61,7 +63,7 @@ CogSecSkills/
 ├── output/                 rebuild outputs: data exports, figures, PDF/HTML/slides
 ├── src/cogsecskills/        the runner, organized into cohesive subpackages:
 │   ├── core/                · spec, registry, loader, config, harness (the data model)
-│   ├── authoring/           · author, scaffold, definitions (create & render skills)
+│   ├── authoring/           · author, scaffold, definitions (create & render skills), related-skill map, install
 │   ├── quality/             · validate, insights (conformance + quality lint)
 │   ├── artifacts/           · manuscript_assets/, scenarios, examples, evals, dashboard, release_metadata (generated views)
 │   └── cli.py               · the thin command-line interface over the above
@@ -71,7 +73,9 @@ CogSecSkills/
 ## The gate commands
 
 ```bash
+python -m cogsecskills search "what should I use to rule out explanations?"  # find by keyword
 python -m cogsecskills route "what should I use to rule out explanations?"  # find a skill
+python -m cogsecskills check  # run every validation and generated-file gate together
 python -m cogsecskills definitions --check  # prove definitions and rendered skills agree
 python -m cogsecskills validate    # prove the whole library conforms (0 errors)
 python -m cogsecskills doctor       # validate + quality lint before publishing
