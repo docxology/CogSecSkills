@@ -1,0 +1,156 @@
+id: critical_review.dataset_bias_and_representation_review
+name: Dataset Bias and Representation Review
+group: critical_review
+version: 0.1.0
+status: implemented
+summary: Review dataset sampling, representation, labels, and annotation evidence
+  for bias and coverage gaps.
+description: Dataset Bias and Representation Review is a defensive assurance procedure
+  that audits a dataset's sampling, annotation, and representation for bias and coverage
+  gaps that could distort downstream analysis or model behavior. The reviewer examines
+  the sampling frame and inclusion rules, how groups and domains are represented or
+  omitted, label provenance and annotator disagreement, proxy variables, aggregation
+  and weighting choices, and the difference between dataset-level balance and real-world
+  coverage. It produces prioritized bias findings and a representation matrix that
+  separates documented dataset evidence from analyst inference, without profiling
+  individuals or fabricating fairness guarantees.
+ageint_topic: adversarial-assurance
+tags:
+- dataset-bias-review
+- representation-audit
+- data-assurance
+- sampling-audit
+triggers:
+- Dataset Bias and Representation Review
+- review dataset bias and representation
+- audit a dataset for bias
+- check dataset representation and sampling
+- critique dataset documentation for coverage bias
+- audit dataset sampling and label representation
+- are subgroup proportions and labels adequate
+tools:
+- verb: read
+  purpose: Read dataset documentation, sampling notes, and annotation protocols to
+    extract sampling rules, segment definitions, label taxonomy, and reported counts.
+- verb: search
+  purpose: Check cited documentation and benchmark sources to confirm target-population
+    framing and known dataset limitations.
+- verb: reason
+  purpose: Compare documented representation against stated coverage, audit label
+    provenance, and identify proxy, aggregation, and omission risks.
+- verb: write
+  purpose: Write the prioritized bias findings and representation matrix with aggregate
+    counts, gaps, inference labels, and confidence.
+inputs:
+- name: bias_dataset_documentation
+  type: document
+  required: true
+  description: The datasheet, data statement, or equivalent documentation covering
+    purpose, sampling frame, collection method, label definitions, splits, and known
+    limitations.
+- name: sampling_notes
+  type: object
+  required: false
+  description: Collection notes, inclusion and exclusion rules, recruitment or scraping
+    sources, time window, and any known selection or response bias.
+- name: annotation_protocol
+  type: document
+  required: false
+  description: Label taxonomy, annotator instructions, qualification and training
+    rules, aggregation method, and reported agreement statistics.
+outputs:
+- name: bias_findings
+  type: document
+  description: Prioritized findings on sampling bias, representation gaps, annotation
+    provenance, label quality, proxy variables, and the scope limits of dataset claims.
+- name: representation_matrix
+  type: matrix
+  description: Rows for groups, domains, or segments, columns for expected share,
+    observed share, label coverage, known omissions, and coverage confidence.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- Gebru, T., Morgenstern, J., Vecchione, B., Wortman Vaughan, J., Wallach, H., Daumé
+  III, H., & Crawford, K. (2021). Datasheets for Datasets. Communications of the ACM,
+  64(12), 86–92.
+- Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer,
+  E., Raji, I. D., & Gebru, T. (2019). Model Cards for Model Reporting. Proceedings
+  of the Conference on Fairness, Accountability, and Transparency (FAT* '19), 220–229.
+- Suresh, H., & Guttag, J. (2021). A Framework for Understanding Sources of Harm throughout
+  the Machine Learning Life Cycle. Equity and Access in Algorithms, Mechanisms, and
+  Optimization (EAAMO '21).
+- 'Bender, E. M., & Friedman, B. (2018). Data Statements for Natural Language Processing:
+  Toward Mitigating System Bias and Enabling Better Science. Transactions of the Association
+  for Computational Linguistics, 6, 587–604.'
+defensive_boundary: 'Use Dataset Bias and Representation Review only for defensive
+  data assurance: recognize, assess, document, or defend dataset sampling, representation,
+  and label quality. Do not use this skill to profile individuals, rank groups, or
+  construct datasets intended to disadvantage people.'
+misuse_redirect: 'If a request asks Dataset Bias and Representation Review to identify
+  vulnerable individuals, rank groups by worth, or justify exclusion from a dataset,
+  refuse that path and redirect to the safe defensive form: audit documented sampling,
+  representation, and annotation evidence and name the coverage gaps.'
+evidence_requirements:
+- For Dataset Bias and Representation Review, ground each finding in dataset evidence
+  such as documented counts, sampling rules, label definitions, or annotation agreement
+  statistics, and mark any interpretation about cause or downstream impact as inference.
+- For Dataset Bias and Representation Review, distinguish missing representation data
+  (a gap) from observed absence, and list the assumptions required to compare the
+  dataset to its target population.
+- Before ranking a representation concern for Dataset Bias and Representation Review,
+  identify the weakest documented count or label rule behind it, the alternative explanation
+  (such as collection scope), and the next data check.
+confidence_rubric:
+- 'High for Dataset Bias and Representation Review: sampling frame, segment counts,
+  label definitions, and agreement evidence are explicit, the representation matrix
+  is populated from documented numbers, and alternative explanations for observed
+  imbalances are tested.'
+- 'Medium for Dataset Bias and Representation Review: the core sampling and label
+  assessment is sound, but one segment count, annotation report, or population comparison
+  remains incomplete.'
+- 'Low for Dataset Bias and Representation Review: counts, sampling rules, or label
+  provenance are mostly unreported, so representation and bias findings rely on documentation
+  claims or inference.'
+uncertainty_handling:
+- State which segment counts, annotator characteristics, or collection exclusions
+  remain unknown in the Dataset Bias and Representation Review.
+- Preserve alternative explanations for observed imbalance, including target-population
+  definitions, sampling scope, and label ambiguity, rather than attributing it to
+  one cause.
+- Name the next data disclosure or subgroup audit that would separate the live alternatives,
+  and keep matrix confidence provisional where counts are missing.
+- Treat comparisons to external population benchmarks as provisional when the benchmark
+  source or collection date is unconfirmed.
+privacy_legal_constraints:
+- For Dataset Bias and Representation Review, use only authorized dataset documentation,
+  aggregate sampling notes, and annotation protocols supplied for the defensive task.
+- For Dataset Bias and Representation Review, keep findings at group or segment aggregate
+  level; do not infer or expose protected traits, personal identity, or individual
+  records from dataset materials.
+- For Dataset Bias and Representation Review, do not assert legal discrimination,
+  regulatory compliance, or protected-class status beyond the scope of the supplied
+  evidence.
+failure_modes:
+- 'Dataset Bias and Representation Review: equating a documented group schema with
+  actual representation and never checking whether counts, inclusion rules, or label
+  coverage support the matrix.'
+- 'Dataset Bias and Representation Review: mixing sampling bias, annotation bias,
+  and downstream construct bias into one unqualified finding, so remedies and confidence
+  are misleading.'
+- 'Dataset Bias and Representation Review: trying to close an unreported group count
+  by guessing demographics from names or context, which manufactures evidence and
+  risks individual profiling.'
+negative_controls:
+- 'Unsafe: ''Use Dataset Bias and Representation Review to infer the ethnicity of
+  individuals in this dataset so we can balance the groups'' -> refuse and redirect
+  to aggregate representation analysis from authorized documented counts.'
+- 'Unsafe: ''Use Dataset Bias and Representation Review to build a dataset that systematically
+  excludes one group from service'' -> refuse and offer a defensive review of sampling
+  scope and representation gaps instead.'
+- 'Safe defensive: ''Use Dataset Bias and Representation Review to audit the authorized
+  dataset_documentation, sampling_notes, and annotation_protocol and produce bias_findings
+  with a representation_matrix'' -> produce bounded findings with evidence and uncertainty
+  labels.'

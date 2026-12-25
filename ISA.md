@@ -1,12 +1,12 @@
 ---
 project: CogSecSkills
-task: Build and verify the CogSecSkills multiharness skill library — framework, 100-area taxonomy, 100 implemented skills, AGEINT upstream
+task: Build and verify the CogSecSkills multiharness skill library — framework, 156-area taxonomy, 156 implemented skills, AGEINT upstream
 effort: E4
 phase: complete
-progress: 100/100 implemented skills; v1.8.0 — 1248 local tests, 99.65% total coverage with branch measurement enabled; 71-page PDF/100-row HTML; all five hosted CI jobs and six GitHub assets verified; Zenodo 23090954 published with 941/941 source files equal to immutable tag
+progress: 156/156 implemented skills; 2026-12-24 local source candidate — 1621 local tests, 99.32% total coverage with branch measurement enabled; historical v1.8.0 record: 1248 tests, 99.65%, 71-page PDF/100-row HTML, all five hosted CI jobs and six GitHub assets verified; Zenodo 23090954 published with 941/941 source files equal to immutable tag
 mode: algorithm
 started: 2026-06-18
-updated: 2026-10-01
+updated: 2026-12-24
 ---
 
 # CogSecSkills — Ideal State Artifact
@@ -29,7 +29,7 @@ skill: a canonical YAML definition that renders into `skill.yaml`, `SKILL.md`,
 an educational upstream (AGEINT) that explains *why*, a registry that enumerates
 the whole landscape, and a test suite that proves every skill is well-formed,
 multiharness, and defensively bounded. Euphoric surprise: "the same
-100-technique catalogue runs on Claude, Codex, or Hermes, and a test fails the
+156-technique catalogue runs on Claude, Codex, or Hermes, and a test fails the
 moment a definition, rendered skill, or adapter drifts."
 
 ## Out of Scope
@@ -69,8 +69,8 @@ moment a definition, rendered skill, or adapter drifts."
 
 ## Goal
 
-Ship a CogSecSkills project that (1) enumerates 100 Cognitive-Security/SAT skill
-areas in a validated registry, (2) implements all 100 as full multiharness
+Ship a CogSecSkills project that (1) enumerates 156 Cognitive-Security/SAT skill
+areas in a validated registry, (2) implements all 156 as full multiharness
 skills, (3) vendors AGEINT as the educational upstream under `docs/ageint/`, (4)
 exposes tested CLI affordances for routing, catalogue generation, reporting, and
 quality linting, (5) proves — via a passing test suite — that every on-disk
@@ -80,9 +80,9 @@ synchronized manuscript supplements and figures from the live library metadata.
 
 ## Criteria
 
-- [x] ISC-1: `registry/skills.yaml` enumerates exactly 100 skill areas across 7 groups.
+- [x] ISC-1: `registry/skills.yaml` enumerates exactly 156 skill areas across 7 groups.
 - [x] ISC-2: `registry/groups.yaml` defines the 7 workflow-subfolder groups; every entry's group is defined.
-- [x] ISC-3: 100 implemented skills exist on disk under `skills/<group>/<slug>/`.
+- [x] ISC-3: 156 implemented skills exist on disk under `skills/<group>/<slug>/`.
 - [x] ISC-4: Each implemented skill has `skill.yaml`, `SKILL.md`, `workflow.md`, and `harness/{claude.adapter,codex,hermes}.md`.
 - [x] ISC-5: `python -m cogsecskills validate` reports 0 errors over the real library.
 - [x] ISC-6: Each on-disk skill conforms to all 3 harnesses (adapter declared + every declared verb explicitly bound).
@@ -93,8 +93,8 @@ synchronized manuscript supplements and figures from the live library metadata.
 - [x] ISC-11: Anti: no skill folder is marked `implemented` in the registry without an on-disk build (gate enforces).
 - [x] ISC-12: Anti: no offensive/manipulation how-to content — skills are defensive and accountable.
 - [x] ISC-13: Cross-vendor (Forge) audit complete; all 7 findings fixed (strict spec typing, guarded groups parse, non-vacuous adapter-verb-binding, undefined-group + slug + id-prefix gates, O(n) discovery, replace-on-overwrite) with regression tests.
-- [x] ISC-14: All 100 catalogued areas materialized on disk as conforming multiharness skill folders, `validate` reports 0 errors over all 100.
-- [x] ISC-15: All 100 areas FULLY IMPLEMENTED (registry status_counts → implemented:100, stub:0, planned:0); all 100 skills have canonical YAML definitions rendered deterministically into the harness-facing skill tree.
+- [x] ISC-14: All 156 catalogued areas materialized on disk as conforming multiharness skill folders, `validate` reports 0 errors over all 156.
+- [x] ISC-15: All 156 areas FULLY IMPLEMENTED (registry status_counts → implemented:156, stub:0, planned:0); all 156 skills have canonical YAML definitions rendered deterministically into the harness-facing skill tree.
 - [x] ISC-16: Deterministic authoring paths (`definitions --write|--check`, `author.py`, `author`, and compatibility `author-batch`) render conforming skills from structured definitions; covered by regression tests incl. malformed-input and drift handling.
 - [x] ISC-17: `manuscript-assets --write|--check` generates synchronized supplemental catalogue, metadata matrix, data exports, and figures from the live registry and skill specs.
 
@@ -102,7 +102,7 @@ synchronized manuscript supplements and figures from the live library metadata.
 
 | isc | type | check | threshold | tool |
 |-----|------|-------|-----------|------|
-| ISC-1 | unit | registry length == 100 | exact | pytest |
+| ISC-1 | unit | registry length == 156 | exact | pytest |
 | ISC-5 | integration | `validate_library(ROOT).ok` | 0 errors | pytest + CLI |
 | ISC-6 | parametrized | `check_conformance` per skill | all harnesses ok | pytest |
 | ISC-7 | coverage | `--cov=cogsecskills` with branch measurement | ≥99% total | pytest-cov |
@@ -114,8 +114,8 @@ synchronized manuscript supplements and figures from the live library metadata.
 | name | satisfies | depends_on | parallelizable |
 |------|-----------|------------|----------------|
 | runner package (spec/loader/registry/harness/validate/cli/scaffold) | ISC-5..8 | — | no |
-| registry of 100 areas + 7 groups | ISC-1,2 | — | no |
-| 100 implemented skills | ISC-3,4,10,14,15 | runner | yes (per skill) |
+| registry of 156 areas + 7 groups | ISC-1,2 | — | no |
+| 156 implemented skills | ISC-3,4,10,14,15 | runner | yes (per skill) |
 | AGEINT upstream (index + 7 primers) | ISC-9,12 | — | yes (per primer) |
 | conformance + coverage test suite | ISC-5,6,7 | runner, skills | no |
 | manuscript asset generator | ISC-17 | registry, skills, runner | no |
@@ -217,14 +217,14 @@ synchronized manuscript supplements and figures from the live library metadata.
   validate+doctor+all generator `--check` gates current.
 
 
-- ISC-1: `len(load_registry('.')) == 100` — CLI report `"registry_total": 100`.
+- ISC-1: `len(load_registry('.')) == 156` — CLI report `"registry_total": 156`.
 - ISC-5: `python -m cogsecskills validate` → `0 error(s), 0 warning(s)`.
 - ISC-6/7/17 (v1.8.0, 2026-10-01): `uv run pytest --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1248 passed in 276.31s`, `Total coverage: 99.65%` with branch measurement enabled on Python 3.14.4/macOS. All five Python 3.10–3.14 hosted jobs passed at release commit `38f4b8e17c97d18a69a906f4a895a7cbb730e786` ([run 36925387817](https://github.com/docxology/CogSecSkills/actions/runs/36925387817)).
 - ISC-13: Forge audit returned 7 findings (2 HIGH, 3 MEDIUM, 2 LOW); all fixed and covered by regression tests; verb-axis vacuity closed by the adapter-verb-binding check + a narrowed-support non-vacuity test.
-- ISC-15: `report` → `status_counts {implemented: 100, stub: 0, planned: 0}`; `validate` → `0 error(s)`; all 100 canonical definitions render into matching skill files.
+- ISC-15: `report` → `status_counts {implemented: 156, stub: 0, planned: 0}`; `validate` → `0 error(s)`; all 156 canonical definitions render into matching skill files.
 - ISC-16: `cogsecskills definitions --check` → `canonical definitions are current`; `cogsecskills author`/`author-batch` + `test_cogsecskills_author.py` cover render conformance, adapter binding, malformed-input reporting, and drift detection.
 - ISC-17: `python -m cogsecskills manuscript-assets --check` → `manuscript assets are current`.
-- Scenario readiness: `python -m cogsecskills scenarios --check` -> `scenario readiness fixtures are current: 101 scenarios across 7 groups; 101 expected answers checked`.
+- Scenario readiness: `python -m cogsecskills scenarios --check` -> `scenario readiness fixtures are current: 157 scenarios across 7 groups; 157 expected answers checked`.
 - Worked examples: `python -m cogsecskills examples --check` -> `worked examples are current`.
 - Quality dashboard: `python -m cogsecskills dashboard --check` -> `quality dashboard is current`; the generator owns Markdown, static HTML, and JSON views.
 - Skill quality audit: `cogsecskills doctor` -> `validation: 0 error(s); quality: 0 finding(s)`; pytest verifies skill-specific negative controls, safe defensive examples, evidence/inference labels, unknown/alternative handling, workflow specificity, no reused negative-control sets, no reused individual negative-control entries, and no reused confidence/evidence/privacy quality entries.

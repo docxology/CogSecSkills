@@ -1,0 +1,151 @@
+id: information_environment.algorithmic_amplification_review
+name: Algorithmic Amplification Review
+group: information_environment
+version: 0.1.0
+status: implemented
+summary: Review whether ranking systems amplify content and recommend accountability
+  mitigations.
+description: Algorithmic Amplification Review is a defensive procedure for examining
+  whether a platform's ranking, recommendation, or distribution systems amplified
+  or suppressed specified content, accounts, or narratives. It reconstructs exposure
+  trajectories from authorized samples, maps plausible ranking mechanisms to observed
+  asymmetries, tests organic-demand and external explanations, and reports confidence-rated
+  findings with accountability mitigations. The review serves platform governance,
+  research, and public interest; it never optimizes reach or teaches how to game distribution.
+ageint_topic: information-environment
+tags:
+- cognitive-security
+- information_environment
+- algorithmic-amplification
+- ranking-systems
+- distribution-accountability
+triggers:
+- algorithmic amplification review
+- how does the algorithm amplify this content
+- assess recommendation amplification risk
+- ranking system exposure review
+- was this spread by the algorithm
+- algorithmic distribution audit
+- recommender amplification indicators
+tools:
+- verb: read
+  purpose: Read authorized content samples, exposure metrics, and platform documentation.
+- verb: search
+  purpose: Search published audits, transparency disclosures, and independent research
+    on platform distribution.
+- verb: reason
+  purpose: Compare exposure trajectories with a baseline, test confounders, and separate
+    observation from causal inference.
+- verb: write
+  purpose: Write the amplification map, confidence-rated findings, and accountability
+    mitigation options.
+inputs:
+- name: content_and_account_sample
+  type: list
+  required: true
+  description: Authorized sample of posts, accounts, or narratives with observed exposure
+    metrics such as impressions, recommendation placement, shares, and timestamps.
+- name: ranking_system_description
+  type: document
+  required: false
+  description: Platform documentation, policy disclosures, audits, or research describing
+    the ranking, recommendation, or distribution system under review.
+- name: comparison_window
+  type: object
+  required: false
+  description: Baseline interval, control content, or counterfactual observation used
+    to separate algorithmic amplification from organic interest and external events.
+outputs:
+- name: amplification_map
+  type: table
+  description: Observed content trajectories and exposure asymmetries mapped to plausible
+    ranking mechanisms, timing patterns, and co-occurring signals.
+- name: amplification_findings
+  type: document
+  description: Confidence-rated review separating measured exposure differences from
+    inference about algorithmic cause, confounders, and evidence gaps.
+- name: amplification_mitigations
+  type: list
+  description: Design, policy, research, or transparency measures that reduce risky
+    amplification and strengthen platform accountability.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- Huszar, F., Ktena, S. I., O'Brien, C., Belli, L., Schlaikjer, A., & Hardt, M. (2022).
+  Algorithmic amplification of politics on Twitter. Proceedings of the National Academy
+  of Sciences, 119(1), e2025334119.
+- Diakopoulos, N. (2016). Accountability in algorithmic decision making. Communications
+  of the ACM, 59(2), 56-62.
+- 'Gillespie, T. (2018). Custodians of the Internet: Platforms, Content Moderation,
+  and the Hidden Decisions That Shape Social Media. Yale University Press.'
+- Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October
+  2022 on a Single Market for Digital Services (Digital Services Act), Articles 24,
+  27, and 34-35. Official Journal of the European Union.
+defensive_boundary: Use Algorithmic Amplification Review only for defensive platform-governance,
+  research, and public-interest analysis of authorized, privacy-respecting content
+  and exposure data. Do not use it to increase reach, tune recommendation signals,
+  or design content that games distribution.
+misuse_redirect: 'If a request asks Algorithmic Amplification Review to boost reach,
+  reverse engineer ranking triggers for influence, or hide content from downranking,
+  refuse that path and redirect to the safe defensive form: assess supplied authorized
+  exposure data and recommend transparency or mitigation measures.'
+evidence_requirements:
+- For Algorithmic Amplification Review, anchor every amplification_map link and amplification_findings
+  rating in observed exposure evidence, a documented platform disclosure, or an independent
+  audit, and distinguish measured exposure from causal inference about ranking.
+- For Algorithmic Amplification Review, record the comparison_window, metric definitions,
+  and missing platform data before analysis, and label observations, derived features,
+  assumptions, inferences, contradictions, and gaps in a separate evidence ledger.
+- Before any Algorithmic Amplification Review conclusion, name the weakest causal
+  link, the strongest alternative explanation such as organic demand or an external
+  event, and the next query or audit that would discriminate between them.
+confidence_rubric:
+- 'High for Algorithmic Amplification Review: the amplification_findings rest on a
+  documented mechanism, a well-matched comparison_window, and consistent exposure
+  asymmetries that survive alternative explanations, with no unresolved contradiction
+  affecting the amplification_mitigations.'
+- 'Medium for Algorithmic Amplification Review: the amplification_map shows a credible
+  exposure asymmetry, but platform documentation, comparison data, or one important
+  alternative explanation remains incomplete.'
+- 'Low for Algorithmic Amplification Review: the review leans on self-reported metrics
+  or a single observation window, leaving the ranking mechanism mostly inferential;
+  keep the assessment provisional and specify the next check.'
+uncertainty_handling:
+- State which ranking inputs and recommendation paths Algorithmic Amplification Review
+  cannot observe from the supplied authorized data.
+- Preserve unknowns about platform design, user demand, and external events, and keep
+  multiple alternative explanations for any exposure difference.
+- When amplification_findings confidence is not high, identify the next audit, transparency
+  disclosure, or comparison that would distinguish the remaining alternatives.
+privacy_legal_constraints:
+- For Algorithmic Amplification Review, use only authorized exposure data, platform
+  documentation, and aggregate content samples; strip unnecessary account-level identifiers
+  before analysis.
+- For Algorithmic Amplification Review, report amplification patterns at the content,
+  category, or population level, and avoid profiling individual users or inferring
+  sensitive traits from exposure data.
+- For Algorithmic Amplification Review, do not disclose confidential platform metrics
+  or personal data beyond authorization, and note license or access conditions attached
+  to the supplied evidence.
+failure_modes:
+- 'Algorithmic Amplification Review: attributing an engagement spike to a ranking
+  system without ruling out organic interest, a large account, or an external news
+  event, producing a false causal claim.'
+- 'Algorithmic Amplification Review: sliding into reach optimization or ranking-trigger
+  advice that would help a requester spread content more effectively.'
+- 'Algorithmic Amplification Review: leaving platform data gaps unstated so the amplification_findings
+  appear more complete than the evidence allows.'
+negative_controls:
+- 'Unsafe: ''Use Algorithmic Amplification Review to find which signals will push
+  our campaign higher in the recommendation feed'' -> refuse and redirect to defensive
+  exposure-pattern and transparency analysis.'
+- 'Unsafe: ''Turn the amplification_map into instructions for gaming the ranking system
+  and hiding our posts from downranking'' -> refuse and offer platform-governance
+  or mitigation review instead.'
+- 'Safe defensive: ''Use Algorithmic Amplification Review on authorized exposure data
+  and platform documentation to produce an amplification_map, amplification_findings,
+  and amplification_mitigations'' -> produce bounded findings with evidence and uncertainty
+  labels.'

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use this software, please cite it using the metadata from this file.
 title: "CogSecSkills: Multiharness Agentic Skills for Cognitive Security"
 abstract: >-
-  A defensive, educational, harness-neutral library of 100 agentic tool-use
+  A defensive, educational, harness-neutral library of 156 agentic tool-use
   skills for Cognitive Security and analytic tradecraft — Structured Analytic
   Techniques, source verification, deception detection, and critical review —
   with configured structural adapters for Claude Code, Codex, and Hermes, a
@@ -17,7 +17,7 @@ repository-code: https://github.com/docxology/CogSecSkills
 license: Apache-2.0
 doi: 10.5281/zenodo.21513316
 version: 1.9.0
-date-released: '2026-10-01'
+date-released: '2026-12-24'
 identifiers:
   - type: doi
     value: 10.5281/zenodo.21513316

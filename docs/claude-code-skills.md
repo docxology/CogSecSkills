@@ -50,7 +50,8 @@ DEST=".claude/skills"  # personal install: "$HOME/.claude/skills"
 while IFS= read -r skillmd; do
   dir="$(dirname "$skillmd")"
   slug="$(basename "$dir")"
-  name="cogsec-${slug//_/-}"
+  group="$(basename "$(dirname "$dir")")"
+  name="cogsec-${group//_/-}-${slug//_/-}"
   if [ -e "$DEST/$name" ] || [ -L "$DEST/$name" ]; then
     echo "Existing destination: $DEST/$name; review it before installing." >&2
     exit 1
@@ -62,7 +63,8 @@ count=0
 while IFS= read -r skillmd; do
   dir="$(dirname "$skillmd")"
   slug="$(basename "$dir")"
-  name="cogsec-${slug//_/-}"
+  group="$(basename "$(dirname "$dir")")"
+  name="cogsec-${group//_/-}-${slug//_/-}"
   d="$DEST/$name"
   mkdir "$d"  # fails if a destination appeared after preflight
   cp -R "$dir/." "$d/"

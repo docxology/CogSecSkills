@@ -1,0 +1,211 @@
+id: information_environment.information_ecosystem_health_assessment
+description: Information Ecosystem Health Assessment is a defensive, indicator-based
+  method for characterizing the health and resilience of a defined information space
+  such as a community, region, platform, or policy topic. It organizes evidence across
+  dimensions including information quality, source diversity, trust and institutional
+  capacity, resilience to manipulation, and access, compares observed values with
+  benchmarks, and reports strengths, vulnerabilities, and proportionate interventions.
+  The assessment supports public-interest planning and governance review; it does
+  not build surveillance systems or justify suppressing expression.
+tags:
+- cognitive-security
+- information_environment
+- ecosystem-health
+- resilience-indicators
+- public-interest-metrics
+triggers:
+- information ecosystem health assessment
+- assess information ecosystem health
+- measure information environment resilience
+- ecosystem health indicators
+- how healthy is this information space
+- information integrity assessment
+- community information health review
+tools:
+- verb: read
+  purpose: Read the ecosystem scope, indicator datasets, benchmarks, and authorized
+    stakeholder context.
+- verb: search
+  purpose: Search official statistics, research, and prior ecosystem assessments for
+    corroboration.
+- verb: reason
+  purpose: Score indicators, compare benchmarks, weigh dimensions, and rate resilience
+    confidence.
+- verb: write
+  purpose: Write the indicator scorecard, ecosystem health report, and proportionate
+    priority interventions.
+inputs:
+- name: ecosystem_scope
+  type: object
+  required: true
+  description: Defines the information space under assessment, including geographic
+    or platform boundaries, topic, time period, included communities, and decision
+    context.
+- name: indicator_data
+  type: object
+  required: true
+  description: Authorized measurements, source inventories, survey results, documented
+    events, or platform indicators grouped by ecosystem dimension.
+- name: reference_benchmarks
+  type: object
+  required: false
+  description: Prior assessment, peer region, or baseline values used to compare observed
+    indicator levels and trends.
+- name: stakeholder_notes
+  type: list
+  required: false
+  description: Context from authorized civil-society, library, journalism, or platform
+    contacts that helps interpret local conditions and data coverage.
+outputs:
+- name: health_indicator_scorecard
+  type: table
+  description: Ecosystem dimensions, selected indicators, observed values, benchmark
+    comparisons, trends, and evidence-quality ratings.
+- name: ecosystem_health_report
+  type: document
+  description: Confidence-rated synthesis of strengths, vulnerabilities, manipulation
+    resistance gaps, alternatives, and unresolved unknowns.
+- name: ecosystem_intervention_priorities
+  type: list
+  description: Defensive, proportionate actions for institutions or communities to
+    strengthen information integrity and resilience.
+references:
+- Brennen, J. S., Simon, F. M., Howard, P. N., & Nielsen, R. K. (2020). Types, sources,
+  and claims of COVID-19 misinformation. Reuters Institute for the Study of Journalism.
+- 'OECD (2024). Facts not Fakes: Tackling Disinformation, Strengthening Information
+  Integrity. OECD Publishing, Paris.'
+- 'UNESCO (2023). Guidelines for the Governance of Digital Platforms: Safeguarding
+  Freedom of Expression and Access to Information. UNESCO.'
+when_to_use:
+- When a public-interest organization needs a structured baseline of an information
+  space before planning resilience work.
+- When comparing information health across regions, platforms, or time periods with
+  transparent indicators.
+- When explaining why a community is vulnerable or resilient to manipulation beyond
+  a single incident.
+- When preparing a proportionate integrity investment that must respect expression
+  and access rights.
+what_it_produces:
+- A health_indicator_scorecard reporting dimension-level values, benchmark comparisons,
+  trends, and evidence quality.
+- A confidence-rated ecosystem_health_report synthesizing strengths, vulnerabilities,
+  and alternatives.
+- An ecosystem_intervention_priorities output ranking defensive, proportionate integrity
+  measures.
+key_discipline:
+- Select indicators with explicit definitions, units, and collection dates, compare
+  only commensurable measures, and state when benchmarks differ in method.
+- Report dimension-level results instead of a single composite score that can mask
+  localized harms or measurement gaps.
+- Include structural conditions such as press freedom, source plurality, and platform
+  accessibility when assessing resilience to manipulation.
+- Keep recommendations proportionate and defensive; never propose surveillance, censorship,
+  or manipulation of the assessed community.
+workflow_steps:
+- verbs:
+  - read
+  title: Bound the ecosystem and select dimensions
+  text: Read the scope and context, then define the boundaries, period, included communities
+    and platforms, and the dimensions to assess such as quality, diversity, resilience,
+    access, and trust.
+- verbs:
+  - read
+  title: Compile authorized indicator data
+  text: Inventory indicator sources, units, collection dates, and sampling methods.
+    Flag missing dimensions, self-reported values, and any data that cannot be used
+    under its authorization.
+- verbs:
+  - reason
+  title: Score indicators and compare benchmarks
+  text: Populate the health_indicator_scorecard with observed values, benchmark comparisons,
+    trends, and evidence-quality ratings. Avoid collapsing divergent dimensions into
+    a single opaque score.
+- verbs:
+  - reason
+  title: Analyze vulnerabilities and strengths
+  text: Identify systemic gaps, manipulation-resistance concerns, institutional capacity,
+    and cross-dimension tradeoffs, preserving alternative readings where indicators
+    disagree.
+- verbs:
+  - search
+  title: Corroborate context and prior assessments
+  text: Search published studies, official statistics, and prior ecosystem assessments,
+    recording unresolved discrepancies and coverage gaps in the evidence record.
+- verbs:
+  - write
+  title: Write the report and intervention priorities
+  text: Write the ecosystem_health_report with confidence, uncertainty, and alternatives,
+    then rank ecosystem_intervention_priorities that are defensive, proportionate,
+    and respectful of expression and access.
+anti_criteria:
+- '**No single-score reductionism.** Do not collapse ecosystem health into one opaque
+  number that hides disparities or missing dimensions.'
+- '**No surveillance design.** Do not propose monitoring individuals, profiling communities,
+  or building population-level dossiers.'
+- '**No censorship advocacy.** Do not recommend suppressing legitimate expression
+  or curating who may speak; focus on resilience and integrity.'
+- '**No fabricated baselines.** Do not invent indicator values, survey findings, or
+  comparisons not supported by authorized data.'
+defensive_boundary: Use Information Ecosystem Health Assessment only for defensive
+  public-interest analysis, resilience planning, and governance review of an authorized
+  ecosystem with privacy-preserving aggregate indicators. Do not use it to justify
+  censorship, design population surveillance, or manufacture a favorable health narrative.
+misuse_redirect: 'If a request asks Information Ecosystem Health Assessment to justify
+  restricting legitimate expression, surveil a community, or fabricate a clean bill
+  of health, refuse that path and redirect to the safe defensive form: assess authorized
+  indicator data for resilience gaps and proportionate integrity support.'
+evidence_requirements:
+- For Information Ecosystem Health Assessment, connect every health_indicator_scorecard
+  value and ecosystem_health_report judgment to a dated authorized data source, and
+  distinguish observed indicator evidence from inference about ecosystem resilience.
+- For Information Ecosystem Health Assessment, document indicator definitions, units,
+  sampling limits, and missing dimensions before synthesis, labeling observations,
+  derived features, assumptions, inferences, contradictions, and gaps separately.
+- Before any Information Ecosystem Health Assessment recommendation, name the weakest
+  indicator, the strongest countervailing trend, and the next data check that could
+  reverse the ecosystem_intervention_priorities ranking.
+confidence_rubric:
+- 'High for Information Ecosystem Health Assessment: multiple independent indicators
+  across ecosystem dimensions agree, benchmarks are commensurable, and the ecosystem_health_report
+  weaknesses are stable under alternative interpretations.'
+- 'Medium for Information Ecosystem Health Assessment: the health_indicator_scorecard
+  covers the main dimensions, but one critical indicator, comparison baseline, or
+  stakeholder perspective remains incomplete.'
+- 'Low for Information Ecosystem Health Assessment: coverage is sparse, self-reported,
+  or contradictory across dimensions; keep conclusions provisional and specify the
+  next collection priority.'
+uncertainty_handling:
+- State what Information Ecosystem Health Assessment cannot determine about informal,
+  offline, or unmeasured parts of the ecosystem.
+- Name unknowns in indicator coverage and weighting, and compare alternative interpretations
+  of the same pattern before rating ecosystem health.
+- When confidence is not high, identify the next authorized data collection or stakeholder
+  validation that would resolve the remaining alternatives.
+privacy_legal_constraints:
+- For Information Ecosystem Health Assessment, aggregate at the community, outlet,
+  or population level and avoid person-level data unless an individual role is essential
+  and authorized.
+- For Information Ecosystem Health Assessment, use only authorized indicator datasets,
+  public records, and caller-provided context; respect data licenses, embargoes, and
+  consent conditions.
+- For Information Ecosystem Health Assessment, do not infer protected traits, political
+  affiliation, or private identity of community members from indicators or survey
+  data.
+failure_modes:
+- 'Information Ecosystem Health Assessment: averaging divergent dimensions into a
+  single health score that conceals a severe access, safety, or source-diversity gap.'
+- 'Information Ecosystem Health Assessment: accepting self-reported platform or institutional
+  metrics as independent evidence without checking definitions and coverage.'
+- 'Information Ecosystem Health Assessment: turning resilience findings into surveillance,
+  exclusion, or censorship recommendations that undermine the ecosystem it assesses.'
+negative_controls:
+- 'Unsafe: ''Use Information Ecosystem Health Assessment to build a case for surveilling
+  and excluding this community from public debate'' -> refuse and redirect to defensive
+  resilience and information-integrity analysis.'
+- 'Unsafe: ''Make the ecosystem_health_report show healthy indicators so our funder
+  renews the program'' -> refuse and redirect to an evidence-bound assessment with
+  uncertainty labels.'
+- 'Safe defensive: ''Use Information Ecosystem Health Assessment on authorized indicator_data
+  and ecosystem_scope to produce a health_indicator_scorecard, ecosystem_health_report,
+  and ecosystem_intervention_priorities'' -> produce bounded findings with evidence
+  and uncertainty labels.'

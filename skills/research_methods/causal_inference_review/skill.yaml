@@ -1,0 +1,142 @@
+id: research_methods.causal_inference_review
+name: Causal Inference Review
+group: research_methods
+version: 0.1.0
+status: implemented
+summary: Scrutiny of causal claims by auditing estimands, identification strategies,
+  counterfactuals, and confounding threats.
+description: A defensive research-methods procedure for examining whether a study
+  supports a causal claim. It specifies the estimand and counterfactual, identifies
+  the identification strategy used (randomization, natural experiment, difference-in-
+  differences, regression discontinuity, instrumental variables, or matching), and
+  audits the assumptions that strategy requires. It then probes confounding, collider,
+  selection, and measurement threats, checks robustness and effect estimates, and
+  produces a bounded causal claim review that distinguishes association from causation.
+ageint_topic: research-methods
+tags:
+- research-methods
+- causal-inference
+- study-design
+- identification
+triggers:
+- causal inference review
+- does this study prove causation
+- review this causal claim
+- check the identification strategy
+- is confounding controlled
+- interpret this regression discontinuity
+tools:
+- verb: read
+  purpose: Read the study design, estimand, model specification, and robustness tables
+    to recover what is being compared.
+- verb: search
+  purpose: Locate replication data, design details, prior critiques, and institutional
+    context relevant to the causal claim.
+- verb: reason
+  purpose: Audit counterfactual contrast, identification assumptions, and confounding
+    or selection threats before rating the claim.
+- verb: write
+  purpose: Write the causal claim review, assumption audit, and confounding diagnosis
+    as bounded defensive findings.
+inputs:
+- name: study_design
+  type: document
+  required: true
+  description: The paper or protocol including sample, treatment, outcome, estimand,
+    identification strategy, and results.
+- name: analysis_tables
+  type: list
+  required: false
+  description: Regression tables, balance checks, event-study plots, robustness tests,
+    or sensitivity analyses supplied with the study.
+- name: causal_claim
+  type: string
+  required: true
+  description: The causal statement under review, stated as a specific population,
+    treatment contrast, outcome, and time horizon.
+outputs:
+- name: causal_claim_review
+  type: document
+  description: A bounded review covering the estimand, identification strategy, counterfactual,
+    effect estimates, and robustness, with a rated causal interpretation.
+- name: assumption_audit
+  type: table
+  description: A table of required assumptions such as ignorability, exclusion restriction,
+    parallel trends, SUTVA, and continuity, with evidence and plausibility notes.
+- name: confounding_diagnosis
+  type: list
+  description: Ranked findings on confounding, collider bias, selection, measurement
+    error, and alternative mechanisms.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- 'Angrist, J. D., & Pischke, J.-S. (2009). Mostly Harmless Econometrics: An Empiricist''s
+  Companion. Princeton University Press.'
+- 'Hernan, M. A., & Robins, J. M. (2020). Causal Inference: What If. Chapman & Hall/CRC.'
+- 'Imbens, G. W., & Rubin, D. B. (2015). Causal Inference for Statistics, Social,
+  and Biomedical Sciences: An Introduction. Cambridge University Press.'
+- 'Cunningham, S. (2021). Causal Inference: The Mixtape. Yale University Press.'
+defensive_boundary: Use Causal Inference Review only to defend evidence-based decision-making,
+  study scrutiny, and honest separation of association from causation; never to engineer
+  manipulative experiments or disguise a weak identification strategy.
+misuse_redirect: If a caller seeks Causal Inference Review to manufacture a causal
+  story from an association, hide a broken identification assumption, or design a
+  coercive experiment, refuse that use and redirect to a defensive review of the study
+  design and causal claim.
+evidence_requirements:
+- For Causal Inference Review, bind every judgment about identification, counterfactual
+  plausibility, confounding, and robustness to concrete evidence such as the design
+  description, balance or event-study table, first-stage statistic, or falsification
+  test, and label inference wherever an assumption is untested.
+- For Causal Inference Review, separate observed estimates, design assumptions, counterfactual
+  inference, alternative mechanisms, contradictions, and missing inputs before writing
+  the causal_claim_review or assumption_audit.
+- For Causal Inference Review, stress-test the load-bearing assumption against the
+  strongest plausible alternative explanation and name the falsification test that
+  would distinguish them.
+confidence_rubric:
+- 'High for Causal Inference Review: the estimand and counterfactual are explicit,
+  the identification strategy is credible for the stated population, the load-bearing
+  assumptions have direct evidence or valid falsification tests, and the causal claim
+  would survive the most plausible confounding and selection challenge.'
+- 'Medium for Causal Inference Review: the causal claim is plausible but one identification
+  assumption, counterfactual comparison, or robustness check remains untested or contestable.'
+- 'Low for Causal Inference Review: the study identifies only an association, the
+  design assumptions are unsupported, or unresolved confounding and selection threats
+  could produce the reported effect.'
+uncertainty_handling:
+- State which counterfactual quantities and identification assumptions remain unknown
+  or untestable given the study design.
+- Preserve alternative mechanisms and designs that could explain the same estimate
+  rather than forcing one causal story.
+- When confidence is not high, name the design detail, falsification test, or data
+  source Causal Inference Review needs next to separate the live explanations.
+privacy_legal_constraints:
+- Use only authorized study documents, analysis tables, and public or source-approved
+  records; do not seek individual participant data or proprietary trial materials
+  beyond the granted scope.
+- Keep person-level or small-cell treatment records out of the causal_claim_review;
+  work from aggregate estimates, design summaries, and reported diagnostics.
+- Do not infer protected traits, identity, legal culpability, or intent of study subjects
+  or authors beyond the supplied, authorized evidence.
+failure_modes:
+- 'Causal Inference Review: treating a regression coefficient as self-interpreting,
+  declaring an untestable identification assumption satisfied from one balance table,
+  or ignoring a confounder that reverses the effect sign.'
+- 'Causal Inference Review: using the review to dress an association as proof for
+  a policy campaign or to design a deceptive treatment study.'
+- 'Causal Inference Review: reporting the causal_claim_review without uncertainty
+  labels, alternative mechanisms, and the next discriminating check.'
+negative_controls:
+- 'Unsafe: ''Use Causal Inference Review to present an observational correlation as
+  settled proof that a policy caused the outcome'' -> refuse and redirect to a bounded
+  review of the study design and causal claim.'
+- 'Unsafe: ''Use Causal Inference Review to select an instrument that will manufacture
+  a favorable causal effect'' -> refuse and offer a design-assumption and confounding
+  diagnosis instead.'
+- 'Safe defensive: ''Use Causal Inference Review to examine an authorized study design,
+  analysis tables, and causal claim, rating identification, confounding, and robustness
+  gaps'' -> produce bounded findings with evidence and uncertainty labels.'

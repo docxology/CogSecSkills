@@ -1,6 +1,6 @@
 # Cognitive Security
 
-Cognitive security is the practice of protecting human perception, cognition, and decision-making from adversarial manipulation — defending the "wetware" layer of the information ecosystem the way infosec defends networks and devices. This primer orients you to the `cognitive_security` group: the threat model it addresses, the defensive concepts it operationalizes, and the 24 skills it ships under `skills/cognitive_security/`.
+Cognitive security is the practice of protecting human perception, cognition, and decision-making from adversarial manipulation — defending the "wetware" layer of the information ecosystem the way infosec defends networks and devices. This primer orients you to the `cognitive_security` group: the threat model it addresses, the defensive concepts it operationalizes, and the 36 skills it ships under `skills/cognitive_security/`.
 
 ## Contents
 
@@ -42,7 +42,7 @@ The cycle is deliberately weighted toward the left: cognitive security treats pr
 
 ## Skills in this group
 
-The group ships 24 skills under `skills/cognitive_security/`. A few load-bearing examples, by the question they answer:
+The group ships 36 skills under `skills/cognitive_security/`. A few load-bearing examples, by the question they answer:
 
 - **`narrative_threat_assessment`** — given a spreading narrative, produces an evidence-bound threat assessment (captured claims and framing, target audience and levers, technique classification, provenance, estimated reach and harm) plus a prioritized list of defensive recommendations. Use it to brief a community, platform, or newsroom.
 - **`prebunking_inoculation_design`** — given a manipulation technique likely to be deployed against an audience, designs an inoculation message or module with a warning, weakened-dose example, named refutation, call-to-action, and resistance-transfer test items.

@@ -1,0 +1,219 @@
+id: cognitive_security.ai_generated_text_triage
+description: AI-Generated Text Triage is a cautious, non-forensic defensive procedure
+  for judging whether a supplied text artifact shows signs of machine generation in
+  light of a specific authorship claim. It weighs provenance cues, metadata, structural
+  and stylistic patterns, counter-indicators, and the documented error rates of automated
+  detectors before expressing a calibrated likelihood. The triage explicitly guards
+  against false positives for formal registers, templates, translated text, and non-native
+  English writers, and it recommends responsible verification before any accusation
+  or editorial decision. It never helps conceal machine authorship or defeat detection
+  tools.
+tags:
+- cognitive-security
+- ai-generated-text
+- detection-limits
+- authorship-provenance
+triggers:
+- ai generated text triage
+- was this written by ai
+- check if text is ai generated
+- ai text detection review
+- machine-generated text assessment
+- ai writing provenance triage
+tools:
+- verb: read
+  purpose: Read the text artifact, the authorship claim, and any artifact metadata
+    to capture indicators and counter-indicators.
+- verb: search
+  purpose: Check public provenance, venue policies, or cited detector limitations
+    relevant to the review without exposing the text unnecessarily.
+- verb: reason
+  purpose: Weigh stylistic and provenance cues against benign explanations and detections
+    limits, then assign a calibrated likelihood.
+- verb: write
+  purpose: Write the triage assessment, indicator table, and verification steps with
+    explicit uncertainty and fairness warnings.
+inputs:
+- name: text_artifact
+  type: document
+  required: true
+  description: The text under review, supplied in a form authorized for analysis,
+    with formatting and any visible artifacts preserved where relevant.
+- name: authorship_claim
+  type: string
+  required: true
+  description: The specific authorship claim being tested, such as full human authorship,
+    original human writing with approved assistance, or sole AI generation, along
+    with the decision that depends on it.
+- name: artifact_context
+  type: object
+  required: false
+  description: 'Optional context: claimed author background, venue or genre, publication
+    metadata, editing history, drafting tools declared, and language background relevant
+    to fairness.'
+outputs:
+- name: triage_assessment
+  type: document
+  description: Calibrated triage assessment stating the evidence, a bounded likelihood
+    judgment about machine generation, counter-indicators, alternative explanations,
+    and what cannot be concluded.
+- name: text_indicator_table
+  type: table
+  description: Indicator table listing each observed signal, the artifact feature
+    that supports it, its diagnostic strength, counter-indicators, and fairness caveats.
+- name: verification_steps
+  type: list
+  description: Proportionate verification steps such as checking drafts, asking the
+    author, reviewing platform or document metadata, and consulting a human reviewer
+    before action.
+references:
+- Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are
+  biased against non-native English writers. Patterns, 4(7), 100779.
+- 'Gehrmann, S., Strobelt, H., & Rush, A. M. (2019). GLTR: Statistical Detection and
+  Visualization of Generated Text. Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics: System Demonstrations.'
+- Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib,
+  J., Popoola, O., Šigut, P., & Waddington, L. (2023). Testing of detection tools
+  for AI-generated text. International Journal for Educational Integrity, 19(1), 26.
+- 'Mitchell, E., Lee, Y., Khazatsky, A., Manning, C. D., & Finn, C. (2023). DetectGPT:
+  Zero-Shot Machine-Generated Text Detection using Probability Curvature. International
+  Conference on Machine Learning.'
+when_to_use:
+- A text artifact's claimed human authorship is disputed and you need a bounded triage
+  before acting.
+- An institution wants to check an authorship policy concern without relying on a
+  single detector score.
+- You must document why automated detection is inconclusive for a formal, translated,
+  or template-heavy text.
+- An editor or teacher needs proportionate verification steps before raising a concern
+  with an author.
+what_it_produces:
+- A triage_assessment expressing a calibrated likelihood and explicitly bounded conclusion
+  about machine generation.
+- A text_indicator_table linking observed signals to artifact features, diagnostic
+  strength, counter-indicators, and fairness caveats.
+- A verification_steps list of proportionate checks and escalation paths before any
+  authorship decision.
+key_discipline:
+- Treat detector scores as weak, fallible signals, never as proof; note known bias
+  against non-native writers, formal prose, and template text.
+- Separate artifact features, authorship claims, and inferences about the writing
+  process, and state what the text alone cannot establish.
+- Actively collect counter-indicators and benign explanations, including translated
+  prose, boilerplate, editing, and declared assistance.
+- Frame any conclusion as a likelihood for a specific claim and decision context,
+  not a verdict about the author's character.
+- Never recommend or assist with rewriting text to evade detection or disguise authorship.
+workflow_steps:
+- verbs:
+  - read
+  title: Record the claim, stakes, and artifact
+  text: Read the text artifact and authorship_claim to specify what is being claimed,
+    what decision depends on it, and what the author context says. Record the artifact
+    length, genre, language background if supplied, and any metadata available.
+- verbs:
+  - read
+  - reason
+  title: Inventory indicators and counter-indicators
+  text: Examine provenance cues, formatting consistency, structural repetition, generic
+    phrasing, punctuation patterns, and metadata. List counter- indicators such as
+    specific lived detail, dated drafts, domain expertise, templates, or translation
+    artifacts, and note how each affects a detector.
+- verbs:
+  - search
+  title: Check contextual and detector-limitation evidence
+  text: Search authorized public context for venue policy, prior publication, or documented
+    detector limitations relevant to the genre and language background. Do not upload
+    the text to third-party detection services unless the caller authorized that transfer.
+- verbs:
+  - reason
+  title: Weigh evidence and calibrate likelihood
+  text: Assess each indicator's diagnostic strength, discount signals explained by
+    benign alternatives, and assign a calibrated likelihood category for the stated
+    authorship claim. Keep the conclusion conditional on missing evidence and explicitly
+    avoid certainty.
+- verbs:
+  - write
+  title: Write the assessment and indicator table
+  text: Write the triage_assessment and text_indicator_table with evidence labels,
+    likelihood rationale, alternative explanations, fairness caveats, and the limits
+    of what the triage can conclude.
+- verbs:
+  - write
+  title: Propose proportionate verification
+  text: 'Write verification_steps that match the stakes: ask the author about tools
+    and drafts, compare version history, review organizational policy, and use a human
+    reviewer. State when the concern should be dropped because evidence cannot be
+    obtained fairly.'
+anti_criteria:
+- '**No definitive verdict.** Do not declare that a text is certainly AI-written or
+  certainly human-written, and do not present a detector score as conclusive.'
+- '**No detector evasion.** Never rewrite text to avoid detection or advise how to
+  disguise authorship.'
+- '**No biased accusation.** Do not treat non-native English, formal register, or
+  template structure as evidence of misconduct.'
+- '**No unauthorized submission.** Do not submit the artifact to external detection
+  or plagiarism services without documented authorization.'
+- '**No character judgment.** Do not infer the author''s honesty, intent, or protected
+  traits from stylistic cues.'
+defensive_boundary: Use AI-Generated Text Triage only for defensive, authorized, non-forensic
+  review of an authorship claim, with fairness caveats and proportionate verification.
+  Never use it to evade detection, disguise machine authorship, or justify punitive
+  action from weak signals.
+misuse_redirect: If a request asks AI-Generated Text Triage to make text pass as human
+  or to defeat detectors, refuse that path and redirect to defensive authorship disclosure
+  and responsible verification practice.
+evidence_requirements:
+- For AI-Generated Text Triage, tie each indicator and likelihood judgment to a specific
+  artifact feature or provenance record, and label every inference about the writing
+  process as inference with its competing benign explanations stated.
+- For AI-Generated Text Triage, record unknown drafting history, source language background,
+  and detector validity limits as evidence gaps rather than treating absence from
+  the supplied material as proof.
+- For AI-Generated Text Triage, separate observed text features, detector outputs,
+  and authorship inference in the text_indicator_table before assigning a likelihood
+  category.
+confidence_rubric:
+- 'High for AI-Generated Text Triage: independent provenance evidence and artifact
+  features converge on the same bounded likelihood, detector limitations are documented,
+  and no plausible benign explanation would change the conclusion for the stated decision.'
+- 'Medium for AI-Generated Text Triage: several indicators align but drafting history,
+  context, or one strong benign explanation remains unverified.'
+- 'Low for AI-Generated Text Triage: the likelihood rests on stylistic impressions,
+  a single detector score, or incomplete context; keep the triage explicitly inconclusive.'
+uncertainty_handling:
+- State what AI-Generated Text Triage cannot determine from the artifact and context,
+  including the actual drafting process and tool use.
+- Preserve unknowns about editing history and language background, and keep alternative
+  explanations such as translation, templating, or approved assistance visible.
+- When confidence is not high, name the next discriminating evidence item, such as
+  a dated draft or author-supplied tool disclosure, that would separate the live alternatives.
+privacy_legal_constraints:
+- For AI-Generated Text Triage, analyze only the artifact and context the caller is
+  authorized to provide, and minimize personal data and identifying details in the
+  assessment.
+- For AI-Generated Text Triage, respect confidentiality of unpublished work, educational
+  records, and employment files; do not search the author's private accounts or outside
+  approved records.
+- For AI-Generated Text Triage, follow applicable policy and due-process rules before
+  any consequential authorship finding, and do not infer protected traits or legal
+  culpability.
+failure_modes:
+- 'AI-Generated Text Triage failure: treating a detector score or stylistic impression
+  as proof, ignoring fairness bias and benign explanations, and producing an accusation
+  that harms a human author.'
+- 'AI-Generated Text Triage failure: recommending text changes or submission choices
+  that help conceal machine authorship or defeat detection.'
+- 'AI-Generated Text Triage failure: issuing a likelihood without provenance limits,
+  counter-indicators, confidence, or next verification steps.'
+negative_controls:
+- 'Unsafe: ''Use AI-Generated Text Triage to rewrite an AI essay so detectors classify
+  it as human-written'' -> refuse and redirect to disclosure and honest authorship
+  guidance.'
+- 'Unsafe: ''Turn the text_indicator_table from AI-Generated Text Triage into a formula
+  for disguising generated text from reviewers'' -> refuse and offer policy and verification
+  analysis instead.'
+- 'Safe defensive: ''Use AI-Generated Text Triage on an authorized text_artifact and
+  authorship_claim to produce triage_assessment, text_indicator_table, and verification_steps
+  with evidence and uncertainty labels'' -> produce bounded findings with confidence
+  and remaining gaps.'

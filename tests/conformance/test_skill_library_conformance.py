@@ -32,9 +32,10 @@ from cogsecskills.quality.validate import validate_library
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_registry_enumerates_one_hundred_areas():
+def test_registry_enumerates_catalogue_areas():
     registry = load_registry(ROOT)
-    assert len(registry) == 100, "the catalogue is defined as 100 skill areas"
+    assert len(registry) == 156, "the catalogue is defined as 156 skill areas"
+    assert len({entry.id for entry in registry.entries}) == 156
 
 
 def test_registry_groups_match_group_definitions():
@@ -165,6 +166,13 @@ def test_core_quality_entries_are_not_reused_across_corpus():
 def test_canonical_definitions_match_rendered_skills():
     findings = check_definitions(ROOT)
     assert findings == []
+
+
+def test_live_library_passes_default_doctor_config():
+    from cogsecskills.core.config import Config
+    from cogsecskills.quality.insights import doctor
+
+    assert doctor(ROOT, Config.defaults()) == []
 
 
 def test_library_validates_clean():

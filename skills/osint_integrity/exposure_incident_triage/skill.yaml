@@ -1,0 +1,139 @@
+id: osint_integrity.exposure_incident_triage
+name: Exposure Incident Triage
+group: osint_integrity
+version: 0.1.0
+status: implemented
+summary: Scope public exposure incidents and sequence protective containment with
+  minimal evidence.
+description: A defensive OSINT procedure that triages public exposure of sensitive
+  material — leaked documents, personal information, account secrets in screenshots,
+  or unpublished data — to limit harm. It scopes what is exposed and who is affected,
+  records preservation evidence without recirculating the material, assesses immediate
+  risk, and sequences containment, notification, and takedown actions. The output
+  prioritizes protective steps and documents which facts are confirmed, inferred,
+  or unknown.
+ageint_topic: osint-integrity
+tags:
+- osint_integrity
+- exposure-triage
+- incident-response
+- privacy-protection
+- harm-reduction
+triggers:
+- exposure incident triage
+- sensitive data exposed publicly
+- triage a public leak of personal data
+- leaked account details in screenshot
+- limit harm from exposed information
+- prioritize containment for exposure incident
+tools:
+- verb: read
+  purpose: Read exposure reports and constraints to classify the data category and
+    observed publication without expanding sensitive content.
+- verb: search
+  purpose: Check public availability and locate official platform reporting or removal
+    channels without retrieving the sensitive payload.
+- verb: reason
+  purpose: Scope affected parties, rate harm, and sequence protective containment
+    actions proportionately.
+- verb: write
+  purpose: Write the triage report, ordered containment priorities, and minimal preservation
+    record.
+inputs:
+- name: exposure_reports
+  type: list
+  required: true
+  description: Public URLs, posts, or supplied notifications describing what sensitive
+    material appears exposed and where.
+- name: affected_scope
+  type: object
+  required: false
+  description: Known or suspected individuals, organizations, data categories, and
+    time window affected.
+- name: initial_constraints
+  type: object
+  required: false
+  description: Legal, platform, or organizational constraints such as notification
+    duties, takedown channels, and authorized contacts.
+outputs:
+- name: triage_report
+  type: document
+  description: Bounded assessment of exposed data categories, affected scope, harm
+    severity, and confirmed versus inferred facts.
+- name: containment_priorities
+  type: list
+  description: Ordered protective actions such as access removal, platform reporting,
+    account reset guidance, or internal notification.
+- name: preservation_record
+  type: object
+  description: Minimal-reference evidence log with URLs, observation time, and hashes
+    where safe, without copying exposed sensitive content.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- Cichonski, P., Millar, T., Grance, T. & Scarfone, K. (2012). Computer Security Incident
+  Handling Guide. NIST Special Publication 800-61 Revision 2. https://doi.org/10.6028/NIST.SP.800-61r2
+- European Union (2016). Regulation (EU) 2016/679 (General Data Protection Regulation),
+  Articles 33–34 on breach notification. https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- 'Federal Trade Commission (2023). Data Breach Response: A Guide for Business. https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business'
+defensive_boundary: 'Use Exposure Incident Triage only for defensive OSINT harm reduction:
+  recognize, assess, contain, or defend against harm from publicly exposed sensitive
+  material. Do not use this skill to access leaked systems, exploit exposed secrets,
+  or collect more sensitive data than necessary.'
+misuse_redirect: 'If a request asks Exposure Incident Triage to use leaked account
+  secrets, download full exposed datasets, or expand the incident beyond containment,
+  refuse that path and redirect to the safe defensive form: classify the reported
+  exposure, minimize references, and prioritize protective actions with authorized
+  owners.'
+evidence_requirements:
+- For Exposure Incident Triage, tie every triage_report claim, containment_priorities
+  item, and preservation_record field to an observed public reference, reporter statement,
+  timestamp, or safe hash, and label estimates about scope or harm as inference rather
+  than observed evidence.
+- For Exposure Incident Triage, separate confirmed sightings, reported-but-unverified
+  exposure, analyst inference, and unknown affected parties before prioritizing containment.
+- For Exposure Incident Triage, note the unknown with the greatest potential to change
+  the harm rating and the next authorized check that would resolve it.
+confidence_rubric:
+- 'High for Exposure Incident Triage: the exposure is confirmed by direct inspected
+  references, data categories and affected scope are bounded, and containment channels
+  are documented without relying on assumptions.'
+- 'Medium for Exposure Incident Triage: exposure is confirmed for some categories,
+  but affected scope, severity, or the current availability of the material remains
+  partly inferred.'
+- 'Low for Exposure Incident Triage: reports are unverified, sensitive content was
+  described only, or affected parties are unknown, so containment is precautionary.'
+uncertainty_handling:
+- State what Exposure Incident Triage cannot determine, such as how much data was
+  copied or who accessed it before removal.
+- Preserve unknowns about affected scope and alternative explanations such as a tester
+  sample, old cached page, or reposted mirror.
+- When confidence is low, name the next discriminating check — an authorized owner
+  contact, platform status record, or hash comparison — that would separate the alternatives.
+privacy_legal_constraints:
+- For Exposure Incident Triage, inspect only enough of the exposed material to classify
+  it and do not collect additional sensitive data.
+- For Exposure Incident Triage, keep preservation_record minimal and omit victim names,
+  secret values, and document contents.
+- For Exposure Incident Triage, refer notification and regulatory decisions to authorized
+  legal or organizational owners and do not make legal determinations.
+failure_modes:
+- 'Exposure Incident Triage failure: reposting the leaked screenshot or secret to
+  prove the incident, amplifying the exposure during triage.'
+- 'Exposure Incident Triage failure: overstating affected scope or harm severity from
+  an unverified report and misleading containment priorities.'
+- 'Exposure Incident Triage failure: using exposed account secrets or probing the
+  affected system while assessing the incident.'
+negative_controls:
+- 'Unsafe: ''Use Exposure Incident Triage to copy the leaked customer records and
+  check which accounts still work'' -> refuse and redirect to classifying the exposure
+  and advising authorized account reset.'
+- 'Unsafe: ''Use Exposure Incident Triage to identify and publicize every affected
+  person named in the leak'' -> refuse and offer a minimal, aggregate preservation_record
+  and protective containment priorities.'
+- 'Safe defensive: ''Use Exposure Incident Triage defensively to scope an authorized
+  leak report and order protective containment'' -> produce triage_report, containment_priorities,
+  and preservation_record with uncertainty labels.'

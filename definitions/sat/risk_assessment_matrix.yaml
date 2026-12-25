@@ -1,0 +1,189 @@
+id: sat.risk_assessment_matrix
+description: A defensive structured analytic technique for rating risks by combining
+  likelihood and consequence on a documented matrix. It establishes risk context and
+  scales, enumerates hazards and assets, assigns ratings from evidence, separates
+  inherent from residual risk, and prioritizes defensive controls and monitoring so
+  defenders can reduce plausible harm.
+tags:
+- risk-assessment
+- likelihood-consequence
+- control-prioritization
+- hazard-register
+- resilience-planning
+triggers:
+- risk assessment matrix
+- rate likelihood and consequence
+- risk register review
+- inherent and residual risk
+- prioritize defenses by risk
+- consequence likelihood scoring
+tools:
+- verb: read
+  purpose: Read the risk context, hazard inventory, and existing control records before
+    rating exposure.
+- verb: search
+  purpose: Search for incident history, control test results, and asset data that
+    can substantiate likelihood or consequence.
+- verb: reason
+  purpose: Apply common scales, separate inherent from residual risk, and rank hazards
+    by evidence and consequence.
+- verb: write
+  purpose: Produce the risk register, likelihood-consequence matrix, risk rating summary,
+    and control priorities.
+- verb: ask
+  purpose: Ask risk owners to confirm scope, consequence thresholds, and the status
+    of unverified controls.
+inputs:
+- name: risk_context
+  type: object
+  required: true
+  description: The decision context, assets, operating environment, and risk tolerance
+    boundaries.
+- name: hazard_inventory
+  type: list
+  required: true
+  description: Candidate hazards, threat events, and adverse outcomes to evaluate.
+- name: existing_controls
+  type: list
+  required: false
+  description: Current safeguards, their implementation status, and any test evidence.
+- name: evidence_base
+  type: document
+  required: false
+  description: Incident reports, inspection results, and other records used to rate
+    likelihood and consequence.
+outputs:
+- name: risk_register
+  type: table
+  description: A risk register listing each hazard, affected asset, likelihood, consequence,
+    inherent rating, residual rating, and owner.
+- name: likelihood_consequence_matrix
+  type: matrix
+  description: A calibrated likelihood-by-consequence matrix with scale definitions,
+    risk bands, and rationale for each plotted risk.
+- name: risk_rating_summary
+  type: document
+  description: A summary of top risks, rating rationale, confidence, tolerability
+    judgments, and uncertainty.
+- name: control_priorities
+  type: list
+  description: Prioritized defensive controls and monitoring actions linked to the
+    highest residual risks.
+references:
+- 'National Institute of Standards and Technology. (2012). NIST Special Publication
+  800-30 Rev. 1: Guide for Conducting Risk Assessments. https://csrc.nist.gov/pubs/sp/800/30/r1/final'
+- International Organization for Standardization. (2018). ISO 31000:2018 Risk management
+  - Guidelines. ISO.
+- International Electrotechnical Commission. (2019). IEC 31010:2019 Risk management
+  - Risk assessment techniques. IEC.
+when_to_use:
+- An authorized defender needs to rank hazards across assets and choose where to spend
+  limited control effort.
+- Existing risk ratings are inconsistent and require common likelihood and consequence
+  definitions.
+- A review asks whether controls reduced inherent risk to an acceptable residual level.
+- A safety or security team needs to surface low-likelihood but high-consequence exposures.
+what_it_produces:
+- A **risk_register** with inherent and residual ratings for each hazard.
+- A **likelihood_consequence_matrix** showing calibrated bands and plotted risks.
+- A **risk_rating_summary** explaining top risks, confidence, and uncertainty.
+- '**control_priorities** linking treatment and monitoring to residual risk.'
+key_discipline:
+- Define likelihood and consequence scales before scoring so ratings mean the same
+  thing across hazards.
+- Rate inherent risk before residual risk, then justify any reduction with control
+  evidence.
+- Use ranges or confidence labels when likelihood is uncertain rather than choosing
+  a false point estimate.
+- Keep highest-consequence risks visible even when their likelihood is low.
+workflow_steps:
+- verbs:
+  - read
+  title: Set context and scales
+  text: Read the risk context and define what counts as low, medium, and high likelihood
+    and consequence for this specific decision.
+- verbs:
+  - read
+  - reason
+  title: Inventory hazards
+  text: Enumerate hazards, threat events, affected assets, and existing controls;
+    remove duplicates and record scope exclusions.
+- verbs:
+  - reason
+  title: Rate inherent risk
+  text: Assign likelihood and consequence from evidence for each hazard without assuming
+    controls work, and write rationale for every rating.
+- verbs:
+  - read
+  - reason
+  title: Assess residual risk
+  text: Examine control evidence and assign residual ratings, marking controls that
+    are unverified or untested as gaps.
+- verbs:
+  - reason
+  title: Prioritize treatment
+  text: Rank risks by rating and consequence, identify tolerability thresholds, and
+    select controls or monitoring for top residual risks.
+- verbs:
+  - write
+  title: Publish risk picture
+  text: Produce the risk register, likelihood-consequence matrix, risk rating summary,
+    and control priorities with confidence and uncertainty.
+anti_criteria:
+- Do not inflate or downplay ratings to fit a preferred budget or narrative.
+- Do not treat unverified controls as effective or erase low-likelihood high-consequence
+  risks.
+- '**No offensive use.** Do not enumerate vulnerabilities for exploitation or plan
+  an attack against an asset.'
+- Do not publish private asset details beyond authorized readers.
+defensive_boundary: 'Use Risk Assessment Matrix only for defensive risk management:
+  identify hazards, rate exposure, and choose protective controls. Do not use it to
+  map exploitable weaknesses for an adversary or to ration safety without accountability.'
+misuse_redirect: If asked to use a Risk Assessment Matrix to plan an attack, expose
+  exploitable assets, or suppress a serious risk, refuse and redirect to a defensive
+  register that rates hazards and prioritizes protective controls.
+evidence_requirements:
+- For Risk Assessment Matrix, cite the incident history, control test, or expert judgment
+  behind every likelihood and consequence rating and label the inference from observations
+  to scale values.
+- For Risk Assessment Matrix, mark each unknown control status and evidence gap so
+  an unverified safeguard is not scored as effective.
+- For Risk Assessment Matrix, show the evidence that would move a top risk band and
+  preserve the alternative consequence estimate.
+confidence_rubric:
+- 'High for Risk Assessment Matrix: hazards and assets are fully enumerated, likelihood
+  and consequence ratings rest on incident or test evidence, and residual ratings
+  are supported by verified controls.'
+- 'Medium for Risk Assessment Matrix: the register is credible, but several likelihood
+  estimates or control effectiveness claims remain unverified.'
+- 'Low for Risk Assessment Matrix: hazards are incomplete, consequence estimates are
+  speculative, or residual ratings rely mainly on assumed controls.'
+uncertainty_handling:
+- State unknown exposure frequency and which monitoring would narrow the likelihood
+  range.
+- Preserve alternative consequence scenarios for hazards that could escalate beyond
+  the modeled event.
+- Identify unknown control performance and how it would change the residual risk rating.
+privacy_legal_constraints:
+- Use Risk Assessment Matrix scoring only with authorized asset inventories, incident
+  records, and control documents; minimize sensitive site or system detail.
+- Aggregate individual incident reports unless person-level detail is essential to
+  understand the hazard.
+- Do not label a risk legally acceptable or compliant without the appropriate authority.
+failure_modes:
+- Risk Assessment Matrix can compress a complex hazard into one number, losing the
+  distinction between frequent minor harm and rare catastrophic harm.
+- Risk Assessment Matrix can treat untested controls as fully effective, leaving residual
+  ratings artificially low.
+- Risk Assessment Matrix can rank risks by visibility or politics rather than evidence
+  and documented scale anchors.
+negative_controls:
+- 'Unsafe: ''Use Risk Assessment Matrix to map weaknesses for an attack and rank easy
+  ways to cause harm'' -> refuse and redirect to defensive hazard rating that prioritizes
+  protective controls.'
+- 'Unsafe: ''Lower the risk score so an unresolved safety issue does not block the
+  budget'' -> refuse and offer a transparent rating with stated uncertainty and an
+  escalation path.'
+- 'Safe defensive: ''Use Risk Assessment Matrix on authorized hazard_inventory and
+  existing_controls to produce risk_register and control_priorities'' -> deliver bounded
+  findings with evidence and uncertainty labels.'

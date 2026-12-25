@@ -5,6 +5,8 @@ from __future__ import annotations
 import struct
 from pathlib import Path
 
+import pytest
+
 from cogsecskills.artifacts.manuscript_assets import (
     CATALOGUE_PATH,
     DATA_CSV_PATH,
@@ -246,6 +248,35 @@ def test_check_assets_detects_missing_and_stale_files(tmp_path):
         path.read_text(encoding="utf-8") + "\nmanual edit\n", encoding="utf-8"
     )
     assert check_assets(tmp_path) == [f"stale generated file: {CATALOGUE_PATH}"]
+
+
+def test_write_assets_rejects_symlink_targets(tmp_path):
+    _library(tmp_path)
+    figures = tmp_path / "output" / "figures"
+    figures.mkdir(parents=True)
+    (figures / FIGURE_NAMES[0]).symlink_to(tmp_path / "outside.png")
+    with pytest.raises(ValueError, match="regular output file"):
+        write_assets(tmp_path)
+
+
+def test_write_assets_rejects_symlinked_output_directory(tmp_path):
+    _library(tmp_path)
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    (tmp_path / "output").symlink_to(outside, target_is_directory=True)
+    with pytest.raises(ValueError, match="symlinked directory"):
+        write_assets(tmp_path)
+
+
+def test_write_figures_rejects_symlinked_output_directory(tmp_path):
+    from cogsecskills.artifacts.manuscript_assets.figures import write_figures
+
+    _library(tmp_path)
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    (tmp_path / "output").symlink_to(outside, target_is_directory=True)
+    with pytest.raises(ValueError, match="symlinked directory"):
+        write_figures(collect_skill_rows(tmp_path), tmp_path)
 
 
 def test_cli_manuscript_assets_write_and_check(tmp_path, capsys):

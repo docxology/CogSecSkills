@@ -11,6 +11,7 @@ from pathlib import Path
 
 from cogsecskills.artifacts.text_outputs import check_text_outputs, write_text_outputs
 from cogsecskills.core.locate import resolve_root
+from cogsecskills.core.paths import contained_path
 
 from .figures import FIGURE_NAMES, write_figures
 from .paths import (
@@ -33,6 +34,12 @@ from .tables import _expected_texts
 def write_assets(root: Path | None = None) -> AssetWriteResult:
     """Write generated manuscript supplements, data exports, and figures."""
     base = resolve_root(root)
+    for rel_path in ("output", "output/data", "output/figures", "figures"):
+        directory = contained_path(base, rel_path)
+        if directory.is_symlink():
+            raise ValueError(
+                f"refusing to write through symlinked directory: {directory}"
+            )
     rows = collect_skill_rows(base)
     text_outputs = _expected_texts(base)
     write_text_outputs(base, text_outputs)

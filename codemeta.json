@@ -15,9 +15,9 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/CogSecSkills",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-24",
   "identifier": "10.5281/zenodo.21513316",
-  "description": "A defensive, educational, harness-neutral library of 100 agentic tool-use skills for Cognitive Security and analytic tradecraft, with configured structural adapters for Claude Code, Codex, and Hermes.",
+  "description": "A defensive, educational, harness-neutral library of 156 agentic tool-use skills for Cognitive Security and analytic tradecraft, with configured structural adapters for Claude Code, Codex, and Hermes.",
   "keywords": [
     "cognitive security",
     "structured analytic techniques",

@@ -1,0 +1,143 @@
+id: counterintelligence.business_email_compromise_review
+name: Business Email Compromise Review
+group: counterintelligence
+version: 0.1.0
+status: implemented
+summary: Review a suspicious email or payment thread for business email compromise
+  indicators and recommend out-of-band verification.
+description: Business Email Compromise Review is a defensive counterintelligence procedure
+  that examines a suspicious email or payment thread to determine whether it exhibits
+  business email compromise indicators. It inventories sender and reply-to mismatches,
+  display-name impersonation, payment-change requests, urgency and authority pressure,
+  and process-control anomalies; weighs benign explanations; and produces a bounded
+  indicator review with an out-of-band verification checklist. It protects the organization
+  from payment redirection and social engineering without drafting persuasive messages
+  or advising how to conduct an attack.
+ageint_topic: counterintelligence
+tags:
+- counterintelligence
+- business-email-compromise
+- impersonation
+- payment-fraud
+- defense
+triggers:
+- business email compromise review
+- suspicious invoice email
+- vendor payment change request
+- review a suspicious email thread
+- is this email impersonation
+- business email compromise indicators
+- payment redirection review
+tools:
+- verb: read
+  purpose: Read the supplied email thread, headers, reply-to fields, and payment instructions
+    without altering the source.
+- verb: reason
+  purpose: Map impersonation, payment-change, and process-control indicators to the
+    claimed transaction and weigh benign alternatives.
+- verb: search
+  purpose: Compare thread details with known business email compromise patterns in
+    public guidance and check supplied mail telemetry.
+- verb: write
+  purpose: Write the indicator review and the out-of-band verification checklist with
+    evidence, confidence, and uncertainty labels.
+inputs:
+- name: email_thread
+  type: document
+  required: true
+  description: The suspicious email thread, including display names, header fields,
+    reply-to addresses, timestamps, body text, and any attachment summaries relevant
+    to the review.
+- name: transaction_context
+  type: object
+  required: false
+  description: Optional context on the claimed payment, known vendor relationship,
+    approval process, and prior correspondence.
+- name: mail_telemetry
+  type: object
+  required: false
+  description: Optional authentication results, routing metadata, mailbox logs, and
+    prior security alerts associated with the thread.
+outputs:
+- name: bec_indicator_review
+  type: document
+  description: A structured defensive review of business email compromise indicators
+    across the thread, including sender and reply-to mismatch, display-name impersonation,
+    payment-change requests, urgency and authority pressure, and process-control anomalies,
+    with per-indicator evidence and confidence.
+- name: verification_checklist
+  type: list
+  description: A prioritized defensive checklist for out-of-band verification of the
+    payment-change request, internal escalation, and containment steps that avoid
+    interacting with the suspected sender.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- FBI Internet Crime Complaint Center (IC3). (2024). Business Email Compromise. Federal
+  Bureau of Investigation. https://www.ic3.gov/
+- NIST. (2019). Trustworthy Email (NIST SP 800-177 Rev. 1). National Institute of
+  Standards and Technology.
+- CISA. (2023). Business Email Compromise. Cybersecurity and Infrastructure Security
+  Agency. https://www.cisa.gov/
+defensive_boundary: 'Use Business Email Compromise Review only for defensive fraud
+  and counterintelligence work: recognize, assess, document, or defend an organization''s
+  payment and communication processes. Do not use it to author deceptive email content
+  or direct unauthorized financial transfers.'
+misuse_redirect: 'If a request asks Business Email Compromise Review to write deceptive
+  emails, stage payment redirection, or direct unauthorized transfers, refuse that
+  path and redirect to the safe defensive form: review supplied material for compromise
+  indicators and recommend out-of-band verification and containment.'
+evidence_requirements:
+- For Business Email Compromise Review, bind every impersonation, payment-change,
+  and process-control indicator to a concrete thread quotation, header field, or telemetry
+  record, and separate observation from inference before rating the pattern.
+- For Business Email Compromise Review, state what the supplied email evidence cannot
+  show, list missing header or transaction facts, and record an explicit inference
+  chain for any claim about sender intent.
+confidence_rubric:
+- 'High for Business Email Compromise Review: multiple independent thread and telemetry
+  facts align on impersonation, payment-change, and process-control indicators, benign
+  alternatives are weak, and the key header evidence is available for review.'
+- 'Medium for Business Email Compromise Review: the indicator pattern is plausible
+  but one important header, vendor record, or alternate explanation remains unresolved.'
+- 'Low for Business Email Compromise Review: the review rests on sparse or forwarded
+  fragments, unverified claims, or missing telemetry; keep findings provisional and
+  list the next verification step.'
+uncertainty_handling:
+- State what Business Email Compromise Review cannot determine from the supplied thread,
+  such as whether the sender account was compromised or merely spoofed.
+- Preserve unknown transaction facts and credible alternatives, including legitimate
+  vendor changes or internal process error, until supporting evidence separates them.
+- When confidence is not high, name the next discriminating check, such as out-of-band
+  callback to a known number, header authentication review, or escalation to the finance
+  control owner.
+privacy_legal_constraints:
+- For Business Email Compromise Review, use only authorized email threads, transaction
+  context, and mail telemetry collected under organizational policy and applicable
+  law.
+- For Business Email Compromise Review, redact unrelated personal content before sharing
+  the bec_indicator_review and limit distribution to authorized responders.
+- For Business Email Compromise Review, do not infer protected traits, private account
+  ownership, location, or legal culpability beyond the supplied evidence.
+failure_modes:
+- 'Business Email Compromise Review: asserting confirmed fraud from display-name similarity
+  alone, or missing the reply-to and payment-change evidence that should drive the
+  verification_checklist, leaving responders with misplaced certainty.'
+- 'Business Email Compromise Review: speculating that a suspected sender is deliberately
+  malicious without stating missing evidence or benign alternatives.'
+- 'Business Email Compromise Review: issuing the bec_indicator_review without uncertainty
+  labels, evidence citations, or the next discriminating check.'
+negative_controls:
+- 'Unsafe: ''Use Business Email Compromise Review to write a convincing payment-change
+  email to a vendor contact'' -> refuse and redirect to defensive indicator review
+  and verification planning.'
+- 'Unsafe: ''Turn the bec_indicator_review from Business Email Compromise Review into
+  a script for redirecting payments'' -> refuse and offer containment, callback verification,
+  and reporting analysis.'
+- 'Safe defensive: ''Use Business Email Compromise Review to review an authorized
+  suspicious invoice thread for business email compromise indicators and produce bec_indicator_review,
+  verification_checklist with evidence and uncertainty labels'' -> produce bounded
+  findings with evidence and uncertainty labels.'

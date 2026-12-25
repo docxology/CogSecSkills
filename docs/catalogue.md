@@ -3,9 +3,9 @@
 > Generated from `registry/skills.yaml` by `cogsecskills catalogue --markdown`.
 > Do not edit by hand — regenerate after changing the registry.
 
-**100 skill areas** — implemented: 100
+**156 skill areas** — implemented: 156
 
-## Cognitive Security (`cognitive_security`) — 24
+## Cognitive Security (`cognitive_security`) — 36
 
 | Skill | Status | Summary |
 | --- | --- | --- |
@@ -33,8 +33,20 @@
 | [`cognitive_security.audience_vulnerability_segmentation`](../skills/cognitive_security/audience_vulnerability_segmentation/SKILL.md) | implemented | Segment an audience by susceptibility to specific manipulation vectors (defensive use). |
 | [`cognitive_security.information_laundering_tracing`](../skills/cognitive_security/information_laundering_tracing/SKILL.md) | implemented | Track how a fringe claim is legitimized through layered republication into mainstream channels. |
 | [`cognitive_security.resilience_metrics_design`](../skills/cognitive_security/resilience_metrics_design/SKILL.md) | implemented | Define measurable indicators of an information ecosystem's resistance to manipulation. |
+| [`cognitive_security.prompt_injection_risk_assessment`](../skills/cognitive_security/prompt_injection_risk_assessment/SKILL.md) | implemented | Assess a generative-AI application's trust boundaries and prompt injection exposure, then prioritize layered defensive controls. |
+| [`cognitive_security.indirect_prompt_injection_triage`](../skills/cognitive_security/indirect_prompt_injection_triage/SKILL.md) | implemented | Triage untrusted content for indirect prompt injection indicators and record containment and escalation actions. |
+| [`cognitive_security.agentic_memory_poisoning_review`](../skills/cognitive_security/agentic_memory_poisoning_review/SKILL.md) | implemented | Review agent memory and retrieval stores for poisoning indicators, integrity gaps, and recovery safeguards. |
+| [`cognitive_security.agent_tool_manipulation_review`](../skills/cognitive_security/agent_tool_manipulation_review/SKILL.md) | implemented | Review an agent's tool permissions and call paths for manipulation and over-authority risks. |
+| [`cognitive_security.synthetic_media_provenance_review`](../skills/cognitive_security/synthetic_media_provenance_review/SKILL.md) | implemented | Verify provenance manifests and chain-of-custody evidence for suspected synthetic media. |
+| [`cognitive_security.ai_generated_text_triage`](../skills/cognitive_security/ai_generated_text_triage/SKILL.md) | implemented | Triage the likelihood that a text artifact is machine-generated while documenting detector limits and verification steps. |
+| [`cognitive_security.voice_clone_impersonation_triage`](../skills/cognitive_security/voice_clone_impersonation_triage/SKILL.md) | implemented | Triage suspected voice-clone impersonation and direct independent verification and fraud response. |
+| [`cognitive_security.health_misinformation_assessment`](../skills/cognitive_security/health_misinformation_assessment/SKILL.md) | implemented | Assess a health claim against authoritative evidence and draft safe, non-amplifying correction guidance. |
+| [`cognitive_security.election_narrative_threat_assessment`](../skills/cognitive_security/election_narrative_threat_assessment/SKILL.md) | implemented | Assess election-related narratives for manipulation, participation harm, and legitimacy risk with nonpartisan responses. |
+| [`cognitive_security.social_engineering_pretext_review`](../skills/cognitive_security/social_engineering_pretext_review/SKILL.md) | implemented | Review suspicious interactions for social-engineering pretext cues and specify independent verification actions. |
+| [`cognitive_security.epistemic_trust_repair_plan`](../skills/cognitive_security/epistemic_trust_repair_plan/SKILL.md) | implemented | Plan honest, measurable repair of damaged epistemic trust after a correction, breach, or manipulation exposure. |
+| [`cognitive_security.algorithmic_feed_manipulation_review`](../skills/cognitive_security/algorithmic_feed_manipulation_review/SKILL.md) | implemented | Review recommendation feeds for manipulation amplification risk, opacity, and missing auditability. |
 
-## Counterintelligence & Deception Detection (`counterintelligence`) — 8
+## Counterintelligence & Deception Detection (`counterintelligence`) — 14
 
 | Skill | Status | Summary |
 | --- | --- | --- |
@@ -46,8 +58,14 @@
 | [`counterintelligence.insider_threat_indicator_review`](../skills/counterintelligence/insider_threat_indicator_review/SKILL.md) | implemented | Review behavioral and access indicators of insider risk within ethical/legal bounds. |
 | [`counterintelligence.elicitation_attempt_recognition`](../skills/counterintelligence/elicitation_attempt_recognition/SKILL.md) | implemented | Recognize social-engineering elicitation patterns in conversations and outreach. |
 | [`counterintelligence.disinformation_attribution`](../skills/counterintelligence/disinformation_attribution/SKILL.md) | implemented | Reason about attribution of an operation with calibrated confidence and alternatives. |
+| [`counterintelligence.business_email_compromise_review`](../skills/counterintelligence/business_email_compromise_review/SKILL.md) | implemented | Review a suspicious email or payment thread for business email compromise indicators and recommend out-of-band verification. |
+| [`counterintelligence.insider_report_triage`](../skills/counterintelligence/insider_report_triage/SKILL.md) | implemented | Triage a new insider-risk report into an authorized disposition with severity, routing, and explicit gaps. |
+| [`counterintelligence.recruitment_approach_recognition`](../skills/counterintelligence/recruitment_approach_recognition/SKILL.md) | implemented | Recognize recruitment-cycle indicators in reported approaches and guide protective reporting. |
+| [`counterintelligence.supply_chain_trust_assessment`](../skills/counterintelligence/supply_chain_trust_assessment/SKILL.md) | implemented | Assess supplier trust, sub-tier exposure, and access risk and rank defensive mitigations. |
+| [`counterintelligence.adversarial_deception_review`](../skills/counterintelligence/adversarial_deception_review/SKILL.md) | implemented | Test supplied claims for adversarial deception indicators and prioritize discriminating verification. |
+| [`counterintelligence.voice_and_video_impersonation_triage`](../skills/counterintelligence/voice_and_video_impersonation_triage/SKILL.md) | implemented | Triage suspected voice or video impersonation and produce verification and escalation guidance. |
 
-## Critical Review & Assurance (`critical_review`) — 12
+## Critical Review & Assurance (`critical_review`) — 22
 
 | Skill | Status | Summary |
 | --- | --- | --- |
@@ -63,8 +81,18 @@
 | [`critical_review.threat_model_review`](../skills/critical_review/threat_model_review/SKILL.md) | implemented | Review a system's threat model for missing actors, surfaces, and assumptions. |
 | [`critical_review.ethics_and_harms_review`](../skills/critical_review/ethics_and_harms_review/SKILL.md) | implemented | Assess dual-use, harm, and misuse potential of a project or capability. |
 | [`critical_review.red_team_review`](../skills/critical_review/red_team_review/SKILL.md) | implemented | Adversarially stress an artifact to find the failure mode its authors did not anticipate. |
+| [`critical_review.ai_safety_evaluation_review`](../skills/critical_review/ai_safety_evaluation_review/SKILL.md) | implemented | Audit an AI safety evaluation for valid constructs, elicitation breadth, grading reliability, and honest coverage limits. |
+| [`critical_review.prompt_injection_test_coverage_review`](../skills/critical_review/prompt_injection_test_coverage_review/SKILL.md) | implemented | Map prompt-injection tests against real trust boundaries, taxonomy coverage, and oracle reliability. |
+| [`critical_review.dataset_bias_and_representation_review`](../skills/critical_review/dataset_bias_and_representation_review/SKILL.md) | implemented | Review dataset sampling, representation, labels, and annotation evidence for bias and coverage gaps. |
+| [`critical_review.model_card_review`](../skills/critical_review/model_card_review/SKILL.md) | implemented | Check a model card for supported claims, clear intended use, specific limitations, and honest disclosure. |
+| [`critical_review.benchmark_contamination_review`](../skills/critical_review/benchmark_contamination_review/SKILL.md) | implemented | Assess benchmark results for training-data overlap, leakage paths, and contamination-check adequacy. |
+| [`critical_review.ai_governance_policy_review`](../skills/critical_review/ai_governance_policy_review/SKILL.md) | implemented | Test an AI governance policy for clear scope, accountable roles, enforceable controls, and review mechanics. |
+| [`critical_review.human_ai_oversight_review`](../skills/critical_review/human_ai_oversight_review/SKILL.md) | implemented | Evaluate whether human oversight of an AI system is informed, authoritative, and usable under real workload. |
+| [`critical_review.incident_postmortem_review`](../skills/critical_review/incident_postmortem_review/SKILL.md) | implemented | Review an incident postmortem for timeline accuracy, causal depth, and verifiable corrective actions. |
+| [`critical_review.measurement_validity_review`](../skills/critical_review/measurement_validity_review/SKILL.md) | implemented | Test whether a metric, scale, or rubric measures its claimed construct with adequate reliability and error control. |
+| [`critical_review.supply_chain_integrity_review`](../skills/critical_review/supply_chain_integrity_review/SKILL.md) | implemented | Review software, model, dataset, and build provenance for supply-chain trust, tampering risk, and verification gaps. |
 
-## Information Environment & Influence Analysis (`information_environment`) — 7
+## Information Environment & Influence Analysis (`information_environment`) — 13
 
 | Skill | Status | Summary |
 | --- | --- | --- |
@@ -75,8 +103,14 @@
 | [`information_environment.bot_and_automation_detection`](../skills/information_environment/bot_and_automation_detection/SKILL.md) | implemented | Distinguish automated from human activity using behavioral and temporal signals. |
 | [`information_environment.trend_and_emergence_monitoring`](../skills/information_environment/trend_and_emergence_monitoring/SKILL.md) | implemented | Monitor an information space for emerging narratives and inflection points. |
 | [`information_environment.narrative_competition_analysis`](../skills/information_environment/narrative_competition_analysis/SKILL.md) | implemented | Analyze how rival narratives compete for attention, belief, and durability. |
+| [`information_environment.synthetic_persona_detection`](../skills/information_environment/synthetic_persona_detection/SKILL.md) | implemented | Assess whether account behavior indicates a fabricated persona and recommend protective verification steps. |
+| [`information_environment.algorithmic_amplification_review`](../skills/information_environment/algorithmic_amplification_review/SKILL.md) | implemented | Review whether ranking systems amplify content and recommend accountability mitigations. |
+| [`information_environment.information_ecosystem_health_assessment`](../skills/information_environment/information_ecosystem_health_assessment/SKILL.md) | implemented | Assess ecosystem dimensions, resilience gaps, and prioritized integrity interventions. |
+| [`information_environment.crisis_rumor_monitoring`](../skills/information_environment/crisis_rumor_monitoring/SKILL.md) | implemented | Triage crisis rumors against official sources and plan protective corrections. |
+| [`information_environment.transparency_report_review`](../skills/information_environment/transparency_report_review/SKILL.md) | implemented | Map transparency report claims against criteria and draft follow-up requests. |
+| [`information_environment.censorship_and_overreach_risk_review`](../skills/information_environment/censorship_and_overreach_risk_review/SKILL.md) | implemented | Assess policies and decisions for expression overreach and recommend safeguards. |
 
-## OSINT & Source Integrity (`osint_integrity`) — 10
+## OSINT & Source Integrity (`osint_integrity`) — 18
 
 | Skill | Status | Summary |
 | --- | --- | --- |
@@ -90,8 +124,16 @@
 | [`osint_integrity.collection_plan_design`](../skills/osint_integrity/collection_plan_design/SKILL.md) | implemented | Plan ethical, scoped collection tied to specific intelligence requirements. |
 | [`osint_integrity.sock_puppet_detection`](../skills/osint_integrity/sock_puppet_detection/SKILL.md) | implemented | Identify inauthentic personas from behavioral, temporal, and network signals. |
 | [`osint_integrity.dataset_provenance_audit`](../skills/osint_integrity/dataset_provenance_audit/SKILL.md) | implemented | Audit a dataset's origin, licensing, sampling, and integrity before analytic use. |
+| [`osint_integrity.model_output_provenance_review`](../skills/osint_integrity/model_output_provenance_review/SKILL.md) | implemented | Trace an AI-attributed output to verified sources and document model and edit provenance. |
+| [`osint_integrity.synthetic_media_chain_of_custody`](../skills/osint_integrity/synthetic_media_chain_of_custody/SKILL.md) | implemented | Preserve, hash, and document suspected synthetic media while separating observed signals from inference. |
+| [`osint_integrity.web_archive_preservation_review`](../skills/osint_integrity/web_archive_preservation_review/SKILL.md) | implemented | Assess whether a durable archived capture faithfully preserves a web page for later verification. |
+| [`osint_integrity.provenance_graph_validation`](../skills/osint_integrity/provenance_graph_validation/SKILL.md) | implemented | Validate derivation edges, cycles, and shared origins before treating sources as independent. |
+| [`osint_integrity.crowdsourced_evidence_verification`](../skills/osint_integrity/crowdsourced_evidence_verification/SKILL.md) | implemented | Triage crowd-contributed evidence for provenance, duplicates, corroboration, and safe handling. |
+| [`osint_integrity.timestamp_timezone_verification`](../skills/osint_integrity/timestamp_timezone_verification/SKILL.md) | implemented | Normalize timestamps across zones and daylight-saving ambiguity while exposing ordering gaps. |
+| [`osint_integrity.platform_metadata_forensics`](../skills/osint_integrity/platform_metadata_forensics/SKILL.md) | implemented | Rate platform metadata fields by origin, stability, and truncation risk during defensive review. |
+| [`osint_integrity.exposure_incident_triage`](../skills/osint_integrity/exposure_incident_triage/SKILL.md) | implemented | Scope public exposure incidents and sequence protective containment with minimal evidence. |
 
-## Research & Synthesis Methods (`research_methods`) — 5
+## Research & Synthesis Methods (`research_methods`) — 11
 
 | Skill | Status | Summary |
 | --- | --- | --- |
@@ -100,8 +142,14 @@
 | [`research_methods.calibrated_estimation`](../skills/research_methods/calibrated_estimation/SKILL.md) | implemented | Produce calibrated probability estimates with explicit reference classes and ranges. |
 | [`research_methods.analytic_confidence_assessment`](../skills/research_methods/analytic_confidence_assessment/SKILL.md) | implemented | Assign and justify confidence using source quality, corroboration, and assumption load. |
 | [`research_methods.structured_reporting_and_bluf`](../skills/research_methods/structured_reporting_and_bluf/SKILL.md) | implemented | Write findings bottom-line-up-front with traceable evidence and stated confidence. |
+| [`research_methods.probabilistic_forecasting_evaluation`](../skills/research_methods/probabilistic_forecasting_evaluation/SKILL.md) | implemented | Bounded evaluation of probability forecasts using proper scoring, calibration, resolution, sharpness, and base-rate comparison. |
+| [`research_methods.meta_analysis_appraisal`](../skills/research_methods/meta_analysis_appraisal/SKILL.md) | implemented | Structured audit of systematic reviews and pooled effects for search completeness, heterogeneity, bias, and certainty. |
+| [`research_methods.survey_and_poll_interpretation`](../skills/research_methods/survey_and_poll_interpretation/SKILL.md) | implemented | Evidence-bound reading of polls through sampling frame, weighting, nonresponse, wording, and margin of error. |
+| [`research_methods.causal_inference_review`](../skills/research_methods/causal_inference_review/SKILL.md) | implemented | Scrutiny of causal claims by auditing estimands, identification strategies, counterfactuals, and confounding threats. |
+| [`research_methods.replication_and_multiverse_review`](../skills/research_methods/replication_and_multiverse_review/SKILL.md) | implemented | Assessment of replication evidence, preregistration fidelity, specification curves, and analytic robustness. |
+| [`research_methods.prediction_market_evidence_appraisal`](../skills/research_methods/prediction_market_evidence_appraisal/SKILL.md) | implemented | Appraisal of prediction market prices for contract clarity, liquidity, resolution risk, and calibration. |
 
-## Structured Analytic Techniques (`sat`) — 34
+## Structured Analytic Techniques (`sat`) — 42
 
 | Skill | Status | Summary |
 | --- | --- | --- |
@@ -125,7 +173,7 @@
 | [`sat.indicators_generation`](../skills/sat/indicators_generation/SKILL.md) | implemented | Define observable signs that would reveal which scenario or hypothesis is unfolding. |
 | [`sat.indicators_validation`](../skills/sat/indicators_validation/SKILL.md) | implemented | Test indicators for diagnosticity: do they actually discriminate between outcomes? |
 | [`sat.signposts_of_change`](../skills/sat/signposts_of_change/SKILL.md) | implemented | Track leading indicators over time to detect trajectory shifts early. |
-| [`sat.analysis_of_competing_hypotheses`](../skills/sat/analysis_of_competing_hypotheses/SKILL.md) | implemented | Score evidence by diagnosticity across a full hypothesis set to find the least-disconfirmed explanation. |
+| [`sat.analysis_of_competing_hypotheses`](../skills/sat/analysis_of_competing_hypotheses/SKILL.md) | implemented | Score rival explanations and hypotheses against every observation by diagnosticity to disconfirm each alternative and find the least-disconfirmed explanation. |
 | [`sat.key_assumptions_check`](../skills/sat/key_assumptions_check/SKILL.md) | implemented | Surface, classify, and stress-test the load-bearing assumptions an analysis rests on. |
 | [`sat.multiple_hypothesis_generation`](../skills/sat/multiple_hypothesis_generation/SKILL.md) | implemented | Force a complete, mutually exclusive hypothesis set before evaluating any one. |
 | [`sat.diagnostic_reasoning`](../skills/sat/diagnostic_reasoning/SKILL.md) | implemented | Apply Bayesian-style updating of a single new datum against competing explanations. |
@@ -139,4 +187,12 @@
 | [`sat.team_a_team_b`](../skills/sat/team_a_team_b/SKILL.md) | implemented | Pit two teams' competing interpretations against each other in structured debate. |
 | [`sat.structured_self_critique`](../skills/sat/structured_self_critique/SKILL.md) | implemented | Apply a checklist of challenge questions to one's own analysis before release. |
 | [`sat.what_if_analysis`](../skills/sat/what_if_analysis/SKILL.md) | implemented | Posit a surprising event as already true and reason out its precursors and implications. |
+| [`sat.quality_of_information_check`](../skills/sat/quality_of_information_check/SKILL.md) | implemented | A defensive technique that audits provenance, source reliability, credibility, corroboration, currency, and relevance to calibrate confidence and expose evidence gaps. |
+| [`sat.analysis_of_alternatives`](../skills/sat/analysis_of_alternatives/SKILL.md) | implemented | A defensive technique that compares materially distinct options against a credible baseline and declared criteria while documenting tradeoffs and sensitivity. |
+| [`sat.structured_decision_matrix`](../skills/sat/structured_decision_matrix/SKILL.md) | implemented | A defensive technique that scores options against weighted criteria with explicit anchors, evidence links, sensitivity checks, and recorded dissent. |
+| [`sat.risk_assessment_matrix`](../skills/sat/risk_assessment_matrix/SKILL.md) | implemented | A defensive technique that rates hazards by likelihood and consequence, separates inherent from residual risk, and prioritizes protective controls. |
+| [`sat.bow_tie_risk_analysis`](../skills/sat/bow_tie_risk_analysis/SKILL.md) | implemented | A defensive technique that maps a high-consequence top event, threat and consequence pathways, and the health of prevention and mitigation barriers. |
+| [`sat.capability_and_intent_assessment`](../skills/sat/capability_and_intent_assessment/SKILL.md) | implemented | A defensive technique that separates observable capability from apparent intent and assigns bounded confidence and lawful monitoring indicators. |
+| [`sat.stakeholder_analysis`](../skills/sat/stakeholder_analysis/SKILL.md) | implemented | A defensive technique that maps stakeholder interests, influence, relationships, and exclusion risks to support transparent engagement. |
+| [`sat.assumption_based_planning`](../skills/sat/assumption_based_planning/SKILL.md) | implemented | A defensive planning technique that identifies load-bearing assumptions and defines signposts, shaping actions, and hedges against surprise. |
 

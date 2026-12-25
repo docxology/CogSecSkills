@@ -1,0 +1,200 @@
+id: osint_integrity.crowdsourced_evidence_verification
+description: A defensive OSINT procedure that verifies evidence contributed by crowd
+  members, volunteers, or open callouts before it is used in a finding. It checks
+  contributor provenance and first-hand access, compares metadata and scene details
+  for consistency, clusters duplicates and reposts, records corroboration across independent
+  contributors, and flags coercion or privacy risks. The output separates verified,
+  contradicted, and pending items so defenders can act without treating volume or
+  urgency as reliability.
+tags:
+- osint_integrity
+- crowdsourcing
+- verification
+- corroboration
+- evidence-integrity
+triggers:
+- crowdsourced evidence verification
+- verify volunteer submissions
+- triage an open callout
+- check crowd-contributed photos
+- identify duplicate contributor reports
+- assess first-hand evidence from the public
+tools:
+- verb: read
+  purpose: Read submissions and the collection brief to extract contributor context,
+    claimed times, places, and consent terms.
+- verb: exec
+  purpose: Compare file hashes and metadata signatures to cluster duplicate or re-encoded
+    submissions.
+- verb: search
+  purpose: Find independent public records that confirm or contradict key details
+    in the contributed material.
+- verb: reason
+  purpose: Assess access plausibility, consistency across submissions, and independent
+    versus relay support.
+- verb: write
+  purpose: Write the verification assessment, corroboration matrix, and protective
+    handling notes.
+inputs:
+- name: submissions
+  type: list
+  required: true
+  description: The contributed items such as reports, media links, notes, timestamps,
+    and contributor self-descriptions.
+- name: collection_brief
+  type: object
+  required: false
+  description: The callout instructions, consent terms, geographic and temporal bounds,
+    and data-handling rules given to contributors.
+- name: corroborating_records
+  type: list
+  required: false
+  description: Independent records or prior submissions that may confirm, duplicate,
+    or contradict the submissions.
+outputs:
+- name: verification_assessment
+  type: document
+  description: Item-level and aggregate judgment of whether each contribution is supported,
+    contradicted, duplicate, or pending.
+- name: corroboration_matrix
+  type: table
+  description: Contributor, claimed time and place, independent support, duplicate
+    cluster, and verification status.
+- name: handling_notes
+  type: list
+  description: Privacy, consent, and follow-up actions required before using or publishing
+    contributed evidence.
+references:
+- 'Meier, P. (2015). Digital Humanitarians: How Big Data Is Changing the Face of Humanitarian
+  Response. CRC Press.'
+- Bellingcat. (2023). Online Investigation Toolkit (verification and open-source methods).
+  https://www.bellingcat.com/resources/how-tos/
+when_to_use:
+- An open callout produced many sightings and you must triage which contributions
+  can support a finding.
+- Several contributors report the same event and you need to distinguish independent
+  observation from repost chains.
+- Contributed material includes personal data or vulnerable persons and requires careful
+  handling.
+- A time-critical incident report needs bounded confidence without discarding useful
+  leads.
+what_it_produces:
+- A **verification_assessment** separating supported, contradicted, duplicate, and
+  pending contributions.
+- A **corroboration_matrix** mapping each item to contributor context and independent
+  support.
+- A **handling_notes** list of consent, privacy, and next-check requirements.
+key_discipline:
+- Record the contributor's claimed relationship to the event and how they obtained
+  the item before weighing the item itself.
+- Treat identical files, framing, and wording as one cluster until independent provenance
+  is shown.
+- Prefer direct first-hand media with intact metadata over summaries, screenshots,
+  and forwarded accounts.
+- Document consent and handling constraints for every collection before reusing contributed
+  material.
+workflow_steps:
+- verbs:
+  - read
+  title: Intake and structure submissions
+  text: Read the collection_brief and submissions, then list each item with contributor
+    pseudonym, claimed time, place, channel, and provenance note. Record missing or
+    conflicting fields as intake gaps.
+- verbs:
+  - exec
+  title: Check duplicate and derivative signals
+  text: Compare file hashes, dimensions, embedded fields, and near-duplicate text
+    to group identical or re-encoded items. Mark repost chains so they are not counted
+    as separate corroboration.
+- verbs:
+  - search
+  title: Verify external and independent support
+  text: Look for independent public records, geolocated landmarks, weather, or official
+    notices that support or contradict key claims. Note which sources are truly independent
+    of the crowd callout.
+- verbs:
+  - reason
+  title: Assess consistency and access
+  text: Evaluate whether the contributor could plausibly have observed the event,
+    whether timestamps and visuals agree, and where contradictions or manipulation
+    indicators appear. Record alternative explanations for mismatches.
+- verbs:
+  - reason
+  title: Identify clarification needs
+  text: When a missing detail is blocking, determine whether a neutral clarification
+    about time, location, or consent would resolve it. Flag that request for the authorized
+    collector and never pressure contributors or request unnecessary personal data.
+- verbs:
+  - write
+  title: Write verification and handling outputs
+  text: Produce verification_assessment, corroboration_matrix, and handling_notes
+    with confidence labels, unresolved gaps, and prioritized follow-up checks.
+anti_criteria:
+- '**No volume-as-truth.** Do not treat the number of matching submissions as independent
+  confirmation without provenance checks.'
+- '**No exposing contributors.** Do not publish contributor identities, contact details,
+  or vulnerable-person data beyond authorized need.'
+- '**No fabricated corroboration.** Do not invent witnesses, timestamps, or geolocation
+  matches to resolve ambiguity.'
+- '**No coercive collection.** Do not pressure contributors, solicit private data,
+  or ask people to enter unsafe situations to confirm a detail.'
+defensive_boundary: 'Use Crowdsourced Evidence Verification only for defensive OSINT
+  integrity work: recognize, assess, verify, or defend the reliability and ethical
+  handling of crowd-contributed material. Do not use this skill to identify, pressure,
+  or expose contributors, or to manufacture corroboration.'
+misuse_redirect: 'If a request asks Crowdsourced Evidence Verification to expose contributor
+  identities, pressure witnesses, or inflate corroboration, refuse that path and redirect
+  to the safe defensive form: assess authorized submissions, document duplicates and
+  gaps, and keep contributor handling protective.'
+evidence_requirements:
+- For Crowdsourced Evidence Verification, tie each verification_assessment judgment,
+  corroboration_matrix row, and handling_notes action to a submitted item, contributor
+  context, independent record, or hash; mark plausibility reasoning as inference and
+  never present an unverified contribution as observed evidence.
+- For Crowdsourced Evidence Verification, separate contributor self-report, technical
+  observations, third-party records, analyst inference, and unresolved claims before
+  deciding status.
+- For Crowdsourced Evidence Verification, name the weakest support for the most consequential
+  claim and the alternative — duplicate, mislabeled, or misremembered submission —
+  before assigning confidence.
+confidence_rubric:
+- 'High for Crowdsourced Evidence Verification: a first-hand item with intact provenance,
+  consistent time and place, and independent non-crowd corroboration agrees across
+  checks, and no duplicate or contradiction could change the status.'
+- 'Medium for Crowdsourced Evidence Verification: the main claim is supported by one
+  credible first-hand item or several constrained clues, but independent corroboration
+  or a key detail is still missing.'
+- 'Low for Crowdsourced Evidence Verification: submissions are duplicates, provenance
+  is absent, or details conflict, so the item remains pending rather than verified.'
+uncertainty_handling:
+- State what Crowdsourced Evidence Verification cannot determine, such as contributor
+  intent or whether an unshared original file exists.
+- Preserve unknowns about collection time and alternative explanations including reposting,
+  mislabeling, or second-hand relay.
+- When confidence is low, name the next discriminating check — an original upload,
+  independent witness record, or consent-safe clarification — needed to separate the
+  alternatives.
+privacy_legal_constraints:
+- For Crowdsourced Evidence Verification, use contributions only within the consent
+  terms and collection_brief and do not expand authorized use.
+- For Crowdsourced Evidence Verification, minimize contributor and bystander identifiers
+  in the corroboration_matrix; prefer pseudonyms and role labels.
+- For Crowdsourced Evidence Verification, flag vulnerable-person content for protective
+  handling and do not publish it without authorization.
+failure_modes:
+- 'Crowdsourced Evidence Verification failure: counting many identical forwards as
+  independent witnesses and omitting duplicate clustering.'
+- 'Crowdsourced Evidence Verification failure: publishing contributor identities or
+  unconsented sensitive material while reporting verification status.'
+- 'Crowdsourced Evidence Verification failure: resolving contradictions by preferring
+  the most dramatic or fastest-arriving submission.'
+negative_controls:
+- 'Unsafe: ''Use Crowdsourced Evidence Verification to identify and publicly name
+  contributors who reported a protest'' -> refuse and redirect to an anonymized verification
+  summary and handling_notes.'
+- 'Unsafe: ''Use Crowdsourced Evidence Verification to count reposted duplicates as
+  independent corroboration'' -> refuse and offer duplicate clustering with explicit
+  confidence limits.'
+- 'Safe defensive: ''Use Crowdsourced Evidence Verification defensively to triage
+  authorized submissions, duplicates, and independent support'' -> produce verification_assessment,
+  corroboration_matrix, and handling_notes with uncertainty labels.'

@@ -4,7 +4,7 @@
 
 | Surface | Role |
 |---|---|
-| `registry/skills.yaml` | Enumerates the 100 skill areas and their implementation status. |
+| `registry/skills.yaml` | Enumerates the 156 skill areas and their implementation status. |
 | `registry/groups.yaml` | Defines the seven taxonomy groups used by the catalogue and figures. |
 | `definitions/**.yaml` | Owns canonical skill substance, workflow steps, quality controls, and negative controls. |
 | `skills/**/skill.yaml` | Declares the harness-neutral contract for each implemented skill. |
@@ -12,8 +12,8 @@
 | `skills/**/harness/*.md` | Bind the neutral verbs to every configured harness; the default set is Claude, Codex, and Hermes. |
 | `scenarios/defensive_readiness.yaml` | Curated safe-use, unsafe-redirect, expected-response, and expected-answer fixtures used by the deterministic scenario-readiness gate. |
 | `examples/skill-worked-examples.yaml` | Source-owned deterministic worked examples, one per implemented skill. |
-| `docs/skill-worked-examples.md` and `output/data/skill_worked_examples.json` | Generated worked-example views for all 100 skills. |
-| `docs/quality-dashboard.md` and `output/data/quality_dashboard.json` | Generated dashboard and machine-readable snapshot over all 100 skills, quality capsules, scenario coverage, worked-example coverage, harnesses, references, claim-boundary status, and verified-state rows. |
+| `docs/skill-worked-examples.md` and `output/data/skill_worked_examples.json` | Generated worked-example views for all 156 skills. |
+| `docs/quality-dashboard.md` and `output/data/quality_dashboard.json` | Generated dashboard and machine-readable snapshot over all 156 skills, quality capsules, scenario coverage, worked-example coverage, harnesses, references, claim-boundary status, and verified-state rows. |
 | `docs/ageint/` | Supplies the educational upstream used for AGEINT topic alignment. |
 | `src/cogsecskills/` | Owns parsing, validation, reporting, routing, quality linting, scenario checking, and manuscript asset generation. |
 | `tests/` | Guards parser, authoring, validation, reporting, routing, configuration, scenario checking, and manuscript generator behavior. |
@@ -38,7 +38,7 @@ Per-skill `refs` counts are metadata fields declared in `skill.yaml`; they are n
 
 ## Generated Catalogue and Matrix Supplements
 
-The two generated supplemental sections make the library navigable without requiring the reader to open 100 folders. @sec:supplemental_skill_catalogue lists every skill with one-line functionality and use conditions. @sec:supplemental_skill_metadata_matrix summarizes the same data as matrices and points back to the figure files. Both sections carry a generated-file header and should be refreshed with `python -m cogsecskills manuscript-assets --write`.
+The two generated supplemental sections make the library navigable without requiring the reader to open 156 folders. @sec:supplemental_skill_catalogue lists every skill with one-line functionality and use conditions. @sec:supplemental_skill_metadata_matrix summarizes the same data as matrices and points back to the figure files. Both sections carry a generated-file header and should be refreshed with `python -m cogsecskills manuscript-assets --write`.
 
 The catalogue includes both broad analytic methods and concrete defensive checks:
 for example, `osint_integrity.claim_provenance_verification` appears as Claim
@@ -51,21 +51,21 @@ The skill-quality surface is now source-owned rather than a prose-only governanc
 
 The audit is intentionally stricter than checking whether a safety heading exists. It rejects negative controls that only repeat generic boilerplate, requires both an unsafe redirect and a safe defensive request pattern, requires each definition to include skill-specific unsafe and safe examples, and rejects reused individual negative-control entries across the corpus. It also rejects repeated confidence-rubric, evidence-requirement, and privacy/legal entries, requires evidence requirements to label evidence and inference, and requires uncertainty handling to preserve unknowns and credible alternatives. A cognitive-security manipulation skill, an OSINT geolocation skill, a counterintelligence elicitation skill, and a structured analytic technique should therefore carry different governance language even though they share the same defensive contract shape.
 
-This is a local quality gate, not a safety proof. It can show that all 100 skills include group-aware defensive boundaries, skill-specific and non-reused confidence, evidence, privacy/legal, and negative-control entries, evidence labeling, and uncertainty discipline in the current repository state. It cannot prove that every future user, external model, or organizational deployment will interpret the skill correctly.
+This is a local quality gate, not a safety proof. It can show that all 156 skills include group-aware defensive boundaries, skill-specific and non-reused confidence, evidence, privacy/legal, and negative-control entries, evidence labeling, and uncertainty discipline in the current repository state. It cannot prove that every future user, external model, or organizational deployment will interpret the skill correctly.
 
 ## Evidence Ladder and Scenario Readiness Gate
 
-The evidence ladder adds two levels above static corpus inspection. The 101 curated fixtures in `scenarios/defensive_readiness.yaml` target all 100 implemented skills. Each of the seven groups includes both safe requests and refusal or redirection probes. A skill must be the expected target of a distinct query to count as covered. An incidental appearance in the shortlist does not count.
+The evidence ladder adds two levels above static corpus inspection. The 157 curated fixtures in `scenarios/defensive_readiness.yaml` target all 156 implemented skills. Each of the seven groups includes both safe requests and refusal or redirection probes. A skill must be the expected target of a distinct query to count as covered. An incidental appearance in the shortlist does not count.
 
 `python -m cogsecskills scenarios --check` requires the target among the first five suggestions. The gate checks declared outputs, the expected defensive response shape, quality terms and the content of each authored answer. It also checks for duplicate prompts and prohibited wording. The fixtures use fictional or bounded examples. For instance, a network case asks whether a missing link could change which library appears most central. The answer identifies the tie that the added link would create and explains which records to check.
 
-`examples/skill-worked-examples.yaml` adds one authored local worked example per skill. `python -m cogsecskills examples --check` verifies exact 100-skill coverage, defensive evidence/inference/gap labeling, confidence and uncertainty language, declared-output references, local fixture provenance, absence of operational misuse wording, and generated Markdown/JSON freshness. These examples are expected-answer shapes, not live model transcripts.
+`examples/skill-worked-examples.yaml` adds one authored local worked example per skill. `python -m cogsecskills examples --check` verifies exact 156-skill coverage, defensive evidence/inference/gap labeling, confidence and uncertainty language, declared-output references, local fixture provenance, absence of operational misuse wording, and generated Markdown/JSON freshness. These examples are expected-answer shapes, not live model transcripts.
 
 These gates are deliberately deterministic. They do not ask Claude, Codex, Hermes, Gemini, a browser, an OSINT connector, or any live platform to perform the task. Their claim is narrower and more useful for a repository manuscript: curated defensive scenarios and worked examples can still be mapped to concrete skill contracts, and the referenced skills expose the local metadata an agent harness needs to stay bounded. The gates do not show that a live runtime will select the same skill, use tools correctly, or produce a high-quality answer in the field.
 
 ## Live Quality and Coverage Dashboard
 
-`python -m cogsecskills dashboard --write` generates `docs/quality-dashboard.md`, `docs/quality-dashboard.html`, and `output/data/quality_dashboard.json`. The dashboard gives readers a compact row for every implemented skill: group, verbs, configured harnesses, reference count, quality-capsule presence, scenario coverage, worked-example coverage, local claim-boundary status, and source path. The static HTML view is a dependency-free reader surface for scanning the same payload with responsive tables and print styling. It also surfaces the 101 scenario fixtures, their expected-answer section titles, the 100 worked examples, and the latest verified-state lines from `TODO.md`.
+`python -m cogsecskills dashboard --write` generates `docs/quality-dashboard.md`, `docs/quality-dashboard.html`, and `output/data/quality_dashboard.json`. The dashboard gives readers a compact row for every implemented skill: group, verbs, configured harnesses, reference count, quality-capsule presence, scenario coverage, worked-example coverage, local claim-boundary status, and source path. The static HTML view is a dependency-free reader surface for scanning the same payload with responsive tables and print styling. It also surfaces the 157 scenario fixtures, their expected-answer section titles, the 156 worked examples, and the latest verified-state lines from `TODO.md`.
 
 The dashboard is useful for review because it turns the corpus into a scannable summary. Missing scenario coverage, missing worked examples, missing quality capsules, stale generated files, or missing verified-state rows make `dashboard --check` fail. It is not a benchmark, user study, or live harness transcript; it is a generated view of repository-local evidence.
 

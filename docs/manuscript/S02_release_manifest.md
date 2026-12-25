@@ -13,10 +13,10 @@ public package publication, or empirical field validation.
 | Citation metadata | `CITATION.cff` |
 | Code metadata | `codemeta.json` |
 | Package version | `1.9.0` |
-| Declared manuscript base date | `2026-10-01` |
+| Declared manuscript base date | `2026-12-24` |
 | License | `Apache-2.0` |
 | Source revision | runtime-observed by `release-metadata --write`; not embedded in committed files |
-| Software archive | concept `10.5281/zenodo.21513316`; v1.8.0 version DOI unavailable in this snapshot |
+| Software archive | concept `10.5281/zenodo.21513316`; v1.8.0 version DOI `10.5281/zenodo.23090954` |
 | Historical manuscript archive | v1.0.0: concept `10.5281/zenodo.20804585`, version `10.5281/zenodo.20804586` |
 | Concept DOI | `10.5281/zenodo.21513316` (software release chain) |
 
@@ -50,7 +50,7 @@ The revision descriptor and dirty-state are intentionally observed at runtime by
 
 ## Verification Gates
 
-The scenario coverage update on 2026-12-16 has 101 curated fixtures for 100
+The scenario coverage update on 2026-12-24 has 157 curated fixtures for 156
 implemented skills. The local `scenarios --check` gate checks their routing
 and authored answers. The current counts can be reproduced from
 `scenarios --routing` and `output/data/evaluation_readiness.json`.
@@ -82,13 +82,13 @@ PDF and is not the current software concept.
 | `release-metadata --check` | `release metadata is current (local mode)` |
 | `manuscript-assets --check` | `manuscript assets are current` |
 | `validate` | `0 error(s), 0 warning(s)` |
-| `report` | `registry_total: 100`, `implemented: 100`, `on_disk_skills: 100`, `ok: true` |
+| `report` | `registry_total: 156`, `implemented: 156`, `on_disk_skills: 156`, `ok: true` |
 | `doctor` | `validation: 0 error(s); quality: 0 finding(s)` |
 | `ruff check src/cogsecskills tests` | `All checks passed!` |
 | `ruff format --check src/cogsecskills tests` | `124 files already formatted` |
 | `mypy` | `Success: no issues found in 51 source files` |
 | `uv run pytest --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` | `1291 passed` in `103.27s`; total coverage `99.54%` with branch measurement enabled (Python 3.14.8, macOS) |
 | Template Markdown and pre-render validation | No issues found; no render-blocking pitfalls or undefined citations |
-| Template PDF/HTML render | Required: all 14 source sections, seven body figures, and resolved references; the PDF includes the title-page cover; both formats retain all 100 catalogue rows; final receipt accompanies the generated artifacts |
-| PDF content smoke | Required: References, Supplemental 100-Skill Catalogue, Reference Density, Harness Contract, Evidence Ladder, Skill Worked Examples, Scenario Readiness, expected answers, Quality Dashboard, Release Manifest, and install cover text |
+| Template PDF/HTML render | Required: all 15 source sections, seven body figures, and resolved references; the PDF includes the title-page cover; both formats retain all 156 catalogue rows; final receipt accompanies the generated artifacts |
+| PDF content smoke | Required: References, Supplemental 156-Skill Catalogue, Reference Density, Harness Contract, Evidence Ladder, Skill Worked Examples, Scenario Readiness, expected answers, Quality Dashboard, Release Manifest, and install cover text |
 | PDF render log error scan | Required: no unresolved-reference, missing-character, missing-file, or package-error findings |

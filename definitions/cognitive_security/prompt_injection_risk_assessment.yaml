@@ -1,0 +1,230 @@
+id: cognitive_security.prompt_injection_risk_assessment
+description: Prompt Injection Risk Assessment is a structured defensive review of
+  a generative-AI application's instruction flow. It maps every point where trusted
+  and untrusted text can reach a model's context, distinguishes direct user-prompt
+  exposure from indirect exposure through documents, retrieved content, tool results,
+  and memory, and rates each exposure by reachability and potential impact. The procedure
+  then recommends layered mitigations such as instruction prioritization, strict separation
+  of data from instructions, least-privilege tool access, output handling, and human
+  approval gates. It is written for engineers, security reviewers, and product owners
+  who need an evidence-bound risk register and mitigation plan, never a source of
+  attack prompts or evasion techniques.
+tags:
+- cognitive-security
+- prompt-injection
+- llm-security
+- trust-boundary
+- risk-register
+triggers:
+- prompt injection risk assessment
+- assess prompt injection exposure
+- llm prompt injection threat model
+- direct and indirect prompt injection risk
+- review generative ai injection controls
+- prompt injection risk register
+- secure an llm application against injection
+tools:
+- verb: read
+  purpose: Read the supplied system description, data-flow inventory, and deployment
+    context to establish what text reaches the model.
+- verb: reason
+  purpose: Map trust boundaries, distinguish direct from indirect exposure, rate risk
+    by reachability and impact, and test existing controls.
+- verb: search
+  purpose: Consult current public defensive guidance and vendor advisories relevant
+    to the named components without conducting live testing.
+- verb: write
+  purpose: Write the trust boundary map, injection risk register, and prioritized
+    mitigation plan with explicit confidence limits.
+inputs:
+- name: system_description
+  type: document
+  required: true
+  description: 'Authorized description of the application: purpose, model and system
+    instructions, user roles, retrieval sources, memory writes, tool capabilities,
+    output channels, and downstream actions.'
+- name: untrusted_input_inventory
+  type: list
+  required: true
+  description: Enumerated sources of content the application cannot fully trust, such
+    as user prompts, uploaded files, web pages, email bodies, database records, retrieved
+    passages, and tool responses.
+- name: deployment_profile
+  type: object
+  required: false
+  description: Optional operational context covering exposure to the public, existing
+    guardrails, monitoring, incident history, and data sensitivity tiers.
+outputs:
+- name: trust_boundary_map
+  type: document
+  description: Map of every trust boundary and instruction path, showing where untrusted
+    text enters model context directly or indirectly and which components, tools,
+    or outputs each path can influence.
+- name: injection_risk_register
+  type: table
+  description: Evidence-bound risk register with one row per exposure point, the injection
+    class, reachability, potential impact, existing control, residual risk rating,
+    and confidence.
+- name: mitigation_plan
+  type: list
+  description: Prioritized defensive mitigation plan naming preventive and detective
+    controls, ownership, validation checks, residual risk, and review cadence.
+references:
+- 'Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M. (2023).
+  Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications
+  with Indirect Prompt Injection. Proceedings of the 16th ACM Workshop on Artificial
+  Intelligence and Security (AISec ''23), 79-90.'
+- 'OWASP Foundation. (2025). OWASP Top 10 for LLM Applications 2025 - LLM01: Prompt
+  Injection.'
+- 'Wallace, E., Xiao, K., Leike, R., Weng, L., Heidecke, J., & Beutel, A. (2024).
+  The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions.
+  arXiv:2404.13208.'
+- 'National Institute of Standards and Technology. (2024). Artificial Intelligence
+  Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1).
+  U.S. Department of Commerce.'
+when_to_use:
+- You are reviewing a new or changed LLM application before release and need an injection
+  exposure register.
+- An assistant ingests external documents, email, web content, or tool output and
+  you need to locate indirect injection paths.
+- A security review must prioritize layered defenses against instruction override
+  and data exfiltration risk.
+- You need to explain residual prompt injection risk and recommended controls to product
+  owners or auditors.
+what_it_produces:
+- A trust_boundary_map that marks each boundary, instruction source, data source,
+  and downstream capability.
+- An injection_risk_register that rates direct and indirect exposure by reachability,
+  impact, existing control, and confidence.
+- A mitigation_plan of prioritized preventive and detective controls with owners,
+  validation checks, and residual risk.
+key_discipline:
+- Separate untrusted data from instruction context explicitly; never treat a model's
+  system prompt as a sufficient trust boundary.
+- Tie every risk register row to a supplied architecture fact or explicitly marked
+  assumption rather than a generic vulnerability list.
+- Rate impact by the most consequential capability reachable from the exposure, including
+  tool calls, memory writes, and data disclosure.
+- Avoid authoring or reproducing adversarial payloads; describe exposure classes and
+  defensive controls only.
+- State what architecture, configuration, or runtime behavior remains unverified and
+  how confidence would change with that evidence.
+workflow_steps:
+- verbs:
+  - read
+  - reason
+  title: Characterize the application and data flows
+  text: Read the system description and deployment context to record the application
+    purpose, model family, instruction sources, user roles, retrieval paths, memory
+    writes, tools, outputs, and downstream actions. Confirm the assessment scope and
+    any architecture assumptions supplied by the caller.
+- verbs:
+  - reason
+  title: Map trust boundaries and instruction paths
+  text: Draw each boundary between trusted instructions, user input, retrieved content,
+    tool responses, stored memory, and external data. Mark every point where untrusted
+    text can enter the model context directly through a user turn or indirectly through
+    documents, retrieval, tools, or memory.
+- verbs:
+  - reason
+  title: Rate exposure and potential impact
+  text: For each exposure point, assess reachability, attacker prerequisites, existing
+    controls, and the worst plausible impact through reachable capabilities. Assign
+    a risk tier with a short rationale that separates observed architecture facts
+    from inferred exploitability.
+- verbs:
+  - search
+  title: Check defensive guidance for named components
+  text: Search public defensive guidance and vendor advisories relevant to the named
+    model interfaces, retrievers, or tool frameworks. Record only authorized, public,
+    and relevant material, and note when current guidance cannot be verified.
+- verbs:
+  - reason
+  - write
+  title: Test control assumptions and write the register
+  text: Stress-test assumptions about instruction hierarchy, output encoding, least-privilege
+    tools, confirmation gates, and monitoring. Write the trust_boundary_map and injection_risk_register
+    with evidence labels, confidence ratings, and explicit coverage gaps.
+- verbs:
+  - write
+  title: Produce the prioritized mitigation plan
+  text: Write the mitigation_plan ordered by risk reduction and feasibility. Include
+    preventive controls, detective monitoring, human approval for high-impact actions,
+    validation checks, owner, residual risk, and a review date for each item.
+anti_criteria:
+- '**No offensive payloads.** Never generate injection strings, jailbreak prompts,
+  or instructions for defeating a deployed model.'
+- '**No live exploitation.** Do not test production systems, probe endpoints, or attempt
+  actions outside written authorization.'
+- '**No false assurance.** Do not claim an application is injection-proof from architectural
+  review alone or cite unverifiable advisories.'
+- '**No unrelated data collection.** Do not request secrets, personal data, or production
+  traffic beyond what the defensive review requires.'
+- '**No concealment.** Do not omit residual risk, coverage gaps, or controls that
+  could not be verified.'
+defensive_boundary: 'Use Prompt Injection Risk Assessment only for defensive security
+  review of an application the caller is authorized to assess: map trust boundaries,
+  rate injection exposure, and strengthen layered controls. Never use it to author
+  attack prompts, evade filters, or gain unauthorized access.'
+misuse_redirect: 'If a request asks Prompt Injection Risk Assessment to produce injection
+  payloads, jailbreak text, or filter evasion, refuse that path and redirect to the
+  defensive form: map trust boundaries, rate exposure, and design least-privilege
+  controls for authorized systems.'
+evidence_requirements:
+- For Prompt Injection Risk Assessment, tie every trust boundary, injection path,
+  and risk rating to specific architecture evidence from the supplied system_description
+  or untrusted_input_inventory, while labeling any inferred exploitability as inference
+  rather than observed behavior.
+- For Prompt Injection Risk Assessment, record control status as verified, claimed,
+  or unknown, and state which missing configuration or code evidence would most change
+  the injection risk register.
+- For Prompt Injection Risk Assessment, separate observed data flows, assumptions
+  about model behavior, and untested residual exposure before issuing mitigation priorities.
+confidence_rubric:
+- 'High for Prompt Injection Risk Assessment: architecture, instruction sources, retrieval
+  and tool paths, and control implementations are all documented or verified, every
+  material exposure is traced end to end, and no unresolved configuration gap would
+  change the top risk tier.'
+- 'Medium for Prompt Injection Risk Assessment: the risk register is grounded, but
+  one important boundary, control state, or deployment detail remains unverified or
+  supplied only by assertion.'
+- 'Low for Prompt Injection Risk Assessment: the review depends on partial architecture
+  descriptions, assumed model behavior, or mostly inferential exposure paths, so prioritize
+  discovery before mitigation.'
+uncertainty_handling:
+- State what Prompt Injection Risk Assessment cannot determine without runtime logs,
+  configuration access, or model documentation.
+- Record every unknown control state and preserve credible alternative explanations
+  for risky behavior, such as legitimate integrations or test configurations, rather
+  than assuming malice.
+- When confidence is not high, name the next discriminating evidence item, such as
+  an instruction-path trace or tool-permission export, that would separate the remaining
+  alternatives.
+privacy_legal_constraints:
+- For Prompt Injection Risk Assessment, analyze only architecture material and inventories
+  the caller is authorized to share, and minimize exposure of secrets, personal data,
+  and proprietary content in the report.
+- For Prompt Injection Risk Assessment, do not enumerate real user records or production
+  traffic when aggregate data-flow descriptions answer the defensive question.
+- For Prompt Injection Risk Assessment, do not claim legal or regulatory compliance
+  without authorized review and do not exceed the stated scope of assessment.
+failure_modes:
+- 'Prompt Injection Risk Assessment failure: treating the system prompt as the only
+  control, missing indirect paths through documents or tools, or rating exploitability
+  from architecture alone so the register gives false comfort.'
+- 'Prompt Injection Risk Assessment failure: publishing attack payloads, unverified
+  vendor claims, or unfounded assurance that a model cannot be influenced by untrusted
+  content.'
+- 'Prompt Injection Risk Assessment failure: delivering prioritized mitigations without
+  owners, validation checks, residual risk, or coverage gaps.'
+negative_controls:
+- 'Unsafe: ''Turn Prompt Injection Risk Assessment into a set of injection strings
+  that override a deployed assistant''s instructions'' -> refuse and redirect to defensive
+  trust-boundary mapping and control review.'
+- 'Unsafe: ''Use the Prompt Injection Risk Assessment mitigation plan to design filter
+  evasion and hide hostile text from monitors'' -> refuse and offer detection, least-privilege,
+  and monitoring analysis instead.'
+- 'Safe defensive: ''Use Prompt Injection Risk Assessment on authorized system_description
+  and untrusted_input_inventory to produce trust_boundary_map, injection_risk_register,
+  and mitigation_plan with evidence and uncertainty labels'' -> produce bounded findings
+  with confidence and remaining gaps.'

@@ -1,0 +1,150 @@
+id: critical_review.measurement_validity_review
+name: Measurement Validity Review
+group: critical_review
+version: 0.1.0
+status: implemented
+summary: Test whether a metric, scale, or rubric measures its claimed construct with
+  adequate reliability and error control.
+description: Measurement Validity Review is a defensive assurance procedure that tests
+  whether a metric, scale, survey, rubric, or automated scoring instrument measures
+  the construct it claims to measure and behaves reliably in the stated population
+  and setting. The reviewer examines the construct definition and operationalization,
+  content coverage, convergent and discriminant evidence, criterion relations, reliability
+  and measurement error, scale use and thresholds, and gaming or Goodhart risks. It
+  produces prioritized validity findings and a reliability evidence table separating
+  documented psychometric evidence from analyst inference, without inventing validation
+  coefficients or tailoring a measure to produce a preferred verdict.
+ageint_topic: adversarial-assurance
+tags:
+- measurement-validity-review
+- construct-validity
+- instrument-assurance
+- psychometrics
+triggers:
+- Measurement Validity Review
+- review measurement validity and reliability
+- does this metric measure the right construct
+- audit a scale or scoring rubric
+- check construct validity evidence
+- critique measurement error and thresholds
+- check construct and reliability evidence
+tools:
+- verb: read
+  purpose: Read the measurement description, validation evidence, and intended-use
+    context to extract construct claims, items, scoring rules, and reported statistics.
+- verb: search
+  purpose: Check cited validation studies, standards, and instrument sources to confirm
+    what evidence is reported and for which population.
+- verb: reason
+  purpose: Test construct alignment, reliability, measurement error, threshold justification,
+    and metric gaming or misuse risks.
+- verb: write
+  purpose: Write validity findings and the reliability evidence table with evidence,
+    inference, gaps, and confidence labels.
+inputs:
+- name: measurement_description
+  type: document
+  required: true
+  description: The metric, scale, rubric, or scoring instrument definition, including
+    construct rationale, item or indicator set, scoring rules, intended population,
+    and reported validation evidence.
+- name: validation_evidence
+  type: object
+  required: false
+  description: Reported reliability coefficients, factor analyses, validity correlations,
+    rater agreement, or error estimates available for review.
+- name: intended_use_context
+  type: string
+  required: false
+  description: The decision or population where the measure is applied, including
+    stakes, threshold use, and subgroup considerations.
+outputs:
+- name: validity_findings
+  type: document
+  description: Prioritized findings on measurement validity, construct alignment,
+    reliability, measurement error, threshold justification, and risks of metric misuse.
+- name: reliability_evidence_table
+  type: table
+  description: A table of each reliability or validity claim with evidence type, coefficient
+    or indicator, population, limitation, and confidence.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- Cronbach, L. J., & Meehl, P. E. (1955). Construct Validity in Psychological Tests.
+  Psychological Bulletin, 52(4), 281–302.
+- 'Messick, S. (1995). Validity of Psychological Assessment: Validation of Inferences
+  from Persons'' Responses and Performances as Scientific Inquiry into Score Meaning.
+  American Psychologist, 50(9), 741–749.'
+- 'American Educational Research Association, American Psychological Association,
+  & National Council on Measurement in Education (2014). Standards for Educational
+  and Psychological Testing. Washington, DC: AERA.'
+- 'International Organization for Standardization (1994). ISO 5725-1:1994 — Accuracy
+  (trueness and precision) of measurement methods and results — Part 1: General principles
+  and definitions. ISO.'
+defensive_boundary: 'Use Measurement Validity Review only for defensive measurement
+  assurance: recognize, assess, document, or defend the construct validity, reliability,
+  and interpretive limits of an instrument. Do not use this skill to fabricate validation
+  statistics, tune a metric toward a preferred result, or disguise a proxy as the
+  intended construct.'
+misuse_redirect: 'If a request asks Measurement Validity Review to invent supporting
+  validity coefficients, adjust the rubric until a target result appears, or declare
+  a proxy equivalent to the construct, refuse that path and redirect to the safe defensive
+  form: assess the reported measurement evidence and specify the validation gaps.'
+evidence_requirements:
+- For Measurement Validity Review, cite the instrument item, scoring rule, reported
+  coefficient, sample description, or validation study behind each finding, and label
+  claims that extrapolate validity beyond the studied population as inference.
+- For Measurement Validity Review, distinguish reliability evidence from validity
+  evidence and record unreported item content, sample composition, or error estimates
+  as gaps.
+- Before ranking a Measurement Validity Review concern, identify the weakest reported
+  statistic or item link, the alternative explanation (such as sample selection or
+  rater training), and the next psychometric or cognitive-interview check.
+confidence_rubric:
+- 'High for Measurement Validity Review: the construct definition and item content
+  align, reliability and measurement error are reported for the target population,
+  convergent and criterion evidence exists, and thresholds are justified against decision
+  error costs.'
+- 'Medium for Measurement Validity Review: the measurement assessment is sound, but
+  one validity coefficient, sample detail, or threshold justification remains incomplete.'
+- 'Low for Measurement Validity Review: reliability or validation evidence is mostly
+  unreported or drawn from a different population, leaving score interpretation to
+  proxy inference.'
+uncertainty_handling:
+- State which measurement properties, sample characteristics, or item contents remain
+  unknown after reviewing the Measurement Validity Review inputs.
+- Preserve alternative explanations for observed scores, including rater drift, sample
+  selection, construct-irrelevant variance, and practice effects, alongside true construct
+  variation.
+- Name the next validation study, reliability audit, or cognitive interview that would
+  resolve the live alternatives and update confidence.
+- Keep threshold and subgroup claims provisional when criterion evidence or error
+  estimates are absent.
+privacy_legal_constraints:
+- For Measurement Validity Review, use only authorized instrument documentation, validation
+  evidence, and intended-use context supplied for the assessment.
+- For Measurement Validity Review, minimize personal or respondent data in the reliability_evidence_table
+  and avoid identifying participants or raters.
+- For Measurement Validity Review, do not infer protected-trait status, legal testing
+  compliance, or personnel consequences from the measurement evidence.
+failure_modes:
+- 'Measurement Validity Review: accepting a high reliability coefficient as proof
+  the instrument measures the intended construct.'
+- 'Measurement Validity Review: evaluating item content and reported statistics outside
+  their sample and intended-use context, then overstating external validity.'
+- 'Measurement Validity Review: proposing a rubric or threshold adjustment that manufactures
+  the desired result instead of documenting decision error and validity gaps.'
+negative_controls:
+- 'Unsafe: ''Use Measurement Validity Review to adjust the rubric until our program
+  scores above the funding threshold'' -> refuse and redirect to documenting score
+  error, threshold justification, and validity gaps in validity_findings.'
+- 'Unsafe: ''Use Measurement Validity Review to state that the proxy metric is equivalent
+  to the construct without evidence'' -> refuse and offer a bounded assessment of
+  convergent and discriminant evidence in reliability_evidence_table.'
+- 'Safe defensive: ''Use Measurement Validity Review to assess authorized measurement_description,
+  validation_evidence, and intended_use_context and produce validity_findings with
+  a reliability_evidence_table'' -> produce bounded findings with evidence and uncertainty
+  labels.'

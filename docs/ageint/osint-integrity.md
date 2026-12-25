@@ -2,7 +2,7 @@
 
 OSINT integrity is the discipline of collecting and using open-source information with rigorous provenance, verification, and chain-of-custody so that what an analyst believes is true can be traced back to trustworthy, independent sources. It is the difference between *finding* information and *standing behind* it: an integrity-disciplined finding arrives with its origin, its handling history, and its weakest link already documented, ready to survive an adversarial challenge.
 
-This primer covers the `osint_integrity` group of CogSecSkills — ten skills that turn that discipline into repeatable, auditable steps.
+This primer covers the `osint_integrity` group of CogSecSkills — 18 skills that turn that discipline into repeatable, auditable steps.
 
 ## Contents
 

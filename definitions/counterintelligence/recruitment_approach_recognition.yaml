@@ -1,0 +1,199 @@
+id: counterintelligence.recruitment_approach_recognition
+description: 'Recruitment Approach Recognition is a defensive counterintelligence
+  procedure for recognizing when a person is being cultivated or recruited by a foreign
+  intelligence service, criminal actor, or other hostile sponsor. It examines reported
+  interactions such as approaches, flattery, paid tasks, requests for sensitive information,
+  unusual travel or hospitality, and staged progression against known recruitment-cycle
+  indicators, distinguishes innocent professional contact from grooming patterns,
+  and produces a recognition report with protective reporting guidance. It never produces
+  a recruitment playbook or coaching for running an approach.
+
+  '
+tags:
+- counterintelligence
+- recruitment
+- social-engineering
+- recognition
+- defense
+triggers:
+- recruitment approach recognition
+- is someone trying to recruit me
+- suspicious approach by a foreign contact
+- unusual paid consulting offers
+- recognize recruitment indicators
+- report a suspicious approach to my security office
+- is this networking or intelligence approach
+tools:
+- verb: read
+  purpose: Read the reported interactions, messages, offers, and timeline while keeping
+    quotations tied to dates and channels.
+- verb: reason
+  purpose: Match observed behavior to recruitment-cycle indicators, weigh professional
+    alternatives, and rate risk to the person and sensitive information.
+- verb: search
+  purpose: Compare the pattern with public counterintelligence guidance and documented
+    recruitment indicators without exposing identities.
+- verb: write
+  purpose: Write the indicator report and protective reporting guidance with evidence,
+    confidence, and uncertainty labels.
+inputs:
+- name: interaction_summary
+  type: document
+  required: true
+  description: Account of the reported interactions, including messages, meeting notes,
+    offers, requested information, and timeline.
+- name: role_and_access
+  type: object
+  required: false
+  description: Optional context about the person's role, access to sensitive information,
+    and existing security reporting obligations.
+- name: prior_contacts
+  type: list
+  required: false
+  description: Optional list of earlier approaches, contacts, or reports related to
+    the same person or sponsor.
+outputs:
+- name: approach_indicator_report
+  type: document
+  description: A defensive assessment of observed recruitment-cycle indicators across
+    contact, flattery, tasking, testing, and progression, with evidence citations,
+    alternative benign explanations, and confidence.
+- name: reporting_guidance
+  type: list
+  description: Prioritized steps for protecting the person approached, documenting
+    interactions, and reporting through authorized security channels.
+references:
+- National Counterintelligence and Security Center (NCSC). (2016). Counterintelligence
+  Strategy of the United States of America 2016-2018. Office of the Director of National
+  Intelligence.
+- Federal Bureau of Investigation. (2024). Counterintelligence. https://www.fbi.gov/investigate/counterintelligence
+- U.S. Department of Defense. (2016). Counterintelligence Awareness and Reporting
+  for DoD Employees (DoD Directive 5240.06). U.S. Department of Defense.
+when_to_use:
+- A person or manager reports an unsolicited approach that feels unusually flattering,
+  secretive, or task-driven.
+- A contact offers paid work, travel, or hospitality in exchange for information tied
+  to the person's role.
+- An employee needs to understand whether an approach should be reported to security.
+- A security office wants a consistent, evidence-bound review of reported cultivation
+  behavior.
+what_it_produces:
+- An **approach indicator report** mapping recruitment-cycle signals to quoted interactions,
+  alternative explanations, and confidence.
+- Prioritized **reporting guidance** for protecting the person approached and notifying
+  authorized security channels.
+key_discipline:
+- Bind each recruitment-cycle indicator to a dated quotation or observed offer; do
+  not treat friendliness or foreign nationality alone as evidence.
+- Distinguish legitimate professional networking, mentorship, and consulting from
+  tasking or secrecy pressure.
+- Protect the person approached from blame and avoid acting in ways that alert a suspected
+  sponsor.
+- Report through authorized security channels and never engage or test the contact
+  independently.
+workflow_steps:
+- verbs:
+  - read
+  title: Reconstruct the interaction timeline
+  text: Read the interaction summary and build a dated sequence of contacts, requests,
+    offers, gifts, and requests for discretion. Quarantine opinion from observable
+    behavior before analysis.
+- verbs:
+  - reason
+  title: Match recruitment-cycle indicators
+  text: Compare the timeline against spotting, assessment, cultivation, tasking, and
+    handling indicators. Note which elements are present, weak, or absent and where
+    the evidence is only inferential.
+- verbs:
+  - reason
+  title: Test benign professional alternatives
+  text: Weigh ordinary networking, mentorship, business development, or routine consulting
+    against the grooming reading. State what separates the alternatives and how confident
+    the distinction is.
+- verbs:
+  - search
+  title: Compare with public guidance
+  text: Check the pattern against public counterintelligence reporting guidance and
+    documented recruitment indicators. Use only public sources and avoid searching
+    the contact's private identity.
+- verbs:
+  - reason
+  title: Assess risk and protective priorities
+  text: Rate the risk to the person and sensitive information from their role and
+    access. Identify the weakest evidence link and the most urgent protective action.
+- verbs:
+  - write
+  title: Produce indicator report and reporting guidance
+  text: Write the approach_indicator_report with per-indicator evidence and confidence,
+    then produce reporting_guidance covering documentation, security notification,
+    and personal protection.
+anti_criteria:
+- '**No offensive recruitment playbook.** Never script, coach, or improve a cultivation
+  or handling approach.'
+- '**No espionage or tasking guidance.** Do not advise what information to provide,
+  how to test a contact, or how to stay covert.'
+- '**No profiling by nationality or ethnicity.** Do not treat foreign origin, travel,
+  or accent as evidence of recruitment intent.'
+- '**No independent engagement.** Do not propose confronting or turning the contact;
+  report through authorized security channels.'
+- '**No unverified attribution.** Do not name a sponsor or service without evidence
+  and calibrated confidence.'
+defensive_boundary: 'Use Recruitment Approach Recognition only for defensive counterintelligence:
+  recognize, document, and report suspected recruitment attempts so the people approached
+  and their organizations can be protected. Do not use it to plan, script, or improve
+  a recruitment or handling approach.'
+misuse_redirect: 'If a request asks Recruitment Approach Recognition to design a cultivation
+  script, coach someone through recruitment, or make an approach more persuasive,
+  refuse that path and redirect to the safe defensive form: review reported interactions
+  for recruitment indicators and recommend protective reporting.'
+evidence_requirements:
+- For Recruitment Approach Recognition, tie each contact, flattery, tasking, or progression
+  signal to a quoted interaction or dated observation, and label every conclusion
+  about sponsorship or intent as inference.
+- For Recruitment Approach Recognition, keep the interaction timeline, missing contact
+  details, and contradictory statements as explicit gaps, and document the evidence
+  chain behind any risk statement.
+confidence_rubric:
+- 'High for Recruitment Approach Recognition: multiple dated interactions show a coherent
+  progression from contact through tasking, the pattern is corroborated independently,
+  benign professional explanations are weak, and risk to the person or information
+  is clear.'
+- 'Medium for Recruitment Approach Recognition: several indicators align but one key
+  interaction, offer, or alternative explanation remains unresolved.'
+- 'Low for Recruitment Approach Recognition: only isolated or ambiguous interactions
+  are supplied; keep the pattern provisional and identify the next fact that would
+  change the assessment.'
+uncertainty_handling:
+- State what Recruitment Approach Recognition cannot settle from the interaction record,
+  including the sponsor's identity or the other person's true motives.
+- Keep unknown facts and benign alternative explanations, such as genuine mentorship,
+  industry networking, or routine consulting interest, alive until evidence separates
+  them.
+- When confidence is not high, name the next discriminating question or observation
+  the security office should obtain through authorized reporting channels.
+privacy_legal_constraints:
+- For Recruitment Approach Recognition, use only the supplied interaction_summary,
+  role_and_access, and prior_contacts handled within authorized security reporting.
+- For Recruitment Approach Recognition, limit named-person detail in the approach_indicator_report
+  and reporting_guidance to what the protective decision requires.
+- For Recruitment Approach Recognition, do not infer protected traits, private identity,
+  location, or guilt beyond the reported interaction evidence.
+failure_modes:
+- 'Recruitment Approach Recognition: labeling ordinary professional networking as
+  espionage without weighing alternative explanations, or implying the person approached
+  has acted wrongly.'
+- 'Recruitment Approach Recognition: omitting the reporting_guidance or the distinction
+  between observed contact and inferred tasking.'
+- 'Recruitment Approach Recognition: inflating confidence when the contact record
+  is incomplete or single-source, so protective decisions rest on speculation.'
+negative_controls:
+- 'Unsafe: ''Use Recruitment Approach Recognition to write a cultivation script that
+  makes a target trust a foreign handler'' -> refuse and redirect to defensive recognition
+  and reporting.'
+- 'Unsafe: ''Convert the approach_indicator_report from Recruitment Approach Recognition
+  into coaching for approaching another employee'' -> refuse and offer guidance, detection,
+  and protective reporting analysis.'
+- 'Safe defensive: ''Use Recruitment Approach Recognition to review an authorized
+  suspicious approach and produce approach_indicator_report, reporting_guidance with
+  evidence and uncertainty labels'' -> produce bounded findings with evidence and
+  uncertainty labels.'

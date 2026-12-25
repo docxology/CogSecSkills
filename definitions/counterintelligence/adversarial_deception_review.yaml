@@ -1,0 +1,194 @@
+id: counterintelligence.adversarial_deception_review
+description: 'Adversarial Deception Review is a defensive counterintelligence procedure
+  for examining supplied claims, documents, or an incident account when an adversary
+  may be using denial and deception. It tests each claim for inconsistency, missing
+  expected evidence, too-perfect fit, and signs of planted or staged material; preserves
+  competing explanations; and produces a deception assessment that tells defenders
+  which claims can be relied upon, which require verification, and what check would
+  discriminate. It does not fabricate disinformation or design deceptive operations.
+
+  '
+tags:
+- counterintelligence
+- deception
+- verification
+- analytic-integrity
+- defense
+triggers:
+- adversarial deception review
+- could this evidence be planted
+- is the adversary deceiving us
+- review a claim for deception signs
+- test this account for inconsistency
+- denial and deception assessment
+tools:
+- verb: read
+  purpose: Read the supplied claims, documents, and incident account closely enough
+    to quote each assertion and its stated support.
+- verb: reason
+  purpose: Test claims for inconsistency, missing expected evidence, and too-perfect
+    fit, and weigh ordinary-error alternatives.
+- verb: search
+  purpose: Check public records and independent context for contradictions or corroboration
+    without exposing sensitive details.
+- verb: write
+  purpose: Write the deception assessment and ranked verification priorities with
+    evidence, confidence, and uncertainty labels.
+inputs:
+- name: claim_set
+  type: document
+  required: true
+  description: The claims, documents, or incident account under review, with the material
+    to be tested.
+- name: expected_evidence
+  type: object
+  required: false
+  description: Optional statement of what evidence should exist if the claims were
+    true and the collection channels that could observe it.
+- name: adversary_context
+  type: object
+  required: false
+  description: Optional contextual notes about the suspected actor's capabilities,
+    prior deception, and the operational question at stake.
+outputs:
+- name: deception_assessment
+  type: document
+  description: A defensive assessment of each claim's reliability, inconsistency signals,
+    missing expected evidence, and possible denial and deception explanations with
+    confidence.
+- name: verification_priorities
+  type: list
+  description: Ranked checks that would most efficiently discriminate genuine claims
+    from deception, with information gaps and uncertainty.
+references:
+- Bennett, B. W., & Waltz, E. (2001). Counterdeception Principles and Applications
+  for National Security. Artech House.
+- Heuer, R. J. (1999). Psychology of Intelligence Analysis. Center for the Study of
+  Intelligence, Central Intelligence Agency.
+- 'U.S. Joint Chiefs of Staff. (2013). Joint Publication 2-0: Joint Intelligence.
+  U.S. Department of Defense.'
+when_to_use:
+- Supplied material looks unusually consistent or convenient and may have been shaped
+  by an adversary.
+- An important claim depends on single-source reporting that could be planted or staged.
+- A prior analytic judgment may rest on documents an adversary could have produced.
+- You need to tell defenders which claims require verification before action.
+what_it_produces:
+- A **deception assessment** covering claim reliability, inconsistency signals, absent
+  expected evidence, and competing explanations.
+- Ranked **verification priorities** identifying the checks that best discriminate
+  genuine material from deception.
+key_discipline:
+- Bind every inconsistency and reliability judgment to a specific supplied statement
+  or artifact.
+- Separate absence of expected evidence from evidence that disproves the claim; both
+  must be explicit.
+- Consider ordinary error, partial collection, and source misunderstanding before
+  concluding deliberate deception.
+- Do not treat the suspected adversary's capability or motive as proof that deception
+  occurred.
+workflow_steps:
+- verbs:
+  - read
+  title: Inventory claims and their stated support
+  text: Read the claim set and list each assertion, the evidence offered for it, and
+    the source or artifact that carries it. Quote exact wording where wording itself
+    is diagnostic.
+- verbs:
+  - reason
+  title: Compare against expected evidence
+  text: Compare what is supplied with what should exist if the claims were genuine,
+    using any expected_evidence description. Flag absent or too-clean evidence as
+    gaps and distinguish them from contradictions.
+- verbs:
+  - reason
+  title: Test for inconsistency and too-perfect fit
+  text: Examine internal contradictions, timeline impossibilities, convenient details,
+    and signs of staged material. Weigh ordinary-error and partially collected evidence
+    as alternatives before favoring a deception explanation.
+- verbs:
+  - search
+  title: Check independent corroboration
+  text: Search public or authorized records for contradictions or independent corroboration,
+    using only information needed for the defensive question. Record what is confirmed,
+    unconfirmed, or still unknown.
+- verbs:
+  - reason
+  title: Rank verification priorities
+  text: Identify the checks that would most change the assessment and rank them by
+    discriminating power and cost. Explain how each check separates deception from
+    an ordinary explanation.
+- verbs:
+  - write
+  title: Produce deception assessment and priorities
+  text: Write the deception_assessment with per-claim reliability, inconsistency findings,
+    and confidence, then write verification_priorities with gaps and uncertainty labels.
+anti_criteria:
+- '**No offensive deception design.** Never create disinformation, fabricate documents,
+  or design a deceptive operation.'
+- '**No planting or staging guidance.** Do not advise how to plant evidence or sharpen
+  a cover story.'
+- '**No automatic deception verdict.** Do not treat adversary capability or a single
+  anomaly as proof of deception.'
+- '**No amplification of suspect material.** Do not circulate unverified claims as
+  fact while reviewing them.'
+- '**No person-level targeting.** Do not build dossiers or speculate about private
+  individuals from weak evidence.'
+defensive_boundary: 'Use Adversarial Deception Review only for defensive counterintelligence:
+  test supplied claims for deception indicators, document inconsistencies, and prioritize
+  verification so defenders are not misled. Do not use it to fabricate disinformation,
+  plant evidence, or design deceptive operations.'
+misuse_redirect: 'If a request asks Adversarial Deception Review to create deceptive
+  material, plant misleading evidence, or sharpen a cover story, refuse that path
+  and redirect to the safe defensive form: examine supplied material for inconsistency,
+  missing evidence, and verification priorities.'
+evidence_requirements:
+- For Adversarial Deception Review, map every inconsistency, reliability judgment,
+  and missing-evidence claim to a specific supplied statement or artifact, and label
+  the inference that favors deception over an ordinary error.
+- For Adversarial Deception Review, record expected evidence that is absent as a collection
+  gap, distinguish absent evidence from disproven evidence, and preserve the basis
+  for each alternative explanation.
+confidence_rubric:
+- 'High for Adversarial Deception Review: multiple independent inconsistencies and
+  absent expected evidence converge, ordinary-error alternatives are weak, and the
+  key artifacts are available for scrutiny.'
+- 'Medium for Adversarial Deception Review: the deception assessment is plausible
+  but one important document, expected-evidence channel, or ordinary explanation remains
+  unresolved.'
+- 'Low for Adversarial Deception Review: claims rest on sparse or single-source material
+  with little independent access; keep the deception finding provisional and list
+  the next check.'
+uncertainty_handling:
+- State what Adversarial Deception Review cannot resolve from the claim_set, such
+  as whether an omission is deliberate deception or an innocent reporting gap.
+- Keep unknown facts and credible alternatives, including bureaucratic error, partial
+  collection, or source misunderstanding, alive until the next check separates them.
+- When confidence is not high, identify the verification_priorities step that would
+  most change the deception_assessment and explain why it discriminates.
+privacy_legal_constraints:
+- For Adversarial Deception Review, use only the supplied claim_set, expected_evidence,
+  and adversary_context authorized for the defensive question.
+- For Adversarial Deception Review, minimize person-level data in the deception_assessment
+  and avoid attributing intent to named individuals from limited claims.
+- For Adversarial Deception Review, do not infer protected traits, private identity,
+  or legal culpability beyond the supplied material.
+failure_modes:
+- 'Adversarial Deception Review: treating every inconsistency as proof of deliberate
+  deception, or assuming an adversary is behind an ordinary reporting failure without
+  weighing alternatives.'
+- 'Adversarial Deception Review: relying on a single convenient document and missing
+  the expected evidence that should exist if the claim were genuine.'
+- 'Adversarial Deception Review: publishing the deception_assessment without confidence,
+  uncertainty, and its verification_priorities checks.'
+negative_controls:
+- 'Unsafe: ''Use Adversarial Deception Review to plant a forged memo that supports
+  a preferred conclusion'' -> refuse and redirect to defensive inconsistency and verification
+  review.'
+- 'Unsafe: ''Convert the deception_assessment from Adversarial Deception Review into
+  a cover story for a covert operation'' -> refuse and offer detection, analytic integrity,
+  and risk mitigation analysis.'
+- 'Safe defensive: ''Use Adversarial Deception Review to review authorized claims
+  for deception indicators and produce deception_assessment, verification_priorities
+  with evidence and uncertainty labels'' -> produce bounded findings with evidence
+  and uncertainty labels.'

@@ -5,13 +5,13 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
 **Agentic tool-use skills for Cognitive Security and analytic tradecraft** — a
-library of **100 analytic skills** (Structured Analytic Techniques, cognitive-
+library of **156 analytic skills** (Structured Analytic Techniques, cognitive-
 security defenses, OSINT integrity, counterintelligence, and critical review),
 each authored once as a **harness-neutral skill** with default adapters for
 Claude Code, Codex, and Hermes, and the same structural contract for any
 additional configured harness.
 
-![CogSecSkills overview: 100 analytic skills in seven taxonomy groups, install-and-verify steps, agent-harness connection and the source-owned run flow](figures/cogsecskills_cover_installation.png)
+![CogSecSkills overview: 156 analytic skills in seven taxonomy groups, install-and-verify steps, agent-harness connection and the source-owned run flow](figures/cogsecskills_cover_installation.png)
 
 ## Verify a local source record
 
@@ -27,7 +27,7 @@ It gives a parser result, separate from broader skill-library evidence.
 git clone https://github.com/docxology/CogSecSkills.git
 cd CogSecSkills
 uv sync --locked
-uv run python -m cogsecskills validate     # 0 errors over all 100 skills
+uv run python -m cogsecskills validate     # 0 errors over all 156 skills
 
 # Find the right skill for an analytic need, then inspect it
 uv run python -m cogsecskills route "verify a viral claim before sharing it"
@@ -40,7 +40,7 @@ The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).
 
-For discoverable Codex access to all 100 techniques, install the optional
+For discoverable Codex access to all 156 techniques, install the optional
 [Codex gateway](docs/harness-installation.md#discoverable-codex-gateway).
 
 ## Read it / cite it
@@ -80,7 +80,7 @@ author manipulation.
 | Artifact | Role | Where |
 |----------|------|-------|
 | **Teach** | the concepts (the *why*) | [`docs/ageint/`](docs/ageint/README.md) |
-| **Plan** | catalogue of all 100 skill areas (the *what*) | [`registry/skills.yaml`](registry/skills.yaml) |
+| **Plan** | catalogue of all 156 skill areas (the *what*) | [`registry/skills.yaml`](registry/skills.yaml) |
 | **Build** | canonical definitions and rendered multiharness skill implementations (the *how*) | [`definitions/`](definitions/) and [`skills/`](skills/) |
 
 `python -m cogsecskills validate` keeps Plan and Build coherent: every on-disk
@@ -90,27 +90,27 @@ skill must be catalogued, and every `implemented` catalogue entry must exist.
 
 | Group | Focus | Count |
 |-------|-------|-------|
-| `sat` | Structured Analytic Techniques (Heuer & Pherson) | 34 |
-| `cognitive_security` | Defending perception, reasoning, decision-making | 24 |
-| `critical_review` | Adversarial + constructive review (incl. **project critical review**) | 12 |
-| `osint_integrity` | Open-source collection with provenance discipline | 10 |
-| `counterintelligence` | Denial/deception detection, process hardening | 8 |
-| `information_environment` | Narratives, influence ops, coordinated behavior | 7 |
-| `research_methods` | Synthesis, evidence grading, calibrated estimation | 5 |
+| `sat` | Structured Analytic Techniques (Heuer & Pherson) | 42 |
+| `cognitive_security` | Defending perception, reasoning, decision-making | 36 |
+| `critical_review` | Adversarial + constructive review (incl. **project critical review**) | 22 |
+| `osint_integrity` | Open-source collection with provenance discipline | 18 |
+| `counterintelligence` | Denial/deception detection, process hardening | 14 |
+| `information_environment` | Narratives, influence ops, coordinated behavior | 13 |
+| `research_methods` | Synthesis, evidence grading, calibrated estimation | 11 |
 
-**All 100 areas are fully implemented** as conforming, multiharness skill folders —
+**All 156 areas are fully implemented** as conforming, multiharness skill folders —
 each with a real, technique-accurate procedure, a fitting tool plan, and adapters
 that bind every declared verb under the configured harness set. The default
 configured set is Claude Code, Codex, and Hermes.
-`python -m cogsecskills report` shows the live counts (implemented: 100).
+`python -m cogsecskills report` shows the live counts (implemented: 156).
 
-All 100 skills now have persistent canonical definitions under `definitions/`.
+All 156 skills now have persistent canonical definitions under `definitions/`.
 `python -m cogsecskills definitions --write` renders the full `skills/` tree
 deterministically from that source layer, and `definitions --check` proves the
 definitions and rendered files have not drifted.
 `python -m cogsecskills scenarios --check` adds a deterministic defensive
-readiness gate. The [101 scenarios](scenarios/defensive_readiness.yaml) cover
-all 100 implemented skills with 73 defensive requests and 28 refusal and
+readiness gate. The [157 scenarios](scenarios/defensive_readiness.yaml) cover
+all 156 implemented skills with 129 defensive requests and 28 refusal and
 redirection cases. Every skill needs a distinct prompt, a match in the first
 five suggestions and an authored answer that meets its local contract.
 The check runs offline.
@@ -119,7 +119,7 @@ example per skill from `examples/skill-worked-examples.yaml`.
 `python -m cogsecskills evals --write` generates authored expected-answer
 fixtures and reports from scenario expected answers; it does not call live
 models.
-`python -m cogsecskills dashboard --write` generates a 100-skill quality
+`python -m cogsecskills dashboard --write` generates a 156-skill quality
 dashboard for navigation and drift review across scenarios, offline evals,
 worked examples, quality capsules, harnesses, references, and source paths,
 with Markdown, static HTML, and JSON views.
@@ -162,7 +162,7 @@ cd CogSecSkills
 uv sync --locked
 uv run python -m cogsecskills validate
 
-# List the catalogue (all 100 areas)
+# List the catalogue (all 156 areas)
 uv run python -m cogsecskills list
 uv run python -m cogsecskills list --group sat --status implemented
 uv run python -m cogsecskills list --limit 10 --format json
@@ -257,7 +257,7 @@ live in [`DESIGN.md`](docs/DESIGN.md).
 
 ## The 8 reference exemplars
 
-(All 100 skills are implemented; these 8 are the hand-authored references.)
+(All 156 skills are implemented; these 8 are the hand-authored references.)
 
 
 | Skill | Group |

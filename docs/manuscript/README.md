@@ -45,8 +45,8 @@ quality-dashboard data are written under `../../output/data/`.
 | `skills/` | Source directory to inspect before turning prose into claims. |
 | `scenarios/` | Curated safe-use, unsafe-redirect, expected-response, and expected-answer fixtures for deterministic readiness checks. |
 | `examples/skill-worked-examples.yaml` | Source-owned deterministic worked examples, one per skill. |
-| `docs/skill-worked-examples.md` | Generated worked-example view over all 100 skills. |
-| `docs/quality-dashboard.md` / `docs/quality-dashboard.html` | Generated dashboard views over all 100 skills, scenarios, worked examples, and quality capsules. |
+| `docs/skill-worked-examples.md` | Generated worked-example view over all 156 skills. |
+| `docs/quality-dashboard.md` / `docs/quality-dashboard.html` | Generated dashboard views over all 156 skills, scenarios, worked examples, and quality capsules. |
 | `docs/ageint/` | Source directory to inspect before turning prose into claims. |
 | `src/cogsecskills/` | Source directory to inspect before turning prose into claims. |
 | `tests/` | Source directory to inspect before turning prose into claims. |
@@ -81,7 +81,7 @@ If generated Markdown or data is wrong, fix the generator under
 metadata, then regenerate.
 
 The catalogue and verb matrix supply separate generated LaTeX and HTML table
-payloads. The PDF and web manuscript retain the same 100 skill rows, exact
+payloads. The PDF and web manuscript retain the same 156 skill rows, exact
 identifiers, evidence fields, and group-level verb counts. Keep both payloads
 current when changing table layout or source fields.
 

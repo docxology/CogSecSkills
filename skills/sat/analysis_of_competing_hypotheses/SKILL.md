@@ -1,11 +1,11 @@
 ---
 name: sat.analysis_of_competing_hypotheses
-description: Score evidence by diagnosticity across a full hypothesis set to find the least-disconfirmed explanation.
+description: Score rival explanations and hypotheses against every observation by diagnosticity to disconfirm each alternative and find the least-disconfirmed explanation.
 ---
 
 # Analysis of Competing Hypotheses (ACH)
 
-Score evidence by diagnosticity across a full hypothesis set to find the least-disconfirmed explanation.
+Score rival explanations and hypotheses against every observation by diagnosticity to disconfirm each alternative and find the least-disconfirmed explanation.
 
 ## Source authority and tool use
 

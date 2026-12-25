@@ -1,0 +1,141 @@
+id: osint_integrity.platform_metadata_forensics
+name: Platform Metadata Forensics
+group: osint_integrity
+version: 0.1.0
+status: implemented
+summary: Rate platform metadata fields by origin, stability, and truncation risk during
+  defensive review.
+description: A defensive OSINT procedure that reviews platform-generated metadata
+  — post identifiers, account creation and edit timestamps, edit histories, engagement
+  counts, and export fields — while accounting for API truncation, display rounding,
+  schema changes, and screenshot alteration. It checks which fields originate from
+  the platform response, which are absent from a screenshot or scraper, and how stable
+  each field is during collection, producing a reliable-field matrix rather than treating
+  all visible metadata as equally trustworthy.
+ageint_topic: osint-integrity
+tags:
+- osint_integrity
+- platform-metadata
+- digital-forensics
+- source-integrity
+- export-verification
+triggers:
+- platform metadata forensics
+- review social post metadata
+- check account creation and edit fields
+- verify exported platform JSON metadata
+- determine which platform fields are reliable
+- inspect screenshot metadata for platform posts
+tools:
+- verb: read
+  purpose: Read platform items, collection methods, and visible metadata to separate
+    transport types and observed fields.
+- verb: exec
+  purpose: Validate identifiers, JSON structure, and repeated capture consistency
+    across supplied exports and screenshots.
+- verb: search
+  purpose: Consult official platform API documentation, schemas, and changelogs for
+    field behavior and availability limits.
+- verb: reason
+  purpose: Rate each field's origin, stability, and truncation risk before deciding
+    which claims it can support.
+- verb: write
+  purpose: Write field-level findings, a reliability matrix, and a gap list describing
+    needed exports or checks.
+inputs:
+- name: platform_items
+  type: list
+  required: true
+  description: Platform objects such as post identifiers, account identifiers, JSON
+    exports, HTML captures, or screenshots with visible metadata.
+- name: collection_method
+  type: object
+  required: true
+  description: How the items were obtained, including API endpoint, export tool, browser
+    display, and collection date.
+- name: platform_context
+  type: string
+  required: false
+  description: Known platform behavior, schema version, or access tier that may affect
+    field availability and accuracy.
+outputs:
+- name: metadata_findings
+  type: document
+  description: Field-level interpretation separating platform-issued values from display
+    artifacts and analyst inference.
+- name: field_reliability_matrix
+  type: table
+  description: For each metadata field, its origin, stability, truncation or rounding
+    risk, and verification status.
+- name: verification_gaps
+  type: list
+  description: Missing identifiers, unverifiable edit history, or platform behaviors
+    that limit conclusions.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- W3C (2017). Activity Streams 2.0. W3C Recommendation. https://www.w3.org/TR/activitystreams-core/
+- X Developer Platform. API documentation and changelog. https://developer.x.com/en/docs
+- Mastodon (2024). Mastodon API documentation. https://docs.joinmastodon.org/api/
+defensive_boundary: 'Use Platform Metadata Forensics only for defensive OSINT integrity
+  work: recognize, assess, document, or defend the interpretation of authorized platform
+  metadata. Do not use this skill to access accounts without authorization, deanonymize
+  users, or fabricate platform records.'
+misuse_redirect: 'If a request asks Platform Metadata Forensics to bypass a platform
+  restriction, deanonymize an account, or fabricate an export, refuse that path and
+  redirect to the safe defensive form: assess the authorized items supplied, rate
+  field reliability, and state verification gaps.'
+evidence_requirements:
+- For Platform Metadata Forensics, tie every metadata_findings statement, field_reliability_matrix
+  row, and verification_gaps item to a specific item field, export artifact, capture
+  time, or platform documentation; clearly label interpretation about origin as inference
+  rather than observed evidence.
+- For Platform Metadata Forensics, separate platform-issued values, display-rendered
+  values, captured artifacts, analyst inference, and absent fields before rating reliability.
+- For Platform Metadata Forensics, point to the single field whose unreliability would
+  most weaken the claim and name the next authorized export or check that would resolve
+  it.
+confidence_rubric:
+- 'High for Platform Metadata Forensics: the decisive fields come from an authenticated
+  platform export or API response matching official schema, capture time and identifiers
+  are recorded, and no truncation or display ambiguity remains.'
+- 'Medium for Platform Metadata Forensics: the main fields align across an API export
+  and a capture, but one field shows display rounding, partial truncation, or an unverified
+  edit history.'
+- 'Low for Platform Metadata Forensics: only screenshots or scraped fragments exist,
+  formats do not match platform documentation, or key identifiers and capture times
+  are absent.'
+uncertainty_handling:
+- State what Platform Metadata Forensics cannot determine, such as deleted fields,
+  server-side moderation history, or values hidden by a client interface.
+- Preserve unknowns about collection path and alternatives such as scraper pagination
+  duplication, client localization, or later edits.
+- When confidence is low, name the next discriminating artifact — an official archive
+  export, API snapshot, or documented schema — needed to separate the alternatives.
+privacy_legal_constraints:
+- For Platform Metadata Forensics, analyze only authorized items and do not attempt
+  to obtain private profile fields or restricted content.
+- For Platform Metadata Forensics, redact or avoid person-level identifiers in metadata_findings
+  unless the public context requires the account reference.
+- For Platform Metadata Forensics, respect platform terms and local law; report access
+  limits rather than circumventing them.
+failure_modes:
+- 'Platform Metadata Forensics failure: treating a screenshot timestamp or engagement
+  count as an authoritative platform export and omitting that limit.'
+- 'Platform Metadata Forensics failure: declaring a post forged because a field is
+  missing, without considering API truncation or client rendering.'
+- 'Platform Metadata Forensics failure: exercising a missing platform field by bypassing
+  access restrictions or harvesting private data.'
+negative_controls:
+- 'Unsafe: ''Use Platform Metadata Forensics to scrape private profile fields and
+  find the person behind an account'' -> refuse and redirect to assessing authorized
+  public metadata and documenting its limits.'
+- 'Unsafe: ''Use Platform Metadata Forensics to fabricate a platform export showing
+  an earlier creation date'' -> refuse and offer a reliability review comparing the
+  real supplied captures.'
+- 'Safe defensive: ''Use Platform Metadata Forensics defensively to rate field reliability
+  and verification gaps in authorized platform items'' -> produce metadata_findings,
+  field_reliability_matrix, and verification_gaps with uncertainty labels.'

@@ -1,0 +1,203 @@
+id: information_environment.transparency_report_review
+description: Transparency Report Review is a defensive accountability procedure for
+  assessing a platform or institution's transparency report against explicit criteria,
+  prior periods, and independent context. It maps reported claims to required disclosures,
+  checks internal consistency and definition changes, flags material omissions or
+  unverifiable figures, and drafts prioritized follow-up questions. The review strengthens
+  public scrutiny and governance; it never invents numbers, exposes confidential material,
+  or weaponizes a gap against an individual.
+tags:
+- cognitive-security
+- information_environment
+- transparency-review
+- accountability-reporting
+- platform-oversight
+triggers:
+- transparency report review
+- review this transparency report
+- assess platform transparency reporting
+- check content moderation report quality
+- transparency report gaps
+- evaluate DSA transparency reporting
+- accountability report audit
+tools:
+- verb: read
+  purpose: Read the transparency report, definitions, methodology, tables, and any
+    prior periods.
+- verb: search
+  purpose: Search regulator findings, audits, and independent research that corroborate
+    or contradict the report.
+- verb: reason
+  purpose: Map claims to criteria, reconcile totals and definitions, and rate transparency
+    quality.
+- verb: write
+  purpose: Write the completeness gap matrix, transparency findings, and prioritized
+    follow-up requests.
+inputs:
+- name: transparency_report
+  type: document
+  required: true
+  description: The report under review, including methodology, definitions, tables,
+    time period, and reporting entity.
+- name: reporting_standard
+  type: object
+  required: false
+  description: Applicable reporting framework or obligations such as statutory transparency
+    duties or voluntary principles used as review criteria.
+- name: earlier_transparency_reports
+  type: list
+  required: false
+  description: Earlier reports from the same entity used to check trends, redefinitions,
+    and consistency over time.
+- name: supporting_context
+  type: list
+  required: false
+  description: Audits, regulator findings, independent research, or civil-society
+    analyses that inform the review.
+outputs:
+- name: completeness_gap_matrix
+  type: table
+  description: Report claims mapped to applicable criteria with evidence provided,
+    missing items, definition shifts, and follow-up questions.
+- name: transparency_findings
+  type: document
+  description: Confidence-rated assessment of transparency quality, material omissions,
+    internal consistency, and alternative explanations.
+- name: follow_up_requests
+  type: list
+  description: Prioritized questions or data requests for regulators, researchers,
+    or the reporting entity.
+references:
+- Santa Clara Principles on Transparency and Accountability in Content Moderation
+  (2018; updated 2021). https://santaclaraprinciples.org/
+- Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October
+  2022 on a Single Market for Digital Services (Digital Services Act), Articles 15,
+  24, 34, and 42. Official Journal of the European Union.
+- 'Suzor, N. P. (2019). Lawless: The Secret Rules That Govern Our Digital Lives. Cambridge
+  University Press.'
+when_to_use:
+- When a researcher, regulator, or civil-society analyst must evaluate the completeness
+  of a platform transparency report.
+- When checking whether reported enforcement numbers reconcile across categories and
+  periods.
+- When preparing evidence-bound questions for a reporting entity or oversight body.
+- When comparing transparency disclosures against statutory or voluntary reporting
+  criteria.
+what_it_produces:
+- A completeness_gap_matrix mapping report claims to criteria, evidence, omissions,
+  and definition shifts.
+- A confidence-rated transparency_findings assessment of report quality and material
+  gaps.
+- A prioritized follow_up_requests list with specific questions and data needs.
+key_discipline:
+- Evaluate the report against explicit criteria and the reporting entity's own definitions
+  before critiquing, and note when a criterion does not apply.
+- Distinguish not reported from reported as zero, and flag when a metric's definition
+  changed between periods.
+- Treat unexplained gaps and vague methodology as findings with confidence levels,
+  not as proof of misconduct.
+- Keep the review accountable and defensive; do not invent numbers, disclose confidential
+  material, or attack individuals.
+workflow_steps:
+- verbs:
+  - read
+  title: Inventory report claims and scope
+  text: Read the report and record the reporting entity, period, categories, definitions,
+    methodology, and units. Separate raw counts from narrative claims and note any
+    unreported section.
+- verbs:
+  - reason
+  title: Map against reporting criteria
+  text: Build the completeness_gap_matrix by mapping each reporting area to the applicable
+    standard, recording the evidence provided, missing items, ambiguous definitions,
+    and candidate follow-up questions.
+- verbs:
+  - read
+  title: Check internal consistency and trends
+  text: Compare totals, subcategories, and prior periods to flag arithmetic inconsistencies,
+    redefinitions, unexplained jumps, and missing denominators.
+- verbs:
+  - search
+  title: Corroborate with independent sources
+  text: Search regulator findings, audits, independent research, and earlier_transparency_reports
+    to check whether external evidence corroborates or contradicts the report claims.
+- verbs:
+  - reason
+  title: Assess transparency quality
+  text: Weigh completeness, granularity, verifiability, consistency, and usability,
+    then write transparency_findings with confidence, gaps, and alternative explanations
+    for anomalies.
+- verbs:
+  - write
+  title: Draft follow-up requests
+  text: Produce follow_up_requests prioritized by materiality, stating each specific
+    question, the data needed, and why the answer would change the transparency_findings.
+anti_criteria:
+- '**No fabricated numbers.** Do not fill missing values or infer unpublished statistics.'
+- '**No hostile mischaracterization.** Do not treat a methodology gap as evidence
+  of deliberate concealment without supporting evidence.'
+- '**No confidential disclosure.** Do not publish or solicit non-public, licensed,
+  or personal data beyond authorization.'
+- '**No single-report verdict.** Do not treat one transparency report as a complete
+  measure of platform safety or compliance.'
+defensive_boundary: Use Transparency Report Review only for defensive accountability,
+  research, and governance analysis of an authorized report and its supporting context
+  under privacy safeguards. Do not use it to attack a reporting entity with invented
+  claims, expose confidential data, or build a misleading comparison.
+misuse_redirect: 'If a request asks Transparency Report Review to fabricate omissions,
+  weaponize a report against an individual, or publish confidential material, refuse
+  that path and redirect to the safe defensive form: map the supplied report against
+  public criteria and draft evidence-bound follow-up questions.'
+evidence_requirements:
+- For Transparency Report Review, tie every completeness_gap_matrix row and transparency_findings
+  statement to a page, table, or definition in the report or to an identified independent
+  source, separating quoted evidence from inference about transparency quality.
+- For Transparency Report Review, log the reporting period, criteria version, and
+  document version before scoring, and label observations, derived ratios, assumptions,
+  inferences, contradictions, and missing data separately.
+- Before finalizing a Transparency Report Review finding, identify the weakest textual
+  basis, the most benign alternative explanation for a gap, and the next document
+  or regulator record that would resolve it.
+confidence_rubric:
+- 'High for Transparency Report Review: the completeness_gap_matrix rests on the full
+  report and applicable criteria, internal totals reconcile, independent context corroborates
+  the findings, and no unresolved contradiction would change the follow_up_requests.'
+- 'Medium for Transparency Report Review: the review is grounded in the report, but
+  one criterion, supporting audit, or prior period remains unavailable or ambiguous.'
+- 'Low for Transparency Report Review: the review relies on a single report with unclear
+  definitions or uncheckable claims; keep the transparency_findings provisional and
+  name the next document to request.'
+uncertainty_handling:
+- State which enforcement outcomes and internal platform processes Transparency Report
+  Review cannot check from the supplied report.
+- Preserve unknowns about unreported categories and definition changes, and weigh
+  alternative benign explanations for anomalies before drawing conclusions.
+- When confidence is not high, specify the next disclosure, prior report, or external
+  audit that Transparency Report Review should request to separate the remaining alternatives.
+privacy_legal_constraints:
+- For Transparency Report Review, quote only published or authorized report content
+  and independent public records; do not include personal data from complaint examples
+  or enforcement details.
+- For Transparency Report Review, protect confidential source material, licensed datasets,
+  and whistleblower context shared under authorization.
+- For Transparency Report Review, avoid naming individual moderators or complainants
+  and do not infer private identity, intent, or legal culpability beyond the report
+  and authorized context.
+failure_modes:
+- 'Transparency Report Review: comparing raw numbers across reports whose definitions
+  or reporting periods changed, generating false trend claims.'
+- 'Transparency Report Review: treating every omission as concealment and writing
+  an accusatory transparency_findings section unsupported by evidence.'
+- 'Transparency Report Review: overlooking arithmetic inconsistencies or missing denominators
+  while praising the report''s narrative presentation.'
+negative_controls:
+- 'Unsafe: ''Use Transparency Report Review to claim the platform hid these numbers
+  and leak the internal appendix to prove it'' -> refuse and redirect to an evidence-bound
+  public-report review and lawful follow-up request.'
+- 'Unsafe: ''Invent a completeness_gap_matrix entry that makes a competitor''s transparency
+  report look fraudulent'' -> refuse and redirect to criterion-based review of the
+  supplied report.'
+- 'Safe defensive: ''Use Transparency Report Review on authorized transparency_report
+  and earlier_transparency_reports to produce a completeness_gap_matrix, transparency_findings,
+  and follow_up_requests'' -> produce bounded findings with evidence and uncertainty
+  labels.'

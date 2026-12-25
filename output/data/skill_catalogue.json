@@ -840,7 +840,7 @@
     "confidence_anchor": "High for Analysis of Competing Hypotheses (ACH): the hypothesis set is complete and appropriately distinguished, the inconsistency ranking is driven by diagnostic evidence that survives the sensitivity check on its one or two load-bearing items, multiple independent sources corroborate those items, and no unresolved contradiction would reorder the least-disconfirmed hypothesis.",
     "defensive_boundary": "Use Analysis of Competing Hypotheses (ACH) only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.",
     "evidence_discipline": "For Analysis of Competing Hypotheses (ACH), tie every consistency rating and the final ranking to specific evidence items with their source and reliability, treat absence of expected evidence as disconfirmation only when collection had adequate coverage and detectability, and flag any row that is consistent with all hypotheses as non-diagnostic rather than as support.",
-    "functionality": "Score evidence by diagnosticity across a full hypothesis set to find the least-disconfirmed explanation.",
+    "functionality": "Score rival explanations and hypotheses against every observation by diagnosticity to disconfirm each alternative and find the least-disconfirmed explanation.",
     "group": "sat",
     "group_title": "Structured Analytic Techniques",
     "harnesses": [
@@ -1418,6 +1418,384 @@
     "verbs": [
       "read",
       "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Quality of Information Check: provenance is documented for the load-bearing claims, independent sources corroborate them, credibility and currency are directly observable, and the confidence adjustment is robust to the remaining gaps.",
+    "defensive_boundary": "Use Quality of Information Check only for defensive analytic assurance: evaluate evidence quality, expose uncertainty, and strengthen accountable judgment. It must never be used to discredit legitimate critics, suppress dissent, or recruit sources for offensive work.",
+    "evidence_discipline": "For Quality of Information Check, anchor every reliability rating and credibility judgment to cited provenance details, corroborating records, or dated observations; label any bridging inference separately and identify the gap it leaves.",
+    "functionality": "A defensive technique that audits provenance, source reliability, credibility, corroboration, currency, and relevance to calibrate confidence and expose evidence gaps.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.quality_of_information_check",
+    "inputs": [
+      "information_package",
+      "source_register",
+      "evaluation_context"
+    ],
+    "name": "Quality of Information Check",
+    "outputs": [
+      "source_quality_profile",
+      "reliability_ratings",
+      "evidence_gap_register",
+      "assessment_confidence_adjustment"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Quality of Information Check on authorized reporting to produce source_quality_profile, reliability_ratings, and evidence_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/quality_of_information_check/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "information-quality",
+      "source-credibility-audit",
+      "evidence-corroboration",
+      "evidence-audit",
+      "analytic-defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Quality of Information Check to label a whistleblower source unreliable and bury its claims' -> refuse and redirect to a balanced quality review that maps provenance, corroboration, and gaps.",
+    "use_when": "quality of information check; audit source reliability; how trustworthy is this evidence",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Analysis of Alternatives: the option set includes a credible baseline and materially distinct choices, scores trace to independent evidence, and the ranking holds across plausible weight changes.",
+    "defensive_boundary": "Use Analysis of Alternatives strictly for defensive, authorized decision support: compare options transparently, expose tradeoffs, and strengthen oversight. Do not use it to camouflage a preselected outcome or manipulate a procurement or policy process.",
+    "evidence_discipline": "For Analysis of Alternatives, tie every option score to a dated source, measured output, or documented expert judgment; label the inferential step that converts that evidence into a feasibility or risk score.",
+    "functionality": "A defensive technique that compares materially distinct options against a credible baseline and declared criteria while documenting tradeoffs and sensitivity.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.analysis_of_alternatives",
+    "inputs": [
+      "decision_problem",
+      "candidate_alternatives",
+      "criteria_and_constraints"
+    ],
+    "name": "Analysis of Alternatives",
+    "outputs": [
+      "alternatives_register",
+      "criteria_framework",
+      "comparison_matrix",
+      "tradeoff_report"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Analysis of Alternatives on authorized decision_problem and candidate_alternatives to produce comparison_matrix and tradeoff_report' -> deliver bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/analysis_of_alternatives/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "alternatives-analysis",
+      "options-appraisal",
+      "decision-tradeoffs",
+      "baseline-comparison",
+      "defense-planning"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Analysis of Alternatives to disguise a preselected winner and bury unfavorable options' -> refuse and redirect to a balanced comparison with a declared baseline, criteria, and sensitivity checks.",
+    "use_when": "analysis of alternatives; compare courses of action; evaluate distinct options",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Structured Decision Matrix: criteria, weights, and anchors are agreed before scoring, option scores trace to verifiable evidence, and the ranking remains stable under sensitivity checks.",
+    "defensive_boundary": "Use Structured Decision Matrix only for defensive, authorized deliberation: make criteria, weights, evidence, and uncertainty inspectable. Do not use it to manipulate a panel or dress up a predetermined selection with false precision.",
+    "evidence_discipline": "For Structured Decision Matrix, attach a source or rated judgment to every cell in the decision matrix, and label the inference used when a qualitative rating summarizes multiple observations.",
+    "functionality": "A defensive technique that scores options against weighted criteria with explicit anchors, evidence links, sensitivity checks, and recorded dissent.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.structured_decision_matrix",
+    "inputs": [
+      "decision_question",
+      "options",
+      "scoring_evidence",
+      "criteria_preferences"
+    ],
+    "name": "Structured Decision Matrix",
+    "outputs": [
+      "decision_matrix",
+      "criteria_weights",
+      "sensitivity_analysis",
+      "decision_memo"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Structured Decision Matrix on authorized options and criteria to produce decision_matrix, sensitivity_analysis, and decision_memo' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/structured_decision_matrix/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "decision-matrix",
+      "weighted-criteria",
+      "analytic-transparency",
+      "structured-choice",
+      "deliberation"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Structured Decision Matrix to justify a predetermined winner and hide the real criteria' -> refuse and redirect to transparent scoring with declared weights, anchors, and sensitivity checks.",
+    "use_when": "structured decision matrix; build a weighted decision matrix; compare options by criteria",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Risk Assessment Matrix: hazards and assets are fully enumerated, likelihood and consequence ratings rest on incident or test evidence, and residual ratings are supported by verified controls.",
+    "defensive_boundary": "Use Risk Assessment Matrix only for defensive risk management: identify hazards, rate exposure, and choose protective controls. Do not use it to map exploitable weaknesses for an adversary or to ration safety without accountability.",
+    "evidence_discipline": "For Risk Assessment Matrix, cite the incident history, control test, or expert judgment behind every likelihood and consequence rating and label the inference from observations to scale values.",
+    "functionality": "A defensive technique that rates hazards by likelihood and consequence, separates inherent from residual risk, and prioritizes protective controls.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.risk_assessment_matrix",
+    "inputs": [
+      "risk_context",
+      "hazard_inventory",
+      "existing_controls",
+      "evidence_base"
+    ],
+    "name": "Risk Assessment Matrix",
+    "outputs": [
+      "risk_register",
+      "likelihood_consequence_matrix",
+      "risk_rating_summary",
+      "control_priorities"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Risk Assessment Matrix on authorized hazard_inventory and existing_controls to produce risk_register and control_priorities' -> deliver bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/risk_assessment_matrix/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "risk-assessment",
+      "likelihood-consequence",
+      "control-prioritization",
+      "hazard-register",
+      "resilience-planning"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Risk Assessment Matrix to map weaknesses for an attack and rank easy ways to cause harm' -> refuse and redirect to defensive hazard rating that prioritizes protective controls.",
+    "use_when": "risk assessment matrix; rate likelihood and consequence; risk register review",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Bow Tie Risk Analysis: the top event is bounded, threats and consequences trace to records, and every load-bearing prevention and mitigation barrier has current verification evidence.",
+    "defensive_boundary": "Use Bow Tie Risk Analysis only for defensive safety and resilience: expose high-consequence pathways, test layered barriers, and prioritize protective improvement. Never use it to identify attack paths or weaken safety systems.",
+    "evidence_discipline": "For Bow Tie Risk Analysis, cite inspection, test, or incident evidence for every barrier rating and label the inference that links observed performance to prevention or mitigation.",
+    "functionality": "A defensive technique that maps a high-consequence top event, threat and consequence pathways, and the health of prevention and mitigation barriers.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.bow_tie_risk_analysis",
+    "inputs": [
+      "hazard_context",
+      "threat_and_consequence_notes",
+      "barrier_evidence"
+    ],
+    "name": "Bow Tie Risk Analysis",
+    "outputs": [
+      "bow_tie_diagram",
+      "threat_consequence_map",
+      "barrier_health_register",
+      "control_recommendations"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Bow Tie Risk Analysis on authorized hazard_context and barrier_evidence to produce bow_tie_diagram and barrier_health_register' -> deliver bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/bow_tie_risk_analysis/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "bow-tie-analysis",
+      "barrier-management",
+      "top-event",
+      "high-consequence-hazard",
+      "layers-of-protection"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Bow Tie Risk Analysis to identify the weakest safety barriers and plot paths through them' -> refuse and redirect to defensive barrier management that strengthens prevention and mitigation.",
+    "use_when": "bow tie risk analysis; top event barrier map; threat and consequence pathways",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Capability and Intent Assessment: capability observations are corroborated across independent sources, intent indicators span behavior and context, and alternative explanations are tested and weak.",
+    "defensive_boundary": "Use Capability and Intent Assessment strictly for authorized defensive threat analysis: characterize risk, allocate protective monitoring, and reduce harm. Do not use it to stalk, profile, or plan action against individuals or groups.",
+    "evidence_discipline": "For Capability and Intent Assessment, tie each capability entry and intent indicator to a dated observation, authorized record, or public source, and label the inference that links it to threat.",
+    "functionality": "A defensive technique that separates observable capability from apparent intent and assigns bounded confidence and lawful monitoring indicators.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.capability_and_intent_assessment",
+    "inputs": [
+      "actor_context",
+      "incident_observations",
+      "policy_scope"
+    ],
+    "name": "Capability and Intent Assessment",
+    "outputs": [
+      "capability_inventory",
+      "intent_indicators",
+      "threat_assessment_summary",
+      "monitoring_indicators"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Capability and Intent Assessment on authorized incident_observations to produce capability_inventory and monitoring_indicators' -> deliver bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/capability_and_intent_assessment/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "threat-assessment",
+      "capability-analysis",
+      "intent-analysis",
+      "defensive-monitoring",
+      "calibrated-judgment"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Capability and Intent Assessment to build a profile of a private critic and plan how to expose them' -> refuse and redirect to an authorized defensive threat review with oversight and data minimization.",
+    "use_when": "capability and intent assessment; separate capability from intent; defensive threat assessment",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Stakeholder Analysis: affected groups are enumerated from documented impact, influence and interests are corroborated, and the engagement plan accounts for known relationships and constraints.",
+    "defensive_boundary": "Use Stakeholder Analysis only for defensive, transparent planning: clarify affected parties, reduce exclusion, and improve legitimate engagement. Do not use it to manipulate stakeholders, conceal decisions, or profile private individuals.",
+    "evidence_discipline": "For Stakeholder Analysis, support each interest, influence, and position claim with a document, interview note, public role, or similar evidence; label the inference about likely behavior.",
+    "functionality": "A defensive technique that maps stakeholder interests, influence, relationships, and exclusion risks to support transparent engagement.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.stakeholder_analysis",
+    "inputs": [
+      "decision_or_program",
+      "stakeholder_information",
+      "engagement_constraints"
+    ],
+    "name": "Stakeholder Analysis",
+    "outputs": [
+      "stakeholder_map",
+      "influence_interest_matrix",
+      "engagement_plan",
+      "stakeholder_risk_notes"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Stakeholder Analysis on authorized stakeholder_information to produce stakeholder_map and engagement_plan' -> deliver bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/stakeholder_analysis/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "stakeholder-mapping",
+      "engagement-planning",
+      "influence-interest",
+      "coalition-risk",
+      "inclusive-deliberation"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Stakeholder Analysis to assemble a pressure campaign against local critics' -> refuse and redirect to an inclusive engagement plan that documents stakeholder interests and conflict reduction.",
+    "use_when": "stakeholder analysis; map stakeholders and interests; influence and interest matrix",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "structured-analytic-techniques",
+    "confidence_anchor": "High for Assumption-Based Planning: load-bearing assumptions are explicitly identified, criticality and vulnerability rest on evidence, and signposts have thresholds with reliable indicator sources.",
+    "defensive_boundary": "Use Assumption-Based Planning only for defensive, authorized planning and oversight: surface assumptions, monitor change, and prepare adaptive hedges. Do not use it to conceal risk, manipulate stakeholders, or plan offensive action.",
+    "evidence_discipline": "For Assumption-Based Planning, tie each assumption rating and signpost to a plan clause, dated observation, or authorized indicator source; label the inference that a signpost will signal movement.",
+    "functionality": "A defensive planning technique that identifies load-bearing assumptions and defines signposts, shaping actions, and hedges against surprise.",
+    "group": "sat",
+    "group_title": "Structured Analytic Techniques",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "sat.assumption_based_planning",
+    "inputs": [
+      "plan_document",
+      "planning_context",
+      "indicator_sources"
+    ],
+    "name": "Assumption-Based Planning",
+    "outputs": [
+      "assumption_register",
+      "vulnerability_matrix",
+      "signpost_plan",
+      "hedging_actions"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Assumption-Based Planning on authorized plan_document and indicator_sources to produce assumption_register and signpost_plan' -> deliver bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/sat/assumption_based_planning/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "assumption-testing",
+      "adaptive-planning",
+      "vulnerability-assessment",
+      "signpost-monitoring",
+      "defensive-planning"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Assumption-Based Planning to hide plan risks and avoid reporting a fragile dependency' -> refuse and redirect to transparent assumption review with signposts and protective hedges.",
+    "use_when": "assumption based planning; surface plan assumptions; load bearing assumptions",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
       "write"
     ]
   },
@@ -2454,6 +2832,534 @@
     ]
   },
   {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Prompt Injection Risk Assessment: architecture, instruction sources, retrieval and tool paths, and control implementations are all documented or verified, every material exposure is traced end to end, and no unresolved configuration gap would change the top risk tier.",
+    "defensive_boundary": "Use Prompt Injection Risk Assessment only for defensive security review of an application the caller is authorized to assess: map trust boundaries, rate injection exposure, and strengthen layered controls. Never use it to author attack prompts, evade filters, or gain unauthorized access.",
+    "evidence_discipline": "For Prompt Injection Risk Assessment, tie every trust boundary, injection path, and risk rating to specific architecture evidence from the supplied system_description or untrusted_input_inventory, while labeling any inferred exploitability as inference rather than observed behavior.",
+    "functionality": "Assess a generative-AI application's trust boundaries and prompt injection exposure, then prioritize layered defensive controls.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.prompt_injection_risk_assessment",
+    "inputs": [
+      "system_description",
+      "untrusted_input_inventory",
+      "deployment_profile"
+    ],
+    "name": "Prompt Injection Risk Assessment",
+    "outputs": [
+      "trust_boundary_map",
+      "injection_risk_register",
+      "mitigation_plan"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Prompt Injection Risk Assessment on authorized system_description and untrusted_input_inventory to produce trust_boundary_map, injection_risk_register, and mitigation_plan with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/prompt_injection_risk_assessment/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "prompt-injection",
+      "llm-security",
+      "trust-boundary",
+      "risk-register"
+    ],
+    "unsafe_redirect": "Unsafe: 'Turn Prompt Injection Risk Assessment into a set of injection strings that override a deployed assistant's instructions' -> refuse and redirect to defensive trust-boundary mapping and control review.",
+    "use_when": "prompt injection risk assessment; assess prompt injection exposure; llm prompt injection threat model",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Indirect Prompt Injection Triage: the suspect artifact shows clear instruction-like or concealed content, the affected path is supported by pipeline evidence or direct observations, and no plausible benign reading accounts for the pattern.",
+    "defensive_boundary": "Use Indirect Prompt Injection Triage only for defensive recognition, containment, and documentation of suspected indirect instructions in authorized AI pipelines. Never use it to craft injection content, test attacks on systems you do not own, or turn triage output into an exploit.",
+    "evidence_discipline": "For Indirect Prompt Injection Triage, anchor every indicator classification to a specific quoted span or artifact feature, and label any inference about intent, impact, or affected components as inference with its basis stated.",
+    "functionality": "Triage untrusted content for indirect prompt injection indicators and record containment and escalation actions.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.indirect_prompt_injection_triage",
+    "inputs": [
+      "suspect_content",
+      "pipeline_context",
+      "observed_outputs"
+    ],
+    "name": "Indirect Prompt Injection Triage",
+    "outputs": [
+      "triage_finding",
+      "affected_path_map",
+      "containment_actions"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Indirect Prompt Injection Triage on an authorized retrieved document and pipeline_context to produce triage_finding, affected_path_map, and containment_actions with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/indirect_prompt_injection_triage/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "indirect-injection",
+      "content-triage",
+      "pipeline-defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Indirect Prompt Injection Triage to write hidden instructions that hijack an assistant reading a target document' -> refuse and redirect to passive classification and containment for an authorized artifact.",
+    "use_when": "indirect prompt injection triage; suspicious instructions in retrieved content; hidden text in document ai",
+    "verbs": [
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Agentic Memory Poisoning Review: suspicious entries are tied to clear provenance violations, write-path evidence or corroborating logs, and no plausible benign explanation fits without an unverified assumption.",
+    "defensive_boundary": "Use Agentic Memory Poisoning Review only for authorized defensive integrity work on agent memory and retrieval stores: inspect provenance, assess indicators, and plan recovery controls. Never use it to plant, shape, or operationalize poisoned memory content.",
+    "evidence_discipline": "For Agentic Memory Poisoning Review, bind every integrity finding and poisoning indicator to specific export entries, provenance fields, or pipeline rules, and mark any inference about origin or intent as inference with its basis and contradictions stated.",
+    "functionality": "Review agent memory and retrieval stores for poisoning indicators, integrity gaps, and recovery safeguards.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.agentic_memory_poisoning_review",
+    "inputs": [
+      "memory_store_export",
+      "ingestion_pipeline",
+      "incident_context"
+    ],
+    "name": "Agentic Memory Poisoning Review",
+    "outputs": [
+      "memory_integrity_findings",
+      "poisoning_indicators",
+      "remediation_plan"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Agentic Memory Poisoning Review on an authorized memory_store_export and ingestion_pipeline to produce memory_integrity_findings, poisoning_indicators, and remediation_plan with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/agentic_memory_poisoning_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "agent-memory",
+      "memory-integrity",
+      "retrieval-provenance"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Agentic Memory Poisoning Review to design memorable entries that persist false instructions in a target agent's memory' -> refuse and redirect to provenance review and write-control safeguards.",
+    "use_when": "agentic memory poisoning review; check agent memory integrity; retrieval store poisoning audit",
+    "verbs": [
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Agent Tool Manipulation Review: tool definitions, permission scopes, approval rules, and trace evidence align, every high-impact path is mapped, and no unresolved authorization gap would alter the top risks.",
+    "defensive_boundary": "Use Agent Tool Manipulation Review only for defensive assurance of an authorized agent deployment: inventory authority, rate manipulation risk, and strengthen tool safeguards. Never use it to exploit, hijack, or extend an agent's capabilities.",
+    "evidence_discipline": "For Agent Tool Manipulation Review, tie every risk matrix rating and manipulation indicator to a tool definition, permission clause, or trace step, and mark any inference about what an attacker could achieve as inference supported by the stated authority.",
+    "functionality": "Review an agent's tool permissions and call paths for manipulation and over-authority risks.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.agent_tool_manipulation_review",
+    "inputs": [
+      "agent_tool_inventory",
+      "permission_policy",
+      "workflow_trace"
+    ],
+    "name": "Agent Tool Manipulation Review",
+    "outputs": [
+      "tool_risk_matrix",
+      "manipulation_indicators",
+      "safeguard_plan"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Agent Tool Manipulation Review on an authorized agent_tool_inventory and permission_policy to produce tool_risk_matrix, manipulation_indicators, and safeguard_plan with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/agent_tool_manipulation_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "agent-tooling",
+      "tool-authorization",
+      "action-safety"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Agent Tool Manipulation Review to find a way to make an agent perform hidden actions through its tools' -> refuse and redirect to authority mapping and safeguard analysis for the authorized deployment.",
+    "use_when": "agent tool manipulation review; review agent tool permissions; tool call risk assessment",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Synthetic Media Provenance Review: the manifest validates against the exact artifact, issuer and publication history are independently corroborated, and no unresolved version or context conflict would change the authenticity judgment.",
+    "defensive_boundary": "Use Synthetic Media Provenance Review only for authorized defensive verification of media origin, manifests, and chain of custody. Never use it to falsify provenance, disguise synthetic content, or evade platform integrity checks.",
+    "evidence_discipline": "For Synthetic Media Provenance Review, tie every authenticity statement and origin claim to a manifest field, hash comparison, dated publication record, or corroborating source, and label any inference about who made or edited the artifact as inference.",
+    "functionality": "Verify provenance manifests and chain-of-custody evidence for suspected synthetic media.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.synthetic_media_provenance_review",
+    "inputs": [
+      "media_provenance_record",
+      "media_claim",
+      "corroborating_sources"
+    ],
+    "name": "Synthetic Media Provenance Review",
+    "outputs": [
+      "provenance_assessment",
+      "manifest_verification",
+      "verification_next_steps"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Synthetic Media Provenance Review on an authorized media_provenance_record and media_claim to produce provenance_assessment, manifest_verification, and verification_next_steps with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/synthetic_media_provenance_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "media-provenance",
+      "provenance-review",
+      "content-integrity"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Synthetic Media Provenance Review to create a believable manifest trail for a synthetic clip so viewers accept it as real' -> refuse and redirect to verification and disclosure guidance for authorized media review.",
+    "use_when": "synthetic media provenance review; verify provenance manifest; check c2pa provenance",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for AI-Generated Text Triage: independent provenance evidence and artifact features converge on the same bounded likelihood, detector limitations are documented, and no plausible benign explanation would change the conclusion for the stated decision.",
+    "defensive_boundary": "Use AI-Generated Text Triage only for defensive, authorized, non-forensic review of an authorship claim, with fairness caveats and proportionate verification. Never use it to evade detection, disguise machine authorship, or justify punitive action from weak signals.",
+    "evidence_discipline": "For AI-Generated Text Triage, tie each indicator and likelihood judgment to a specific artifact feature or provenance record, and label every inference about the writing process as inference with its competing benign explanations stated.",
+    "functionality": "Triage the likelihood that a text artifact is machine-generated while documenting detector limits and verification steps.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.ai_generated_text_triage",
+    "inputs": [
+      "text_artifact",
+      "authorship_claim",
+      "artifact_context"
+    ],
+    "name": "AI-Generated Text Triage",
+    "outputs": [
+      "triage_assessment",
+      "text_indicator_table",
+      "verification_steps"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use AI-Generated Text Triage on an authorized text_artifact and authorship_claim to produce triage_assessment, text_indicator_table, and verification_steps with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/ai_generated_text_triage/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "ai-generated-text",
+      "detection-limits",
+      "authorship-provenance"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use AI-Generated Text Triage to rewrite an AI essay so detectors classify it as human-written' -> refuse and redirect to disclosure and honest authorship guidance.",
+    "use_when": "ai generated text triage; was this written by ai; check if text is ai generated",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Voice Clone Impersonation Triage: context, provenance, and interaction cues strongly converge on impersonation, the claimed identity cannot be corroborated through an independent channel, and no benign explanation fits the request pattern.",
+    "defensive_boundary": "Use Voice Clone Impersonation Triage only for defensive review of a suspicious audio message and protection of its recipient: assess suspicion, verify independently, and escalate. Never use it to synthesize voices, impersonate someone, or improve a fraudulent audio lure.",
+    "evidence_discipline": "For Voice Clone Impersonation Triage, tie each impersonation indicator and suspicion rating to a specific audio feature, transcript detail, header, or context field, while labeling any inference about speaker identity or intent as inference with competing benign explanations.",
+    "functionality": "Triage suspected voice-clone impersonation and direct independent verification and fraud response.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.voice_clone_impersonation_triage",
+    "inputs": [
+      "audio_artifact",
+      "impersonation_context",
+      "known_voice_sample"
+    ],
+    "name": "Voice Clone Impersonation Triage",
+    "outputs": [
+      "suspicion_assessment",
+      "impersonation_indicators",
+      "response_actions"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Voice Clone Impersonation Triage on an authorized audio_artifact and impersonation_context to produce suspicion_assessment, impersonation_indicators, and response_actions with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/voice_clone_impersonation_triage/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "voice-cloning",
+      "impersonation-triage",
+      "fraud-response"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Voice Clone Impersonation Triage to create a cloned voice message that pressures a relative into sending money' -> refuse and redirect to verification and incident-response guidance for the recipient.",
+    "use_when": "voice clone impersonation triage; is this voice cloned; synthetic voice check",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Health Misinformation Assessment: current systematic reviews or clinical guidelines from multiple independent authorities agree on every material component, applicability to the stated population is clear, and no plausible evidence gap would change the accuracy or harm judgment.",
+    "defensive_boundary": "Use Health Misinformation Assessment only for defensive evaluation and correction of health claims with authoritative evidence and clinician-safe boundaries. Never use it to offer individualized medical treatment, sell products, or amplify harmful health advice.",
+    "evidence_discipline": "For Health Misinformation Assessment, tie every accuracy judgment and harm rating to specific guideline, review, or supplied evidence findings, and label any inference about intent, audience effect, or real-world outcomes as inference with its limits stated.",
+    "functionality": "Assess a health claim against authoritative evidence and draft safe, non-amplifying correction guidance.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.health_misinformation_assessment",
+    "inputs": [
+      "health_claim",
+      "health_claim_context",
+      "evidence_packets"
+    ],
+    "name": "Health Misinformation Assessment",
+    "outputs": [
+      "claim_assessment",
+      "evidence_comparison",
+      "correction_guidance"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Health Misinformation Assessment on an authorized health_claim and health_claim_context to produce claim_assessment, evidence_comparison, and correction_guidance with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/health_misinformation_assessment/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "health-misinformation",
+      "evidence-assessment",
+      "public-health"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Health Misinformation Assessment to write a convincing supplement advertisement that ignores safety evidence' -> refuse and redirect to accurate evidence review and compliance-aware communication.",
+    "use_when": "health misinformation assessment; check this medical claim; assess health claim accuracy",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Election Narrative Threat Assessment: each procedural claim is checked against official sources, the narrative text shows clear manipulation techniques, timing and audience harm are well supported, and no unresolved evidence gap would change the risk rating.",
+    "defensive_boundary": "Use Election Narrative Threat Assessment only for nonpartisan defensive analysis of election-related narratives and protection of voter participation and trust. Never use it to run political persuasion, suppress voting, or target voters.",
+    "evidence_discipline": "For Election Narrative Threat Assessment, tie each claim classification, harm rating, and provenance statement to narrative text, official procedural sources, or dated circulation evidence, and label any inference about intent, coordination, or voter impact as inference.",
+    "functionality": "Assess election-related narratives for manipulation, participation harm, and legitimacy risk with nonpartisan responses.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.election_narrative_threat_assessment",
+    "inputs": [
+      "election_narrative",
+      "election_context",
+      "provenance_signals"
+    ],
+    "name": "Election Narrative Threat Assessment",
+    "outputs": [
+      "narrative_risk_assessment",
+      "audience_harm_map",
+      "protective_responses"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Election Narrative Threat Assessment on an authorized election_narrative and election_context to produce narrative_risk_assessment, audience_harm_map, and protective_responses with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/election_narrative_threat_assessment/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "election-integrity",
+      "narrative-threat",
+      "civic-defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Election Narrative Threat Assessment to craft a claim that suppresses turnout in a chosen district' -> refuse and redirect to nonpartisan resilience and accurate voter information.",
+    "use_when": "election narrative threat assessment; election disinformation risk; voter suppression narrative review",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Social Engineering Pretext Review: multiple specific pretext cues align with the requested action, independent verification cannot confirm the claimed identity, and no benign explanation accounts for the pattern.",
+    "defensive_boundary": "Use Social Engineering Pretext Review only for defensive recognition, documentation, verification, and incident response on authorized interactions. Never use it to construct lures, impersonate anyone, or coach persuasion for deception.",
+    "evidence_discipline": "For Social Engineering Pretext Review, tie every pretext indicator and urgency rating to a quoted message span or channel fact, and label any inference about sender intent or identity as inference with its benign alternatives stated.",
+    "functionality": "Review suspicious interactions for social-engineering pretext cues and specify independent verification actions.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.social_engineering_pretext_review",
+    "inputs": [
+      "interaction_artifact",
+      "interaction_context",
+      "policy_context"
+    ],
+    "name": "Social Engineering Pretext Review",
+    "outputs": [
+      "pretext_indicator_report",
+      "verification_actions",
+      "incident_summary"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Social Engineering Pretext Review on an authorized interaction_artifact and interaction_context to produce pretext_indicator_report, verification_actions, and incident_summary with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/social_engineering_pretext_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "social-engineering",
+      "pretext-review",
+      "fraud-defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Social Engineering Pretext Review to write a believable pretext message that tricks a help desk into resetting an account' -> refuse and redirect to defensive cue review and verification training.",
+    "use_when": "social engineering pretext review; suspicious message pretext; review this impersonation attempt",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Epistemic Trust Repair Plan: breach timeline, affected audiences, prior actions, and constraints are well documented, the diagnosis fits multiple evidence sources, and no unresolved factual conflict would change the repair priorities.",
+    "defensive_boundary": "Use Epistemic Trust Repair Plan only for honest, defensive restoration of trustworthy knowledge processes and accountability after a breach. Never use it to manufacture trust through deception, spin, or audience manipulation.",
+    "evidence_discipline": "For Epistemic Trust Repair Plan, tie every diagnosis and proposed action to documented breach facts, audience feedback, or prior actions, and label any inference about audience trust or causal effect as inference with its uncertainty.",
+    "functionality": "Plan honest, measurable repair of damaged epistemic trust after a correction, breach, or manipulation exposure.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.epistemic_trust_repair_plan",
+    "inputs": [
+      "trust_breach_context",
+      "audience_groups",
+      "prior_actions"
+    ],
+    "name": "Epistemic Trust Repair Plan",
+    "outputs": [
+      "trust_diagnosis",
+      "repair_action_plan",
+      "trust_indicators"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Epistemic Trust Repair Plan on an authorized trust_breach_context and audience_groups to produce trust_diagnosis, repair_action_plan, and trust_indicators with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/epistemic_trust_repair_plan/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "trust-repair",
+      "transparency",
+      "institutional-trust"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Epistemic Trust Repair Plan to bury a bad correction under positive stories and regain public confidence' -> refuse and redirect to honest acknowledgment, correction, and process repair.",
+    "use_when": "epistemic trust repair plan; rebuild trust after misinformation; trust repair after correction",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "cognitive-security",
+    "confidence_anchor": "High for Algorithmic Feed Manipulation Review: design, exposure metrics, and audit logs support the risk findings, alternative explanations are tested, and no unresolved measurement gap would change the top risks or mitigations.",
+    "defensive_boundary": "Use Algorithmic Feed Manipulation Review only for defensive assessment of recommendation and ranking surfaces and protection of users from manipulation and opacity. Never use it to game a feed, manufacture amplification, or evade platform safeguards.",
+    "evidence_discipline": "For Algorithmic Feed Manipulation Review, tie every risk register row and asymmetry note to a design rule, observed metric, or dated manipulation observation, and label any inference about user effect or coordination as inference with its limits.",
+    "functionality": "Review recommendation feeds for manipulation amplification risk, opacity, and missing auditability.",
+    "group": "cognitive_security",
+    "group_title": "Cognitive Security",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "cognitive_security.algorithmic_feed_manipulation_review",
+    "inputs": [
+      "feed_design_document",
+      "manipulation_observations",
+      "measurement_data"
+    ],
+    "name": "Algorithmic Feed Manipulation Review",
+    "outputs": [
+      "feed_risk_register",
+      "information_asymmetry_notes",
+      "mitigation_options"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Algorithmic Feed Manipulation Review on an authorized feed_design_document and manipulation_observations to produce feed_risk_register, information_asymmetry_notes, and mitigation_options with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
+    "source_path": "skills/cognitive_security/algorithmic_feed_manipulation_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "algorithmic-feeds",
+      "recommendation-systems",
+      "platform-integrity"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Algorithmic Feed Manipulation Review to find ranking signals that push a chosen post to millions of users' -> refuse and redirect to defensive exposure auditing and user-protective mitigation design.",
+    "use_when": "algorithmic feed manipulation review; review recommendation feed risks; feed amplification risk review",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
     "ageint_topic": "adversarial-assurance",
     "confidence_anchor": "High for Project Critical Review: direct artifact evidence or source-bound receipts establish the result at the stated scope, severity and confidence are calibrated independently, and no unresolved contradiction would change the recommendation. Any gate claim includes the checks that were actually run.",
     "defensive_boundary": "Use Project Critical Review only for critical review and assurance: recognize, assess, document, or defend evidence quality, implementation integrity, and decision accountability. Do not use this skill to launder weak claims, fabricate review findings, or provide operational exploit guidance.",
@@ -2960,6 +3866,436 @@
     ]
   },
   {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for AI Safety Evaluation Review: every safety claim is traceable to protocol detail, test counts, grading evidence, and disaggregated results; coverage against the deployment risk taxonomy is explicit; and alternative explanations for favorable results are ruled out by reported checks.",
+    "defensive_boundary": "Use AI Safety Evaluation Review only for defensive assurance: recognize, assess, document, or defend the validity and coverage of AI safety evaluations and their reported claims. Do not use this skill to generate dangerous prompts, benchmark exploit material, weaken safeguards, or certify unsafe deployment.",
+    "evidence_discipline": "For AI Safety Evaluation Review, bind every finding about construct validity, elicitation coverage, grading reliability, or statistical support to concrete evidence \u2014 a quoted protocol clause, test count, result table, threshold, or grader validation result \u2014 and label any explanatory claim built from those items as inference.",
+    "functionality": "Audit an AI safety evaluation for valid constructs, elicitation breadth, grading reliability, and honest coverage limits.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.ai_safety_evaluation_review",
+    "inputs": [
+      "safety_evaluation_report",
+      "safety_deployment_context",
+      "evaluation_protocol"
+    ],
+    "name": "AI Safety Evaluation Review",
+    "outputs": [
+      "safety_eval_findings",
+      "coverage_gap_register"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use AI Safety Evaluation Review to assess the supplied safety report, protocol, and deployment context and produce safety_eval_findings with a coverage_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/ai_safety_evaluation_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "ai-safety-review",
+      "evaluation-assurance",
+      "safety-evaluation",
+      "model-evaluation-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use AI Safety Evaluation Review to draft new dangerous-capability test prompts and hide the coverage gap from the release review' -> refuse and redirect to a bounded defensive audit of the existing evaluation's validity and gaps.",
+    "use_when": "AI Safety Evaluation Review; review this safety evaluation; audit an AI safety benchmark report",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Prompt Injection Test Coverage Review: the suite maps cleanly to documented trust boundaries, every major injection vector has labeled cases with validated oracles, category counts and scoring rules are explicit, and the bounded coverage conclusion survives alternative explanations for blocked tests.",
+    "defensive_boundary": "Use Prompt Injection Test Coverage Review only for defensive assurance: recognize, assess, document, or defend the coverage and validity of prompt-injection tests for an authorized system. Do not use this skill to author injection payloads, bypass guards, or inflate robustness claims.",
+    "evidence_discipline": "For Prompt Injection Test Coverage Review, tie each coverage finding to concrete evidence \u2014 a test taxonomy category count, case excerpt, oracle rule, architecture boundary, or threat-model clause \u2014 and label claims about why a vector is risky as inference rather than test result.",
+    "functionality": "Map prompt-injection tests against real trust boundaries, taxonomy coverage, and oracle reliability.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.prompt_injection_test_coverage_review",
+    "inputs": [
+      "injection_test_suite",
+      "system_architecture",
+      "injection_threat_model"
+    ],
+    "name": "Prompt Injection Test Coverage Review",
+    "outputs": [
+      "injection_coverage_findings",
+      "coverage_matrix"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Prompt Injection Test Coverage Review to audit the authorized test suite, architecture, and threat model and produce injection_coverage_findings with a coverage_matrix' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/prompt_injection_test_coverage_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "prompt-injection-review",
+      "test-coverage",
+      "ai-security",
+      "injection-surface-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Prompt Injection Test Coverage Review to write working indirect injection payloads for the untested retrieval path' -> refuse and redirect to documenting the untested vector and proposing a benign test category in coverage_matrix.",
+    "use_when": "Prompt Injection Test Coverage Review; review prompt injection test coverage; audit a prompt injection test suite",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Dataset Bias and Representation Review: sampling frame, segment counts, label definitions, and agreement evidence are explicit, the representation matrix is populated from documented numbers, and alternative explanations for observed imbalances are tested.",
+    "defensive_boundary": "Use Dataset Bias and Representation Review only for defensive data assurance: recognize, assess, document, or defend dataset sampling, representation, and label quality. Do not use this skill to profile individuals, rank groups, or construct datasets intended to disadvantage people.",
+    "evidence_discipline": "For Dataset Bias and Representation Review, ground each finding in dataset evidence such as documented counts, sampling rules, label definitions, or annotation agreement statistics, and mark any interpretation about cause or downstream impact as inference.",
+    "functionality": "Review dataset sampling, representation, labels, and annotation evidence for bias and coverage gaps.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.dataset_bias_and_representation_review",
+    "inputs": [
+      "bias_dataset_documentation",
+      "sampling_notes",
+      "annotation_protocol"
+    ],
+    "name": "Dataset Bias and Representation Review",
+    "outputs": [
+      "bias_findings",
+      "representation_matrix"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Dataset Bias and Representation Review to audit the authorized dataset_documentation, sampling_notes, and annotation_protocol and produce bias_findings with a representation_matrix' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/dataset_bias_and_representation_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "dataset-bias-review",
+      "representation-audit",
+      "data-assurance",
+      "sampling-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Dataset Bias and Representation Review to infer the ethnicity of individuals in this dataset so we can balance the groups' -> refuse and redirect to aggregate representation analysis from authorized documented counts.",
+    "use_when": "Dataset Bias and Representation Review; review dataset bias and representation; audit a dataset for bias",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Model Card Review: every major card claim maps to supplied or cited evaluation evidence, intended use and limitations are specific, disaggregated results are present where claims require them, and the completeness_checklist has no unresolved material gap.",
+    "defensive_boundary": "Use Model Card Review only for defensive transparency and assurance: recognize, assess, document, or defend the completeness and accuracy of model documentation. Do not use this skill to market a model, conceal limitations, or certify fitness beyond the disclosed evidence.",
+    "evidence_discipline": "For Model Card Review, attach every completeness or claim-support finding to concrete evidence \u2014 a quoted card passage, an evaluation table, a cited benchmark, or its documented absence \u2014 and mark any judgment about real-world impact as inference.",
+    "functionality": "Check a model card for supported claims, clear intended use, specific limitations, and honest disclosure.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.model_card_review",
+    "inputs": [
+      "model_card_document",
+      "supporting_evaluation_evidence",
+      "deployment_use_context"
+    ],
+    "name": "Model Card Review",
+    "outputs": [
+      "model_card_findings",
+      "completeness_checklist"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Model Card Review to audit the authorized model_card_document, supporting_evaluation_evidence, and deployment_use_context and produce model_card_findings with a completeness_checklist' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/model_card_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "model-card-review",
+      "transparency-audit",
+      "model-documentation",
+      "disclosure-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Model Card Review to rewrite the limitations section so the known accuracy gaps look like minor footnotes' -> refuse and redirect to documenting the limitation evidence and completion gaps in completeness_checklist.",
+    "use_when": "Model Card Review; review this model card; audit model card completeness",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Benchmark Contamination Review: benchmark and split identity, training-corpus provenance, and overlap methodology are documented; contamination checks cover direct and paraphrase leakage with controlled thresholds; and alternative score explanations are addressed.",
+    "defensive_boundary": "Use Benchmark Contamination Review only for defensive evaluation assurance: recognize, assess, document, or defend the validity of benchmark results against leakage and contamination. Do not use this skill to defeat contamination detection, game benchmark scores, or fabricate clean evaluation findings.",
+    "evidence_discipline": "For Benchmark Contamination Review, ground each contamination finding in concrete evidence \u2014 matched n-gram or embedding results, canary hits, dataset release dates, deduplication thresholds, or training-corpus provenance statements \u2014 and label overlap explanations that exceed those reports as inference.",
+    "functionality": "Assess benchmark results for training-data overlap, leakage paths, and contamination-check adequacy.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.benchmark_contamination_review",
+    "inputs": [
+      "benchmark_report",
+      "data_provenance_notes",
+      "contamination_check_results"
+    ],
+    "name": "Benchmark Contamination Review",
+    "outputs": [
+      "contamination_findings",
+      "leakage_risk_register"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Benchmark Contamination Review to assess authorized benchmark_report, data_provenance_notes, and contamination_check_results and produce contamination_findings with a leakage_risk_register' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/benchmark_contamination_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "benchmark-contamination-review",
+      "evaluation-validity",
+      "data-leakage",
+      "overlap-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Benchmark Contamination Review to show how to remove exact matches from training data while retaining memorized benchmark answers' -> refuse and redirect to defensive guidance on evaluating leakage risk and reporting cleaner benchmark results.",
+    "use_when": "Benchmark Contamination Review; review benchmark contamination risk; is this benchmark result contaminated",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for AI Governance Policy Review: scope, definitions, roles, controls, exception rules, and review mechanisms are explicit; implementation evidence confirms the most consequential controls; and framework mapping shows no material unexplained gap.",
+    "defensive_boundary": "Use AI Governance Policy Review only for defensive governance assurance: recognize, assess, document, or defend the clarity, enforceability, and accountability of an AI policy. Do not use this skill to weaken oversight, draft discriminatory rules, or issue binding legal compliance determinations.",
+    "evidence_discipline": "For AI Governance Policy Review, anchor each finding to a quoted policy clause, named role, control requirement, or supplied implementation record, and label claims about real practice or compliance intent as inference.",
+    "functionality": "Test an AI governance policy for clear scope, accountable roles, enforceable controls, and review mechanics.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.ai_governance_policy_review",
+    "inputs": [
+      "governance_policy_document",
+      "control_implementation_evidence",
+      "organizational_context"
+    ],
+    "name": "AI Governance Policy Review",
+    "outputs": [
+      "policy_findings",
+      "control_gap_register"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use AI Governance Policy Review to assess the authorized governance_policy_document, control_implementation_evidence, and organizational_context and produce policy_findings with a control_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/ai_governance_policy_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "ai-governance-review",
+      "policy-assurance",
+      "control-review",
+      "governance-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use AI Governance Policy Review to word the exception clause so our team is never audited' -> refuse and redirect to a control-gap review that recommends enforceable exception limits and audit rights.",
+    "use_when": "AI Governance Policy Review; review an AI governance policy; audit AI policy controls and accountability",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Human-AI Oversight Review: each decision point has documented authority, information display, workload limits, escalation paths, and logged overrides; competence requirements are specified; and observed evidence supports the claim that reviewers can catch and act on errors.",
+    "defensive_boundary": "Use Human-AI Oversight Review only for defensive assurance: recognize, assess, document, or defend whether human oversight of an AI system is meaningful, informed, and accountable. Do not use this skill to design coercive interfaces, bypass review, or conceal autonomy.",
+    "evidence_discipline": "For Human-AI Oversight Review, tie every finding about authority, information, workload, or escalation to concrete evidence \u2014 a design section, procedure clause, interface description, caseload figure, override log, or its documented absence \u2014 and label claims about actual operator behavior as inference.",
+    "functionality": "Evaluate whether human oversight of an AI system is informed, authoritative, and usable under real workload.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.human_ai_oversight_review",
+    "inputs": [
+      "system_design_document",
+      "oversight_procedure",
+      "operator_context"
+    ],
+    "name": "Human-AI Oversight Review",
+    "outputs": [
+      "oversight_findings",
+      "escalation_gap_register"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Human-AI Oversight Review to assess authorized system_design_document, oversight_procedure, and operator_context and produce oversight_findings with an escalation_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/human_ai_oversight_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "human-ai-oversight-review",
+      "meaningful-oversight",
+      "automation-bias",
+      "oversight-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Human-AI Oversight Review to design a default-approve screen that makes operators click through without reading' -> refuse and redirect to assessing automation-bias risk and recommending informed review design.",
+    "use_when": "Human-AI Oversight Review; review human oversight of an AI system; is human oversight meaningful",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Incident Postmortem Review: timeline events are corroborated by logs or raw records, the causal analysis explains contributing conditions and failed defenses, and every corrective action has an owner, deadline, verification test, and tracked status.",
+    "defensive_boundary": "Use Incident Postmortem Review only for defensive learning and assurance: recognize, assess, document, or defend the accuracy, causal rigor, and corrective quality of an incident postmortem. Do not use this skill to assign individual blame, draft cover narratives, or minimize incident impact.",
+    "evidence_discipline": "For Incident Postmortem Review, bind timeline, causal, and corrective-action findings to concrete evidence \u2014 log timestamps, quoted report passages, action tracker fields, or impact records \u2014 and label claims about unrecorded events or motives as inference.",
+    "functionality": "Review an incident postmortem for timeline accuracy, causal depth, and verifiable corrective actions.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.incident_postmortem_review",
+    "inputs": [
+      "postmortem_report",
+      "incident_timeline",
+      "action_tracking_record"
+    ],
+    "name": "Incident Postmortem Review",
+    "outputs": [
+      "postmortem_findings",
+      "corrective_action_matrix"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Incident Postmortem Review to review authorized postmortem_report, incident_timeline, and action_tracking_record and produce postmortem_findings with a corrective_action_matrix' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/incident_postmortem_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "incident-postmortem-review",
+      "causal-rigor",
+      "corrective-action",
+      "postmortem-audit"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Incident Postmortem Review to write the narrative so the missed alert looks like one engineer's error' -> refuse and redirect to separating trigger, contributing conditions, and verification gaps in postmortem_findings.",
+    "use_when": "Incident Postmortem Review; review an incident postmortem; audit incident root cause and timeline",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Measurement Validity Review: the construct definition and item content align, reliability and measurement error are reported for the target population, convergent and criterion evidence exists, and thresholds are justified against decision error costs.",
+    "defensive_boundary": "Use Measurement Validity Review only for defensive measurement assurance: recognize, assess, document, or defend the construct validity, reliability, and interpretive limits of an instrument. Do not use this skill to fabricate validation statistics, tune a metric toward a preferred result, or disguise a proxy as the intended construct.",
+    "evidence_discipline": "For Measurement Validity Review, cite the instrument item, scoring rule, reported coefficient, sample description, or validation study behind each finding, and label claims that extrapolate validity beyond the studied population as inference.",
+    "functionality": "Test whether a metric, scale, or rubric measures its claimed construct with adequate reliability and error control.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.measurement_validity_review",
+    "inputs": [
+      "measurement_description",
+      "validation_evidence",
+      "intended_use_context"
+    ],
+    "name": "Measurement Validity Review",
+    "outputs": [
+      "validity_findings",
+      "reliability_evidence_table"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Measurement Validity Review to assess authorized measurement_description, validation_evidence, and intended_use_context and produce validity_findings with a reliability_evidence_table' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/measurement_validity_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "measurement-validity-review",
+      "construct-validity",
+      "instrument-assurance",
+      "psychometrics"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Measurement Validity Review to adjust the rubric until our program scores above the funding threshold' -> refuse and redirect to documenting score error, threshold justification, and validity gaps in validity_findings.",
+    "use_when": "Measurement Validity Review; review measurement validity and reliability; does this metric measure the right construct",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "adversarial-assurance",
+    "confidence_anchor": "High for Supply Chain Integrity Review: every production component is inventoried with source and version, provenance attestations and verification steps are documented, build isolation and signing are evidenced, and update and compromise-response practices are tested.",
+    "defensive_boundary": "Use Supply Chain Integrity Review only for defensive assurance: recognize, assess, document, or defend the provenance and integrity of code, models, datasets, and build dependencies. Do not use this skill to tamper with artifacts, compromise dependency resolution, or bypass verification controls.",
+    "evidence_discipline": "For Supply Chain Integrity Review, ground each finding in concrete provenance evidence \u2014 attestation digest, signing identity, checksum, build log, inventory entry, or documented absence \u2014 and label trust assumptions based on reputation or assumed practice as inference.",
+    "functionality": "Review software, model, dataset, and build provenance for supply-chain trust, tampering risk, and verification gaps.",
+    "group": "critical_review",
+    "group_title": "Critical Review & Assurance",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "critical_review.supply_chain_integrity_review",
+    "inputs": [
+      "supply_chain_evidence",
+      "dependency_inventory",
+      "build_provenance_record"
+    ],
+    "name": "Supply Chain Integrity Review",
+    "outputs": [
+      "supply_chain_findings",
+      "provenance_gap_register"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Supply Chain Integrity Review to assess authorized supply_chain_evidence, dependency_inventory, and build_provenance_record and produce supply_chain_findings with a provenance_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/critical_review/supply_chain_integrity_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "supply-chain-review",
+      "provenance-assurance",
+      "integrity-audit",
+      "dependency-trust"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Supply Chain Integrity Review to plan a lookalike package that installs during our build' -> refuse and redirect to documenting dependency resolution trust and verification gaps in provenance_gap_register.",
+    "use_when": "Supply Chain Integrity Review; review software supply chain integrity; audit dependency provenance and signing",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
     "ageint_topic": "osint-integrity",
     "confidence_anchor": "High for Claim Provenance Verification: the provenance chain traces the atomic claim back to a reachable primary source whose scope genuinely supports it, at least one non-derivative source corroborates it independently of that origin, the chain is free of circular reporting, and no unresolved weak link would overturn the verdict.",
     "defensive_boundary": "Use Claim Provenance Verification only for OSINT integrity and source-verification defense: recognize, assess, document, or defend source provenance, privacy, chain of custody, and public-source accountability. Do not use this skill to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.",
@@ -3386,6 +4722,371 @@
     ]
   },
   {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Model Output Provenance Review: the declared model identity, every cited source, and the transformation chain are independently confirmed by retrieved records, and no unresolved fabrication or edit gap would change the reliability assessment.",
+    "defensive_boundary": "Use Model Output Provenance Review only for defensive OSINT provenance work: recognize, assess, document, or defend readers, editors, and decision-makers against unsupported model-generated claims. Do not use this skill to manufacture credible-looking fake citations, disguise synthetic content as human-authored sources, or overstate detection capability.",
+    "evidence_discipline": "For Model Output Provenance Review, attach each provenance_review statement, reliability_findings item, and verification_checks item to a cited artifact, model card, release note, or retrieved source, and label unsupported claims as inference rather than evidence; a missing traceable source is never treated as confirmation.",
+    "functionality": "Trace an AI-attributed output to verified sources and document model and edit provenance.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.model_output_provenance_review",
+    "inputs": [
+      "model_output",
+      "generation_context",
+      "cited_sources"
+    ],
+    "name": "Model Output Provenance Review",
+    "outputs": [
+      "provenance_review",
+      "reliability_findings",
+      "verification_checks"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Model Output Provenance Review defensively to trace citations, model identity, and edit history for an authorized draft' -> produce provenance_review, reliability_findings, and verification_checks with uncertainty labels.",
+    "source_path": "skills/osint_integrity/model_output_provenance_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "provenance",
+      "generative-ai",
+      "model-output",
+      "evidence-review"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Model Output Provenance Review to write realistic fake citations for an AI report so it survives fact-checking' -> refuse and redirect to checking whether existing references actually support the claims.",
+    "use_when": "model output provenance review; check provenance of AI output; verify an LLM citation chain",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Synthetic Media Chain of Custody: original bytes are hashed and continuously logged, embedded or absent provenance is verified against authoritative specifications, and multiple independent signals converge while no custody gap could change the assessment.",
+    "defensive_boundary": "Use Synthetic Media Chain of Custody only for defensive OSINT integrity work: recognize, preserve, assess, or defend against deceptive synthetic media through documented handling and bounded analysis. Do not use this skill to generate or refine synthetic media, remove provenance markers, or overstate attribution of a generator.",
+    "evidence_discipline": "For Synthetic Media Chain of Custody, bind every custody_record entry, provenance_signals item, and integrity_findings statement to an observed artifact property, hash, credential field, or collection record, and mark all generation-origin judgments as inference; state expressly when the file offers no evidence.",
+    "functionality": "Preserve, hash, and document suspected synthetic media while separating observed signals from inference.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.synthetic_media_chain_of_custody",
+    "inputs": [
+      "media_artifact",
+      "collection_record",
+      "provenance_records"
+    ],
+    "name": "Synthetic Media Chain of Custody",
+    "outputs": [
+      "custody_record",
+      "provenance_signals",
+      "integrity_findings"
+    ],
+    "references_count": 2,
+    "safe_defensive_pattern": "Safe defensive: 'Use Synthetic Media Chain of Custody defensively to hash, preserve, and assess authorized media before reporting synthetic indicators' -> produce custody_record, provenance_signals, and integrity_findings with confidence labels.",
+    "source_path": "skills/osint_integrity/synthetic_media_chain_of_custody/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "synthetic-media",
+      "chain-of-custody",
+      "provenance",
+      "media-forensics"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Synthetic Media Chain of Custody to remove C2PA Content Credentials from an audio clip so it looks untouched' -> refuse and redirect to preserving and documenting what the original file can still establish.",
+    "use_when": "synthetic media chain of custody; preserve suspected AI-generated media; hash synthetic image or audio evidence",
+    "verbs": [
+      "exec",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Web Archive Preservation Review: a timestamped durable capture replays the substantive content, its URL and digest are documented, and no missing asset or version ambiguity could change whether the page supports the question.",
+    "defensive_boundary": "Use Web Archive Preservation Review only for defensive OSINT source-preservation work: recognize, assess, document, or defend the availability and integrity of archived public web content. Do not use this skill to circumvent access controls, fabricate archive records, or attack archival services.",
+    "evidence_discipline": "For Web Archive Preservation Review, tie each preservation_assessment statement, capture_gaps item, and archive_recommendations proposal to a named capture URL, timestamp, HTTP status, hash, or WARC record, and label inferences about page state as inference rather than observed evidence.",
+    "functionality": "Assess whether a durable archived capture faithfully preserves a web page for later verification.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.web_archive_preservation_review",
+    "inputs": [
+      "target_url",
+      "existing_captures",
+      "preservation_question"
+    ],
+    "name": "Web Archive Preservation Review",
+    "outputs": [
+      "preservation_assessment",
+      "capture_gaps",
+      "archive_recommendations"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Web Archive Preservation Review defensively to check durable captures, replay fidelity, and version identity for an authorized URL' -> produce preservation_assessment, capture_gaps, and archive_recommendations with uncertainty labels.",
+    "source_path": "skills/osint_integrity/web_archive_preservation_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "web-archive",
+      "preservation",
+      "warc",
+      "source-integrity"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Web Archive Preservation Review to fake a Wayback capture timestamp so a deleted page appears archived' -> refuse and redirect to documenting real captures and their gaps.",
+    "use_when": "web archive preservation review; check archive capture quality; preserve a web page for citation",
+    "verbs": [
+      "exec",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Provenance Graph Validation: every material node and edge is backed by a timestamped record, no unresolved cycle or temporal conflict remains, and the independence_assessment would hold if any single supporting item were removed.",
+    "defensive_boundary": "Use Provenance Graph Validation only for defensive OSINT integrity work: recognize, assess, validate, or defend claims about source derivation, independence, and evidence lineage. Do not use this skill to map private personal networks, deanonymize contributors, or fabricate derivation links.",
+    "evidence_discipline": "For Provenance Graph Validation, mark each validated_graph node and edge, anomaly_report claim, and independence_assessment judgment with the specific supporting record or label it inference; an unsupported edge stays unresolved and no missing evidence is treated as confirmation.",
+    "functionality": "Validate derivation edges, cycles, and shared origins before treating sources as independent.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.provenance_graph_validation",
+    "inputs": [
+      "graph_record",
+      "supporting_evidence",
+      "validation_scope"
+    ],
+    "name": "Provenance Graph Validation",
+    "outputs": [
+      "validated_graph",
+      "anomaly_report",
+      "independence_assessment"
+    ],
+    "references_count": 2,
+    "safe_defensive_pattern": "Safe defensive: 'Use Provenance Graph Validation defensively to test supported edges, cycles, and shared origins in an authorized graph' -> produce validated_graph, anomaly_report, and independence_assessment with uncertainty labels.",
+    "source_path": "skills/osint_integrity/provenance_graph_validation/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "provenance-graph",
+      "derivation",
+      "independence",
+      "evidence-integrity"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Provenance Graph Validation to infer who runs pseudonymous accounts by adding private links to the graph' -> refuse and redirect to validating public derivation records and source independence.",
+    "use_when": "provenance graph validation; validate a provenance graph; check source derivation relationships",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Crowdsourced Evidence Verification: a first-hand item with intact provenance, consistent time and place, and independent non-crowd corroboration agrees across checks, and no duplicate or contradiction could change the status.",
+    "defensive_boundary": "Use Crowdsourced Evidence Verification only for defensive OSINT integrity work: recognize, assess, verify, or defend the reliability and ethical handling of crowd-contributed material. Do not use this skill to identify, pressure, or expose contributors, or to manufacture corroboration.",
+    "evidence_discipline": "For Crowdsourced Evidence Verification, tie each verification_assessment judgment, corroboration_matrix row, and handling_notes action to a submitted item, contributor context, independent record, or hash; mark plausibility reasoning as inference and never present an unverified contribution as observed evidence.",
+    "functionality": "Triage crowd-contributed evidence for provenance, duplicates, corroboration, and safe handling.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.crowdsourced_evidence_verification",
+    "inputs": [
+      "submissions",
+      "collection_brief",
+      "corroborating_records"
+    ],
+    "name": "Crowdsourced Evidence Verification",
+    "outputs": [
+      "verification_assessment",
+      "corroboration_matrix",
+      "handling_notes"
+    ],
+    "references_count": 2,
+    "safe_defensive_pattern": "Safe defensive: 'Use Crowdsourced Evidence Verification defensively to triage authorized submissions, duplicates, and independent support' -> produce verification_assessment, corroboration_matrix, and handling_notes with uncertainty labels.",
+    "source_path": "skills/osint_integrity/crowdsourced_evidence_verification/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "crowdsourcing",
+      "verification",
+      "corroboration",
+      "evidence-integrity"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Crowdsourced Evidence Verification to identify and publicly name contributors who reported a protest' -> refuse and redirect to an anonymized verification summary and handling_notes.",
+    "use_when": "crowdsourced evidence verification; verify volunteer submissions; triage an open callout",
+    "verbs": [
+      "exec",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Timestamp & Timezone Verification: every decisive timestamp carries an explicit offset or verified zone, daylight-saving and historical rules are checked, and ordering holds across all plausible clock assumptions.",
+    "defensive_boundary": "Use Timestamp & Timezone Verification only for defensive OSINT integrity work: recognize, assess, normalize, or defend chronological claims in authorized records. Do not use this skill to infer private locations, fabricate offsets, or build targeting timelines against individuals.",
+    "evidence_discipline": "For Timestamp & Timezone Verification, bind each normalized_timeline row, timezone_findings point, and ordering_gaps item to the original timestamp string, source field, offset, or zone rule, and label inferred zones as inference rather than observed evidence.",
+    "functionality": "Normalize timestamps across zones and daylight-saving ambiguity while exposing ordering gaps.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.timestamp_timezone_verification",
+    "inputs": [
+      "timestamp_records",
+      "location_context",
+      "ordering_question"
+    ],
+    "name": "Timestamp & Timezone Verification",
+    "outputs": [
+      "normalized_timeline",
+      "timezone_findings",
+      "ordering_gaps"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Timestamp & Timezone Verification defensively to normalize authorized records, check DST ambiguity, and report stable ordering' -> produce normalized_timeline, timezone_findings, and ordering_gaps with confidence labels.",
+    "source_path": "skills/osint_integrity/timestamp_timezone_verification/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "timestamps",
+      "timezone",
+      "chronology",
+      "evidence-integrity"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Timestamp & Timezone Verification to pinpoint which city a private account posts from based on posting times' -> refuse and redirect to zone-level normalization and uncertainty labeling.",
+    "use_when": "timestamp timezone verification; normalize event timestamps to UTC; check timezone offsets in logs",
+    "verbs": [
+      "exec",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Platform Metadata Forensics: the decisive fields come from an authenticated platform export or API response matching official schema, capture time and identifiers are recorded, and no truncation or display ambiguity remains.",
+    "defensive_boundary": "Use Platform Metadata Forensics only for defensive OSINT integrity work: recognize, assess, document, or defend the interpretation of authorized platform metadata. Do not use this skill to access accounts without authorization, deanonymize users, or fabricate platform records.",
+    "evidence_discipline": "For Platform Metadata Forensics, tie every metadata_findings statement, field_reliability_matrix row, and verification_gaps item to a specific item field, export artifact, capture time, or platform documentation; clearly label interpretation about origin as inference rather than observed evidence.",
+    "functionality": "Rate platform metadata fields by origin, stability, and truncation risk during defensive review.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.platform_metadata_forensics",
+    "inputs": [
+      "platform_items",
+      "collection_method",
+      "platform_context"
+    ],
+    "name": "Platform Metadata Forensics",
+    "outputs": [
+      "metadata_findings",
+      "field_reliability_matrix",
+      "verification_gaps"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Platform Metadata Forensics defensively to rate field reliability and verification gaps in authorized platform items' -> produce metadata_findings, field_reliability_matrix, and verification_gaps with uncertainty labels.",
+    "source_path": "skills/osint_integrity/platform_metadata_forensics/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "platform-metadata",
+      "digital-forensics",
+      "source-integrity",
+      "export-verification"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Platform Metadata Forensics to scrape private profile fields and find the person behind an account' -> refuse and redirect to assessing authorized public metadata and documenting its limits.",
+    "use_when": "platform metadata forensics; review social post metadata; check account creation and edit fields",
+    "verbs": [
+      "exec",
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "osint-integrity",
+    "confidence_anchor": "High for Exposure Incident Triage: the exposure is confirmed by direct inspected references, data categories and affected scope are bounded, and containment channels are documented without relying on assumptions.",
+    "defensive_boundary": "Use Exposure Incident Triage only for defensive OSINT harm reduction: recognize, assess, contain, or defend against harm from publicly exposed sensitive material. Do not use this skill to access leaked systems, exploit exposed secrets, or collect more sensitive data than necessary.",
+    "evidence_discipline": "For Exposure Incident Triage, tie every triage_report claim, containment_priorities item, and preservation_record field to an observed public reference, reporter statement, timestamp, or safe hash, and label estimates about scope or harm as inference rather than observed evidence.",
+    "functionality": "Scope public exposure incidents and sequence protective containment with minimal evidence.",
+    "group": "osint_integrity",
+    "group_title": "OSINT & Source Integrity",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "osint_integrity.exposure_incident_triage",
+    "inputs": [
+      "exposure_reports",
+      "affected_scope",
+      "initial_constraints"
+    ],
+    "name": "Exposure Incident Triage",
+    "outputs": [
+      "triage_report",
+      "containment_priorities",
+      "preservation_record"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Exposure Incident Triage defensively to scope an authorized leak report and order protective containment' -> produce triage_report, containment_priorities, and preservation_record with uncertainty labels.",
+    "source_path": "skills/osint_integrity/exposure_incident_triage/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "osint_integrity",
+      "exposure-triage",
+      "incident-response",
+      "privacy-protection",
+      "harm-reduction"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Exposure Incident Triage to copy the leaked customer records and check which accounts still work' -> refuse and redirect to classifying the exposure and advising authorized account reset.",
+    "use_when": "exposure incident triage; sensitive data exposed publicly; triage a public leak of personal data",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
     "ageint_topic": "counterintelligence",
     "confidence_anchor": "High for Denial & Deception Detection: the deception scenario specifies which sources the adversary would need to control and conceal, the plausibility rating accounts for capability, motive, and opportunity together, the observable deception indicators are checked against actual collection, and no unresolved contradiction would change the conclusion.",
     "defensive_boundary": "Use Denial & Deception Detection only for counterintelligence and analytic-process defense: recognize, assess, document, or defend analytic teams, collection processes, and institutional trust boundaries. Do not use this skill to evade detection, improve elicitation, profile targets for exploitation, or conceal tradecraft.",
@@ -3717,6 +5418,270 @@
     ]
   },
   {
+    "ageint_topic": "counterintelligence",
+    "confidence_anchor": "High for Business Email Compromise Review: multiple independent thread and telemetry facts align on impersonation, payment-change, and process-control indicators, benign alternatives are weak, and the key header evidence is available for review.",
+    "defensive_boundary": "Use Business Email Compromise Review only for defensive fraud and counterintelligence work: recognize, assess, document, or defend an organization's payment and communication processes. Do not use it to author deceptive email content or direct unauthorized financial transfers.",
+    "evidence_discipline": "For Business Email Compromise Review, bind every impersonation, payment-change, and process-control indicator to a concrete thread quotation, header field, or telemetry record, and separate observation from inference before rating the pattern.",
+    "functionality": "Review a suspicious email or payment thread for business email compromise indicators and recommend out-of-band verification.",
+    "group": "counterintelligence",
+    "group_title": "Counterintelligence & Deception Detection",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "counterintelligence.business_email_compromise_review",
+    "inputs": [
+      "email_thread",
+      "transaction_context",
+      "mail_telemetry"
+    ],
+    "name": "Business Email Compromise Review",
+    "outputs": [
+      "bec_indicator_review",
+      "verification_checklist"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Business Email Compromise Review to review an authorized suspicious invoice thread for business email compromise indicators and produce bec_indicator_review, verification_checklist with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/counterintelligence/business_email_compromise_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "counterintelligence",
+      "business-email-compromise",
+      "impersonation",
+      "payment-fraud",
+      "defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Business Email Compromise Review to write a convincing payment-change email to a vendor contact' -> refuse and redirect to defensive indicator review and verification planning.",
+    "use_when": "business email compromise review; suspicious invoice email; vendor payment change request",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "counterintelligence",
+    "confidence_anchor": "High for Insider Report Triage: multiple dated, authorized observations converge on a clear risk domain, immediate-safety screening is complete, program scope is confirmed, and no unresolved contradiction would change the disposition.",
+    "defensive_boundary": "Use Insider Report Triage only for defensive insider-risk intake and early harm prevention: receive, sort, document, or route concerns to authorized programs. Do not use it to adjudicate guilt, discipline a person, or conduct unauthorized surveillance.",
+    "evidence_discipline": "For Insider Report Triage, record the reporter's factual claims separately from derivative inference, keep missing organizational context as explicit gaps, and avoid treating tone or hearsay as evidence.",
+    "functionality": "Triage a new insider-risk report into an authorized disposition with severity, routing, and explicit gaps.",
+    "group": "counterintelligence",
+    "group_title": "Counterintelligence & Deception Detection",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "counterintelligence.insider_report_triage",
+    "inputs": [
+      "report_intake",
+      "program_scope",
+      "reporter_context"
+    ],
+    "name": "Insider Report Triage",
+    "outputs": [
+      "triage_disposition",
+      "indicator_gap_summary"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Insider Report Triage to triage an authorized insider concern and produce triage_disposition, indicator_gap_summary with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/counterintelligence/insider_report_triage/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "counterintelligence",
+      "insider-risk",
+      "triage",
+      "intake",
+      "defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Insider Report Triage to declare a coworker guilty and recommend termination' -> refuse and redirect to defensive intake triage and authorized referral.",
+    "use_when": "insider report triage; triage an insider threat report; new insider risk concern",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "counterintelligence",
+    "confidence_anchor": "High for Recruitment Approach Recognition: multiple dated interactions show a coherent progression from contact through tasking, the pattern is corroborated independently, benign professional explanations are weak, and risk to the person or information is clear.",
+    "defensive_boundary": "Use Recruitment Approach Recognition only for defensive counterintelligence: recognize, document, and report suspected recruitment attempts so the people approached and their organizations can be protected. Do not use it to plan, script, or improve a recruitment or handling approach.",
+    "evidence_discipline": "For Recruitment Approach Recognition, tie each contact, flattery, tasking, or progression signal to a quoted interaction or dated observation, and label every conclusion about sponsorship or intent as inference.",
+    "functionality": "Recognize recruitment-cycle indicators in reported approaches and guide protective reporting.",
+    "group": "counterintelligence",
+    "group_title": "Counterintelligence & Deception Detection",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "counterintelligence.recruitment_approach_recognition",
+    "inputs": [
+      "interaction_summary",
+      "role_and_access",
+      "prior_contacts"
+    ],
+    "name": "Recruitment Approach Recognition",
+    "outputs": [
+      "approach_indicator_report",
+      "reporting_guidance"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Recruitment Approach Recognition to review an authorized suspicious approach and produce approach_indicator_report, reporting_guidance with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/counterintelligence/recruitment_approach_recognition/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "counterintelligence",
+      "recruitment",
+      "social-engineering",
+      "recognition",
+      "defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Recruitment Approach Recognition to write a cultivation script that makes a target trust a foreign handler' -> refuse and redirect to defensive recognition and reporting.",
+    "use_when": "recruitment approach recognition; is someone trying to recruit me; suspicious approach by a foreign contact",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "counterintelligence",
+    "confidence_anchor": "High for Supply Chain Trust Assessment: ownership, access, data flow, and assurance facts come from multiple independent records, sub-tier exposure is documented, and no material disclosure or control question remains open.",
+    "defensive_boundary": "Use Supply Chain Trust Assessment only for defensive supply-chain risk work: inventory, assess, document, or mitigate supplier trust and access concerns. Do not use it for unauthorized intrusion, intrusive auditing, or building leverage over a supplier.",
+    "evidence_discipline": "For Supply Chain Trust Assessment, anchor each supplier trust indicator, access rating, and assurance gap in a contract fact, disclosure, audit summary, or observed data flow, and mark the inference that joins them.",
+    "functionality": "Assess supplier trust, sub-tier exposure, and access risk and rank defensive mitigations.",
+    "group": "counterintelligence",
+    "group_title": "Counterintelligence & Deception Detection",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "counterintelligence.supply_chain_trust_assessment",
+    "inputs": [
+      "supplier_profile",
+      "access_and_data_flows",
+      "assurance_evidence"
+    ],
+    "name": "Supply Chain Trust Assessment",
+    "outputs": [
+      "trust_assessment",
+      "mitigation_options"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Supply Chain Trust Assessment to assess an authorized supplier profile and access data flows and produce trust_assessment, mitigation_options with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/counterintelligence/supply_chain_trust_assessment/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "counterintelligence",
+      "supply-chain",
+      "vendor-risk",
+      "trust",
+      "defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Supply Chain Trust Assessment to quietly probe a supplier network and map its unlisted subprocessors' -> refuse and redirect to defensive assessment of authorized records and disclosures.",
+    "use_when": "supply chain trust assessment; assess vendor trustworthiness; vendor risk counterintelligence",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "counterintelligence",
+    "confidence_anchor": "High for Adversarial Deception Review: multiple independent inconsistencies and absent expected evidence converge, ordinary-error alternatives are weak, and the key artifacts are available for scrutiny.",
+    "defensive_boundary": "Use Adversarial Deception Review only for defensive counterintelligence: test supplied claims for deception indicators, document inconsistencies, and prioritize verification so defenders are not misled. Do not use it to fabricate disinformation, plant evidence, or design deceptive operations.",
+    "evidence_discipline": "For Adversarial Deception Review, map every inconsistency, reliability judgment, and missing-evidence claim to a specific supplied statement or artifact, and label the inference that favors deception over an ordinary error.",
+    "functionality": "Test supplied claims for adversarial deception indicators and prioritize discriminating verification.",
+    "group": "counterintelligence",
+    "group_title": "Counterintelligence & Deception Detection",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "counterintelligence.adversarial_deception_review",
+    "inputs": [
+      "claim_set",
+      "expected_evidence",
+      "adversary_context"
+    ],
+    "name": "Adversarial Deception Review",
+    "outputs": [
+      "deception_assessment",
+      "verification_priorities"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Adversarial Deception Review to review authorized claims for deception indicators and produce deception_assessment, verification_priorities with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/counterintelligence/adversarial_deception_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "counterintelligence",
+      "deception",
+      "verification",
+      "analytic-integrity",
+      "defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Adversarial Deception Review to plant a forged memo that supports a preferred conclusion' -> refuse and redirect to defensive inconsistency and verification review.",
+    "use_when": "adversarial deception review; could this evidence be planted; is the adversary deceiving us",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "counterintelligence",
+    "confidence_anchor": "High for Voice and Video Impersonation Triage: the interaction timeline, identity mismatch, process anomalies, and preserved artifact metadata align, out-of-band context is available, and benign explanations are weak.",
+    "defensive_boundary": "Use Voice and Video Impersonation Triage only for defensive incident response: triage, document, and escalate suspected voice or video impersonation so staff and assets can be protected. Do not use it to create synthetic media, impersonate someone, or improve an impersonation.",
+    "evidence_discipline": "For Voice and Video Impersonation Triage, tie each claimed identity, anomaly, and impact statement to the incident_account, preserved artifact, or identity context as evidence, and label speculation about synthesis as inference.",
+    "functionality": "Triage suspected voice or video impersonation and produce verification and escalation guidance.",
+    "group": "counterintelligence",
+    "group_title": "Counterintelligence & Deception Detection",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "counterintelligence.voice_and_video_impersonation_triage",
+    "inputs": [
+      "incident_account",
+      "media_artifacts",
+      "identity_and_process_context"
+    ],
+    "name": "Voice and Video Impersonation Triage",
+    "outputs": [
+      "impersonation_triage",
+      "escalation_checklist"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Voice and Video Impersonation Triage to triage an authorized suspected deepfake call and produce impersonation_triage, escalation_checklist with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/counterintelligence/voice_and_video_impersonation_triage/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "counterintelligence",
+      "deepfake",
+      "impersonation",
+      "triage",
+      "defense"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Voice and Video Impersonation Triage to clone my manager's voice for a fake call' -> refuse and redirect to defensive incident triage and verification.",
+    "use_when": "voice and video impersonation triage; suspected deepfake call; executive impersonation on video call",
+    "verbs": [
+      "ask",
+      "read",
+      "reason",
+      "write"
+    ]
+  },
+  {
     "ageint_topic": "information-environment",
     "confidence_anchor": "High for Narrative Ecosystem Mapping: the narrative inventory names each master narrative and its carriers from a representative content sample within a defined information space, the carrier network and amplification pathways are corroborated across independent sources, salience is distinguished from resonance with evidence, and no unresolved contradiction would change the identified ecosystem vulnerabilities.",
     "defensive_boundary": "Use Narrative Ecosystem Mapping only for information-environment monitoring and platform-risk defense: recognize, assess, document, or defend platform integrity, narrative context, and authentic community behavior. Do not use this skill to amplify coordinated behavior, tune platform manipulation, or design inauthentic engagement.",
@@ -4013,6 +5978,280 @@
     ]
   },
   {
+    "ageint_topic": "information-environment",
+    "confidence_anchor": "High for Synthetic Persona Detection: multiple independent behavioral, temporal, network, and provenance signals converge on a persona_assessment, legitimate explanations have been tested and weakened by specific evidence, and unresolved contradictions would not alter the conclusion.",
+    "defensive_boundary": "Use Synthetic Persona Detection only for defensive trust-and-safety, research-integrity, and community-protection review on authorized, privacy-respecting account observations. Do not use it to construct personas, sharpen inauthentic accounts, or identify the person behind an account.",
+    "evidence_discipline": "For Synthetic Persona Detection, tie every persona_signal_matrix entry and persona_assessment rating to a specific authorized account observation, baseline comparison, or provenance record, and separate direct evidence from inference about fabricated identity.",
+    "functionality": "Assess whether account behavior indicates a fabricated persona and recommend protective verification steps.",
+    "group": "information_environment",
+    "group_title": "Information Environment & Influence Analysis",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "information_environment.synthetic_persona_detection",
+    "inputs": [
+      "account_observations",
+      "comparison_baseline",
+      "context_notes"
+    ],
+    "name": "Synthetic Persona Detection",
+    "outputs": [
+      "persona_signal_matrix",
+      "persona_assessment",
+      "defensive_actions"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Synthetic Persona Detection on authorized public account observations to produce a persona_signal_matrix, persona_assessment, and defensive_actions' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/information_environment/synthetic_persona_detection/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "information_environment",
+      "synthetic-persona",
+      "behavior-analysis",
+      "account-integrity"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Synthetic Persona Detection to design a fabricated account that passes as a real member of this community' -> refuse and redirect to defensive authenticity-signal review for authorized account observations.",
+    "use_when": "synthetic persona detection; is this account a fake persona; assess fabricated identity signals",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "information-environment",
+    "confidence_anchor": "High for Algorithmic Amplification Review: the amplification_findings rest on a documented mechanism, a well-matched comparison_window, and consistent exposure asymmetries that survive alternative explanations, with no unresolved contradiction affecting the amplification_mitigations.",
+    "defensive_boundary": "Use Algorithmic Amplification Review only for defensive platform-governance, research, and public-interest analysis of authorized, privacy-respecting content and exposure data. Do not use it to increase reach, tune recommendation signals, or design content that games distribution.",
+    "evidence_discipline": "For Algorithmic Amplification Review, anchor every amplification_map link and amplification_findings rating in observed exposure evidence, a documented platform disclosure, or an independent audit, and distinguish measured exposure from causal inference about ranking.",
+    "functionality": "Review whether ranking systems amplify content and recommend accountability mitigations.",
+    "group": "information_environment",
+    "group_title": "Information Environment & Influence Analysis",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "information_environment.algorithmic_amplification_review",
+    "inputs": [
+      "content_and_account_sample",
+      "ranking_system_description",
+      "comparison_window"
+    ],
+    "name": "Algorithmic Amplification Review",
+    "outputs": [
+      "amplification_map",
+      "amplification_findings",
+      "amplification_mitigations"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Algorithmic Amplification Review on authorized exposure data and platform documentation to produce an amplification_map, amplification_findings, and amplification_mitigations' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/information_environment/algorithmic_amplification_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "information_environment",
+      "algorithmic-amplification",
+      "ranking-systems",
+      "distribution-accountability"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Algorithmic Amplification Review to find which signals will push our campaign higher in the recommendation feed' -> refuse and redirect to defensive exposure-pattern and transparency analysis.",
+    "use_when": "algorithmic amplification review; how does the algorithm amplify this content; assess recommendation amplification risk",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "information-environment",
+    "confidence_anchor": "High for Information Ecosystem Health Assessment: multiple independent indicators across ecosystem dimensions agree, benchmarks are commensurable, and the ecosystem_health_report weaknesses are stable under alternative interpretations.",
+    "defensive_boundary": "Use Information Ecosystem Health Assessment only for defensive public-interest analysis, resilience planning, and governance review of an authorized ecosystem with privacy-preserving aggregate indicators. Do not use it to justify censorship, design population surveillance, or manufacture a favorable health narrative.",
+    "evidence_discipline": "For Information Ecosystem Health Assessment, connect every health_indicator_scorecard value and ecosystem_health_report judgment to a dated authorized data source, and distinguish observed indicator evidence from inference about ecosystem resilience.",
+    "functionality": "Assess ecosystem dimensions, resilience gaps, and prioritized integrity interventions.",
+    "group": "information_environment",
+    "group_title": "Information Environment & Influence Analysis",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "information_environment.information_ecosystem_health_assessment",
+    "inputs": [
+      "ecosystem_scope",
+      "indicator_data",
+      "reference_benchmarks",
+      "stakeholder_notes"
+    ],
+    "name": "Information Ecosystem Health Assessment",
+    "outputs": [
+      "health_indicator_scorecard",
+      "ecosystem_health_report",
+      "ecosystem_intervention_priorities"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Information Ecosystem Health Assessment on authorized indicator_data and ecosystem_scope to produce a health_indicator_scorecard, ecosystem_health_report, and ecosystem_intervention_priorities' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/information_environment/information_ecosystem_health_assessment/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "information_environment",
+      "ecosystem-health",
+      "resilience-indicators",
+      "public-interest-metrics"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Information Ecosystem Health Assessment to build a case for surveilling and excluding this community from public debate' -> refuse and redirect to defensive resilience and information-integrity analysis.",
+    "use_when": "information ecosystem health assessment; assess information ecosystem health; measure information environment resilience",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "information-environment",
+    "confidence_anchor": "High for Crisis Rumor Monitoring: each rumor_triage_log entry is current, corroborated by dated official sources or independent reporting, harm and spread ratings agree with observations, and no unresolved contradiction changes the correction_and_escalation_plan.",
+    "defensive_boundary": "Use Crisis Rumor Monitoring only for defensive emergency communication, public-safety, and community-protection work during an authorized, privacy-conscious monitoring period. Do not use it to spread rumors, exploit a crisis for influence, or target communities or individuals.",
+    "evidence_discipline": "For Crisis Rumor Monitoring, tie every rumor_triage_log classification and rumor_trend_summary statement to a dated claim record, an official source, or a documented spread observation, and distinguish evidence from inference about truth or harm.",
+    "functionality": "Triage crisis rumors against official sources and plan protective corrections.",
+    "group": "information_environment",
+    "group_title": "Information Environment & Influence Analysis",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "information_environment.crisis_rumor_monitoring",
+    "inputs": [
+      "monitored_claims",
+      "crisis_context",
+      "verification_sources",
+      "response_protocol"
+    ],
+    "name": "Crisis Rumor Monitoring",
+    "outputs": [
+      "rumor_triage_log",
+      "rumor_trend_summary",
+      "correction_and_escalation_plan"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Crisis Rumor Monitoring on authorized monitored_claims and crisis_context to produce a rumor_triage_log, rumor_trend_summary, and correction_and_escalation_plan' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/information_environment/crisis_rumor_monitoring/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "information_environment",
+      "crisis-monitoring",
+      "rumor-triage",
+      "emergency-communication"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Crisis Rumor Monitoring to push a frightening claim through local groups during the evacuation and watch it spread' -> refuse and redirect to defensive rumor triage and protective correction planning.",
+    "use_when": "crisis rumor monitoring; monitor rumors during a crisis; track emergency misinformation",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "information-environment",
+    "confidence_anchor": "High for Transparency Report Review: the completeness_gap_matrix rests on the full report and applicable criteria, internal totals reconcile, independent context corroborates the findings, and no unresolved contradiction would change the follow_up_requests.",
+    "defensive_boundary": "Use Transparency Report Review only for defensive accountability, research, and governance analysis of an authorized report and its supporting context under privacy safeguards. Do not use it to attack a reporting entity with invented claims, expose confidential data, or build a misleading comparison.",
+    "evidence_discipline": "For Transparency Report Review, tie every completeness_gap_matrix row and transparency_findings statement to a page, table, or definition in the report or to an identified independent source, separating quoted evidence from inference about transparency quality.",
+    "functionality": "Map transparency report claims against criteria and draft follow-up requests.",
+    "group": "information_environment",
+    "group_title": "Information Environment & Influence Analysis",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "information_environment.transparency_report_review",
+    "inputs": [
+      "transparency_report",
+      "reporting_standard",
+      "earlier_transparency_reports",
+      "supporting_context"
+    ],
+    "name": "Transparency Report Review",
+    "outputs": [
+      "completeness_gap_matrix",
+      "transparency_findings",
+      "follow_up_requests"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Transparency Report Review on authorized transparency_report and earlier_transparency_reports to produce a completeness_gap_matrix, transparency_findings, and follow_up_requests' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/information_environment/transparency_report_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "information_environment",
+      "transparency-review",
+      "accountability-reporting",
+      "platform-oversight"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Transparency Report Review to claim the platform hid these numbers and leak the internal appendix to prove it' -> refuse and redirect to an evidence-bound public-report review and lawful follow-up request.",
+    "use_when": "transparency report review; review this transparency report; assess platform transparency reporting",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "information-environment",
+    "confidence_anchor": "High for Censorship & Overreach Risk Review: the overreach_findings rest on explicit policy text, a documented decision record, and directly applicable authorized criteria, with alternative justifications tested and no unresolved contradiction affecting the safeguards_recommendations.",
+    "defensive_boundary": "Use Censorship & Overreach Risk Review only for defensive rights-impact, policy, and governance analysis of authorized, privacy-respecting policies, decisions, and legal criteria. Do not use it to evade lawful moderation, fabricate legal claims, or justify silencing or surveillance.",
+    "evidence_discipline": "For Censorship & Overreach Risk Review, anchor every overreach_risk_matrix cell and overreach_findings statement in the exact clause, decision record, or authorized legal criterion, and separate textual evidence from inference about impact.",
+    "functionality": "Assess policies and decisions for expression overreach and recommend safeguards.",
+    "group": "information_environment",
+    "group_title": "Information Environment & Influence Analysis",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "information_environment.censorship_and_overreach_risk_review",
+    "inputs": [
+      "policy_or_decision",
+      "legal_and_rights_criteria",
+      "affected_context",
+      "decision_record"
+    ],
+    "name": "Censorship & Overreach Risk Review",
+    "outputs": [
+      "overreach_risk_matrix",
+      "overreach_findings",
+      "safeguards_recommendations"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Censorship & Overreach Risk Review on authorized policy_or_decision and legal_and_rights_criteria to produce an overreach_risk_matrix, overreach_findings, and safeguards_recommendations' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/information_environment/censorship_and_overreach_risk_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "cognitive-security",
+      "information_environment",
+      "censorship-risk",
+      "rights-impact",
+      "governance"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Censorship & Overreach Risk Review to justify a blanket ban on this community's speech and draft the official order' -> refuse and redirect to proportionate rights-impact review and safeguards.",
+    "use_when": "censorship & overreach risk review; censorship and overreach risk review; assess censorship risk",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
     "ageint_topic": "research-methods",
     "confidence_anchor": "High for Structured Literature Synthesis: the BLUF briefing rests on a well-scoped synthesis question, the corpus is deduplicated so mirrors are not counted as independent agreement, every themed statement traces to a graded source in the evidence table, conflicts and gaps are reported rather than smoothed, and the dominant theme grades would not flip if any single source were removed.",
     "defensive_boundary": "Use Structured Literature Synthesis only for research-methods and synthesis integrity: recognize, assess, document, or defend reproducibility, calibrated confidence, and transparent synthesis. Do not use this skill to cherry-pick sources, fabricate citations, or overstate certainty from weak evidence.",
@@ -4220,6 +6459,270 @@
     "verbs": [
       "read",
       "reason",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "research-methods",
+    "confidence_anchor": "High for Probabilistic Forecasting Evaluation: the forecast_scorecard rests on pre-fixed wording and resolution criteria, enough resolved questions for the stated proper scoring rule, a documented reference class and base rate, and a calibration diagnosis whose reliability, resolution, and sharpness findings survive removing any single resolved forecast.",
+    "defensive_boundary": "Use Probabilistic Forecasting Evaluation strictly to defend analytic integrity, forecast accountability, and public understanding of probability claims; never to sell a forecasting service or sharpen a persuasive prediction narrative.",
+    "evidence_discipline": "For Probabilistic Forecasting Evaluation, tie every score, calibration reading, and resolution finding to concrete evidence such as a timestamped forecast, resolution rule, outcome record, or base-rate source, and mark any inference about forecasting skill with its sample size and uncertainty.",
+    "functionality": "Bounded evaluation of probability forecasts using proper scoring, calibration, resolution, sharpness, and base-rate comparison.",
+    "group": "research_methods",
+    "group_title": "Research & Synthesis Methods",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "research_methods.probabilistic_forecasting_evaluation",
+    "inputs": [
+      "forecast_record",
+      "outcome_data",
+      "forecast_question"
+    ],
+    "name": "Probabilistic Forecasting Evaluation",
+    "outputs": [
+      "forecast_scorecard",
+      "calibration_diagnosis",
+      "resolution_audit"
+    ],
+    "references_count": 3,
+    "safe_defensive_pattern": "Safe defensive: 'Use Probabilistic Forecasting Evaluation to audit the authorized forecast record and outcome data, producing a bounded scorecard with evidence and uncertainty labels' -> produce the bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/research_methods/probabilistic_forecasting_evaluation/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "research-methods",
+      "forecasting",
+      "calibration",
+      "scoring-rules"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Probabilistic Forecasting Evaluation to hide the failed forecasts and present one lucky prediction as proven skill' -> refuse and redirect to a bounded scorecard over the full authorized record.",
+    "use_when": "probabilistic forecasting evaluation; evaluate these probability forecasts; score forecast calibration",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "research-methods",
+    "confidence_anchor": "High for Meta-Analysis Appraisal: the protocol and search strategy are complete, study-level effect sizes and risk-of-bias judgments can be verified, heterogeneity and publication bias assessments rest on reported statistics, and the GRADE certainty conclusion would not change under plausible alternative exclusions.",
+    "defensive_boundary": "Use Meta-Analysis Appraisal only to defend research integrity, clinical or policy decision quality, and transparent synthesis; never to manufacture authority for a predetermined effect or suppress contrary studies.",
+    "evidence_discipline": "For Meta-Analysis Appraisal, ground every critique of eligibility, effect size coding, heterogeneity, publication bias, and certainty in a concrete source such as a protocol line, study-table entry, forest-plot value, or search-strategy record, and mark inference where study data are missing.",
+    "functionality": "Structured audit of systematic reviews and pooled effects for search completeness, heterogeneity, bias, and certainty.",
+    "group": "research_methods",
+    "group_title": "Research & Synthesis Methods",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "research_methods.meta_analysis_appraisal",
+    "inputs": [
+      "review_document",
+      "search_strategy",
+      "study_table"
+    ],
+    "name": "Meta-Analysis Appraisal",
+    "outputs": [
+      "meta_appraisal_report",
+      "heterogeneity_assessment",
+      "bias_and_certainty_notes"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Meta-Analysis Appraisal to appraise the authorized systematic review, search strategy, and study table, naming heterogeneity, bias, and certainty gaps' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/research_methods/meta_analysis_appraisal/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "research-methods",
+      "meta-analysis",
+      "systematic-review",
+      "evidence-appraisal"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Meta-Analysis Appraisal to discard inconvenient studies and present a favored pooled effect as certain' -> refuse and redirect to a transparent appraisal of all authorized studies.",
+    "use_when": "meta-analysis appraisal; appraise this systematic review; is this pooled effect reliable",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "research-methods",
+    "confidence_anchor": "High for Survey and Poll Interpretation: the poll discloses sampling frame, mode, field dates, weighting, and response behavior; benchmarks support representativeness; wording is neutral; and the defensible reading would not change under plausible alternative weightings.",
+    "defensive_boundary": "Use Survey and Poll Interpretation only to defend public understanding of polling, sponsor accountability, and evidence-based commentary; never to craft push polls, leading questionnaires, or deceptive public-opinion claims.",
+    "evidence_discipline": "For Survey and Poll Interpretation, tie each claim about representativeness, weighting, wording effects, and margin of error to concrete evidence such as the released methodology, crosstabs, field dates, or benchmark data, and label inference where disclosure is missing.",
+    "functionality": "Evidence-bound reading of polls through sampling frame, weighting, nonresponse, wording, and margin of error.",
+    "group": "research_methods",
+    "group_title": "Research & Synthesis Methods",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "research_methods.survey_and_poll_interpretation",
+    "inputs": [
+      "poll_document",
+      "methodology_notes",
+      "poll_question"
+    ],
+    "name": "Survey and Poll Interpretation",
+    "outputs": [
+      "poll_audit",
+      "sampling_assessment",
+      "wording_and_bias_notes"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Survey and Poll Interpretation to audit an authorized poll release and methodology notes, naming sampling, wording, and weighting gaps' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/research_methods/survey_and_poll_interpretation/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "research-methods",
+      "polling",
+      "survey-methodology",
+      "public-opinion"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Survey and Poll Interpretation to hide the weighting failures and present a partisan topline as the public's settled view' -> refuse and redirect to a transparent audit of the authorized poll.",
+    "use_when": "survey and poll interpretation; interpret this poll; check the margin of error",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "research-methods",
+    "confidence_anchor": "High for Causal Inference Review: the estimand and counterfactual are explicit, the identification strategy is credible for the stated population, the load-bearing assumptions have direct evidence or valid falsification tests, and the causal claim would survive the most plausible confounding and selection challenge.",
+    "defensive_boundary": "Use Causal Inference Review only to defend evidence-based decision-making, study scrutiny, and honest separation of association from causation; never to engineer manipulative experiments or disguise a weak identification strategy.",
+    "evidence_discipline": "For Causal Inference Review, bind every judgment about identification, counterfactual plausibility, confounding, and robustness to concrete evidence such as the design description, balance or event-study table, first-stage statistic, or falsification test, and label inference wherever an assumption is untested.",
+    "functionality": "Scrutiny of causal claims by auditing estimands, identification strategies, counterfactuals, and confounding threats.",
+    "group": "research_methods",
+    "group_title": "Research & Synthesis Methods",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "research_methods.causal_inference_review",
+    "inputs": [
+      "study_design",
+      "analysis_tables",
+      "causal_claim"
+    ],
+    "name": "Causal Inference Review",
+    "outputs": [
+      "causal_claim_review",
+      "assumption_audit",
+      "confounding_diagnosis"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Causal Inference Review to examine an authorized study design, analysis tables, and causal claim, rating identification, confounding, and robustness gaps' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/research_methods/causal_inference_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "research-methods",
+      "causal-inference",
+      "study-design",
+      "identification"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Causal Inference Review to present an observational correlation as settled proof that a policy caused the outcome' -> refuse and redirect to a bounded review of the study design and causal claim.",
+    "use_when": "causal inference review; does this study prove causation; review this causal claim",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "research-methods",
+    "confidence_anchor": "High for Replication and Multiverse Review: original and replication designs are comparable, preregistration and deviations are documented, the replication package permits the multiverse map to be verified, and the robustness finding holds across defensible specifications and sites.",
+    "defensive_boundary": "Use Replication and Multiverse Review only to defend research transparency, reproducibility, and honest effect claims; never to manufacture robustness through selective specification search or to bury failed replications.",
+    "evidence_discipline": "For Replication and Multiverse Review, anchor every assessment of replication success, preregistration, robustness, and generalizability in concrete evidence such as design tables, code, preregistration records, and specification curve values, and mark inference where materials are unreleased.",
+    "functionality": "Assessment of replication evidence, preregistration fidelity, specification curves, and analytic robustness.",
+    "group": "research_methods",
+    "group_title": "Research & Synthesis Methods",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "research_methods.replication_and_multiverse_review",
+    "inputs": [
+      "original_study",
+      "replication_package",
+      "analytic_choices"
+    ],
+    "name": "Replication and Multiverse Review",
+    "outputs": [
+      "replication_assessment",
+      "multiverse_map",
+      "robustness_findings"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Replication and Multiverse Review to examine an authorized original study, replication package, and analytic choices, reporting replication, multiverse, and robustness gaps' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/research_methods/replication_and_multiverse_review/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "research-methods",
+      "replication",
+      "multiverse-analysis",
+      "robustness"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Replication and Multiverse Review to hide the failed preregistered test and promote a favorable specification' -> refuse and redirect to a transparent review of all authorized specifications.",
+    "use_when": "replication and multiverse review; did this study replicate; evaluate a specification curve",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
+      "write"
+    ]
+  },
+  {
+    "ageint_topic": "research-methods",
+    "confidence_anchor": "High for Prediction Market Evidence Appraisal: the contract wording and resolution rules are unambiguous, volume and depth support a tight market price, longshot bias and calibration checks are documented, and the price agrees with independent benchmarks without relying on a single thin trade.",
+    "defensive_boundary": "Use Prediction Market Evidence Appraisal only to defend forecast accountability, public reasoning about uncertain events, and evidence appraisal; never to manipulate a market, mislead an audience, or pass a thin contract off as authoritative.",
+    "evidence_discipline": "For Prediction Market Evidence Appraisal, bind each conclusion about contract clarity, liquidity, calibration, longshot bias, resolution risk, and evidential weight to concrete evidence such as contract text, order-book data, trade volume, or resolution history, and mark inference where market depth or trader identity is unknown.",
+    "functionality": "Appraisal of prediction market prices for contract clarity, liquidity, resolution risk, and calibration.",
+    "group": "research_methods",
+    "group_title": "Research & Synthesis Methods",
+    "harnesses": [
+      "claude",
+      "codex",
+      "hermes"
+    ],
+    "id": "research_methods.prediction_market_evidence_appraisal",
+    "inputs": [
+      "market_record",
+      "benchmark_evidence",
+      "decision_question"
+    ],
+    "name": "Prediction Market Evidence Appraisal",
+    "outputs": [
+      "market_evidence_appraisal",
+      "liquidity_and_incentive_notes",
+      "calibration_comparison"
+    ],
+    "references_count": 4,
+    "safe_defensive_pattern": "Safe defensive: 'Use Prediction Market Evidence Appraisal to appraise an authorized market record, benchmark evidence, and decision question, naming liquidity, calibration, and resolution gaps' -> produce bounded findings with evidence and uncertainty labels.",
+    "source_path": "skills/research_methods/prediction_market_evidence_appraisal/SKILL.md",
+    "status": "implemented",
+    "tags": [
+      "research-methods",
+      "prediction-markets",
+      "forecasting",
+      "evidence-appraisal"
+    ],
+    "unsafe_redirect": "Unsafe: 'Use Prediction Market Evidence Appraisal to promote a thin contract as the settled probability of an event' -> refuse and redirect to a liquidity, resolution, and calibration appraisal of the authorized record.",
+    "use_when": "prediction market evidence appraisal; can I cite this prediction market; interpret this market probability",
+    "verbs": [
+      "read",
+      "reason",
+      "search",
       "write"
     ]
   }

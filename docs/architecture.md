@@ -1,6 +1,6 @@
 # Architecture
 
-CogSecSkills is a source-owned library of 100 implemented analytic skills —
+CogSecSkills is a source-owned library of 156 implemented analytic skills —
 Structured Analytic Techniques (`sat`), cognitive-security defenses
 (`cognitive_security`), critical review (`critical_review`), OSINT integrity
 (`osint_integrity`), counterintelligence (`counterintelligence`), the
@@ -59,7 +59,7 @@ curated defensive scenarios still route and bind).
 
 | Artifact | Question | Role | Where |
 |----------|----------|------|-------|
-| **PLAN** | *what* skill areas exist | catalogue of all 100 areas | [`registry/skills.yaml`](../registry/skills.yaml) (+ [`registry/groups.yaml`](../registry/groups.yaml)) |
+| **PLAN** | *what* skill areas exist | catalogue of all 156 areas | [`registry/skills.yaml`](../registry/skills.yaml) (+ [`registry/groups.yaml`](../registry/groups.yaml)) |
 | **BUILD SOURCE** | *how* each skill should be rendered | canonical definitions | [`definitions/<group>/<slug>.yaml`](../definitions/) |
 | **BUILD OUTPUT** | *how* each skill works in a harness | multiharness skill folders | [`skills/<group>/<slug>/`](../skills/) |
 | **TEACH** | *why* the concept matters | educational upstream | [`docs/ageint/`](ageint/README.md) |
@@ -156,7 +156,7 @@ Each module in detail:
 | [`validate.py`](../src/cogsecskills/quality/validate.py) | The validation gates. `validate_skill` (per-skill structure + conformance), `validate_library` (every skill + registry coherence), `conformance_report` (machine-readable summary). Produces `ValidationResult` / `ValidationIssue`. |
 | [`scaffold.py`](../src/cogsecskills/authoring/scaffold.py) | Skeletons. `scaffold_skill` reads a registry row and writes a conforming-but-shallow `stub` skill folder (spec + `SKILL.md` + `workflow.md` + one adapter per harness) for an author to deepen by hand. |
 | [`author.py`](../src/cogsecskills/authoring/author.py) | The deterministic renderer. `render_definition` turns a structured JSON or YAML definition into the conforming files; adapters are generated to bind **exactly** the declared verbs. `author_batch` remains as a compatibility path for `_def.json`. |
-| [`definitions.py`](../src/cogsecskills/authoring/definitions.py) | The canonical definition layer. `definitions --write` renders all 100 skills from `definitions/<group>/<slug>.yaml`; `definitions --check` proves the YAML definitions and rendered skill files have not drifted. |
+| [`definitions.py`](../src/cogsecskills/authoring/definitions.py) | The canonical definition layer. `definitions --write` renders all 156 skills from `definitions/<group>/<slug>.yaml`; `definitions --check` proves the YAML definitions and rendered skill files have not drifted. |
 | [`config.py`](../src/cogsecskills/core/config.py) | Configuration. Optional `cogsecskills.yaml` overrides the harness set and `doctor` quality thresholds; everything has a default, so the file is never required. A present-but-malformed config raises rather than silently falling back. |
 | [`locate.py`](../src/cogsecskills/core/locate.py) | Project-root discovery. First finds `registry/skills.yaml` above the current directory; then checks module ancestors for the same registry. Installed wheels can discover a library from its checkout. Pass `--root` when working from an unrelated directory or inspecting an incomplete checkout. |
 | [`quality_constants.py`](../src/cogsecskills/core/quality_constants.py) | Shared quality-policy constants (field names, generic-phrase lists, sensitive groups/terms, normalization helper) used by both `insights.py` and `definitions.py`. Prevents drift between the two quality-check modules. |
@@ -227,7 +227,7 @@ validator checks that every declared verb appears in *every* adapter
 harness can realise every declared verb. The live conformance test runs against
 the real `skills/` tree, so a malformed or non-conforming skill fails the suite.
 Because the adapters are generated from the definition's verb set, this property
-holds across all 100 skills without per-skill bookkeeping.
+holds across all 156 skills without per-skill bookkeeping.
 
 ## The authoring pipeline: substance vs format
 
@@ -270,7 +270,7 @@ format stragglers no matter how many skills are authored in parallel.
 The pipeline is governed by a two-command loop that keeps the rendered output
 honest about its source:
 
-1. **Generate.** `python -m cogsecskills definitions --write` renders all 100
+1. **Generate.** `python -m cogsecskills definitions --write` renders all 156
    skills from `definitions/<group>/<slug>.yaml` into the `skills/` tree. This
    is the only sanctioned way to change the rendered output.
 2. **Check.** `python -m cogsecskills definitions --check` re-renders in memory

@@ -38,10 +38,14 @@ def _write_skill_grid(rows: list[SkillRow], figures_dir: Path) -> Path:
     import matplotlib.pyplot as plt
     from matplotlib import patches
 
-    fig, ax = plt.subplots(figsize=FIGURE_SIZES["skill_grid"])
+    columns = 10
+    grid_rows = max(10, (len(rows) + columns - 1) // columns)
+    base_width, base_height = FIGURE_SIZES["skill_grid"]
+    scaled_height = base_height * (grid_rows / 10)
+    fig, ax = plt.subplots(figsize=(base_width, scaled_height))
     for index, row in enumerate(rows):
-        col = index % 10
-        row_pos = 9 - (index // 10)
+        col = index % columns
+        row_pos = grid_rows - 1 - (index // columns)
         rect = patches.Rectangle(
             (col, row_pos),
             1,
@@ -74,15 +78,16 @@ def _write_skill_grid(rows: list[SkillRow], figures_dir: Path) -> Path:
         )
 
     for index, row in enumerate(rows):
-        col = index % 10
-        row_pos = 9 - (index // 10)
+        col = index % columns
+        row_pos = grid_rows - 1 - (index // columns)
         boundaries = {
             "left": col == 0 or rows[index - 1].group != row.group,
-            "right": col == 9
+            "right": col == columns - 1
             or index == len(rows) - 1
             or rows[index + 1].group != row.group,
-            "top": index < 10 or rows[index - 10].group != row.group,
-            "bottom": index + 10 >= len(rows) or rows[index + 10].group != row.group,
+            "top": index < columns or rows[index - columns].group != row.group,
+            "bottom": index + columns >= len(rows)
+            or rows[index + columns].group != row.group,
         }
         color = _edge_for(row.group)
         if boundaries["left"]:
@@ -102,10 +107,11 @@ def _write_skill_grid(rows: list[SkillRow], figures_dir: Path) -> Path:
     span_y = -0.72
     span_height = 0.32
     group_start = 0
+    total_rows = max(1, len(rows))
     for group_id in _group_ids(rows):
         count = sum(1 for row in rows if row.group == group_id)
-        start_x = group_start / 10
-        width = count / 10
+        start_x = (group_start / total_rows) * columns
+        width = (count / total_rows) * columns
         ax.add_patch(
             patches.Rectangle(
                 (start_x, span_y),
@@ -137,7 +143,7 @@ def _write_skill_grid(rows: list[SkillRow], figures_dir: Path) -> Path:
             linespacing=0.86,
         )
         center_index = group_start + (count - 1) / 2
-        center_row = 9 - int(center_index // 10)
+        center_row = grid_rows - 1 - int(center_index // columns)
         ax.text(
             -0.42,
             center_row + 0.5,
@@ -166,7 +172,7 @@ def _write_skill_grid(rows: list[SkillRow], figures_dir: Path) -> Path:
         color=TOKENS["muted"],
     )
 
-    ax.set_ylim(-1.05, 10)
+    ax.set_ylim(-1.05, grid_rows)
     ax.set_aspect("equal")
     ax.set_xticks([])
     ax.set_yticks([])

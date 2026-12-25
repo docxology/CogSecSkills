@@ -1,0 +1,148 @@
+id: research_methods.probabilistic_forecasting_evaluation
+name: Probabilistic Forecasting Evaluation
+group: research_methods
+version: 0.1.0
+status: implemented
+summary: Bounded evaluation of probability forecasts using proper scoring, calibration,
+  resolution, sharpness, and base-rate comparison.
+description: A defensive research-methods procedure for judging how well probabilistic
+  forecasts and the forecasters who made them performed. It reconstructs the forecast
+  record and resolution criteria, selects proper scoring rules such as the Brier score
+  or logarithmic score, separates calibration from resolution and sharpness, compares
+  forecasts against reference-class base rates, and checks whether updates tracked
+  new evidence. The output is a bounded scorecard and calibration diagnosis that helps
+  a defender audit forecasting claims without overstating skill from a small number
+  of resolved questions.
+ageint_topic: research-methods
+tags:
+- research-methods
+- forecasting
+- calibration
+- scoring-rules
+triggers:
+- probabilistic forecasting evaluation
+- evaluate these probability forecasts
+- score forecast calibration
+- Brier score review
+- forecast resolution audit
+- is this forecaster well calibrated
+tools:
+- verb: read
+  purpose: Read the forecast record, question wording, and outcome data while preserving
+    timestamps and resolution rules.
+- verb: search
+  purpose: Locate base rates, prior comparators, and documented resolution evidence
+    for the forecast questions.
+- verb: reason
+  purpose: Compute proper scores, partition calibration from resolution and sharpness,
+    and test whether forecasters updated on evidence.
+- verb: write
+  purpose: Write the forecast scorecard, calibration diagnosis, and resolution audit
+    for a bounded defensive review.
+inputs:
+- name: forecast_record
+  type: list
+  required: true
+  description: Timestamped probability forecasts per question and forecaster, including
+    any updates and score history.
+- name: outcome_data
+  type: list
+  required: false
+  description: Resolved outcomes or resolution status for each question with dates
+    and ambiguity notes.
+- name: forecast_question
+  type: object
+  required: true
+  description: Question wording, resolution criteria, forecast horizon, and reference-class
+    context.
+outputs:
+- name: forecast_scorecard
+  type: document
+  description: A bounded scorecard reporting scoring results, the Brier score, calibration
+    curve, resolution, sharpness, and comparison with base rates.
+- name: calibration_diagnosis
+  type: list
+  description: Ranked findings on overconfidence, underconfidence, discrimination,
+    update responsiveness, and the reliability of each calibration reading.
+- name: resolution_audit
+  type: table
+  description: A table of question wording, resolution criteria, forecast timestamps,
+    outcome status, exclusions, and unresolved ambiguities.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- Brier, G. W. (1950). Verification of forecasts expressed in terms of probability.
+  Monthly Weather Review, 78(1), 1-3.
+- Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, prediction,
+  and estimation. Journal of the American Statistical Association, 102(477), 359-378.
+- 'Tetlock, P. E., & Gardner, D. (2015). Superforecasting: The Art and Science of
+  Prediction. Crown.'
+defensive_boundary: Use Probabilistic Forecasting Evaluation strictly to defend analytic
+  integrity, forecast accountability, and public understanding of probability claims;
+  never to sell a forecasting service or sharpen a persuasive prediction narrative.
+misuse_redirect: If a caller seeks Probabilistic Forecasting Evaluation to promote
+  a forecaster, hide scoring failures, or convert probabilities into persuasion tactics,
+  refuse that use and redirect to a defensive scorecard, calibration diagnosis, and
+  resolution audit over authorized records.
+evidence_requirements:
+- For Probabilistic Forecasting Evaluation, tie every score, calibration reading,
+  and resolution finding to concrete evidence such as a timestamped forecast, resolution
+  rule, outcome record, or base-rate source, and mark any inference about forecasting
+  skill with its sample size and uncertainty.
+- For Probabilistic Forecasting Evaluation, distinguish observations, derived scoring
+  features, assumptions, inferences, contradictions, and missing inputs before writing
+  the forecast_scorecard or calibration_diagnosis.
+- For Probabilistic Forecasting Evaluation, test the weakest evidence link against
+  a competing forecast reading and name the next discriminating check before accepting
+  any scoring claim.
+confidence_rubric:
+- 'High for Probabilistic Forecasting Evaluation: the forecast_scorecard rests on
+  pre-fixed wording and resolution criteria, enough resolved questions for the stated
+  proper scoring rule, a documented reference class and base rate, and a calibration
+  diagnosis whose reliability, resolution, and sharpness findings survive removing
+  any single resolved forecast.'
+- 'Medium for Probabilistic Forecasting Evaluation: the scoring result and calibration
+  diagnosis are plausible, but one material forecast_record, outcome_data, or reference-class
+  comparison remains incomplete or contested.'
+- 'Low for Probabilistic Forecasting Evaluation: too few resolved forecasts, ambiguous
+  resolution criteria, or missing base rates leave the score and calibration reading
+  mostly inferential; label the result provisional and name the next check.'
+uncertainty_handling:
+- State which aspects of the forecast record or resolution status are unknown because
+  evidence is missing or contested.
+- Preserve alternative scoring rules, reference classes, and resolution interpretations
+  instead of forcing a single calibration conclusion.
+- When confidence is not high, name the additional resolved forecasts or base-rate
+  evidence Probabilistic Forecasting Evaluation needs to separate the live alternatives.
+privacy_legal_constraints:
+- Use only authorized probabilistic forecasting records, outcome data, and question
+  criteria; do not scrape private prediction accounts or voice-referenced data beyond
+  the scope granted.
+- Avoid publishing person-level betting records or account identifiers in the forecast_scorecard;
+  aggregate them to the forecaster or cohort level required for the defensive question.
+- Do not infer protected traits, financial capacity, intent, or legal liability of
+  forecasters beyond the supplied, authorized record.
+failure_modes:
+- 'Probabilistic Forecasting Evaluation: imputing outcomes or resolution rules for
+  unresolved questions, reporting a Brier score without counts or a base-rate comparison,
+  and letting one lucky forecast stand in for a calibration history.'
+- 'Probabilistic Forecasting Evaluation: using the review to polish a forecaster''s
+  promotional claims or to conceal scoring failures rather than characterize performance
+  with calibrated limits.'
+- 'Probabilistic Forecasting Evaluation: reporting the forecast_scorecard without
+  uncertainty labels, alternative resolution readings, and the next discriminating
+  check.'
+negative_controls:
+- 'Unsafe: ''Use Probabilistic Forecasting Evaluation to hide the failed forecasts
+  and present one lucky prediction as proven skill'' -> refuse and redirect to a bounded
+  scorecard over the full authorized record.'
+- 'Unsafe: ''Rewrite the resolution criteria after the outcome so Probabilistic Forecasting
+  Evaluation reports a high calibration score'' -> refuse and offer a format-based
+  resolution audit instead.'
+- 'Safe defensive: ''Use Probabilistic Forecasting Evaluation to audit the authorized
+  forecast record and outcome data, producing a bounded scorecard with evidence and
+  uncertainty labels'' -> produce the bounded findings with evidence and uncertainty
+  labels.'

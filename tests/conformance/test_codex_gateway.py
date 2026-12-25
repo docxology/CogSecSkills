@@ -9,8 +9,14 @@ import subprocess
 import sys
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+TOTAL_SKILLS = len(
+    yaml.safe_load((ROOT / "registry" / "skills.yaml").read_text(encoding="utf-8"))[
+        "skills"
+    ]
+)
 GATEWAY_PATH = Path("integrations/codex/cogsecskills/scripts/library.py")
 CLI_PATH = Path("src/cogsecskills/cli.py")
 SKILL_ID = "osint_integrity.claim_provenance_verification"
@@ -81,7 +87,8 @@ def test_gateway_empty_route_and_browse(tmp_path):
     )
     assert listing.returncode == 0, listing.stderr
     data = json.loads(listing.stdout)
-    assert data["total"] == 100 and data["count"] == len(data["skills"]) == 1
+    assert data["total"] == TOTAL_SKILLS
+    assert data["count"] == len(data["skills"]) == 1
     assert data["skills"][0]["group"] == "osint_integrity"
 
 

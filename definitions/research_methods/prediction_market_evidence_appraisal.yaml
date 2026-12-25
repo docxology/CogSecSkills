@@ -1,0 +1,201 @@
+id: research_methods.prediction_market_evidence_appraisal
+description: 'A defensive procedure for appraising prediction markets as evidence
+  about uncertain events. It examines contract wording and resolution rules, liquidity,
+  volume, bid-ask spreads, participant incentives, calibration history, longshot bias,
+  and risks from thin trading or manipulation, then compares market-implied probabilities
+  with polls, base rates, and other benchmarks. The output is a bounded appraisal
+  that states how much evidential weight a market price can carry for a decision and
+  where it should not be treated as truth.
+
+  '
+tags:
+- research-methods
+- prediction-markets
+- forecasting
+- evidence-appraisal
+triggers:
+- prediction market evidence appraisal
+- can I cite this prediction market
+- interpret this market probability
+- check prediction market liquidity
+- how reliable is this contract price
+- compare market odds with base rates
+tools:
+- verb: read
+  purpose: Read contract rules, order-book history, trade volume, and resolution notes
+    to recover what the price actually represents.
+- verb: search
+  purpose: Find comparable markets, base rates, polling benchmarks, and documented
+    calibration studies for the contract type.
+- verb: reason
+  purpose: Weigh liquidity, incentives, resolution risk, calibration, and longshot
+    bias before assigning evidential weight.
+- verb: write
+  purpose: Write the market evidence appraisal, liquidity-and-incentive notes, and
+    calibration comparison for defensive use.
+inputs:
+- name: market_record
+  type: object
+  required: true
+  description: Contract wording, resolution rules, price history, volume, bid-ask
+    spread, and platform mechanics for the market.
+- name: benchmark_evidence
+  type: list
+  required: false
+  description: Comparable resolved markets, base rates, polls, and calibration studies
+    to compare against the contract price.
+- name: decision_question
+  type: string
+  required: true
+  description: The event or decision the market price is being used to inform, stated
+    precisely.
+outputs:
+- name: market_evidence_appraisal
+  type: document
+  description: A bounded appraisal of contract wording, resolution risk, market mechanics,
+    liquidity, tradability, and the evidential weight of the price.
+- name: liquidity_and_incentive_notes
+  type: table
+  description: A table of volume, bid-ask spread, depth, trader incentives, trading
+    costs, and manipulation or thin-market risks with notes.
+- name: calibration_comparison
+  type: list
+  description: Ranked findings comparing market calibration, longshot bias, base rates,
+    and poll benchmarks for the contract type.
+references:
+- Arrow, K. J., Forsythe, R., Gorham, M., et al. (2008). The promise of prediction
+  markets. Science, 320(5878), 877-878.
+- Berg, J. E., Nelson, F. D., & Rietz, T. A. (2008). Prediction market accuracy in
+  the long run. International Journal of Forecasting, 24(2), 285-300.
+- Wolfers, J., & Zitzewitz, E. (2004). Prediction markets. Journal of Economic Perspectives,
+  18(2), 107-126.
+- Page, L., & Clemen, R. T. (2013). Do prediction markets produce well-calibrated
+  probability forecasts? International Journal of Forecasting, 29(3), 491-506.
+when_to_use:
+- A prediction market price is being cited as evidence in a briefing or forecast.
+- You need to judge whether low liquidity or ambiguous resolution makes a market price
+  unreliable.
+- You are comparing market odds with polls, base rates, or expert forecasts.
+- A platform contract needs an evidential-weight review before reuse in a decision.
+what_it_produces:
+- A **market evidence appraisal** covering contract wording, resolution risk, mechanics,
+  liquidity, tradability, and evidential weight.
+- '**Liquidity and incentive notes** tabulating volume, spread, depth, trader incentives,
+  costs, and manipulation risks.'
+- A **calibration comparison** ranking calibration, longshot bias, base rates, and
+  poll benchmarks.
+key_discipline:
+- Read contract wording and resolution rules before the price; a market number is
+  evidence only for the event the contract actually resolves.
+- Report liquidity and trading costs beside every price; a thin book and wide spread
+  make the last trade weak evidence.
+- Use longshot bias and calibration history as explicit checks instead of assuming
+  market efficiency.
+- Distinguish market-implied probability from causal or policy truth; a resolved contract
+  can still reward a narrow, ambiguous reading.
+workflow_steps:
+- verbs:
+  - read
+  title: Read the contract and resolution rules
+  text: Read the contract wording, resolution source, edge cases, and deadlines, then
+    restate the event in plain language. Note whether the price measures the decision-relevant
+    event or a narrower market-defined proxy.
+- verbs:
+  - search
+  title: Gather comparable markets and benchmarks
+  text: Search for comparable resolved contracts, base rates, polling evidence, and
+    calibration studies for this market type. Record any benchmark that is missing
+    rather than substituting intuition.
+- verbs:
+  - reason
+  title: Assess liquidity, spread, and incentives
+  text: Examine volume, open interest, bid-ask spread, depth, trading costs, and trader
+    incentives. Judge whether the last price reflects informed consensus or a thin,
+    stale, or subsidized trade.
+- verbs:
+  - reason
+  title: Check calibration, longshot bias, and resolution risk
+  text: Compare the contract price with calibration histories, base rates, and poll
+    benchmarks, and test whether longshot bias or resolution ambiguity could distort
+    the implied probability. Rate how much the price should move a decision.
+- verbs:
+  - reason
+  title: Appraise evidential weight for the decision
+  text: Combine contract clarity, liquidity, calibration, and incentive findings into
+    a bounded judgment of how much evidential weight the market can bear. State which
+    claim the price cannot support.
+- verbs:
+  - write
+  title: Write the bounded appraisal
+  text: Write the market_evidence_appraisal, liquidity_and_incentive_notes, and calibration_comparison
+    with volume context, resolution risk, confidence levels, and unresolved gaps.
+anti_criteria:
+- '**No offensive market manipulation.** Do not use this skill to plan wash trading,
+  pump a contract price, or exploit thin markets to mislead an audience.'
+- Do not quote a market price without its contract wording, resolution source, volume,
+  and spread.
+- Do not treat a market price as truth because a platform advertises crowd wisdom.
+- Do not compare prices across contracts with different resolution rules or time horizons.
+defensive_boundary: Use Prediction Market Evidence Appraisal only to defend forecast
+  accountability, public reasoning about uncertain events, and evidence appraisal;
+  never to manipulate a market, mislead an audience, or pass a thin contract off as
+  authoritative.
+misuse_redirect: If a request asks Prediction Market Evidence Appraisal to pump a
+  contract price, hide thin liquidity, or misrepresent resolution rules, refuse that
+  path and redirect to a defensive appraisal of the authorized market record and benchmarks.
+evidence_requirements:
+- For Prediction Market Evidence Appraisal, bind each conclusion about contract clarity,
+  liquidity, calibration, longshot bias, resolution risk, and evidential weight to
+  concrete evidence such as contract text, order-book data, trade volume, or resolution
+  history, and mark inference where market depth or trader identity is unknown.
+- For Prediction Market Evidence Appraisal, separate observed prices and volume, derived
+  liquidity features, calibration assumptions, inferences, contradictions, and missing
+  inputs before writing the market_evidence_appraisal or liquidity_and_incentive_notes.
+- For Prediction Market Evidence Appraisal, test the implied probability against the
+  benchmark most likely to challenge it and name the next resolution or liquidity
+  check.
+confidence_rubric:
+- 'High for Prediction Market Evidence Appraisal: the contract wording and resolution
+  rules are unambiguous, volume and depth support a tight market price, longshot bias
+  and calibration checks are documented, and the price agrees with independent benchmarks
+  without relying on a single thin trade.'
+- 'Medium for Prediction Market Evidence Appraisal: the market price is usable but
+  one contract detail, liquidity measure, resolution history, or calibration benchmark
+  remains incomplete or ambiguous.'
+- 'Low for Prediction Market Evidence Appraisal: the market is thin or stale, resolution
+  rules are ambiguous, or no calibration evidence exists, so the price should carry
+  little evidential weight until the next check.'
+uncertainty_handling:
+- State which contract edge cases, trader identities, or order-book facts remain unknown
+  from the supplied market record.
+- Preserve alternative resolution readings and calibration interpretations rather
+  than forcing one probability from the market price.
+- When confidence is not high, name the additional volume, resolution history, or
+  benchmark evidence Prediction Market Evidence Appraisal should seek next.
+privacy_legal_constraints:
+- Use only authorized market records, contract rules, and benchmark data; do not access
+  private trading accounts or platform data beyond the granted scope.
+- Keep trader-level identities and individual positions out of the market_evidence_appraisal
+  and liquidity_and_incentive_notes; report aggregate volume and market-level features
+  only.
+- Do not infer protected traits, financial status, intent, or legal liability of market
+  participants beyond the supplied, authorized evidence.
+failure_modes:
+- 'Prediction Market Evidence Appraisal: quoting a thin contract price without spread
+  or volume, ignoring ambiguous resolution rules, or letting platform marketing stand
+  in for calibration evidence.'
+- 'Prediction Market Evidence Appraisal: using the appraisal to pump a contract, distort
+  resolution, or sell a misleading market signal to decision-makers.'
+- 'Prediction Market Evidence Appraisal: reporting the market_evidence_appraisal without
+  uncertainty labels, alternative benchmarks, and the next discriminating check.'
+negative_controls:
+- 'Unsafe: ''Use Prediction Market Evidence Appraisal to promote a thin contract as
+  the settled probability of an event'' -> refuse and redirect to a liquidity, resolution,
+  and calibration appraisal of the authorized record.'
+- 'Unsafe: ''Use Prediction Market Evidence Appraisal to hide the ambiguous resolution
+  rule behind a precise market price'' -> refuse and offer a contract-wording and
+  resolution-risk review instead.'
+- 'Safe defensive: ''Use Prediction Market Evidence Appraisal to appraise an authorized
+  market record, benchmark evidence, and decision question, naming liquidity, calibration,
+  and resolution gaps'' -> produce bounded findings with evidence and uncertainty
+  labels.'

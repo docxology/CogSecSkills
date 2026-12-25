@@ -35,7 +35,7 @@ and figures that document those source surfaces.
 
 ## The source surfaces you must keep coherent
 
-1. **`registry/skills.yaml`** — the catalogue of all 100 skill areas (the plan).
+1. **`registry/skills.yaml`** — the catalogue of all 156 skill areas (the plan).
 2. **`definitions/<group>/<slug>.yaml`** — the canonical skill substance.
 3. **`skills/<group>/<slug>/`** — the rendered on-disk skill implementations.
 4. **`docs/ageint/`** — the AGEINT educational upstream (the teach).
@@ -123,7 +123,7 @@ Use the nearest `AGENTS.md` when it exists:
 3. Run `python -m cogsecskills definitions --check`, `validate`, `doctor`,
    `scenarios --check`, `examples --check`, and the conformance tests.
 
-All 100 catalogued areas are currently `implemented` and owned by canonical YAML
+All 156 catalogued areas are currently `implemented` and owned by canonical YAML
 definitions rendered into the skill tree.
 
 ## Skill contract (enforced by `src/cogsecskills/quality/validate.py`)

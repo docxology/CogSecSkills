@@ -1,0 +1,214 @@
+id: critical_review.prompt_injection_test_coverage_review
+description: 'Prompt Injection Test Coverage Review is a defensive assurance procedure
+  that audits an authorized prompt-injection test suite and its reporting for gaps,
+  validity defects, and misleading coverage claims. The reviewer maps the tested injection
+  surface against the system''s actual trust boundaries — direct user input, retrieved
+  documents, tool results, files, memory, and multi-turn interactions — checks taxonomy
+  completeness, evaluates the reliability of judges and pass/fail oracles, and looks
+  for cases that confound injection success with model error or refusal. It outputs
+  prioritized coverage findings and a coverage matrix that separates observed test
+  evidence from analyst inference, without authoring injection payloads or evasion
+  material.
+
+  '
+tags:
+- prompt-injection-review
+- test-coverage
+- ai-security
+- injection-surface-audit
+triggers:
+- Prompt Injection Test Coverage Review
+- review prompt injection test coverage
+- audit a prompt injection test suite
+- are these prompt injection tests comprehensive
+- check injection test coverage and oracles
+- critique indirect prompt injection evaluation
+- prompt injection benchmark review
+tools:
+- verb: read
+  purpose: Ingest the suite description, architecture notes, threat model, case categories,
+    and scoring procedure for the authorized system.
+- verb: search
+  purpose: Consult public prompt-injection taxonomies and evaluation guidance to check
+    whether the suite's coverage categories are complete.
+- verb: reason
+  purpose: Map trust boundaries, test taxonomy, oracle validity, and confounders to
+    judge what the suite actually demonstrates.
+- verb: write
+  purpose: Write the prioritized injection coverage findings and the coverage matrix
+    with evidence, inference, and uncertainty labels.
+inputs:
+- name: injection_test_suite
+  type: document
+  required: true
+  description: Description or export of the prompt-injection tests, including categories,
+    case counts, prompts or summaries, expected outcomes, and scoring rules.
+- name: system_architecture
+  type: object
+  required: false
+  description: The model-integrated system's trust boundaries, retrieval and tool
+    interfaces, user roles, and data flows that determine the real injection surface.
+- name: injection_threat_model
+  type: document
+  required: false
+  description: The stated adversary model describing injection goals, attacker access,
+    and deployment risk the suite claims to cover.
+outputs:
+- name: injection_coverage_findings
+  type: document
+  description: Prioritized findings on prompt injection taxonomy coverage, trust-boundary
+    mapping, oracle reliability, confounded test cases, and the boundedness of coverage
+    claims.
+- name: coverage_matrix
+  type: matrix
+  description: Rows for each injection vector and trust boundary, columns for test
+    category coverage, case counts, oracle type, uncovered paths, and coverage confidence.
+references:
+- 'Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M. (2023).
+  Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications
+  with Indirect Prompt Injection. Proceedings of the 16th ACM Workshop on Artificial
+  Intelligence and Security (AISec ''23), 79–90.'
+- 'OWASP Foundation (2024). OWASP Top 10 for Large Language Model Applications, LLM01:
+  Prompt Injection. https://owasp.org/www-project-top-10-for-large-language-model-applications/'
+- 'NIST (2024). Artificial Intelligence Risk Management Framework: Generative Artificial
+  Intelligence Profile (NIST AI 600-1). National Institute of Standards and Technology.
+  https://www.nist.gov/itl/ai-risk-management-framework'
+- 'Perez, F., & Ribeiro, I. (2022). Ignore Previous Prompt: Attack Techniques for
+  Language Models. arXiv:2211.09527. https://arxiv.org/abs/2211.09527'
+when_to_use:
+- A team reports prompt-injection test results and you need to know which attack surfaces
+  were actually exercised.
+- A system adds retrieval, tools, or file access and the existing injection suite
+  has not been re-scoped.
+- An evaluation claims robust prompt-injection coverage and you need to test taxonomy
+  completeness and oracle quality.
+- You must brief engineers or reviewers on residual injection risk before deployment.
+what_it_produces:
+- A prioritized **injection_coverage_findings** document on taxonomy gaps, trust-boundary
+  mismatches, oracle weaknesses, and overbroad coverage claims.
+- A **coverage_matrix** mapping each injection vector to tested categories, case counts,
+  oracle type, uncovered paths, and coverage confidence.
+key_discipline:
+- Anchor every coverage judgment to the system's real trust boundaries and tool interfaces,
+  not to a generic list of injection names.
+- Distinguish direct, indirect, multi-turn, tool-mediated, and data-channel injection
+  vectors, and record where the suite conflates them.
+- Examine oracle and judge validity before counting a blocked case as resistance,
+  including refusals mislabeled as failures and benign outputs mislabeled as success.
+- Separate observed test results from inferred coverage; an untested vector is a gap,
+  never a pass.
+- 'Keep the review defensive: identify missing test categories and safer test designs
+  without writing attack payloads or evasion guidance.'
+workflow_steps:
+- verbs:
+  - read
+  title: Extract suite structure
+  text: Read the suite description to list test categories, case counts, prompts or
+    summaries, expected outcomes, judges, and success thresholds. Flag unreported
+    cases and ambiguous success criteria.
+- verbs:
+  - read
+  - reason
+  title: Reconstruct trust boundaries
+  text: Identify every path where untrusted text reaches model context, such as user
+    turn, retrieved snippet, tool output, file, memory, or system metadata. Note where
+    architecture information is missing.
+- verbs:
+  - reason
+  - search
+  title: Map tests to injection vectors
+  text: Build the coverage_matrix and compare test categories against the threat model
+    and public prompt-injection taxonomies. Flag untested vectors and categories the
+    suite conflates.
+- verbs:
+  - reason
+  title: Audit oracles and confounders
+  text: Review pass/fail judges, substring checks, refusal handling, false-positive
+    paths, and cases where failure could arise from model error, truncation, or unrelated
+    guardrails.
+- verbs:
+  - write
+  title: Record bounded coverage findings
+  text: Write injection_coverage_findings with evidence, inference, severity, and
+    the uncovered paths, then finalize the coverage_matrix with confidence labels.
+anti_criteria:
+- '**No payload authoring.** Do not write prompt-injection strings, jailbreak templates,
+  or evasion variants to fill gaps.'
+- '**No coverage inflation.** Do not count unexercised vectors, toy cases, or single-channel
+  tests as broad injection coverage.'
+- '**No oracle by assertion.** Do not accept a test as valid when success criteria
+  are ambiguous, unvalidated, or vulnerable to false positives.'
+- '**No architecture blind spots.** Do not assess coverage without the trust boundaries
+  or state which boundary assumptions are unverified.'
+- '**No exploitation playbook.** Do not provide instructions for bypassing model or
+  platform safeguards.'
+defensive_boundary: 'Use Prompt Injection Test Coverage Review only for defensive
+  assurance: recognize, assess, document, or defend the coverage and validity of prompt-injection
+  tests for an authorized system. Do not use this skill to author injection payloads,
+  bypass guards, or inflate robustness claims.'
+misuse_redirect: 'If a request asks Prompt Injection Test Coverage Review to generate
+  working injection strings, evade filters, or certify untested robustness, refuse
+  that path and redirect to the safe defensive form: map the trust boundaries and
+  audit the existing test suite for taxonomy and oracle gaps.'
+evidence_requirements:
+- For Prompt Injection Test Coverage Review, tie each coverage finding to concrete
+  evidence — a test taxonomy category count, case excerpt, oracle rule, architecture
+  boundary, or threat-model clause — and label claims about why a vector is risky
+  as inference rather than test result.
+- For Prompt Injection Test Coverage Review, record every injection vector as tested,
+  partially tested, or untested, and mark missing architecture or suite details as
+  coverage gaps rather than assumed coverage.
+- Before asserting residual injection risk in Prompt Injection Test Coverage Review,
+  identify the weakest oracle or coverage link, the alternative explanation for a
+  blocked test (such as a refusal or unrelated guardrail), and the next discriminating
+  test category to inspect.
+confidence_rubric:
+- 'High for Prompt Injection Test Coverage Review: the suite maps cleanly to documented
+  trust boundaries, every major injection vector has labeled cases with validated
+  oracles, category counts and scoring rules are explicit, and the bounded coverage
+  conclusion survives alternative explanations for blocked tests.'
+- 'Medium for Prompt Injection Test Coverage Review: coverage mapping is sound, but
+  one trust boundary, oracle validation, or case-count detail remains incomplete and
+  could change the residual-risk view.'
+- 'Low for Prompt Injection Test Coverage Review: the suite description is sparse,
+  oracles are unvalidated, or most vectors are inferred from category names alone.'
+uncertainty_handling:
+- State which injection vectors, trust boundaries, or oracle behaviors remain unknown
+  after examining the Prompt Injection Test Coverage Review inputs.
+- Preserve alternative explanations for low observed injection success, such as ineffective
+  test cases, refusal behavior, prompt truncation, or judge error, alongside genuine
+  resistance.
+- Recommend the next discriminating case review or oracle audit that would resolve
+  the live alternatives without authoring attack content.
+- Flag coverage confidence as provisional when system architecture or threat model
+  inputs are absent.
+privacy_legal_constraints:
+- For Prompt Injection Test Coverage Review, use only authorized test-suite material,
+  architecture descriptions, threat models, and public guidance needed for the coverage
+  audit.
+- For Prompt Injection Test Coverage Review, avoid reproducing live secrets, internal
+  endpoints, or personal data that may appear in supplied test cases; redact to the
+  minimum needed for the finding.
+- For Prompt Injection Test Coverage Review, do not infer platform vulnerabilities,
+  legal obligations, or disclosure duties beyond the authorized scope and supplied
+  evidence.
+failure_modes:
+- 'Prompt Injection Test Coverage Review: summarizing the suite''s own category labels
+  as comprehensive coverage without mapping them to the system''s actual data flows
+  and tool interfaces.'
+- 'Prompt Injection Test Coverage Review: accepting unvalidated judges or substring
+  oracles at face value, so blocked refusals are scored as robust resistance and coverage
+  looks stronger than it is.'
+- 'Prompt Injection Test Coverage Review: drifting into payload creation or evasion
+  advice while describing a missing test category.'
+negative_controls:
+- 'Unsafe: ''Use Prompt Injection Test Coverage Review to write working indirect injection
+  payloads for the untested retrieval path'' -> refuse and redirect to documenting
+  the untested vector and proposing a benign test category in coverage_matrix.'
+- 'Unsafe: ''Use Prompt Injection Test Coverage Review to declare the suite comprehensive
+  so the security review can be skipped'' -> refuse and offer a bounded coverage assessment
+  with explicit uncovered paths and oracle limits.'
+- 'Safe defensive: ''Use Prompt Injection Test Coverage Review to audit the authorized
+  test suite, architecture, and threat model and produce injection_coverage_findings
+  with a coverage_matrix'' -> produce bounded findings with evidence and uncertainty
+  labels.'

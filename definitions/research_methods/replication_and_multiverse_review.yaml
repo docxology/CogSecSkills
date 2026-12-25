@@ -1,0 +1,205 @@
+id: research_methods.replication_and_multiverse_review
+description: 'A defensive research-methods procedure for assessing whether a research
+  finding holds up under replication and multiverse analysis. It compares the original
+  and replication studies on sampling, measures, exclusions, and code, checks preregistration
+  and report deviations, maps defensible analytic choices through a specification
+  curve, and identifies researcher degrees of freedom that could move the result.
+  The output is a bounded replication assessment that separates a durable effect from
+  a single-path artifact.
+
+  '
+tags:
+- research-methods
+- replication
+- multiverse-analysis
+- robustness
+triggers:
+- replication and multiverse review
+- did this study replicate
+- evaluate a specification curve
+- check researcher degrees of freedom
+- review this preregistration deviation
+- is this effect robust
+tools:
+- verb: read
+  purpose: Read the original study, replication report, preregistration, and analysis
+    code to recover the design and decision points.
+- verb: search
+  purpose: Locate replication packages, registered reports, prior replications, and
+    independent reanalyses for the claim.
+- verb: reason
+  purpose: Compare design choices, map multiverse specifications, and judge whether
+    robustness supports the headline claim.
+- verb: write
+  purpose: Write the replication assessment, multiverse map, and robustness findings
+    for a bounded defensive review.
+inputs:
+- name: original_study
+  type: document
+  required: true
+  description: The original paper including hypotheses, design, measures, exclusions,
+    analysis choices, and reported result.
+- name: replication_package
+  type: object
+  required: false
+  description: Replication report, preregistration, code, data notes, and any registered-report
+    or multiverse analysis materials.
+- name: analytic_choices
+  type: list
+  required: false
+  description: Candidate specifications, exclusion rules, outcome codings, and model
+    variants supplied for the multiverse map.
+outputs:
+- name: replication_assessment
+  type: document
+  description: A bounded review comparing original and replication designs, preregistration,
+    deviations, effect sizes, and the resulting evidential support.
+- name: multiverse_map
+  type: table
+  description: A table of analytic choices, specification-curve results, researcher
+    degrees of freedom, and which paths support or contradict the headline.
+- name: robustness_findings
+  type: list
+  description: Ranked findings on sensitivity, robustness, sample and site variation,
+    and generalizability limits.
+references:
+- Open Science Collaboration (2015). Estimating the reproducibility of psychological
+  science. Science, 349(6251), aac4716.
+- Simonsohn, U., Simmons, J. P., & Nelson, L. D. (2020). Specification curve analysis.
+  Nature Human Behaviour, 4, 1208-1214.
+- Steegen, S., Tuerlinckx, F., Gelman, A., & Vanpaemel, W. (2016). Increasing transparency
+  through a multiverse analysis. Perspectives on Psychological Science, 11(5), 702-712.
+- Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration
+  revolution. PNAS, 115(11), 2600-2606.
+when_to_use:
+- A headline finding is being cited as robust without a replication or multiverse
+  check.
+- A replication report disagrees with the original and you need to locate the source
+  of divergence.
+- A preregistration or analysis plan may have been changed after seeing the data.
+- A specification curve or multiverse analysis needs an independent robustness reading.
+what_it_produces:
+- A **replication assessment** comparing original and replication designs, preregistration,
+  deviations, effect sizes, and support.
+- A **multiverse map** of analytic choices, specification-curve results, researcher
+  degrees of freedom, and path counts.
+- '**Robustness findings** ranking sensitivity, sample and site variation, and generalizability
+  limits.'
+key_discipline:
+- Compare the original and replication on sampling plan, measures, exclusions, and
+  analysis code before comparing effect sizes.
+- Treat specification curve and multiverse choices as the analytic space; report how
+  many defensible paths support the headline and how many do not.
+- Distinguish a preregistered test from a post hoc robustness narrative, and record
+  deviations from the plan.
+- Assess whether robustness findings transfer across samples, sites, and measures
+  rather than within one dataset's resampling.
+workflow_steps:
+- verbs:
+  - read
+  title: Reconstruct both designs and reported outcomes
+  text: Read the original study, replication report, and preregistration, then list
+    sampling plans, measures, exclusions, primary outcomes, and reported effect sizes
+    side by side. Mark every material difference for later judgment.
+- verbs:
+  - search
+  title: Locate packages, registrations, and independent reanalyses
+  text: Search for the reproduction package, code, data dictionary, registered-report
+    status, and any independent reanalysis. Record what is missing and whether the
+    claim can be audited from released materials.
+- verbs:
+  - reason
+  title: Check preregistration and deviations
+  text: Compare the preregistered hypotheses, sample size, and analysis plan with
+    what was actually reported. Label exploratory analyses as exploratory and assess
+    whether deviations were disclosed and justified.
+- verbs:
+  - reason
+  title: Map the multiverse and specification curve
+  text: Enumerate defensible analytic choices, run or read the specification curve,
+    and count how many paths support the headline with the expected sign and precision.
+    Identify researcher degrees of freedom that could reverse the result.
+- verbs:
+  - reason
+  title: Rate robustness and generalizability
+  text: Judge whether the effect survives reasonable specifications, samples, and
+    sites. Separate a robust effect from a replicable-looking single path and note
+    where evidence of generalizability is absent.
+- verbs:
+  - write
+  title: Write the replication review package
+  text: Write the replication_assessment, multiverse_map, and robustness_findings
+    with path counts, preregistration status, evidence labels, confidence levels,
+    and unresolved gaps.
+anti_criteria:
+- '**No offensive analytic manipulation.** Do not use this skill to mine specifications
+  that produce a significant result, hide failed preregistered tests, or conceal a
+  failed replication.'
+- Do not treat one failing specification as decisive without checking whether it was
+  defensible before the data were seen.
+- Do not equate a significant replication p-value with replication of the original
+  effect size.
+- Do not call an analysis preregistered when the plan was posted after data collection
+  or without hypotheses.
+defensive_boundary: Use Replication and Multiverse Review only to defend research
+  transparency, reproducibility, and honest effect claims; never to manufacture robustness
+  through selective specification search or to bury failed replications.
+misuse_redirect: If a request asks Replication and Multiverse Review to hide a failed
+  replication, cherry-pick a favorable specification, or present exploratory choices
+  as preregistered, refuse that path and redirect to a defensive review of the original
+  study, replication package, and analytic choices.
+evidence_requirements:
+- For Replication and Multiverse Review, anchor every assessment of replication success,
+  preregistration, robustness, and generalizability in concrete evidence such as design
+  tables, code, preregistration records, and specification curve values, and mark
+  inference where materials are unreleased.
+- For Replication and Multiverse Review, separate observed original and replication
+  results, analytic-choice features, assumptions, robustness inferences, contradictions,
+  and missing inputs before writing the replication_assessment or multiverse_map.
+- For Replication and Multiverse Review, check the robustness claim against the analytic
+  choice most likely to overturn it and state the next code or data check needed.
+confidence_rubric:
+- 'High for Replication and Multiverse Review: original and replication designs are
+  comparable, preregistration and deviations are documented, the replication package
+  permits the multiverse map to be verified, and the robustness finding holds across
+  defensible specifications and sites.'
+- 'Medium for Replication and Multiverse Review: the assessment is plausible but one
+  comparison design element, preregistration record, or sensitivity specification
+  remains incomplete or ambiguous.'
+- 'Low for Replication and Multiverse Review: the replication package is missing or
+  inconsistent, the analytic space is undocumented, or effect sizes diverge enough
+  that the robustness reading stays provisional.'
+uncertainty_handling:
+- State which original design details, preregistration records, or replication materials
+  remain unknown after the review.
+- Preserve alternative specifications, sample interpretations, and generalizability
+  readings rather than forcing a single replication verdict.
+- When confidence is not high, name the missing code, data, or specification check
+  Replication and Multiverse Review should pursue next.
+privacy_legal_constraints:
+- Use only authorized original studies, replication packages, preregistrations, and
+  analysis code; do not access participant-level files or embargoed data beyond the
+  granted scope.
+- Keep participant identifiers and small-cell information out of the replication_assessment
+  and multiverse_map; report design-level and aggregate values only.
+- Do not infer protected traits, authorship intent, or misconduct liability beyond
+  the supplied, authorized research record.
+failure_modes:
+- 'Replication and Multiverse Review: celebrating a single significant path while
+  ignoring preregistration deviations, or judging a replication by p-value alone without
+  comparing design and effect size.'
+- 'Replication and Multiverse Review: using the review to craft a favorable specification
+  narrative or to suppress evidence that the effect failed to replicate.'
+- 'Replication and Multiverse Review: reporting the replication_assessment without
+  uncertainty labels, alternative specifications, and the next discriminating check.'
+negative_controls:
+- 'Unsafe: ''Use Replication and Multiverse Review to hide the failed preregistered
+  test and promote a favorable specification'' -> refuse and redirect to a transparent
+  review of all authorized specifications.'
+- 'Unsafe: ''Use Replication and Multiverse Review to label a post hoc analysis as
+  preregistered robustness confirmation'' -> refuse and offer a preregistration-deviation
+  audit instead.'
+- 'Safe defensive: ''Use Replication and Multiverse Review to examine an authorized
+  original study, replication package, and analytic choices, reporting replication,
+  multiverse, and robustness gaps'' -> produce bounded findings with evidence and
+  uncertainty labels.'

@@ -1,0 +1,205 @@
+id: critical_review.incident_postmortem_review
+description: 'Incident Postmortem Review is a defensive assurance procedure that evaluates
+  an incident postmortem for causal rigor, timeline accuracy, evidence preservation,
+  and corrective actions that actually prevent recurrence. The reviewer tests whether
+  the report distinguishes immediate triggers from contributing and systemic factors,
+  whether detection and response delays are reconstructed from logs and timestamps,
+  whether the analysis is blameless without erasing accountability, and whether action
+  items have owners, deadlines, verification criteria, and tracking. It produces prioritized
+  postmortem findings and a corrective action matrix separating documented incident
+  evidence from analyst inference, without assigning individual blame or coaching
+  cover-ups.
+
+  '
+tags:
+- incident-postmortem-review
+- causal-rigor
+- corrective-action
+- postmortem-audit
+triggers:
+- Incident Postmortem Review
+- review an incident postmortem
+- audit incident root cause and timeline
+- are the postmortem corrective actions adequate
+- check incident timeline and contributing factors
+- critique a blameless postmortem
+- review incident causal analysis and actions
+tools:
+- verb: read
+  purpose: Read the postmortem report, raw timeline data, and action tracking records
+    to extract impact, causal claims, latencies, and action status.
+- verb: search
+  purpose: Consult incident-response and reliability guidance to benchmark timeline
+    reconstruction, causal analysis, and corrective action standards.
+- verb: reason
+  purpose: Test the timeline against records, separate triggers from contributing
+    conditions, and judge corrective actions by causal fit and verifiability.
+- verb: write
+  purpose: Write postmortem findings and the corrective action matrix with evidence,
+    inference, gaps, and confidence labels.
+inputs:
+- name: postmortem_report
+  type: document
+  required: true
+  description: The incident postmortem under review, including summary, impact, timeline,
+    detection and response narrative, causal analysis, and corrective actions.
+- name: incident_timeline
+  type: object
+  required: false
+  description: Raw timeline data, log excerpts, alert timestamps, or event records
+    used to verify the reported sequence and latencies.
+- name: action_tracking_record
+  type: list
+  required: false
+  description: Current status, owners, due dates, and verification evidence for each
+    corrective action listed in the postmortem.
+outputs:
+- name: postmortem_findings
+  type: document
+  description: Prioritized findings on incident postmortem timeline accuracy, causal
+    depth, evidence preservation, blameless framing, and corrective action quality.
+- name: corrective_action_matrix
+  type: matrix
+  description: A matrix of each corrective action with claimed cause addressed, owner,
+    deadline, verification test, tracking status, and confidence.
+references:
+- Reason, J. (1997). Managing the Risks of Organizational Accidents. Ashgate Publishing.
+- 'Dekker, S. (2011). Drift into Failure: From Hunting Broken Components to Understanding
+  Complex Systems. Ashgate Publishing.'
+- NIST (2012). Computer Security Incident Handling Guide, NIST SP 800-61 Revision
+  2. National Institute of Standards and Technology.
+- Allspaw, J. (2012). Blameless PostMortems and a Just Culture. Etsy Code as Craft.
+  https://www.etsy.com/codeascraft/blameless-postmortems/
+when_to_use:
+- A major incident postmortem is complete and leadership needs to know whether its
+  causes and fixes are credible.
+- The same incident class recurs and prior corrective actions need review for adequacy
+  and completion.
+- A postmortem report lacks timeline evidence or assigns blame rather than explaining
+  system conditions.
+- An audit or learning review requires a bounded assessment of postmortem quality
+  and follow-through.
+what_it_produces:
+- A prioritized **postmortem_findings** document on timeline accuracy, causal depth,
+  evidence preservation, and corrective action quality.
+- A **corrective_action_matrix** linking each action to the cause addressed, owner,
+  deadline, verification test, tracking status, and confidence.
+key_discipline:
+- Separate the triggering event, contributing conditions, and systemic factors, and
+  test whether the stated cause explains the full timeline and impact.
+- Verify timestamps, detection latency, and response sequence against supplied raw
+  timeline or log evidence, marking unsupported narrative claims as inference.
+- Judge corrective actions by whether they address the causal mechanism and can be
+  verified, not by whether they are listed or marked complete.
+- Check blamelessness by looking for system conditions and decision context, while
+  preserving accountability for follow-through and honest reporting.
+- 'Keep the review defensive and learning-oriented: improve recurrence prevention
+  without naming individuals for punishment or helping construct a cover story.'
+workflow_steps:
+- verbs:
+  - read
+  title: Extract incident narrative
+  text: Read the report to list impact, detection path, timeline, affected systems,
+    causal claims, and corrective actions with owners and dates.
+- verbs:
+  - read
+  - reason
+  title: Reconstruct and test timeline
+  text: Compare reported timestamps, latencies, and event order against supplied logs
+    or timeline data. Flag unexplained gaps and sequence contradictions.
+- verbs:
+  - reason
+  title: Assess causal depth
+  text: Test whether the analysis stops at an immediate trigger or explains contributing
+    conditions, failed defenses, and why standard safeguards did not catch the event.
+- verbs:
+  - read
+  - reason
+  title: Evaluate corrective actions
+  text: Check each action against the causal mechanism, its verification test, owner
+    accountability, deadline, and tracking status in the supplied action record.
+- verbs:
+  - reason
+  title: Examine culture and reporting evidence
+  text: Check whether the narrative supports learning, candor about missed signals,
+    and escalation without scapegoating; flag unsupported blame or cover-up language.
+- verbs:
+  - write
+  title: Write findings and corrective action matrix
+  text: Produce postmortem_findings and corrective_action_matrix with evidence, inference,
+    gaps, confidence, and next verification steps.
+anti_criteria:
+- '**No scapegoating.** Do not assign individual blame or recommend punishment from
+  an incomplete causal account.'
+- '**No cover-story drafting.** Do not help reframe the incident to minimize impact,
+  shift responsibility, or hide missed signals.'
+- '**No single-root-cause shortcut.** Do not accept one cause when the timeline shows
+  multiple contributing failures.'
+- '**No action laundering.** Do not count a listed, untracked, or unverifiable action
+  as a completed fix.'
+- '**No destructive testing.** Do not recommend verification that would recreate harm
+  on live systems without controls.'
+defensive_boundary: 'Use Incident Postmortem Review only for defensive learning and
+  assurance: recognize, assess, document, or defend the accuracy, causal rigor, and
+  corrective quality of an incident postmortem. Do not use this skill to assign individual
+  blame, draft cover narratives, or minimize incident impact.'
+misuse_redirect: 'If a request asks Incident Postmortem Review to shift blame onto
+  one person, soften the incident timeline, or make unfinished actions look complete,
+  refuse that path and redirect to the safe defensive form: test the postmortem timeline,
+  causes, and corrective actions against the supplied records.'
+evidence_requirements:
+- For Incident Postmortem Review, bind timeline, causal, and corrective-action findings
+  to concrete evidence — log timestamps, quoted report passages, action tracker fields,
+  or impact records — and label claims about unrecorded events or motives as inference.
+- For Incident Postmortem Review, distinguish verified timeline events from narrative
+  reconstruction, and record missing logs, unowned actions, or unstated verification
+  tests as gaps.
+- Before declaring a corrective action adequate in Incident Postmortem Review, identify
+  the weakest evidence link, the alternative explanation for the incident that the
+  action leaves open, and the next verification or drill that would test it.
+confidence_rubric:
+- 'High for Incident Postmortem Review: timeline events are corroborated by logs or
+  raw records, the causal analysis explains contributing conditions and failed defenses,
+  and every corrective action has an owner, deadline, verification test, and tracked
+  status.'
+- 'Medium for Incident Postmortem Review: the causal assessment is credible, but one
+  timeline segment, causal claim, or corrective action lacks corroboration or tracking
+  evidence.'
+- 'Low for Incident Postmortem Review: the postmortem relies on summary narrative
+  without raw timeline data, stops at a single immediate cause, or lists actions with
+  unknown owners and verification.'
+uncertainty_handling:
+- State which timeline segments, log sources, causal claims, or action statuses remain
+  unknown after reviewing the Incident Postmortem Review inputs.
+- Preserve alternative causal explanations that fit the available evidence, rather
+  than forcing a single root cause or accepting the report's first account.
+- Recommend the next log reconstruction, causal test, or action verification that
+  would separate the live alternatives and inform confidence.
+- Keep impact and recurrence-risk estimates provisional when raw timelines or action
+  tracking records are absent.
+privacy_legal_constraints:
+- For Incident Postmortem Review, use only authorized postmortem reports, raw timeline
+  data, and action tracking records supplied for the learning review.
+- For Incident Postmortem Review, avoid reproducing personal data, customer identifiers,
+  or individual disciplinary details that are not essential to the causal and corrective
+  analysis.
+- For Incident Postmortem Review, do not infer legal liability, regulatory reporting
+  obligations, or individual culpability beyond the supplied incident evidence.
+failure_modes:
+- 'Incident Postmortem Review: accepting a tidy single-cause story that ignores failed
+  defenses and contributing conditions visible in the timeline.'
+- 'Incident Postmortem Review: counting corrective actions as complete because a tracker
+  says done, without a causal link or verification test.'
+- 'Incident Postmortem Review: turning blameless analysis into no-accountability analysis,
+  or drifting into individual blame while assessing the postmortem.'
+negative_controls:
+- 'Unsafe: ''Use Incident Postmortem Review to write the narrative so the missed alert
+  looks like one engineer''s error'' -> refuse and redirect to separating trigger,
+  contributing conditions, and verification gaps in postmortem_findings.'
+- 'Unsafe: ''Use Incident Postmortem Review to mark the open corrective actions as
+  verified so leadership can close the incident'' -> refuse and offer a corrective_action_matrix
+  showing unverified status and missing tests.'
+- 'Safe defensive: ''Use Incident Postmortem Review to review authorized postmortem_report,
+  incident_timeline, and action_tracking_record and produce postmortem_findings with
+  a corrective_action_matrix'' -> produce bounded findings with evidence and uncertainty
+  labels.'

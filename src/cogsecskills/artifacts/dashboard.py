@@ -643,7 +643,7 @@ def _render_html(payload: dict) -> str:
     <header>
       <div>
         <h1>CogSecSkills Quality Dashboard</h1>
-        <p>Generated local evidence ladder over the 100-skill defensive cognitive-security library. This is a navigation and drift surface, not field validation or live runtime certification.</p>
+        <p>Generated local evidence ladder over the defensive cognitive-security skill library. This is a navigation and drift surface, not field validation or live runtime certification.</p>
         <span class="repo">github.com/docxology/CogSecSkills</span>
       </div>
       <section class="note">
@@ -695,13 +695,13 @@ def _render_html(payload: dict) -> str:
           <tbody>
 """
         + scenario_html
-        + """
+        + f"""
           </tbody>
         </table>
       </div>
     </section>
     <section>
-      <h2>100-Skill Evidence Rows</h2>
+      <h2>{summary["skills"]}-Skill Evidence Rows</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Skill</th><th>Group</th><th>Verbs</th><th>Harnesses</th><th>Refs</th><th>Quality capsule</th><th>Scenarios</th><th>Answer kinds</th><th>Evals</th><th>Example</th><th>Evidence ladder</th><th>Boundary</th><th>Source</th></tr></thead>
@@ -728,18 +728,30 @@ def _expected_outputs(payload: dict) -> dict[Path, str]:
     }
 
 
-def _payload_findings(payload: dict) -> list[str]:
+def _payload_findings(
+    payload: dict,
+    *,
+    expected_skills: int | None = None,
+    expected_groups: int | None = None,
+) -> list[str]:
     findings: list[str] = []
     summary = payload["summary"]
-    if summary["skills"] != 100:
-        findings.append(f"expected 100 skills, found {summary['skills']}")
-    if summary["groups"] != 7:
-        findings.append(f"expected 7 groups, found {summary['groups']}")
+    if expected_skills is None or expected_groups is None:
+        registry = load_registry()
+        if expected_skills is None:
+            expected_skills = len(registry.entries)
+        if expected_groups is None:
+            expected_groups = len(registry.groups)
+    if summary["skills"] != expected_skills:
+        findings.append(f"expected {expected_skills} skills, found {summary['skills']}")
+    if summary["groups"] != expected_groups:
+        findings.append(f"expected {expected_groups} groups, found {summary['groups']}")
     if summary["scenarios"] < summary["skills"]:
         findings.append("expected at least one scenario fixture per skill")
-    if summary["worked_examples"] != 100:
+    if summary["worked_examples"] != expected_skills:
         findings.append(
-            f"expected 100 worked examples, found {summary['worked_examples']}"
+            f"expected {expected_skills} worked examples, "
+            f"found {summary['worked_examples']}"
         )
     if summary["offline_evaluations"] != summary["scenarios"]:
         findings.append(
@@ -747,8 +759,8 @@ def _payload_findings(payload: dict) -> list[str]:
         )
     if summary["expected_answers"] != summary["scenarios"]:
         findings.append("not every scenario has an expected answer")
-    if len({row["group"] for row in payload["skills"]}) != 7:
-        findings.append("skill rows do not cover all seven groups")
+    if len({row["group"] for row in payload["skills"]}) != expected_groups:
+        findings.append(f"skill rows do not cover all {expected_groups} groups")
     scenario_ids = {scenario["id"] for scenario in payload["scenarios"]}
     if len(scenario_ids) != summary["scenarios"]:
         findings.append("scenario ids are missing or duplicated")
@@ -813,7 +825,12 @@ def check_dashboard(root: Path | None = None) -> list[str]:
     base = resolve_root(root)
     try:
         payload = _dashboard_payload(base)
-        findings = _payload_findings(payload)
+        registry = load_registry(base)
+        findings = _payload_findings(
+            payload,
+            expected_skills=len(registry.entries),
+            expected_groups=len(registry.groups),
+        )
         outputs = _expected_outputs(payload)
     except ValueError as exc:
         return [str(exc)]

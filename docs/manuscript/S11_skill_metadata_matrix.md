@@ -8,13 +8,13 @@ This generated matrix view summarizes group sizes, tool-verb coverage, AGEINT cr
 
 | Group | Title | Skills |
 | --- | --- | ---: |
-| `sat` | Structured Analytic Techniques | 34 |
-| `cognitive_security` | Cognitive Security | 24 |
-| `critical_review` | Critical Review & Assurance | 12 |
-| `osint_integrity` | OSINT & Source Integrity | 10 |
-| `counterintelligence` | Counterintelligence & Deception Detection | 8 |
-| `information_environment` | Information Environment & Influence Analysis | 7 |
-| `research_methods` | Research & Synthesis Methods | 5 |
+| `sat` | Structured Analytic Techniques | 42 |
+| `cognitive_security` | Cognitive Security | 36 |
+| `critical_review` | Critical Review & Assurance | 22 |
+| `osint_integrity` | OSINT & Source Integrity | 18 |
+| `counterintelligence` | Counterintelligence & Deception Detection | 14 |
+| `information_environment` | Information Environment & Influence Analysis | 13 |
+| `research_methods` | Research & Synthesis Methods | 11 |
 
 ## Tool Verb Usage By Group
 
@@ -31,13 +31,13 @@ This generated matrix view summarizes group sizes, tool-verb coverage, AGEINT cr
 \endhead
 \bottomrule
 \endfoot
-\texttt{sat} & 34 & 3 & 34 & 0 & 34 & 0 & 0 & 5\\
-\texttt{cognitive\_\allowbreak{}security} & 24 & 10 & 24 & 0 & 24 & 4 & 0 & 1\\
-\texttt{critical\_\allowbreak{}review} & 12 & 1 & 12 & 3 & 12 & 1 & 0 & 0\\
-\texttt{osint\_\allowbreak{}integrity} & 10 & 4 & 10 & 2 & 10 & 5 & 0 & 1\\
-\texttt{counterintelligence} & 8 & 0 & 8 & 0 & 8 & 0 & 0 & 0\\
-\texttt{information\_\allowbreak{}environment} & 7 & 6 & 7 & 0 & 7 & 1 & 0 & 0\\
-\texttt{research\_\allowbreak{}methods} & 5 & 2 & 5 & 0 & 5 & 1 & 0 & 0\\
+\texttt{sat} & 42 & 11 & 42 & 0 & 42 & 0 & 0 & 13\\
+\texttt{cognitive\_\allowbreak{}security} & 36 & 16 & 36 & 0 & 36 & 4 & 0 & 6\\
+\texttt{critical\_\allowbreak{}review} & 22 & 11 & 22 & 3 & 22 & 1 & 0 & 0\\
+\texttt{osint\_\allowbreak{}integrity} & 18 & 12 & 18 & 7 & 18 & 5 & 0 & 1\\
+\texttt{counterintelligence} & 14 & 4 & 14 & 0 & 14 & 0 & 0 & 2\\
+\texttt{information\_\allowbreak{}environment} & 13 & 12 & 13 & 0 & 13 & 1 & 0 & 0\\
+\texttt{research\_\allowbreak{}methods} & 11 & 8 & 11 & 0 & 11 & 1 & 0 & 0\\
 \end{longtable}
 \endgroup
 
@@ -47,13 +47,13 @@ This generated matrix view summarizes group sizes, tool-verb coverage, AGEINT cr
 <colgroup><col style="width:28%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
 <thead><tr><th scope="col">Group</th><th scope="col">read</th><th scope="col">search</th><th scope="col">write</th><th scope="col">exec</th><th scope="col">reason</th><th scope="col">web</th><th scope="col">delegate</th><th scope="col">ask</th></tr></thead>
 <tbody>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">sat</code></th><td style="vertical-align:top">34</td><td style="vertical-align:top">3</td><td style="vertical-align:top">34</td><td style="vertical-align:top">0</td><td style="vertical-align:top">34</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td><td style="vertical-align:top">5</td></tr>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">cognitive_security</code></th><td style="vertical-align:top">24</td><td style="vertical-align:top">10</td><td style="vertical-align:top">24</td><td style="vertical-align:top">0</td><td style="vertical-align:top">24</td><td style="vertical-align:top">4</td><td style="vertical-align:top">0</td><td style="vertical-align:top">1</td></tr>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">critical_review</code></th><td style="vertical-align:top">12</td><td style="vertical-align:top">1</td><td style="vertical-align:top">12</td><td style="vertical-align:top">3</td><td style="vertical-align:top">12</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">osint_integrity</code></th><td style="vertical-align:top">10</td><td style="vertical-align:top">4</td><td style="vertical-align:top">10</td><td style="vertical-align:top">2</td><td style="vertical-align:top">10</td><td style="vertical-align:top">5</td><td style="vertical-align:top">0</td><td style="vertical-align:top">1</td></tr>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">counterintelligence</code></th><td style="vertical-align:top">8</td><td style="vertical-align:top">0</td><td style="vertical-align:top">8</td><td style="vertical-align:top">0</td><td style="vertical-align:top">8</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">information_environment</code></th><td style="vertical-align:top">7</td><td style="vertical-align:top">6</td><td style="vertical-align:top">7</td><td style="vertical-align:top">0</td><td style="vertical-align:top">7</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
-<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">research_methods</code></th><td style="vertical-align:top">5</td><td style="vertical-align:top">2</td><td style="vertical-align:top">5</td><td style="vertical-align:top">0</td><td style="vertical-align:top">5</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">sat</code></th><td style="vertical-align:top">42</td><td style="vertical-align:top">11</td><td style="vertical-align:top">42</td><td style="vertical-align:top">0</td><td style="vertical-align:top">42</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td><td style="vertical-align:top">13</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">cognitive_security</code></th><td style="vertical-align:top">36</td><td style="vertical-align:top">16</td><td style="vertical-align:top">36</td><td style="vertical-align:top">0</td><td style="vertical-align:top">36</td><td style="vertical-align:top">4</td><td style="vertical-align:top">0</td><td style="vertical-align:top">6</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">critical_review</code></th><td style="vertical-align:top">22</td><td style="vertical-align:top">11</td><td style="vertical-align:top">22</td><td style="vertical-align:top">3</td><td style="vertical-align:top">22</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">osint_integrity</code></th><td style="vertical-align:top">18</td><td style="vertical-align:top">12</td><td style="vertical-align:top">18</td><td style="vertical-align:top">7</td><td style="vertical-align:top">18</td><td style="vertical-align:top">5</td><td style="vertical-align:top">0</td><td style="vertical-align:top">1</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">counterintelligence</code></th><td style="vertical-align:top">14</td><td style="vertical-align:top">4</td><td style="vertical-align:top">14</td><td style="vertical-align:top">0</td><td style="vertical-align:top">14</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td><td style="vertical-align:top">2</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">information_environment</code></th><td style="vertical-align:top">13</td><td style="vertical-align:top">12</td><td style="vertical-align:top">13</td><td style="vertical-align:top">0</td><td style="vertical-align:top">13</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
+<tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">research_methods</code></th><td style="vertical-align:top">11</td><td style="vertical-align:top">8</td><td style="vertical-align:top">11</td><td style="vertical-align:top">0</td><td style="vertical-align:top">11</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
 </tbody></table>
 </div>
 ```
@@ -63,33 +63,33 @@ This generated matrix view summarizes group sizes, tool-verb coverage, AGEINT cr
 
 | AGEINT topic | Groups represented | Skills |
 | --- | --- | ---: |
-| `structured-analytic-techniques` | sat | 34 |
-| `cognitive-security` | cognitive_security | 24 |
-| `adversarial-assurance` | critical_review | 12 |
-| `osint-integrity` | osint_integrity | 10 |
-| `counterintelligence` | counterintelligence | 8 |
-| `information-environment` | information_environment | 7 |
-| `research-methods` | research_methods | 5 |
+| `structured-analytic-techniques` | sat | 42 |
+| `cognitive-security` | cognitive_security | 36 |
+| `adversarial-assurance` | critical_review | 22 |
+| `osint-integrity` | osint_integrity | 18 |
+| `counterintelligence` | counterintelligence | 14 |
+| `information-environment` | information_environment | 13 |
+| `research-methods` | research_methods | 11 |
 
 ## Harness Coverage
 
 | Harness | Skills declaring adapter |
 | --- | ---: |
-| `claude` | 100 |
-| `codex` | 100 |
-| `hermes` | 100 |
+| `claude` | 156 |
+| `codex` | 156 |
+| `hermes` | 156 |
 
 ## Quality Capsule Coverage
 
 | Capsule field set | Skills with complete generated capsule |
 | --- | ---: |
-| boundary + evidence + confidence + unsafe redirect + safe defensive pattern | 100 |
+| boundary + evidence + confidence + unsafe redirect + safe defensive pattern | 156 |
 
 ## Generated Figure Inventory
 
 | Figure source | Reader question answered |
 | --- | --- |
-| `../../output/figures/cogsecskills_taxonomy_counts.png` | How are skills distributed across the seven taxonomy groups? |
+| `../../output/figures/cogsecskills_taxonomy_counts.png` | How are skills distributed across the taxonomy groups? |
 | `../../output/figures/cogsecskills_skill_grid.png` | Can the reader scan all registry skills as one compact library surface? |
 | `../../output/figures/cogsecskills_verb_heatmap.png` | Which groups exercise which neutral tool verbs most often? |
 | `../../output/figures/cogsecskills_ageint_network.png` | How do skill groups connect to AGEINT teaching topics? |

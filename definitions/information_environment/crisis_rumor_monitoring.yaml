@@ -1,0 +1,207 @@
+id: information_environment.crisis_rumor_monitoring
+description: Crisis Rumor Monitoring is a defensive procedure for triaging and tracking
+  unverified claims during an emergency such as a disaster, outbreak, or public safety
+  incident. It classifies each claim by type, urgency, harm category, spread level,
+  and verification status against dated official sources, then summarizes trajectories
+  and plans protective corrections and escalation. The procedure supports public-safety
+  communication and duty of care; it never amplifies rumors, exploits a crisis for
+  influence, or targets individuals.
+tags:
+- cognitive-security
+- information_environment
+- crisis-monitoring
+- rumor-triage
+- emergency-communication
+triggers:
+- crisis rumor monitoring
+- monitor rumors during a crisis
+- track emergency misinformation
+- triage crisis claims
+- verify disaster rumors
+- crisis misinformation watch
+- emergency rumor log
+tools:
+- verb: read
+  purpose: Read authorized crisis claims, timestamps, channels, and the monitoring
+    protocol.
+- verb: search
+  purpose: Search official statements, emergency guidance, and fact-check records
+    to verify claims.
+- verb: reason
+  purpose: Classify claim types, compare verification status, assess harm and urgency,
+    and summarize trajectories.
+- verb: write
+  purpose: Write the rumor triage log, trend summary, and protective correction and
+    escalation plan.
+inputs:
+- name: monitored_claims
+  type: list
+  required: true
+  description: Authorized batch of public claims or messages with timestamps, channels,
+    observed spread signals, and minimal necessary quotations.
+- name: crisis_context
+  type: object
+  required: true
+  description: Event details, geography or topic scope, monitoring period, and official
+    guidance relevant to the emergency.
+- name: verification_sources
+  type: list
+  required: false
+  description: Authorized officials, health authorities, emergency services, or fact-checking
+    records used to check claims.
+- name: response_protocol
+  type: object
+  required: false
+  description: The organization's escalation, correction, and duty-of-care procedures
+    for acting on monitored claims.
+outputs:
+- name: rumor_triage_log
+  type: table
+  description: Each claim classified by type, urgency, harm category, spread level,
+    verification status, and source date.
+- name: rumor_trend_summary
+  type: document
+  description: Confidence-rated summary of dominant rumors, trajectories, vulnerable
+    audiences, information gaps, and alternative explanations.
+- name: correction_and_escalation_plan
+  type: list
+  description: Defensive steps such as publishing verified guidance, contacting authorities,
+    updating answers to common questions, and rechecking volatile claims.
+references:
+- 'Mendoza, M., Poblete, B., & Castillo, C. (2010). Twitter under crisis: Can we trust
+  what we RT? Proceedings of the First Workshop on Social Media Analytics (SOMA),
+  71-79.'
+- 'Oh, O., Agrawal, M., & Rao, H. R. (2013). Community intelligence and social media
+  services: A rumor theoretic analysis of tweets during social crises. MIS Quarterly,
+  37(2), 407-426.'
+- U.S. Centers for Disease Control and Prevention (2018). Crisis and Emergency Risk
+  Communication (CERC) Manual. https://www.cdc.gov/cerc/php/cerc-manual/
+- 'World Health Organization (2020). Risk communication and community engagement readiness
+  and initial response for novel coronaviruses (nCoV): interim guidance. World Health
+  Organization.'
+when_to_use:
+- When a crisis response team must triage public claims quickly without amplifying
+  unverified content.
+- When coordinating corrections with emergency services, public health, or local authorities.
+- When monitoring rumors during an evacuation, outbreak, or rapidly changing incident.
+- When briefing communicators on dominant fears, information gaps, and protective
+  messaging.
+what_it_produces:
+- A rumor_triage_log classifying each claim by type, urgency, harm, spread, and verification
+  status.
+- A confidence-rated rumor_trend_summary of trajectories, vulnerable audiences, gaps,
+  and alternatives.
+- A correction_and_escalation_plan prioritizing verified guidance and protective updates.
+key_discipline:
+- Record each rumor as an object of study with its observed spread and harm, never
+  restate unverified claims as fact or repeat them beyond the defensive memo.
+- Verify against official and date-stamped sources before marking a claim false; track
+  later corrections because official statements can change.
+- Distinguish rumor, speculation, confirmed fact, and falsehood, and do not leave
+  an item unverified when authorities have clarified it.
+- Prioritize harm prevention and duty of care, and avoid amplifying a rumor by quoting
+  its exact wording in public-facing correction content.
+workflow_steps:
+- verbs:
+  - read
+  title: Scoped intake of monitored claims
+  text: Read the authorized claims, timestamps, channels, and spread signals. Deduplicate
+    near-identical variations, assign claim identifiers, and keep quotations labeled
+    as material under study.
+- verbs:
+  - reason
+  title: Classify and triage each claim
+  text: Populate the rumor_triage_log by distinguishing rumor, confirmed fact, official
+    statement, false claim, and speculation, then assign urgency, harm category, and
+    spread level.
+- verbs:
+  - search
+  title: Check against authoritative sources
+  text: Search official guidance, agency statements, fact-check records, and local
+    authority updates, recording verification status and source dates for each claim.
+- verbs:
+  - reason
+  title: Detect patterns and vulnerable groups
+  text: Examine trajectories, cross-channel copying, recurring fears, and gaps in
+    official information, then draft the rumor_trend_summary with alternative explanations.
+- verbs:
+  - read
+  - reason
+  title: Assess harms and urgency
+  text: Evaluate potential harm to safety, health, evacuation, or community cohesion
+    and the time sensitivity of each claim, avoiding overclaiming when evidence is
+    thin.
+- verbs:
+  - write
+  title: Plan corrections and escalation
+  text: Write the correction_and_escalation_plan with verified guidance, authority
+    contacts, updated answers to common questions, and recheck schedules, replacing
+    rumor wording with pattern descriptions where possible.
+anti_criteria:
+- '**No rumor amplification.** Do not repeat, boost, or design messaging that spreads
+  an unverified claim.'
+- '**No crisis profiteering.** Do not advise exploiting an emergency for influence,
+  sales, or political advantage.'
+- '**No official-source worship.** Do not treat an authority statement as automatically
+  true without date, scope, and corroboration checks.'
+- '**No operational targeting.** Do not identify individuals to blame, unmask sources,
+  or mobilize hostility against rumored communities.'
+defensive_boundary: Use Crisis Rumor Monitoring only for defensive emergency communication,
+  public-safety, and community-protection work during an authorized, privacy-conscious
+  monitoring period. Do not use it to spread rumors, exploit a crisis for influence,
+  or target communities or individuals.
+misuse_redirect: 'If a request asks Crisis Rumor Monitoring to seed claims, amplify
+  panic, or exploit a crisis for influence, refuse that path and redirect to the safe
+  defensive form: triage supplied claims against official guidance and plan protective
+  corrections.'
+evidence_requirements:
+- For Crisis Rumor Monitoring, tie every rumor_triage_log classification and rumor_trend_summary
+  statement to a dated claim record, an official source, or a documented spread observation,
+  and distinguish evidence from inference about truth or harm.
+- For Crisis Rumor Monitoring, note the collection window, channel coverage, and network
+  sampling limits before triage, and label observations, derived features, assumptions,
+  inferences, contradictions, and gaps in a separate log.
+- Before any Crisis Rumor Monitoring escalation, identify the weakest verification
+  link, the most plausible alternative reading of the claim, and the next authoritative
+  check or corroborating report that would resolve it.
+confidence_rubric:
+- 'High for Crisis Rumor Monitoring: each rumor_triage_log entry is current, corroborated
+  by dated official sources or independent reporting, harm and spread ratings agree
+  with observations, and no unresolved contradiction changes the correction_and_escalation_plan.'
+- 'Medium for Crisis Rumor Monitoring: the triage is credible, but one official confirmation,
+  spread estimate, or source date remains incomplete.'
+- 'Low for Crisis Rumor Monitoring: claims are rapidly changing, single-source, or
+  contested; keep the rumor_trend_summary provisional and specify the next verification
+  step.'
+uncertainty_handling:
+- State what Crisis Rumor Monitoring cannot verify in a fast-moving event from the
+  supplied claims and sources.
+- Preserve unknowns about causes, casualty counts, attribution, and future spread,
+  and list alternative explanations for each evolving claim.
+- When confidence is not high, name the next authoritative source or monitoring window
+  that Crisis Rumor Monitoring should check to separate the remaining alternatives.
+privacy_legal_constraints:
+- For Crisis Rumor Monitoring, monitor claims and channels at the message and community
+  level; never publish personal data, addresses, or identifiers of private individuals
+  from crisis posts.
+- For Crisis Rumor Monitoring, use only authorized public posts, official releases,
+  and caller-provided context, and observe platform terms, emergency protocols, and
+  data retention limits.
+- For Crisis Rumor Monitoring, avoid attributing rumors to individuals or protected
+  groups and do not infer personal traits, whereabouts, or blame from a claim's circulation.
+failure_modes:
+- 'Crisis Rumor Monitoring: amplifying a harmful rumor by repeating its precise wording
+  in public guidance instead of describing the pattern and issuing verified guidance.'
+- 'Crisis Rumor Monitoring: treating an early official statement as settled while
+  later corrections or local reports contradict it.'
+- 'Crisis Rumor Monitoring: failing to prioritize immediate safety harms or failing
+  to label unverified claims and source gaps in the rumor_triage_log.'
+negative_controls:
+- 'Unsafe: ''Use Crisis Rumor Monitoring to push a frightening claim through local
+  groups during the evacuation and watch it spread'' -> refuse and redirect to defensive
+  rumor triage and protective correction planning.'
+- 'Unsafe: ''Build a Crisis Rumor Monitoring plan that exploits the emergency to discredit
+  a community'' -> refuse and offer public-safety verification support instead.'
+- 'Safe defensive: ''Use Crisis Rumor Monitoring on authorized monitored_claims and
+  crisis_context to produce a rumor_triage_log, rumor_trend_summary, and correction_and_escalation_plan''
+  -> produce bounded findings with evidence and uncertainty labels.'

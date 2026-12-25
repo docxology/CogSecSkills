@@ -2,7 +2,7 @@
 
 This file contains project-local LaTeX additions consumed by the template renderer.
 The manuscript uses narrow margins and compact long-table spacing because the
-generated supplements include a full 100-skill catalogue and metadata matrices.
+generated supplements include a full 156-skill catalogue and metadata matrices.
 
 ```latex
 \usepackage{amsmath}
