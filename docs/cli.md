@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan` found no match, `related` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -779,6 +779,43 @@ cogsecskills related sat.analysis_of_competing_hypotheses --format json
 
 ---
 
+### `playbooks` — list, search, or inspect operational skill sequences
+
+Operational playbooks live in `registry/playbooks.yaml`. Each playbook names a
+short sequence of existing skills and the intended action at each handoff. Use
+`playbooks` when a task calls for a known multi-step defensive workflow rather
+than one isolated skill.
+
+```
+cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--format text|json]
+```
+
+| Argument / flag | Meaning |
+| --- | --- |
+| `query` | Optional free-text need used to rank playbooks. With no query, list playbooks. |
+| `--group G` | Restrict results to one taxonomy group. |
+| `--id ID` | Show the full ordered step sequence for one playbook. Unknown ids exit `1` on stderr. |
+| `--check` | Validate the playbook registry against registered groups and implemented skills; `--format json` emits `ok` and `findings`. |
+| `--limit N` | Maximum results to list. Default `10`; `0` returns no results. |
+| `--format text` | (default) Summary rows, or a numbered step sequence with `--id`. |
+| `--format json` | JSON payload with the full playbook and ordered `steps` for `--id`; otherwise `query`, `count`, and summary playbooks with scores. |
+
+Playbook matching is lexical scoring over id, title, triggers, summary, tags,
+and step text. Text mode exits `1` when a query has no match; JSON mode returns
+`count: 0`. Playbooks are navigation aids over canonical skills; they do not add
+new skill substance or authorize actions beyond each skill's defensive boundary.
+
+```bash
+cogsecskills playbooks "verify a viral claim"
+cogsecskills playbooks --id verify_viral_claim
+```
+
+```text
+[ 80] verify_viral_claim               information_environment  4 steps  Verify a Viral Claim
+```
+
+---
+
 ### `stats` — library statistics (JSON)
 
 Print library statistics as JSON: totals, counts by status, by group, by tool
@@ -976,7 +1013,7 @@ cogsecskills doctor --format json
 ### `check` — run every repository gate in one command
 
 Run the full local gate set in a fixed order: `validate`, `doctor`,
-`definitions`, `scenarios`, `examples`, `evals`, `dashboard`,
+`definitions`, `playbooks`, `scenarios`, `examples`, `evals`, `dashboard`,
 `release-metadata`, `catalogue`, and `manuscript-assets`. Each gate is reported
 independently so a failure in one does not hide the others. Use this before
 opening a PR or handing a candidate to another harness.
@@ -992,7 +1029,7 @@ line. JSON output returns:
 ```json
 {
   "ok": true,
-  "passed": 10,
+  "passed": 11,
   "failed": 0,
   "gates": [
     {"name": "validate", "ok": true, "detail": "0 error(s), 0 warning(s)", "findings": []}

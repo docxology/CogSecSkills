@@ -10,6 +10,7 @@ cd "${PROJECT_ROOT}"
 uv sync --locked --extra dev --extra figures
 uv run python -m cogsecskills definitions --write
 uv run python -m cogsecskills definitions --check
+uv run python -m cogsecskills playbooks --check
 uv run python -m cogsecskills scenarios --check
 uv run python -m cogsecskills examples --write
 uv run python -m cogsecskills examples --check

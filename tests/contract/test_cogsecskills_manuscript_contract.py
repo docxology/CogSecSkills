@@ -444,3 +444,23 @@ def test_manuscript_describes_ergonomics_discovery_and_entry_point_contract():
     assert "does not establish field effectiveness" in text
     assert "09_ergonomics_and_discovery.md" in _read(MANUSCRIPT / "README.md")
     assert "sec:ergonomics_discovery" in _read(MANUSCRIPT / "SYNTAX.md")
+
+
+def test_manuscript_describes_operational_playbooks():
+    section = MANUSCRIPT / "10_operational_playbooks.md"
+    assert section.is_file()
+    text = _read(section)
+    assert _section_headings([section]) == {
+        "10_operational_playbooks.md": (
+            "Operational Playbooks",
+            "sec:operational_playbooks",
+        )
+    }
+    assert "registry/playbooks.yaml" in text
+    assert "cogsecskills playbooks --check" in text
+    assert "cogsecskills playbooks --id" in text
+    assert "lexical" in text
+    assert "not a learned recommender" in text
+    assert "defensive boundary" in text
+    assert "10_operational_playbooks.md" in _read(MANUSCRIPT / "README.md")
+    assert "sec:operational_playbooks" in _read(MANUSCRIPT / "SYNTAX.md")

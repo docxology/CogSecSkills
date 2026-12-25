@@ -28,6 +28,7 @@ from cogsecskills.quality.insights import (
     doctor,
     render_catalogue_markdown,
 )
+from cogsecskills.quality.playbooks import check_playbooks, playbook_summary
 from cogsecskills.quality.validate import validate_library
 
 CATALOGUE_DOC_PATH = Path("docs/catalogue.md")
@@ -132,6 +133,17 @@ def run_library_checks(root: Path | None = None) -> ChecksReport:
         findings = tuple(check_definitions(base, harnesses=config.harnesses))
         return _outcome("definitions", not findings, _drift_detail(findings), findings)
 
+    def _playbooks() -> GateResult:
+        findings = tuple(check_playbooks(base))
+        if findings:
+            return _outcome("playbooks", False, _drift_detail(findings), findings)
+        summary = playbook_summary(base)
+        detail = (
+            f"{summary['count']} playbooks across {summary['groups']} groups; "
+            f"{summary['steps']} steps"
+        )
+        return _outcome("playbooks", True, detail)
+
     def _scenarios() -> GateResult:
         scenario_findings = check_scenarios(base)
         if scenario_findings:
@@ -180,6 +192,7 @@ def run_library_checks(root: Path | None = None) -> ChecksReport:
         ("validate", _validate),
         ("doctor", _doctor),
         ("definitions", _definitions),
+        ("playbooks", _playbooks),
         ("scenarios", _scenarios),
         ("examples", _examples),
         ("evals", _evals),

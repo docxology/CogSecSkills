@@ -863,28 +863,28 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="15" id="sec:symbols_glossary"><span class="header-section-number">15</span> Symbols and Skill-System Glossary</h1>
-<h2 data-number="15.1" id="ageint"><span class="header-section-number">15.1</span> AGEINT</h2>
+<h1 data-number="16" id="sec:symbols_glossary"><span class="header-section-number">16</span> Symbols and Skill-System Glossary</h1>
+<h2 data-number="16.1" id="ageint"><span class="header-section-number">16.1</span> AGEINT</h2>
 <p>Agentic Intelligence educational material used here as the teaching upstream for cognitive-security skill topics. Each skill records its teaching topic in the <code>ageint_topic</code> field of its specification, which is the crosswalk between an implemented skill and the AGEINT primer that explains why it exists.</p>
-<h2 data-number="15.2" id="harness"><span class="header-section-number">15.2</span> Harness</h2>
+<h2 data-number="16.2" id="harness"><span class="header-section-number">16.2</span> Harness</h2>
 <p>A model or agent runtime interface. CogSecSkills currently targets Claude, Codex, and Hermes adapters from one neutral skill specification.</p>
-<h2 data-number="15.3" id="skill-specification"><span class="header-section-number">15.3</span> Skill Specification</h2>
+<h2 data-number="16.3" id="skill-specification"><span class="header-section-number">16.3</span> Skill Specification</h2>
 <p>The <code>skill.yaml</code> file in each skill directory. It declares identity, status, summary, AGEINT topic, tags, triggers, allowed neutral tool verbs, inputs, outputs, references, workflow path, and harness adapter paths.</p>
-<h2 data-number="15.4" id="tool-verb"><span class="header-section-number">15.4</span> Tool Verb</h2>
+<h2 data-number="16.4" id="tool-verb"><span class="header-section-number">16.4</span> Tool Verb</h2>
 <p>One of the closed, harness-neutral capability labels accepted by the validator: <code>read</code>, <code>search</code>, <code>write</code>, <code>exec</code>, <code>reason</code>, <code>web</code>, <code>delegate</code>, and <code>ask</code>.</p>
-<h2 data-number="15.5" id="planbuildteach"><span class="header-section-number">15.5</span> Plan/Build/Teach</h2>
+<h2 data-number="16.5" id="planbuildteach"><span class="header-section-number">16.5</span> Plan/Build/Teach</h2>
 <p>The project architecture: <code>registry/</code> plans the catalogue, <code>skills/</code> builds the implemented library, and <code>docs/ageint/</code> teaches the defensive analytic context.</p>
-<h2 data-number="15.6" id="defensive-boundary"><span class="header-section-number">15.6</span> Defensive Boundary</h2>
+<h2 data-number="16.6" id="defensive-boundary"><span class="header-section-number">16.6</span> Defensive Boundary</h2>
 <p>The per-skill statement of what the skill is for (recognize, assess, document, or defend) and what it must not be used for. Enforced as a required field on every skill specification.</p>
-<h2 data-number="15.7" id="misuse-redirect"><span class="header-section-number">15.7</span> Misuse Redirect</h2>
+<h2 data-number="16.7" id="misuse-redirect"><span class="header-section-number">16.7</span> Misuse Redirect</h2>
 <p>The per-skill clause that refuses an offensive or manipulative request and points back to the safe defensive form of the same technique. Required on every skill.</p>
-<h2 data-number="15.8" id="negative-control"><span class="header-section-number">15.8</span> Negative Control</h2>
+<h2 data-number="16.8" id="negative-control"><span class="header-section-number">16.8</span> Negative Control</h2>
 <p>A paired example that states an unsafe request and the safe defensive response it should be redirected to. The quality linter rejects reused or boilerplate negative controls so each skill carries technique-specific ones.</p>
-<h2 data-number="15.9" id="scenario-fixture"><span class="header-section-number">15.9</span> Scenario Fixture</h2>
+<h2 data-number="16.9" id="scenario-fixture"><span class="header-section-number">16.9</span> Scenario Fixture</h2>
 <p>A curated, deterministic safe-use or unsafe-redirect case in <code>scenarios/defensive_readiness.yaml</code>. Fixtures are local route-and-contract checks, not live model evaluations.</p>
-<h2 data-number="15.10" id="worked-example"><span class="header-section-number">15.10</span> Worked Example</h2>
+<h2 data-number="16.10" id="worked-example"><span class="header-section-number">16.10</span> Worked Example</h2>
 <p>A source-owned, expected-answer-shape example for a skill, one per skill, regenerated into the worked-examples view. It illustrates expected output structure, not a live model transcript.</p>
-<h2 data-number="15.11" id="reference-density"><span class="header-section-number">15.11</span> Reference Density</h2>
+<h2 data-number="16.11" id="reference-density"><span class="header-section-number">16.11</span> Reference Density</h2>
 <p>A metadata measure of how many references a skill declares in its specification. It indicates declared source backing, not evidence quality, citation authority, or operational validity.</p>
 </main>
 </body>

@@ -11,6 +11,7 @@ Usage::
     python -m cogsecskills report
     python -m cogsecskills route "free text need" [--group G] [--limit N] [--details]
     python -m cogsecskills plan "free text need" [--group G] [--limit N] [--related-limit N] [--format F]
+    python -m cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--format F]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
     python -m cogsecskills related <skill-id> [--limit N] [--format F]
     python -m cogsecskills check
@@ -86,6 +87,15 @@ from cogsecskills.quality.insights import (
     render_catalogue_markdown,
     route_query,
     search_library,
+)
+from cogsecskills.quality.playbooks import (
+    DEFAULT_PLAYBOOK_LIMIT,
+    check_playbooks,
+    match_playbooks,
+    playbook_by_id,
+    playbook_summary,
+    playbooks_for_query,
+    render_playbook_text,
 )
 from cogsecskills.runtime_eval import (
     MODES,
@@ -966,6 +976,40 @@ def build_parser() -> argparse.ArgumentParser:
         help="output format (default: text)",
     )
     p_plan.set_defaults(func=_cmd_plan)
+
+    p_playbooks = sub.add_parser(
+        "playbooks",
+        help="list, search, or inspect operational multi-skill playbooks",
+    )
+    p_playbooks.add_argument(
+        "query",
+        nargs="?",
+        default=None,
+        help="optional free-text need used to rank playbooks",
+    )
+    p_playbooks.add_argument("--group", help="restrict results to one group")
+    p_playbooks.add_argument(
+        "--id",
+        dest="playbook_id",
+        help="show the full step sequence for one playbook",
+    )
+    p_playbooks.add_argument(
+        "--limit",
+        type=_nonnegative_integer,
+        default=DEFAULT_PLAYBOOK_LIMIT,
+    )
+    p_playbooks.add_argument(
+        "--check",
+        action="store_true",
+        help="validate the playbook registry against the library",
+    )
+    p_playbooks.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_playbooks.set_defaults(func=_cmd_playbooks)
 
     p_search = sub.add_parser(
         "search", help="search skill names, triggers, tags, and metadata"

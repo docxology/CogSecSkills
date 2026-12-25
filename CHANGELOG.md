@@ -20,6 +20,11 @@ follow semantic versioning.
 
 ### Added
 
+- Added operational playbooks in `registry/playbooks.yaml`: 20 authored
+  multi-skill sequences (83 handoffs) across all 7 groups for recurring
+  defensive tasks. Added `cogsecskills playbooks` list/search/show JSON and text
+  output, `playbooks --check`, a `playbooks` composite gate, docs, tests, and
+  manuscript section 10.
 - Added `cogsecskills plan <query>` to combine route ranking with bounded
   related handoffs, added `related --limit`, and exposed `plan` through the
   Codex gateway.

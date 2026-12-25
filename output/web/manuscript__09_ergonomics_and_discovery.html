@@ -972,7 +972,7 @@ mjx-container[display="true"] {
 <p>Candidate selection is explicit and reproducible. Relationships are drawn, in order, from explicit skill-id references in the definition that resolve to valid implemented skills, shared non-generic tags, shared trigger or name tokens, and a same-group fallback. The skill itself is excluded, unresolved or invalid ids are not rendered as links, the final list is capped at four entries, and ties are broken deterministically so regenerating the skill tree produces the same related-skill section. The fallback keeps every entry point connected even when a skill declares no explicit cross-reference and shares no distinctive tag or trigger token with its neighbors.</p>
 <p>The handoff graph is a metadata-derived navigation aid, not a recommendation engine, dependency graph, or empirical map of conceptual similarity. A rendered link asserts only that the two skills share a declared reference, a non-generic metadata tag or trigger/name token, or group membership under the deterministic rule. It does not assert that the related skill is authoritative, that following it is necessary, or that its use is authorized in a given deployment. Following a related-skill link does not widen the defensive boundary or tool permissions of the originating skill.</p>
 <h2 data-number="10.4" id="composite-verification-with-check"><span class="header-section-number">10.4</span> Composite Verification with <code>check</code></h2>
-<p><code>python -m cogsecskills check</code> runs the repository’s local gates in a fixed order and reports each result independently. The composite covers structural validation, quality lint, definition and rendered-tree synchronization, scenario readiness, worked examples, offline evaluations, dashboard freshness, release metadata consistency, catalogue freshness, and manuscript asset synchronization. A failure in one gate does not hide the outcome of the others, so a reader can distinguish a broken skill contract from a stale generated file.</p>
+<p><code>python -m cogsecskills check</code> runs the repository’s local gates in a fixed order and reports each result independently. The composite covers structural validation, quality lint, definition and rendered-tree synchronization, operational-playbook resolution, scenario readiness, worked examples, offline evaluations, dashboard freshness, release metadata consistency, catalogue freshness, and manuscript asset synchronization. A failure in one gate does not hide the outcome of the others, so a reader can distinguish a broken skill contract from a stale generated file.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -996,6 +996,10 @@ mjx-container[display="true"] {
 <tr>
 <td><code>definitions</code></td>
 <td>Canonical definitions and rendered skill files agree and are current.</td>
+</tr>
+<tr>
+<td><code>playbooks</code></td>
+<td>Authored operational sequences resolve to registered groups and implemented skill ids.</td>
 </tr>
 <tr>
 <td><code>scenarios</code></td>

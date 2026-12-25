@@ -49,13 +49,14 @@ The handoff graph is a metadata-derived navigation aid, not a recommendation eng
 
 ## Composite Verification with `check`
 
-`python -m cogsecskills check` runs the repository's local gates in a fixed order and reports each result independently. The composite covers structural validation, quality lint, definition and rendered-tree synchronization, scenario readiness, worked examples, offline evaluations, dashboard freshness, release metadata consistency, catalogue freshness, and manuscript asset synchronization. A failure in one gate does not hide the outcome of the others, so a reader can distinguish a broken skill contract from a stale generated file.
+`python -m cogsecskills check` runs the repository's local gates in a fixed order and reports each result independently. The composite covers structural validation, quality lint, definition and rendered-tree synchronization, operational-playbook resolution, scenario readiness, worked examples, offline evaluations, dashboard freshness, release metadata consistency, catalogue freshness, and manuscript asset synchronization. A failure in one gate does not hide the outcome of the others, so a reader can distinguish a broken skill contract from a stale generated file.
 
 | Gate | What the composite verifies |
 | --- | --- |
 | `validate` | Structural conformance of skills, configured harness adapters, and registry coherence. |
 | `doctor` | Quality lint over depth, specificity, and defensive completeness beyond structural validity. |
 | `definitions` | Canonical definitions and rendered skill files agree and are current. |
+| `playbooks` | Authored operational sequences resolve to registered groups and implemented skill ids. |
 | `scenarios` | Curated defensive readiness fixtures remain valid and target the intended skills. |
 | `examples` | Authored local worked examples are complete, bounded, and synchronized with generated views. |
 | `evals` | Offline output-review fixtures and generated evaluation payloads are current and bounded. |
