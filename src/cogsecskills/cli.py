@@ -419,6 +419,78 @@ def _cmd_plan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_playbooks(args: argparse.Namespace) -> int:
+    if getattr(args, "check", False):
+        findings = check_playbooks(args.root)
+        if args.format == "json":
+            print(
+                json.dumps(
+                    {"ok": not findings, "findings": findings},
+                    indent=2,
+                )
+            )
+            return 0 if not findings else 1
+        if findings:
+            for finding in findings:
+                print(f"FAIL  {finding}")
+            return 1
+        summary = playbook_summary(args.root)
+        print(
+            "playbook registry is current: "
+            f"{summary['count']} playbooks across {summary['groups']} groups; "
+            f"{summary['steps']} steps"
+        )
+        return 0
+    playbook_id = getattr(args, "playbook_id", None)
+    if playbook_id:
+        try:
+            playbook = playbook_by_id(playbook_id, args.root)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        if args.format == "json":
+            print(json.dumps(playbook.to_dict(include_steps=True), indent=2))
+            return 0
+        print(render_playbook_text(playbook))
+        return 0
+    if args.query:
+        matches = match_playbooks(
+            args.query,
+            root=args.root,
+            group=args.group,
+            limit=args.limit,
+        )
+    else:
+        matches = playbooks_for_query(
+            args.root,
+            group=args.group,
+            limit=args.limit,
+        )
+    if args.format == "json":
+        payload = {
+            "query": args.query,
+            "count": len(matches),
+            "playbooks": [
+                {**playbook.to_dict(), "score": score} for playbook, score in matches
+            ],
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+    if not matches:
+        if args.query:
+            print(f"no playbook matches: {args.query!r}")
+            return 1
+        print("no playbooks found")
+        return 0
+    for playbook, score in matches:
+        score_prefix = f"[{score:3}] " if args.query else ""
+        print(
+            f"{score_prefix}{playbook.id:32}  {playbook.group:22}  "
+            f"{len(playbook.steps)} steps  {playbook.title}"
+        )
+    return 0
+
+
 def _cmd_stats(args: argparse.Namespace) -> int:
     stats = library_stats(args.root)
     print(json.dumps(stats, indent=2))
