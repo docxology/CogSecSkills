@@ -13,6 +13,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from cogsecskills.core.locate import resolve_root
+from cogsecskills.core.outputs import check_destination
+from cogsecskills.core.paths import contained_path
 
 from .figure_helpers import (
     _add_chart_header,
@@ -72,7 +74,20 @@ from .rows import SkillRow
 def write_figures(rows: list[SkillRow], root: Path | None = None) -> list[Path]:
     """Write deterministic PNG figures under ``output/figures``."""
     base = resolve_root(root)
-    figures_dir = base / "output" / "figures"
+    figures_dir = contained_path(base, Path("output/figures"))
+    cover_mirror = contained_path(base, COVER_IMAGE_MIRROR_PATH)
+    for directory in (
+        contained_path(base, Path("output")),
+        figures_dir,
+        cover_mirror.parent,
+    ):
+        if directory.is_symlink():
+            raise ValueError(
+                f"refusing to write through symlinked directory: {directory}"
+            )
+    for name in FIGURE_NAMES:
+        check_destination(contained_path(base, Path("output/figures") / name))
+    check_destination(cover_mirror)
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     import matplotlib
@@ -90,7 +105,6 @@ def write_figures(rows: list[SkillRow], root: Path | None = None) -> list[Path]:
         _write_harness_contract(rows, figures_dir),
         _write_cover_installation(rows, figures_dir, root=base),
     ]
-    cover_mirror = base / COVER_IMAGE_MIRROR_PATH
     cover_mirror.parent.mkdir(parents=True, exist_ok=True)
     cover_mirror.write_bytes((figures_dir / COVER_IMAGE_NAME).read_bytes())
     return paths

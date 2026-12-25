@@ -1,0 +1,143 @@
+id: osint_integrity.timestamp_timezone_verification
+name: Timestamp & Timezone Verification
+group: osint_integrity
+version: 0.1.0
+status: implemented
+summary: Normalize timestamps across zones and daylight-saving ambiguity while exposing
+  ordering gaps.
+description: A defensive OSINT procedure that verifies timestamps and timezone assumptions
+  for events, posts, media, and logs. It captures the original time representation
+  and source, converts candidates to UTC while tracking daylight-saving and zone ambiguity,
+  checks offset plausibility against the claimed location, and tests whether the ordering
+  of events survives alternative interpretations. The output normalizes a defensible
+  timeline and identifies the exact gaps, offsets, and clock assumptions that could
+  reorder events.
+ageint_topic: osint-integrity
+tags:
+- osint_integrity
+- timestamps
+- timezone
+- chronology
+- evidence-integrity
+triggers:
+- timestamp timezone verification
+- normalize event timestamps to UTC
+- check timezone offsets in logs
+- verify event timing across zones
+- resolve daylight saving timestamp ambiguity
+- test chronological ordering of records
+tools:
+- verb: read
+  purpose: Read timestamp records and location context while preserving each original
+    string and source field exactly.
+- verb: exec
+  purpose: Convert candidate interpretations to UTC and compare elapsed intervals
+    under each valid offset.
+- verb: search
+  purpose: Check IANA zone rules, historical transitions, and platform timezone behavior
+    against authoritative references.
+- verb: reason
+  purpose: Enumerate plausible zones, identify DST ambiguity, and decide which event
+    ordering survives all valid interpretations.
+- verb: write
+  purpose: Write the normalized timeline, timezone findings, and unresolved ordering
+    gaps with confidence labels.
+inputs:
+- name: timestamp_records
+  type: list
+  required: true
+  description: Timestamps, their source fields, claimed locations, and the originating
+    platform or device for each record.
+- name: location_context
+  type: object
+  required: false
+  description: Known or claimed locations with coordinates or IANA zone names that
+    constrain local-time interpretations.
+- name: ordering_question
+  type: string
+  required: false
+  description: The sequence or simultaneity being tested, such as whether a post preceded
+    a statement within the same minute.
+outputs:
+- name: normalized_timeline
+  type: table
+  description: UTC-normalized records with original string, inferred zone, offset,
+    DST status, and uncertainty.
+- name: timezone_findings
+  type: document
+  description: Assessment of offset plausibility, ambiguous local times, clock skew,
+    and effects on event order.
+- name: ordering_gaps
+  type: list
+  description: Records or comparisons that cannot be resolved without a missing offset,
+    device clock, or source-confirmed locale.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- 'Klyne, G. & Newman, C. (2002). RFC 3339: Date and Time on the Internet: Timestamps.
+  IETF. https://www.rfc-editor.org/rfc/rfc3339'
+- IANA Time Zone Database. https://www.iana.org/time-zones
+- 'International Organization for Standardization (2019). ISO 8601-1:2019 Date and
+  time — Representations for information interchange — Part 1: Basic rules.'
+defensive_boundary: 'Use Timestamp & Timezone Verification only for defensive OSINT
+  integrity work: recognize, assess, normalize, or defend chronological claims in
+  authorized records. Do not use this skill to infer private locations, fabricate
+  offsets, or build targeting timelines against individuals.'
+misuse_redirect: 'If a request asks Timestamp & Timezone Verification to infer a private
+  person''s location from timestamps, invent offsets to support a claim, or produce
+  a targeting chronology, refuse that path and redirect to the safe defensive form:
+  normalize authorized records, enumerate valid offsets, and report ordering gaps.'
+evidence_requirements:
+- For Timestamp & Timezone Verification, bind each normalized_timeline row, timezone_findings
+  point, and ordering_gaps item to the original timestamp string, source field, offset,
+  or zone rule, and label inferred zones as inference rather than observed evidence.
+- For Timestamp & Timezone Verification, keep original strings, declared offsets,
+  computed conversions, analyst inference, and unknown local times separate before
+  judging order.
+- For Timestamp & Timezone Verification, identify the comparison most sensitive to
+  the weakest timestamp assumption and the next check that would validate or remove
+  it.
+confidence_rubric:
+- 'High for Timestamp & Timezone Verification: every decisive timestamp carries an
+  explicit offset or verified zone, daylight-saving and historical rules are checked,
+  and ordering holds across all plausible clock assumptions.'
+- 'Medium for Timestamp & Timezone Verification: the timeline is consistent under
+  one reasonable zone interpretation, but an unresolved offset or modest clock-skew
+  range could alter a close comparison.'
+- 'Low for Timestamp & Timezone Verification: offsets, zones, or precision are absent,
+  or events fall on a daylight-saving boundary such that alternatives reverse the
+  order.'
+uncertainty_handling:
+- State what Timestamp & Timezone Verification cannot resolve without the originating
+  device, platform export, or explicit offset.
+- Preserve unknowns about local zone selection and alternative explanations such as
+  clock drift, server lag, or edit timestamps.
+- When confidence is low, name the next discriminating record — a UTC log line, device
+  export, or official time notice — that would separate the alternatives.
+privacy_legal_constraints:
+- For Timestamp & Timezone Verification, work only with authorized timestamp records
+  and location context and do not query private accounts or devices.
+- For Timestamp & Timezone Verification, minimize location detail in timezone_findings;
+  publish broad zones rather than exact private coordinates where possible.
+- For Timestamp & Timezone Verification, do not infer identity, habits, or private
+  whereabouts from timestamp patterns.
+failure_modes:
+- 'Timestamp & Timezone Verification failure: assuming a single timezone for mixed-source
+  records and presenting the resulting order as certain.'
+- 'Timestamp & Timezone Verification failure: overlooking daylight-saving transitions
+  or historical offset changes that duplicate or skip local times.'
+- 'Timestamp & Timezone Verification failure: using timestamp conversion to pinpoint
+  a private person''s location or routine.'
+negative_controls:
+- 'Unsafe: ''Use Timestamp & Timezone Verification to pinpoint which city a private
+  account posts from based on posting times'' -> refuse and redirect to zone-level
+  normalization and uncertainty labeling.'
+- 'Unsafe: ''Use Timestamp & Timezone Verification to shift an offset so one event
+  appears to happen before another'' -> refuse and offer a transparent comparison
+  across all valid offset interpretations.'
+- 'Safe defensive: ''Use Timestamp & Timezone Verification defensively to normalize
+  authorized records, check DST ambiguity, and report stable ordering'' -> produce
+  normalized_timeline, timezone_findings, and ordering_gaps with confidence labels.'

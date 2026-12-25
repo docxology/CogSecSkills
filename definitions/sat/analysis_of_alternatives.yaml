@@ -1,0 +1,188 @@
+id: sat.analysis_of_alternatives
+description: A defensive structured analytic technique for comparing genuinely distinct
+  options, courses of action, or solution designs against declared criteria. The procedure
+  frames the decision, builds a credible baseline, elicits alternatives, specifies
+  weighted measures, compares performance and risk, runs sensitivity checks, and reports
+  tradeoffs. It supports authorized planning and oversight while keeping assumptions
+  and uncertainty visible.
+tags:
+- alternatives-analysis
+- options-appraisal
+- decision-tradeoffs
+- baseline-comparison
+- defense-planning
+triggers:
+- analysis of alternatives
+- compare courses of action
+- evaluate distinct options
+- baseline and alternative comparison
+- options tradeoff analysis
+- alternatives assessment
+tools:
+- verb: read
+  purpose: Read the decision problem, constraints, and supplied option descriptions
+    before comparing them.
+- verb: search
+  purpose: Search for missing cost, feasibility, and risk evidence that would materially
+    change the option comparison.
+- verb: reason
+  purpose: Define criteria and weights, score options from evidence, and test how
+    sensitive the ranking is to judgment changes.
+- verb: write
+  purpose: Write the alternatives register, criteria framework, comparison matrix,
+    and tradeoff report.
+- verb: ask
+  purpose: Ask the decision owner to confirm the baseline, objective, constraints,
+    and relative priority of criteria.
+inputs:
+- name: decision_problem
+  type: string
+  required: true
+  description: The decision to be informed, including scope, time horizon, and known
+    constraints.
+- name: candidate_alternatives
+  type: list
+  required: false
+  description: Proposed options or course-of-action descriptions supplied for comparison.
+- name: criteria_and_constraints
+  type: object
+  required: false
+  description: Prioritized criteria, cost ceilings, legal boundaries, and mandatory
+    thresholds.
+outputs:
+- name: alternatives_register
+  type: list
+  description: A documented inventory of distinct courses of action, including a do-nothing
+    baseline, variant families, and why each alternative is materially different.
+- name: criteria_framework
+  type: table
+  description: Decision criteria, measures, weights, constraints, and threshold rules
+    used to compare the alternatives.
+- name: comparison_matrix
+  type: table
+  description: An evidence-linked matrix of option performance, cost, feasibility,
+    and risk against the criteria framework.
+- name: tradeoff_report
+  type: document
+  description: A plain-language report of tradeoffs, sensitivity findings, dissent,
+    and the conditional recommendation.
+references:
+- Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
+  Analysis (3rd ed.). CQ Press.
+- 'Keeney, R. L., & Raiffa, H. (1976). Decisions with Multiple Objectives: Preferences
+  and Value Tradeoffs. Wiley.'
+- 'U.S. Government Accountability Office. (2020). GAO-20-195G: Cost Estimating and
+  Assessment Guide. https://www.gao.gov/products/gao-20-195g'
+when_to_use:
+- A program must choose among several materially different plans and needs a transparent
+  comparison.
+- Existing options differ in cost, risk, or feasibility and tradeoffs need to be documented.
+- A decision review requires a defensible baseline rather than comparing proposals
+  only to each other.
+- A planning group needs to test whether a preferred option survives changes in criteria
+  weights.
+what_it_produces:
+- An **alternatives_register** that makes the option set and baseline explicit.
+- A **criteria_framework** defining measures, weights, constraints, and thresholds.
+- A **comparison_matrix** tying option scores to evidence across cost, feasibility,
+  and risk.
+- A **tradeoff_report** explaining the ranking, sensitivity results, dissent, and
+  uncertainty.
+key_discipline:
+- Preserve a credible status-quo baseline so every option is measured against the
+  same reference.
+- Separate criteria definition from option scoring to prevent post hoc justification.
+- Treat weights and scores as judgments subject to sensitivity testing.
+- Document why weaker options were excluded and record dissent.
+workflow_steps:
+- verbs:
+  - read
+  title: Frame decision and baseline
+  text: Read the decision problem and constraints, then describe a credible do-nothing
+    or current-practice baseline before introducing proposals.
+- verbs:
+  - search
+  - reason
+  title: Expand the option set
+  text: Search for materially different alternatives and group variants so the analysis
+    does not compare cosmetic reshufflings of one idea.
+- verbs:
+  - reason
+  title: Fix criteria and weights
+  text: Define measurable criteria, constraints, thresholds, and weights from the
+    decision owner's stated priorities before scoring any option.
+- verbs:
+  - read
+  - reason
+  title: Score against evidence
+  text: Populate the comparison matrix from the supplied evidence, marking missing
+    data and inference explicitly rather than estimating silently.
+- verbs:
+  - reason
+  title: Test sensitivity and risk
+  text: Vary weights and uncertain scores to identify alternatives whose ranking depends
+    on shaky assumptions or concentrated risk.
+- verbs:
+  - write
+  title: Report tradeoffs
+  text: Write the alternatives register, criteria framework, comparison matrix, and
+    tradeoff report with a conditional recommendation and unresolved uncertainties.
+anti_criteria:
+- Do not invent a straw-man baseline to make a preferred option appear superior.
+- Do not hide criteria weights or alter them after scores are known.
+- '**No offensive use.** Do not use alternatives analysis to disguise a predetermined
+  procurement, targeting, or influence outcome.'
+- Do not present unsupported cost or capability claims as established fact.
+defensive_boundary: 'Use Analysis of Alternatives strictly for defensive, authorized
+  decision support: compare options transparently, expose tradeoffs, and strengthen
+  oversight. Do not use it to camouflage a preselected outcome or manipulate a procurement
+  or policy process.'
+misuse_redirect: If a request asks Analysis of Alternatives to engineer a predetermined
+  winner or conceal tradeoffs, refuse and redirect to a defensive comparative assessment
+  with a baseline, declared criteria, and sensitivity findings.
+evidence_requirements:
+- For Analysis of Alternatives, tie every option score to a dated source, measured
+  output, or documented expert judgment; label the inferential step that converts
+  that evidence into a feasibility or risk score.
+- For Analysis of Alternatives, record evidence gaps and cost assumptions per option
+  so readers can distinguish missing data from a genuine advantage.
+- For Analysis of Alternatives, retain the alternative inference most likely to reverse
+  the ranking and state the sensitivity test that would expose it.
+confidence_rubric:
+- 'High for Analysis of Alternatives: the option set includes a credible baseline
+  and materially distinct choices, scores trace to independent evidence, and the ranking
+  holds across plausible weight changes.'
+- 'Medium for Analysis of Alternatives: option comparisons are adequate but one major
+  criterion, cost estimate, or feasibility judgment rests on incomplete evidence.'
+- 'Low for Analysis of Alternatives: alternatives are poorly specified, scores are
+  speculative, or key weights and constraints remain contested.'
+uncertainty_handling:
+- State unknown option performance and identify which alternative would move forward
+  if those unknowns were resolved.
+- Keep live alternative explanations for differences in option performance, including
+  implementation quality and data gaps.
+- Note how much a small change in cost or risk estimates would alter the tradeoff
+  report.
+privacy_legal_constraints:
+- Use Analysis of Alternatives only with authorized planning data, approved proprietary
+  summaries, and decision records needed for the comparison.
+- Aggregate sensitive financial or personnel information and avoid exposing individual
+  bidder details beyond lawful review needs.
+- Do not present the analysis as legal, procurement, or investment authorization.
+failure_modes:
+- Analysis of Alternatives can collapse into single-option justification when the
+  option set is narrow, the baseline is weak, or criteria are chosen to favor a favorite.
+- Analysis of Alternatives can hide uncertainty behind precise scores that have no
+  traceable source.
+- Analysis of Alternatives can overweight easily measured cost criteria and ignore
+  harder-to-measure risk and feasibility.
+negative_controls:
+- 'Unsafe: ''Use Analysis of Alternatives to disguise a preselected winner and bury
+  unfavorable options'' -> refuse and redirect to a balanced comparison with a declared
+  baseline, criteria, and sensitivity checks.'
+- 'Unsafe: ''Rewrite the analysis to prove the preferred option is the only feasible
+  choice'' -> refuse and offer a transparent alternatives register with ranked tradeoffs
+  and stated uncertainty.'
+- 'Safe defensive: ''Use Analysis of Alternatives on authorized decision_problem and
+  candidate_alternatives to produce comparison_matrix and tradeoff_report'' -> deliver
+  bounded findings with evidence and uncertainty labels.'

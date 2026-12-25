@@ -4,7 +4,7 @@ Forward-only tracker for source-owned work. Keep history in completed changelog
 or commit messages; keep this file focused on the current state and next useful
 work.
 
-## Verified State (scenario coverage, 2026-12-16)
+## Verified State (expanded catalogue, 2026-12-24)
 
 The current source candidate has local checks recorded below. The v1.8.0
 rendered artifacts, hosted CI, GitHub assets and archive remain historical
@@ -15,13 +15,15 @@ review remains historical; publication identity is recorded in
 - Library gate: `validate` -> `0 error(s), 0 warning(s)`.
 - Quality gate: `doctor` -> `validation: 0 error(s); quality: 0 finding(s)`.
 - Definition gate: `definitions --check` -> `canonical definitions are current`.
-- Scenario gate: `scenarios --check` -> `101 scenarios across 7 groups; 101 expected answers checked`.
+- Scenario gate: `scenarios --check` -> `157 scenarios across 7 groups; 157 expected answers checked`.
 - Example gate: `examples --check` -> `worked examples are current`.
 - Eval gate: `evals --check` -> `offline evaluation fixtures are current`.
 - Dashboard gate: `dashboard --check` -> `quality dashboard is current`.
 - Release gate: `release-metadata --check` -> `release metadata is current (local mode)`.
 - Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.
-- Routing gate: `scenarios --routing` -> 100 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
+- Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
+- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1621 passed`, `99.32% total coverage` with branch measurement enabled.
+- Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 53 source files`.
 
 ## Historical verification (2026-10-18 and earlier)
 
@@ -134,7 +136,7 @@ review remains historical; publication identity is recorded in
 
 ## Medium: Skill Definition Depth
 
-- Audit all 100 canonical definitions periodically for potential domain deepening in evidence requirements and uncertainty handling.
+- Audit all 156 canonical definitions periodically for potential domain deepening in evidence requirements and uncertainty handling.
 - Expand scholarly anchors and reference density across emerging intelligence literature.
 
 ## Medium: Manuscript Maintenance
@@ -156,7 +158,7 @@ review remains historical; publication identity is recorded in
 
 - Verified 2026-08-30: each group primer in `docs/ageint/` names many concrete
   skills from its group inline (e.g. `cognitive-security.md` names 20+ of 24);
-  cross-references are active. Periodically re-audit against the 100-skill
+  cross-references are active. Periodically re-audit against the 156-skill
   taxonomy as definitions deepen.
 
 ## Major: Empirical Evaluation

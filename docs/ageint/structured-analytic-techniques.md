@@ -2,7 +2,7 @@
 
 Structured Analytic Techniques are explicit, repeatable methods that externalize an analyst's reasoning so assumptions, evidence, and inferences can be examined, challenged, and shared rather than left implicit in one expert's head.
 
-This primer covers the `sat` group, the largest in the library — **34 techniques** under [`skills/sat/`](../../skills/sat/), spanning hypothesis generation and testing, assumption checking, challenge analysis, diagnostic reasoning, and mapping/matrix methods. It is the connective tissue for the other six groups: a sound `cognitive_security`, `critical_review`, or `counterintelligence` judgment is only as trustworthy as the analytic process that produced it, and that process is what the SATs make inspectable.
+This primer covers the `sat` group, the largest in the library — **42 techniques** under [`skills/sat/`](../../skills/sat/), spanning hypothesis generation and testing, assumption checking, challenge analysis, diagnostic reasoning, and mapping/matrix methods. It is the connective tissue for the other six groups: a sound `cognitive_security`, `critical_review`, or `counterintelligence` judgment is only as trustworthy as the analytic process that produced it, and that process is what the SATs make inspectable.
 
 ## Contents
 
@@ -28,7 +28,7 @@ Three failure modes recur across information-environment analysis, and each SAT 
 
 ## The technique families
 
-The `sat` group follows the **Heuer & Pherson canon**, the standard taxonomy that organizes techniques into families: decomposition and visualization, idea generation, scenarios and indicators, hypothesis generation and testing, assessment of cause and effect, challenge analysis, and conflict management / decision support. The 34 skills map onto these families; the table below names the ones this primer goes deep on, with their skill directories.
+The `sat` group follows the **Heuer & Pherson canon**, the standard taxonomy that organizes techniques into families: decomposition and visualization, idea generation, scenarios and indicators, hypothesis generation and testing, assessment of cause and effect, challenge analysis, and conflict management / decision support. The 42 skills map onto these families; the table below names the ones this primer goes deep on, with their skill directories.
 
 | Family | Representative skills (`skills/sat/`) | What they buy you |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The central discipline of the SATs is **plurality of hypotheses**: never evaluat
 
 **Analysis of Competing Hypotheses (ACH)** is the flagship. Heuer's decisive move is to **seek evidence that disconfirms** — the surviving hypothesis is the one with the *least* diagnostic evidence against it, not the one with the most evidence for it. The [`analysis_of_competing_hypotheses`](../../skills/sat/analysis_of_competing_hypotheses/) skill drives the full eight-step loop:
 
-1. **Enumerate hypotheses** — complete and mutually exclusive, always including a *deception* hypothesis ("someone wants me to believe H1") and a *residual* ("something we haven't thought of"); never fewer than three.
+1. **Enumerate hypotheses** — distinct and covering the plausible space; consider a *deception* explanation ("someone wants me to believe H1") and a *residual* explanation ("something we haven't thought of") where they are credible, but do not manufacture extra hypotheses just to meet a count.
 2. **List evidence and arguments** — facts, assumptions, and the *absence of evidence* (an observation a hypothesis predicts but that is missing), each tagged with source and reliability.
 3. **Build the matrix** — score every (evidence, hypothesis) cell **C** (consistent), **I** (inconsistent), or **N** (no bearing).
 4. **Assess diagnosticity** — a row that is **C for every hypothesis** has no diagnostic value; flag it and set it aside. The analysis lives in the rows that discriminate.
@@ -106,7 +106,7 @@ SATs are applied to the analyst's *own* judgments to improve rigor and calibrati
 ## Further study
 
 - AGEINT curriculum — github.com/docxology/AGEINT, concept DOI 10.5281/zenodo.20732274 (Daniel Ari Friedman, Active Inference Institute).
-- The 34 runnable techniques in this group: [`skills/sat/`](../../skills/sat/) — each with a `SKILL.md`, `workflow.md`, and harness binding.
+- The 42 runnable techniques in this group: [`skills/sat/`](../../skills/sat/) — each with a `SKILL.md`, `workflow.md`, and harness binding.
 - Richards J. Heuer Jr., *Psychology of Intelligence Analysis* (CIA Center for the Study of Intelligence, 1999).
 - Richards J. Heuer Jr. & Randolph H. Pherson, *Structured Analytic Techniques for Intelligence Analysis* (CQ Press; 2nd ed. 2014, 3rd ed. 2020).
 - Gary Klein, "Performing a Project Premortem," *Harvard Business Review* (2007) — the premortem method.

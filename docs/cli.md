@@ -99,7 +99,7 @@ implemented  sat.getting_started_checklist                     Getting Started C
 implemented  sat.customer_aims_checklist                       Customer (AIMS) Checklist
 implemented  sat.issue_redefinition                            Issue Redefinition
 ...
-34 of 100 skill areas (implemented=100, stub=0, planned=0)
+42 of 156 skill areas (implemented=156, stub=0, planned=0)
 ```
 
 ---
@@ -217,13 +217,13 @@ cogsecskills report
 
 ```json
 {
-  "registry_total": 100,
+  "registry_total": 156,
   "registry_status_counts": {
-    "implemented": 100,
+    "implemented": 156,
     "stub": 0,
     "planned": 0
   },
-  "on_disk_skills": 100,
+  "on_disk_skills": 156,
   "errors": 0,
   "warnings": 0,
   "ok": true
@@ -331,7 +331,7 @@ rendered 3 skills; 0 failed
 Render every canonical YAML definition under `definitions/<group>/<slug>.yaml`
 into the harness-facing `skills/` tree, or fail if definitions or rendered
 files have drifted. This is the preferred repo-wide source-of-truth command for
-all 100 implemented skills.
+all 156 implemented skills.
 
 ```
 cogsecskills definitions (--write | --check)
@@ -348,7 +348,7 @@ cogsecskills definitions --check
 ```
 
 ```
-wrote canonical definitions: 100 definitions, 100 rendered skills
+wrote canonical definitions: 156 definitions, 156 rendered skills
 canonical definitions are current
 ```
 
@@ -377,7 +377,7 @@ cogsecskills scenarios --check
 ```
 
 ```
-scenario readiness fixtures are current: 101 scenarios across 7 groups; 101 expected answers checked
+scenario readiness fixtures are current: 157 scenarios across 7 groups; 157 expected answers checked
 ```
 
 #### Routing evidence
@@ -405,9 +405,9 @@ fails when any implemented skill lacks its own scenario. Queries that differ
 only in case or whitespace count as duplicates. Both defensive requests and
 refusal cases must appear in each group.
 
-The current suite has 101 distinct queries across 100 skills. Each of the
-73 skills that previously lacked a case now has one. The original 28 cases
-remain in the suite, including two that target the same skill.
+The current suite has 157 distinct queries across 156 skills: the original
+101 cases plus 56 authored for the 2026-12-24 expansion. Every implemented
+skill is the expected target of at least one case.
 
 This is a deterministic repository gate. It does not call Claude, Codex,
 Hermes, custom harness runtimes, browsers, OSINT connectors, or live APIs; it
@@ -440,7 +440,7 @@ cogsecskills examples --check
 ```
 
 ```
-wrote worked examples: 100 examples, docs/skill-worked-examples.md, output/data/skill_worked_examples.json
+wrote worked examples: 156 examples, docs/skill-worked-examples.md, output/data/skill_worked_examples.json
 worked examples are current
 ```
 
@@ -469,7 +469,7 @@ cogsecskills evals --check
 ```
 
 ```
-wrote offline eval fixtures: 101 evaluations, evals/local_output_review.yaml, docs/evaluation-readiness.md, output/data/evaluation_readiness.json
+wrote offline eval fixtures: 157 evaluations, evals/local_output_review.yaml, docs/evaluation-readiness.md, output/data/evaluation_readiness.json
 offline evaluation fixtures are current
 ```
 
@@ -533,7 +533,7 @@ cogsecskills dashboard (--write | --check)
 | Flag | Meaning |
 | --- | --- |
 | `--write` | Write `docs/quality-dashboard.md`, `docs/quality-dashboard.html`, and `output/data/quality_dashboard.json`. |
-| `--check` | Fail if the generated dashboard files are missing, stale, missing 100-skill coverage, missing scenario coverage, missing worked-example coverage, missing quality capsules, or missing verified-state rows. |
+| `--check` | Fail if the generated dashboard files are missing, stale, missing 156-skill coverage, missing scenario coverage, missing worked-example coverage, missing quality capsules, or missing verified-state rows. |
 
 ```bash
 cogsecskills dashboard --write
@@ -541,7 +541,7 @@ cogsecskills dashboard --check
 ```
 
 ```
-wrote quality dashboard: 100 skills, 101 scenarios, 100 worked examples, docs/quality-dashboard.md, docs/quality-dashboard.html, output/data/quality_dashboard.json
+wrote quality dashboard: 156 skills, 157 scenarios, 156 worked examples, docs/quality-dashboard.md, docs/quality-dashboard.html, output/data/quality_dashboard.json
 quality dashboard is current
 ```
 
@@ -648,12 +648,12 @@ cogsecskills stats
 
 ```json
 {
-  "registry_total": 100,
-  "on_disk": 100,
-  "by_status": {"implemented": 100, "stub": 0, "planned": 0},
-  "by_group": {"cognitive_security": 24, "...": 0, "sat": 34},
-  "verb_usage": {"read": 100, "reason": 100, "write": 100, "search": 26, "web": 12, "ask": 7, "exec": 5},
-  "ageint_topics": {"cognitive-security": 24, "...": 0, "structured-analytic-techniques": 34},
+  "registry_total": 156,
+  "on_disk": 156,
+  "by_status": {"implemented": 156, "stub": 0, "planned": 0},
+  "by_group": {"cognitive_security": 36, "...": 0, "sat": 42},
+  "verb_usage": {"read": 156, "reason": 156, "write": 156, "search": 74, "ask": 22, "web": 12, "exec": 10},
+  "ageint_topics": {"cognitive-security": 36, "...": 0, "structured-analytic-techniques": 42},
   "groups_defined": 7
 }
 ```
@@ -679,13 +679,13 @@ cogsecskills groups
 ```
 
 ```
-cognitive_security         24  Cognitive Security
-counterintelligence         8  Counterintelligence & Deception Detection
-critical_review            12  Critical Review & Assurance
-information_environment     7  Information Environment & Influence Analysis
-osint_integrity            10  OSINT & Source Integrity
-research_methods            5  Research & Synthesis Methods
-sat                        34  Structured Analytic Techniques
+cognitive_security         36  Cognitive Security
+counterintelligence        14  Counterintelligence & Deception Detection
+critical_review            22  Critical Review & Assurance
+information_environment    13  Information Environment & Influence Analysis
+osint_integrity            18  OSINT & Source Integrity
+research_methods           11  Research & Synthesis Methods
+sat                        42  Structured Analytic Techniques
 ```
 
 ---
@@ -769,7 +769,7 @@ cogsecskills manuscript-assets --check
 ```
 
 ```
-wrote manuscript assets: 2 markdown, 2 data, 8 figures for 100 skills
+wrote manuscript assets: 2 markdown, 2 data, 8 figures for 156 skills
 manuscript assets are current
 ```
 
@@ -843,7 +843,7 @@ cogsecskills export > skills.json
   "skills": [
     {"id": "cognitive_security....", "name": "...", "verbs": ["read", "reason", "write"], "...": "..."}
   ],
-  "count": 100
+  "count": 156
 }
 ```
 

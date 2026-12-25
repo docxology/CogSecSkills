@@ -55,17 +55,6 @@ jobs:
       - name: Type check (mypy)
         run: uv run --no-sync mypy
 
-      - name: Tests (pytest + coverage gate)
-        # -n auto: pytest-xdist spreads the suite across the runner's cores;
-        # pytest-cov combines worker data, so the 99% gate is unchanged.
-        run: uv run --no-sync pytest -n auto --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99
-
-      - name: Validate skill library (0 errors)
-        run: uv run --no-sync cogsecskills validate
-
-      - name: Quality lint (doctor)
-        run: uv run --no-sync cogsecskills doctor
-
       - name: Coherence gates (no generated-file drift)
         run: |
           uv run --no-sync cogsecskills definitions --check
@@ -76,6 +65,20 @@ jobs:
           uv run --no-sync cogsecskills release-metadata --check
           uv run --no-sync cogsecskills catalogue --check
           uv run --no-sync cogsecskills manuscript-assets --check
+
+      - name: Validate skill library (0 errors)
+        run: uv run --no-sync cogsecskills validate
+
+      - name: Quality lint (doctor)
+        run: uv run --no-sync cogsecskills doctor
+
+      - name: Tests (pytest + coverage gate)
+        # -n auto: pytest-xdist spreads the suite across the runner's cores;
+        # pytest-cov combines worker data, so the 99% gate is unchanged.
+        run: uv run --no-sync pytest -n auto --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99
+
+      - name: Verify tests left generated artifacts unchanged
+        run: git diff --exit-code
 
       - name: Clean wheel smoke (outside the checkout)
         # The wheel contains the runner; the skill corpus stays in the checkout.

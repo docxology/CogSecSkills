@@ -14,9 +14,9 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Use harness-specific snippets** | [`harness-cookbook.md`](harness-cookbook.md) — Codex, Claude, Hermes, and custom-harness handoff patterns |
 | **See sample harness transcripts** | [`../examples/harness-smoke-transcripts.md`](../examples/harness-smoke-transcripts.md) — local non-secret transcript fixtures |
 | **See one worked example per group** | [`../examples/group-worked-examples.md`](../examples/group-worked-examples.md) — defensive output shapes across all seven groups |
-| **See one worked example per skill** | [`skill-worked-examples.md`](skill-worked-examples.md) — generated deterministic local examples for all 100 skills (regenerate: `cogsecskills examples --write`) |
+| **See one worked example per skill** | [`skill-worked-examples.md`](skill-worked-examples.md) — generated deterministic local examples for all 156 skills (regenerate: `cogsecskills examples --write`) |
 | **Review offline output fixtures** | [`evaluation-readiness.md`](evaluation-readiness.md) — generated offline review matrix for every scenario (regenerate: `cogsecskills evals --write`) |
-| **Scan the evidence ladder** | [`quality-dashboard.md`](quality-dashboard.md) or [`quality-dashboard.html`](quality-dashboard.html) — generated 100-skill dashboard with quality, scenarios, offline evals, worked examples, harnesses, references, and claim-boundary status |
+| **Scan the evidence ladder** | [`quality-dashboard.md`](quality-dashboard.md) or [`quality-dashboard.html`](quality-dashboard.html) — generated 156-skill dashboard with quality, scenarios, offline evals, worked examples, harnesses, references, and claim-boundary status |
 | **Check release claims** | [`release-claim-matrix.md`](release-claim-matrix.md) — generated local release metadata and claim-boundary matrix |
 | **Review the visual contract** | [`DESIGN.md`](DESIGN.md) — print-first style rules for figures, cover, HTML dashboard, and manuscript tables |
 | **Know the exact rules a skill must satisfy** | [`skill-contract.md`](skill-contract.md) — the conformance contract `validate` enforces |
@@ -32,7 +32,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Run scenarios through a live harness** | [`live-eval.md`](live-eval.md) — opt-in `eval-live` runtime screening with claim boundaries and harness command templates |
 | **Scope work that lives in sibling repos** | [`cross-repo-scoping.md`](cross-repo-scoping.md) — PDF render via the docxology template, connector prerequisites, Zenodo deposit checklist |
 | **Prepare a release candidate** | [`release-checklist.md`](release-checklist.md) — source, style, type, manuscript, and human review gates |
-| **Browse all 100 skills** | [`catalogue.md`](catalogue.md) — generated index, grouped (regenerate: `cogsecskills catalogue --markdown --output docs/catalogue.md`) |
+| **Browse all 156 skills** | [`catalogue.md`](catalogue.md) — generated index, grouped (regenerate: `cogsecskills catalogue --markdown --output docs/catalogue.md`) |
 | **Regenerate manuscript supplements and figures** | [`cli.md#manuscript-assets--generate-or-check-manuscript-supplements-and-figures`](cli.md#manuscript-assets--generate-or-check-manuscript-supplements-and-figures) — `manuscript-assets --write|--check` |
 | **Read the historical findings** | [Audit archive](audit/README.md) — original reports and follow-up dispositions |
 | **Learn the concepts** (the *why*) | [`ageint/`](ageint/README.md) — the AGEINT educational upstream + 7 topic primers |
@@ -44,7 +44,7 @@ The complete documentation map. Start with whichever row matches what you need.
 ```
 CogSecSkills/
 ├── registry/            PLAN  — the catalogue of all skill areas
-│   ├── skills.yaml          · 100 areas across 7 groups
+│   ├── skills.yaml          · 156 areas across 7 groups
 │   └── groups.yaml          · the workflow-subfolder groups
 ├── definitions/<group>/<slug>.yaml
 │                           BUILD source — canonical skill definitions

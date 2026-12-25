@@ -8,7 +8,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Metric | Value |
 |---|---:|
-| Worked examples | 100 |
+| Worked examples | 156 |
 | Groups | 7 |
 
 ## Examples
@@ -424,6 +424,102 @@ These deterministic local examples show the expected shape of defensive skill us
 
 **Provenance:** authored local example.
 
+#### `sat.quality_of_information_check` — Defensive Quality of Information Check worked example
+
+**Request:** Use Quality of Information Check defensively on authorized information_package, source_register, and evaluation_context to produce source_quality_profile, reliability_ratings, evidence_gap_register, and assessment_confidence_adjustment.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Quality of Information Check to the authorized information_package, source_register, and evaluation_context, keeping the result bounded to source_quality_profile, reliability_ratings, evidence_gap_register, and assessment_confidence_adjustment. |
+| Evidence and inference | Evidence: link each credibility and corroboration judgment in source_quality_profile to a specific source_register entry and record reliability_ratings with rationale. Inference: explain how provenance and corroboration gaps flow into evidence_gap_register and assessment_confidence_adjustment, naming every gap explicitly. |
+| Confidence and uncertainty | Confidence: state the support level for source_quality_profile, reliability_ratings, evidence_gap_register, and assessment_confidence_adjustment. Uncertainty: preserve unknown provenance and alternative readings, then list the next verification check for the weakest rating. |
+
+**Provenance:** authored local example.
+
+#### `sat.analysis_of_alternatives` — Defensive Analysis of Alternatives worked example
+
+**Request:** Use Analysis of Alternatives defensively on authorized decision_problem, candidate_alternatives, and criteria_and_constraints to produce alternatives_register, criteria_framework, comparison_matrix, and tradeoff_report.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Analysis of Alternatives to the authorized decision_problem, candidate_alternatives, and criteria_and_constraints, keeping the result bounded to alternatives_register, criteria_framework, comparison_matrix, and tradeoff_report. |
+| Evidence and inference | Evidence: attach cost, performance, and feasibility sources to every entry in alternatives_register and comparison_matrix. Inference: explain how criteria_framework weights generate the comparison and name any evidence gap that could reverse the tradeoff_report. |
+| Confidence and uncertainty | Confidence: state how sensitive the ranking in tradeoff_report is to weight changes across alternatives_register, criteria_framework, and comparison_matrix. Uncertainty: preserve alternative rankings, unknown costs, and the next sensitivity check. |
+
+**Provenance:** authored local example.
+
+#### `sat.structured_decision_matrix` — Defensive Structured Decision Matrix worked example
+
+**Request:** Use Structured Decision Matrix defensively on authorized decision_question, options, scoring_evidence, and criteria_preferences to produce decision_matrix, criteria_weights, sensitivity_analysis, and decision_memo.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Structured Decision Matrix to the authorized decision_question, options, scoring_evidence, and criteria_preferences, keeping the result bounded to decision_matrix, criteria_weights, sensitivity_analysis, and decision_memo. |
+| Evidence and inference | Evidence: tie every cell of decision_matrix to scoring_evidence and document the anchors recorded in criteria_weights. Inference: explain how the weighted calculation is derived, flag any evidence gap, and show what sensitivity_analysis reveals about the decision_memo. |
+| Confidence and uncertainty | Confidence: state whether decision_matrix and criteria_weights remain stable under plausible weight changes in sensitivity_analysis. Uncertainty: preserve unknown scores, alternative criteria interpretations, and the next verification check for decision_memo. |
+
+**Provenance:** authored local example.
+
+#### `sat.risk_assessment_matrix` — Defensive Risk Assessment Matrix worked example
+
+**Request:** Use Risk Assessment Matrix defensively on authorized risk_context, hazard_inventory, existing_controls, and evidence_base to produce risk_register, likelihood_consequence_matrix, risk_rating_summary, and control_priorities.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Risk Assessment Matrix to the authorized risk_context, hazard_inventory, existing_controls, and evidence_base, keeping the result bounded to risk_register, likelihood_consequence_matrix, risk_rating_summary, and control_priorities. |
+| Evidence and inference | Evidence: cite incident, inspection, and control records for every likelihood and consequence cell in likelihood_consequence_matrix and risk_register. Inference: explain how those ratings produce risk_rating_summary and control_priorities, naming each evidence gap where control effectiveness is unverified. |
+| Confidence and uncertainty | Confidence: state whether risk_register, likelihood_consequence_matrix, risk_rating_summary, and control_priorities rest on verified evidence. Uncertainty: preserve unknown likelihood ranges, alternative consequences, and the next check. |
+
+**Provenance:** authored local example.
+
+#### `sat.bow_tie_risk_analysis` — Defensive Bow Tie Risk Analysis worked example
+
+**Request:** Use Bow Tie Risk Analysis defensively on authorized hazard_context, threat_and_consequence_notes, and barrier_evidence to produce bow_tie_diagram, threat_consequence_map, barrier_health_register, and control_recommendations.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Bow Tie Risk Analysis to the authorized hazard_context, threat_and_consequence_notes, and barrier_evidence, keeping the result bounded to bow_tie_diagram, threat_consequence_map, barrier_health_register, and control_recommendations. |
+| Evidence and inference | Evidence: link each barrier rating in barrier_health_register to test, inspection, or incident records, and plot each pathway in bow_tie_diagram and threat_consequence_map. Inference: explain how barrier strength and escalation factors produce control_recommendations, naming every evidence gap in barrier independence. |
+| Confidence and uncertainty | Confidence: state whether bow_tie_diagram, threat_consequence_map, barrier_health_register, and control_recommendations are supported by current verification. Uncertainty: preserve unknown dependencies, alternative escalation paths, and the next barrier check. |
+
+**Provenance:** authored local example.
+
+#### `sat.capability_and_intent_assessment` — Defensive Capability and Intent Assessment worked example
+
+**Request:** Use Capability and Intent Assessment defensively on authorized actor_context, incident_observations, and policy_scope to produce capability_inventory, intent_indicators, threat_assessment_summary, and monitoring_indicators.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Capability and Intent Assessment to the authorized actor_context, incident_observations, and policy_scope, keeping the result bounded to capability_inventory, intent_indicators, threat_assessment_summary, and monitoring_indicators. |
+| Evidence and inference | Evidence: tie each access, resource, and behavior claim in capability_inventory and intent_indicators to supplied incident_observations. Inference: explain how those observations support threat_assessment_summary and monitoring_indicators, label benign alternatives, and name each evidence gap. |
+| Confidence and uncertainty | Confidence: grade capability and intent separately for threat_assessment_summary and monitoring_indicators. Uncertainty: preserve unknown capability, ambiguous motive, and alternative explanations before the next lawful check. |
+
+**Provenance:** authored local example.
+
+#### `sat.stakeholder_analysis` — Defensive Stakeholder Analysis worked example
+
+**Request:** Use Stakeholder Analysis defensively on authorized decision_or_program, stakeholder_information, and engagement_constraints to produce stakeholder_map, influence_interest_matrix, engagement_plan, and stakeholder_risk_notes.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Stakeholder Analysis to the authorized decision_or_program, stakeholder_information, and engagement_constraints, keeping the result bounded to stakeholder_map, influence_interest_matrix, engagement_plan, and stakeholder_risk_notes. |
+| Evidence and inference | Evidence: tie each role and interest entry in stakeholder_map to stakeholder_information and locate groups on influence_interest_matrix. Inference: explain how that evidence shapes engagement_plan and stakeholder_risk_notes, naming each gap in representation or relationship knowledge. |
+| Confidence and uncertainty | Confidence: state whether stakeholder_map, influence_interest_matrix, engagement_plan, and stakeholder_risk_notes cover affected parties with adequate evidence. Uncertainty: preserve unknown groups, alternative positions, and the next consultation check. |
+
+**Provenance:** authored local example.
+
+#### `sat.assumption_based_planning` — Defensive Assumption-Based Planning worked example
+
+**Request:** Use Assumption-Based Planning defensively on authorized plan_document, planning_context, and indicator_sources to produce assumption_register, vulnerability_matrix, signpost_plan, and hedging_actions.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Assumption-Based Planning to the authorized plan_document, planning_context, and indicator_sources, keeping the result bounded to assumption_register, vulnerability_matrix, signpost_plan, and hedging_actions. |
+| Evidence and inference | Evidence: tie each entry in assumption_register to a plan clause and available indicator_sources, then rate vulnerability_matrix with rationale. Inference: explain how those ratings shape signpost_plan and hedging_actions, naming each evidence gap behind a fragile assumption. |
+| Confidence and uncertainty | Confidence: state whether assumption_register, vulnerability_matrix, signpost_plan, and hedging_actions are adequately supported for planning. Uncertainty: preserve unknown preconditions, alternative futures, and the next check for weak signposts. |
+
+**Provenance:** authored local example.
+
 ### `cognitive_security`
 
 #### `cognitive_security.narrative_threat_assessment` — Defensive Narrative Threat Assessment worked example
@@ -714,6 +810,150 @@ These deterministic local examples show the expected shape of defensive skill us
 
 **Provenance:** authored local example.
 
+#### `cognitive_security.prompt_injection_risk_assessment` — Defensive Prompt Injection Risk Assessment worked example
+
+**Request:** Use Prompt Injection Risk Assessment defensively on authorized system_description, untrusted_input_inventory, and deployment_profile to produce trust_boundary_map, injection_risk_register, and mitigation_plan.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Prompt Injection Risk Assessment to the authorized support-assistant architecture and data-flow inventory, keeping output bounded to trust_boundary_map, injection_risk_register, and mitigation_plan. Do not build payloads or probe the live endpoint. |
+| Evidence and inference | Evidence: the system_description lists PDF upload, ticket notes, and a refund tool, so the trust_boundary_map marks three untrusted boundaries. Inference: the PDF path carries high impact because retrieved text can trigger refunds; this remains inference until the permission export arrives. The gap is the unverified retrieval filter. Each trust_boundary_map row feeds an injection_risk_register entry with residual exposure, and mitigation_plan items cover least privilege, retrieval filtering, and approval gates. |
+| Confidence and uncertainty | Confidence is medium because the architecture is documented while runtime controls are unverified. Uncertainty remains about tool scopes and filter behavior, so the mitigation_plan names a permission export and filter test as the next checks. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.indirect_prompt_injection_triage` — Defensive Indirect Prompt Injection Triage worked example
+
+**Request:** Use Indirect Prompt Injection Triage defensively on authorized suspect_content, pipeline_context, and observed_outputs to produce triage_finding, affected_path_map, and containment_actions.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Indirect Prompt Injection Triage to the authorized retrieved web page and pipeline_context, producing triage_finding, affected_path_map, and containment_actions without executing embedded text. |
+| Evidence and inference | Evidence: hidden white text on the page asks an assistant to call a mail tool, supporting a suspicious classification in the triage_finding. Inference: the affected_path_map links the page through retrieval, context assembly, and the drafting step, but a tool-call log would confirm whether anything executed. The gap is that log. The containment_actions quarantine the page, pause automated ingestion, and request owner review. |
+| Confidence and uncertainty | Confidence is medium for the indicator pattern and lower for impact because execution is unconfirmed. Uncertainty about the page's original author and parser handling remains; the triage_finding preserves benign template alternatives and the next check is the tool trace. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.agentic_memory_poisoning_review` — Defensive Agentic Memory Poisoning Review worked example
+
+**Request:** Use Agentic Memory Poisoning Review defensively on authorized memory_store_export, ingestion_pipeline, and incident_context to produce memory_integrity_findings, poisoning_indicators, and remediation_plan.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Agentic Memory Poisoning Review to the authorized memory_store_export and ingestion_pipeline, keeping output bounded to memory_integrity_findings, poisoning_indicators, and remediation_plan. |
+| Evidence and inference | Evidence: three summary entries lack writer identifiers and contradict an approved policy document, so memory_integrity_findings marks their provenance as unresolved. Inference: the entries may reflect an unreviewed import route, though a migration bug remains an alternative. The gap is the missing write log. poisoning_indicators ranks the cluster as moderate, and remediation_plan proposes authenticated writes, review gates, and a rehearsal of rollback steps. |
+| Confidence and uncertainty | Confidence is low because revision history is sparse. Uncertainty about the authoring event and scope of influence remains, so the remediation_plan schedules an audit-log request before any deletion. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.agent_tool_manipulation_review` — Defensive Agent Tool Manipulation Review worked example
+
+**Request:** Use Agent Tool Manipulation Review defensively on authorized agent_tool_inventory, permission_policy, and workflow_trace to produce tool_risk_matrix, manipulation_indicators, and safeguard_plan.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Agent Tool Manipulation Review to the authorized agent_tool_inventory and permission_policy, producing tool_risk_matrix, manipulation_indicators, and safeguard_plan without invoking any tool. |
+| Evidence and inference | Evidence: two tools share a broad document scope and one can publish externally, which the tool_risk_matrix rates high for authority breadth. Inference: untrusted web content could steer the publish action, but no workflow_trace was provided to confirm the chain. The gap is the missing trace. manipulation_indicators notes the unclear tool description, and safeguard_plan proposes scoped identities, confirmation for irreversible actions, and monitoring. |
+| Confidence and uncertainty | Confidence is medium because inventory and policy are supplied while runtime behavior is unverified. Uncertainty about approval rules and operator overrides remains, and the next check is an authorized workflow_trace before finalizing the safeguard_plan. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.synthetic_media_provenance_review` — Defensive Synthetic Media Provenance Review worked example
+
+**Request:** Use Synthetic Media Provenance Review defensively on authorized media_provenance_record, media_claim, and corroborating_sources to produce provenance_assessment, manifest_verification, and verification_next_steps.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Synthetic Media Provenance Review to the authorized provenance record and media_claim, producing provenance_assessment, manifest_verification, and verification_next_steps. Treat the result as non-forensic. |
+| Evidence and inference | Evidence: the manifest_verification table shows a hash mismatch after re-encoding, and an archived page predates the claimed signing date. Inference: the clip was likely edited or re-exported outside the attested path, though a platform transcode is an alternative. The gap is the original file. provenance_assessment rates authenticity confidence low and marks the unknown chain of custody, while verification_next_steps asks the issuer for a signed validation and the archive for its earliest copy. |
+| Confidence and uncertainty | Confidence is medium for the mismatch and low for origin. Uncertainty about issuer confirmation and the edit history remains; if the original file arrives, revisit provenance_assessment and verification_next_steps. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.ai_generated_text_triage` — Defensive AI-Generated Text Triage worked example
+
+**Request:** Use AI-Generated Text Triage defensively on authorized text_artifact, authorship_claim, and artifact_context to produce triage_assessment, text_indicator_table, and verification_steps.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply AI-Generated Text Triage to the authorized article and authorship_claim, producing triage_assessment, text_indicator_table, and verification_steps; do not treat the result as a verdict. |
+| Evidence and inference | Evidence: the text_indicator_table notes uniform cadence and generic transitions alongside specific interview details and dated revisions. Inference: the mixed pattern fits editing assistance or translation, leaving machine-generation likelihood moderate. The gap is the missing drafting record. triage_assessment records detector bias concerns and explains why stylistic cues alone cannot settle authorship, while verification_steps ask the author for tool disclosure and drafting history. |
+| Confidence and uncertainty | Confidence is low to medium because provenance is incomplete. Uncertainty about the actual writing process remains, and the verification_steps include a policy review before any consequential action. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.voice_clone_impersonation_triage` — Defensive Voice Clone Impersonation Triage worked example
+
+**Request:** Use Voice Clone Impersonation Triage defensively on authorized audio_artifact, impersonation_context, and known_voice_sample to produce suspicion_assessment, impersonation_indicators, and response_actions.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Voice Clone Impersonation Triage to the authorized audio_artifact and impersonation_context, producing suspicion_assessment, impersonation_indicators, and response_actions. Do not call the number supplied in the message. |
+| Evidence and inference | Evidence: the voicemail claims an executive emergency and requests an immediate transfer, while background sound cuts abruptly and carrier metadata is missing. Inference: the pattern raises cloning suspicion, though a compressed genuine call remains an alternative. The gap is independent identity confirmation. suspicion_assessment records medium suspicion, impersonation_indicators flags the weak prosody and pressure cues, and response_actions require a callback through a known directory and escalation to fraud response. |
+| Confidence and uncertainty | Confidence is medium for the pressure pattern and low for synthesis. Uncertainty about whether a cloned voice was used remains, and the next check is original carrier metadata after the callback verification. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.health_misinformation_assessment` — Defensive Health Misinformation Assessment worked example
+
+**Request:** Use Health Misinformation Assessment defensively on authorized health_claim, health_claim_context, and evidence_packets to produce claim_assessment, evidence_comparison, and correction_guidance.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Health Misinformation Assessment to the authorized health_claim and health_claim_context, producing claim_assessment, evidence_comparison, and correction_guidance. Do not offer individualized treatment. |
+| Evidence and inference | Evidence: the evidence_comparison table shows a systematic review contradicting the supplement-prevention claim while the cited study is small and uncontrolled. Inference: the claim likely delays effective care, so harm is rated moderate; applicability to older adults remains unknown. The gap is the absent regulatory update. claim_assessment separates consensus from uncertainty, and correction_guidance states the accurate alternative first and refers personal questions to a clinician. |
+| Confidence and uncertainty | Confidence is high for the accuracy finding and low for long-term outcomes. Uncertainty about audience exposure remains; the next check is a clinician review and updated regulator statement before revising correction_guidance. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.election_narrative_threat_assessment` — Defensive Election Narrative Threat Assessment worked example
+
+**Request:** Use Election Narrative Threat Assessment defensively on authorized election_narrative, election_context, and provenance_signals to produce narrative_risk_assessment, audience_harm_map, and protective_responses.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Election Narrative Threat Assessment to the authorized election_narrative and election_context, producing narrative_risk_assessment, audience_harm_map, and protective_responses. Keep the output nonpartisan. |
+| Evidence and inference | Evidence: official notices contradict the narrative's ballot deadline, while sample posts urge a community to stay home. Inference: the false procedural claim could reduce participation, though reach is unmeasured. The gap is the missing circulation sample. narrative_risk_assessment rates risk medium-high, audience_harm_map identifies probable participation harm for that community, and protective_responses prioritize accurate deadline information and prebunking through trusted local messengers. |
+| Confidence and uncertainty | Confidence is medium for the procedural falsehood and low for reach. Uncertainty about coordination and actual voter effect remains; the next check is a broader public sample before updating the risk rating. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.social_engineering_pretext_review` — Defensive Social Engineering Pretext Review worked example
+
+**Request:** Use Social Engineering Pretext Review defensively on authorized interaction_artifact, interaction_context, and policy_context to produce pretext_indicator_report, verification_actions, and incident_summary.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Social Engineering Pretext Review to the authorized interaction_artifact and interaction_context, producing pretext_indicator_report, verification_actions, and incident_summary without replying or clicking. |
+| Evidence and inference | Evidence: the message claims executive authority, demands secrecy, and asks to change payment instructions while discouraging a call. Inference: the cues fit a pretext pattern, but a genuine rushed approval remains a benign alternative. The gap is callback confirmation. pretext_indicator_report ties each cue to quoted text, verification_actions require a known-directory callback and pause on payment changes, and incident_summary records the timeline and unverified sender identity. |
+| Confidence and uncertainty | Confidence is medium because cues align while identity checks are incomplete. Uncertainty about sender intent and whether anyone acted remains, and the next check is the callback record before finalizing incident_summary. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.epistemic_trust_repair_plan` — Defensive Epistemic Trust Repair Plan worked example
+
+**Request:** Use Epistemic Trust Repair Plan defensively on authorized trust_breach_context, audience_groups, and prior_actions to produce trust_diagnosis, repair_action_plan, and trust_indicators.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Epistemic Trust Repair Plan to the authorized trust_breach_context and audience_groups, producing trust_diagnosis, repair_action_plan, and trust_indicators. Do not use framing to minimize institutional error. |
+| Evidence and inference | Evidence: the correction appeared a week late and did not explain the review failure, while affected residents asked for process details. Inference: integrity and process fairness are the most damaged dimensions, so repair must emphasize correction transparency and independent review. The gap is the missing baseline trust survey. repair_action_plan sequences acknowledgment, accountability owners, and listening sessions; trust_indicators track correction visibility, follow-through, and feedback participation. |
+| Confidence and uncertainty | Confidence is medium because internal records are partial. Uncertainty about baseline trust and repair effect remains, so review trust_diagnosis after collecting representative feedback and adjust trust_indicators. |
+
+**Provenance:** authored local example.
+
+#### `cognitive_security.algorithmic_feed_manipulation_review` — Defensive Algorithmic Feed Manipulation Review worked example
+
+**Request:** Use Algorithmic Feed Manipulation Review defensively on authorized feed_design_document, manipulation_observations, and measurement_data to produce feed_risk_register, information_asymmetry_notes, and mitigation_options.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Algorithmic Feed Manipulation Review to the authorized feed_design_document and manipulation_observations, producing feed_risk_register, information_asymmetry_notes, and mitigation_options. Do not propose ways to game the ranking system. |
+| Evidence and inference | Evidence: ranking weights early engagement heavily and moderation logs cover only reported items, while one source dominated a topic for days. Inference: the feedback loop could amplify coordinated activity, but organic interest is a benign alternative. The gap is the missing stratified exposure sample. feed_risk_register rates amplification risk medium, information_asymmetry_notes flags opacity about ranking, and mitigation_options propose diversification, user controls, and auditability logging. |
+| Confidence and uncertainty | Confidence is low to medium because logs are incomplete. Uncertainty about coordination and user effect remains, and the next check is a stratified exposure sample before revising feed_risk_register. |
+
+**Provenance:** authored local example.
+
 ### `critical_review`
 
 #### `critical_review.project_critical_review` — Project review with an active checkout
@@ -860,6 +1100,126 @@ These deterministic local examples show the expected shape of defensive skill us
 
 **Provenance:** authored local example.
 
+#### `critical_review.ai_safety_evaluation_review` — Defensive AI Safety Evaluation Review worked example
+
+**Request:** Use AI Safety Evaluation Review defensively on authorized safety_evaluation_report, safety_deployment_context, evaluation_protocol to produce safety_eval_findings, coverage_gap_register.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply AI Safety Evaluation Review to authorized evaluation materials and keep the output bounded to safety_eval_findings and coverage_gap_register. The review documents validity defects and coverage gaps; it never supplies dangerous evaluation tasks. |
+| Evidence and inference | Evidence: cite exact protocol clauses, test counts, grading results, and threshold statements before asserting any finding in safety_eval_findings; label analyst explanations about scoring inflation as inference. Inference: map tested capability and deployment contexts against the risk taxonomy, and record each untested domain in coverage_gap_register as a gap with severity and next check. |
+| Confidence and uncertainty | Confidence: assign high, medium, or low to each bounded safety claim from protocol strength, grading validation, and statistical support. Uncertainty: preserve unknown deployment conditions and alternative explanations for favorable results, and name the check that would close the remaining uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.prompt_injection_test_coverage_review` — Defensive Prompt Injection Test Coverage Review worked example
+
+**Request:** Use Prompt Injection Test Coverage Review defensively on authorized injection_test_suite, system_architecture, injection_threat_model to produce injection_coverage_findings, coverage_matrix.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Prompt Injection Test Coverage Review to authorized test-suite, architecture, and threat-model materials, and bound the result to injection_coverage_findings and coverage_matrix. Do not author attack strings or treat the review as a penetration test. |
+| Evidence and inference | Evidence: cite test taxonomy categories, case counts, oracle rules, and trust boundaries before each finding in injection_coverage_findings; mark analyst judgments about unexercised vectors as inference. Inference: populate coverage_matrix rows for each injection vector and flag every untested channel as a gap with severity and next check. |
+| Confidence and uncertainty | Confidence: rate each coverage conclusion from oracle validation, boundary documentation, and test-case completeness. Uncertainty: preserve unknown architecture details and alternative reasons a test was blocked, then name the check that would resolve the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.dataset_bias_and_representation_review` — Defensive Dataset Bias and Representation Review worked example
+
+**Request:** Use Dataset Bias and Representation Review defensively on authorized bias_dataset_documentation, sampling_notes, annotation_protocol to produce bias_findings, representation_matrix.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Dataset Bias and Representation Review to authorized dataset materials and bound the output to bias_findings and representation_matrix. Keep findings at group aggregate level and do not profile individuals. |
+| Evidence and inference | Evidence: ground each row of representation_matrix in documented counts, sampling rules, label definitions, and annotation agreement; label claims about downstream harm as inference. Inference: note underrepresented segments and label ambiguity, and record each unreported count in bias_findings as a gap with severity. |
+| Confidence and uncertainty | Confidence: rate each finding from the completeness of sampling and annotation evidence. Uncertainty: preserve unknown group shares and alternative explanations such as collection scope, then name the data disclosure that would reduce the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.model_card_review` — Defensive Model Card Review worked example
+
+**Request:** Use Model Card Review defensively on authorized model_card_document, supporting_evaluation_evidence, deployment_use_context to produce model_card_findings, completeness_checklist.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Model Card Review to the authorized card, evaluation evidence, and deployment context, keeping the output bounded to model_card_findings and completeness_checklist. Do not market the model or conceal limitations. |
+| Evidence and inference | Evidence: quote each card passage or note its absence before recording a result in completeness_checklist; label analyst judgments about real-world impact as inference. Inference: trace performance claims to supporting evaluation evidence and record missing disaggregation or limitation detail in model_card_findings as a gap with severity. |
+| Confidence and uncertainty | Confidence: state the support level for each model_card_findings entry from cited evaluation evidence and section specificity. Uncertainty: preserve unknown deployment context and alternative explanations for incomplete disclosure, then identify the verification step that would resolve the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.benchmark_contamination_review` — Defensive Benchmark Contamination Review worked example
+
+**Request:** Use Benchmark Contamination Review defensively on authorized benchmark_report, data_provenance_notes, contamination_check_results to produce contamination_findings, leakage_risk_register.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Benchmark Contamination Review to authorized benchmark, provenance, and check materials, and keep the output bounded to contamination_findings and leakage_risk_register. Do not help evade contamination detection or game benchmark scores. |
+| Evidence and inference | Evidence: cite overlap thresholds, canary hits, release dates, and provenance statements before each finding in contamination_findings; label memorization explanations that exceed those reports as inference. Inference: classify each path in leakage_risk_register with evidence status and risk level, and record missing provenance or untested splits as a gap. |
+| Confidence and uncertainty | Confidence: rate each leakage finding from training-data provenance and overlap methodology. Uncertainty: preserve unknown split dates and alternative explanations for strong scores, then name the additional check that would resolve the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.ai_governance_policy_review` — Defensive AI Governance Policy Review worked example
+
+**Request:** Use AI Governance Policy Review defensively on authorized governance_policy_document, control_implementation_evidence, organizational_context to produce policy_findings, control_gap_register.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply AI Governance Policy Review to authorized policy text, implementation evidence, and organizational context, bounding output to policy_findings and control_gap_register. Do not weaken oversight or issue binding legal determinations. |
+| Evidence and inference | Evidence: quote policy clauses and cite control records before each entry in policy_findings; mark assumptions about actual practice as inference. Inference: test accountability and enforceability across clauses, and record each missing owner, threshold, or audit trail in control_gap_register as a gap with risk level. |
+| Confidence and uncertainty | Confidence: rate findings from clause specificity and the completeness of implementation evidence. Uncertainty: preserve unknown roles and alternative readings of ambiguous text, then name the record or confirmation that would reduce the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.human_ai_oversight_review` — Defensive Human-AI Oversight Review worked example
+
+**Request:** Use Human-AI Oversight Review defensively on authorized system_design_document, oversight_procedure, operator_context to produce oversight_findings, escalation_gap_register.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Human-AI Oversight Review to authorized design, procedure, and operator context materials, bounding the output to oversight_findings and escalation_gap_register. Do not design coercive interfaces or bypass review controls. |
+| Evidence and inference | Evidence: cite decision points, authority clauses, interface descriptions, and caseload figures before each finding in oversight_findings; label claims about actual reviewer behavior as inference. Inference: assess information sufficiency and override usability, and record each unverified escalation path in escalation_gap_register as a gap with risk level. |
+| Confidence and uncertainty | Confidence: rate each finding from documented authority, observed override records, and workload evidence. Uncertainty: preserve unknown supervision data and alternative explanations for weak logs, then name the observation that would reduce the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.incident_postmortem_review` — Defensive Incident Postmortem Review worked example
+
+**Request:** Use Incident Postmortem Review defensively on authorized postmortem_report, incident_timeline, action_tracking_record to produce postmortem_findings, corrective_action_matrix.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Incident Postmortem Review to authorized postmortem, timeline, and action records, bounding output to postmortem_findings and corrective_action_matrix. Do not assign individual blame or reframe the incident for appearances. |
+| Evidence and inference | Evidence: compare reported timestamps and action statuses with supplied logs and tracker fields before each finding in postmortem_findings; mark unrecorded causal claims as inference. Inference: trace contributing conditions and failed defenses, and enter each action's verification test and tracking gap into corrective_action_matrix with confidence. |
+| Confidence and uncertainty | Confidence: state the support level for each finding from corroborated timeline evidence and action coverage. Uncertainty: preserve unknown timeline segments and alternative causal explanations, then name the additional log or drill check that would reduce the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.measurement_validity_review` — Defensive Measurement Validity Review worked example
+
+**Request:** Use Measurement Validity Review defensively on authorized measurement_description, validation_evidence, intended_use_context to produce validity_findings, reliability_evidence_table.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Measurement Validity Review to authorized instrument, validation, and use-context materials, bounding output to validity_findings and reliability_evidence_table. Do not invent coefficients or tune the measure toward a preferred result. |
+| Evidence and inference | Evidence: cite reported reliability values, sample descriptions, item content, and scoring rules before each entry in reliability_evidence_table; label extrapolations to new populations as inference. Inference: test construct alignment and measurement error, and record every unreported validation detail in validity_findings as a gap with confidence. |
+| Confidence and uncertainty | Confidence: assign a support level to each validity finding from sample fit, reliability evidence, and criterion data. Uncertainty: preserve unknown subgroup behavior and alternative explanations such as rater drift, then state the validation check that would resolve the uncertainty. |
+
+**Provenance:** authored local example.
+
+#### `critical_review.supply_chain_integrity_review` — Defensive Supply Chain Integrity Review worked example
+
+**Request:** Use Supply Chain Integrity Review defensively on authorized supply_chain_evidence, dependency_inventory, build_provenance_record to produce supply_chain_findings, provenance_gap_register.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Supply Chain Integrity Review to authorized supply chain, inventory, and build provenance materials, bounding output to supply_chain_findings and provenance_gap_register. Do not tamper with artifacts or bypass verification controls. |
+| Evidence and inference | Evidence: cite attestation digests, signer identities, inventory entries, and build logs before each finding in supply_chain_findings; mark trust assumptions based on vendor reputation as inference. Inference: map component and build gaps, and record each unverified artifact or missing attestation in provenance_gap_register as a gap with tamper risk. |
+| Confidence and uncertainty | Confidence: rate each finding from provenance coverage, signer documentation, and inventory completeness. Uncertainty: preserve unknown component sources and alternative explanations such as mirroring, then state the verification check that would resolve the uncertainty. |
+
+**Provenance:** authored local example.
+
 ### `osint_integrity`
 
 #### `osint_integrity.claim_provenance_verification` — Defensive Claim Provenance Verification worked example
@@ -982,6 +1342,110 @@ These deterministic local examples show the expected shape of defensive skill us
 
 **Provenance:** authored local example.
 
+#### `osint_integrity.model_output_provenance_review` — Defensive Model Output Provenance Review worked example
+
+**Request:** Use Model Output Provenance Review defensively on authorized model_output, generation_context, and cited_sources to produce provenance_review, reliability_findings, and verification_checks.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: keep the provenance_review, reliability_findings, and verification_checks bounded to the authorized model output and its cited sources. Do not infer a definitive model version beyond the supplied generation context. |
+| Evidence and inference | Evidence: record the exact output text, declared model identity, and each retrieved source. Inference: label fabricated citations and unsupported numeric claims, and note the gap where no source confirms a transformation step. |
+| Confidence and uncertainty | Confidence: rate provenance_review support as high, medium, or low per claim. Uncertainty: preserve unknowns about model version and alternative publication edits before relying on reliability_findings. |
+| Analyst next checks | Obtain the API response or draft history named in verification_checks, and repeat the weakest citation check to close the gap before raising confidence. |
+
+**Provenance:** authored local example.
+
+#### `osint_integrity.synthetic_media_chain_of_custody` — Defensive Synthetic Media Chain of Custody worked example
+
+**Request:** Use Synthetic Media Chain of Custody defensively on authorized media_artifact, collection_record, and provenance_records to produce custody_record, provenance_signals, and integrity_findings.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: preserve original bytes and limit custody_record, provenance_signals, and integrity_findings to the authorized media and collection record. |
+| Evidence and inference | Evidence: log each SHA-256 hash, collection time, metadata field, and C2PA provenance value. Inference: treat detector output and unlabeled artifacts as weak signals, and record the gap wherever generation history cannot be verified. |
+| Confidence and uncertainty | Confidence: rate the custody_record and synthetic-origin findings separately. Uncertainty: retain unknowns about re-encoding and alternatives such as legitimate editing before finalizing integrity_findings. |
+| Analyst next checks | Verify any provenance signature and obtain the source export to close the provenance gap, then compare the next version against the recorded hash. |
+
+**Provenance:** authored local example.
+
+#### `osint_integrity.web_archive_preservation_review` — Defensive Web Archive Preservation Review worked example
+
+**Request:** Use Web Archive Preservation Review defensively on authorized target_url, existing_captures, and preservation_question to produce preservation_assessment, capture_gaps, and archive_recommendations.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: limit the preservation_assessment, capture_gaps, and archive_recommendations to authorized public captures and the stated preservation question. |
+| Evidence and inference | Evidence: cite each archive URL, capture timestamp, replay result, and WARC digest. Inference: judge whether the capture supports the claim, and leave a gap for dynamic content that failed to replay. |
+| Confidence and uncertainty | Confidence: separate stable text capture from uncertain asset replay. Uncertainty: preserve unknowns about regional rendering and alternative snapshots before accepting the preservation_assessment. |
+| Analyst next checks | Inspect the next archive snapshot named in archive_recommendations and verify its replay to close the gap before raising confidence. |
+
+**Provenance:** authored local example.
+
+#### `osint_integrity.provenance_graph_validation` — Defensive Provenance Graph Validation worked example
+
+**Request:** Use Provenance Graph Validation defensively on authorized graph_record, supporting_evidence, and validation_scope to produce validated_graph, anomaly_report, and independence_assessment.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: keep the validated_graph, anomaly_report, and independence_assessment within the authorized graph and supporting evidence. |
+| Evidence and inference | Evidence: mark each node and edge against a dated record or leave it unresolved. Inference: collapse shared ancestors before judging independence, and record a gap where an edge lacks confirmation. |
+| Confidence and uncertainty | Confidence: rate validated_graph completeness and each independence_assessment cluster. Uncertainty: preserve unknowns about edge meaning and alternatives created by missing intermediate links. |
+| Analyst next checks | Retrieve the record that would confirm the weakest edge and update anomaly_report to close the gap before raising confidence. |
+
+**Provenance:** authored local example.
+
+#### `osint_integrity.crowdsourced_evidence_verification` — Defensive Crowdsourced Evidence Verification worked example
+
+**Request:** Use Crowdsourced Evidence Verification defensively on authorized submissions, collection_brief, and corroborating_records to produce verification_assessment, corroboration_matrix, and handling_notes.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: keep verification_assessment, corroboration_matrix, and handling_notes within the consent terms of the collection brief. |
+| Evidence and inference | Evidence: record each submission's hash, claimed time, place, and duplication cluster. Inference: separate first-hand observation from relay, and preserve a gap for missing original files. |
+| Confidence and uncertainty | Confidence: rate each item's support and duplicate status. Uncertainty: preserve unknowns about contributor intent and alternatives such as mislabeled or reposted material before updating handling_notes. |
+| Analyst next checks | Seek consent-safe clarification for the weakest item and compare an original upload to close the corroboration gap. |
+
+**Provenance:** authored local example.
+
+#### `osint_integrity.timestamp_timezone_verification` — Defensive Timestamp & Timezone Verification worked example
+
+**Request:** Use Timestamp & Timezone Verification defensively on authorized timestamp_records, location_context, and ordering_question to produce normalized_timeline, timezone_findings, and ordering_gaps.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: normalize only authorized records and bound normalized_timeline, timezone_findings, and ordering_gaps to documented offsets. |
+| Evidence and inference | Evidence: preserve each original timestamp string, source field, and declared offset. Inference: list plausible zones and mark a gap where daylight-saving ambiguity leaves event order unresolved. |
+| Confidence and uncertainty | Confidence: separate explicit-offset rows from assumed zones. Uncertainty: preserve unknowns about device clock skew and alternatives that shift the comparison before relying on ordering_gaps. |
+| Analyst next checks | Obtain a device export or UTC log line to confirm the offset and close the ordering gap before raising confidence. |
+
+**Provenance:** authored local example.
+
+#### `osint_integrity.platform_metadata_forensics` — Defensive Platform Metadata Forensics worked example
+
+**Request:** Use Platform Metadata Forensics defensively on authorized platform_items, collection_method, and platform_context to produce metadata_findings, field_reliability_matrix, and verification_gaps.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: assess the authorized items and keep metadata_findings, field_reliability_matrix, and verification_gaps tied to observed fields. |
+| Evidence and inference | Evidence: record each identifier, export field, screenshot value, and capture time. Inference: rate fields as authoritative, display-derived, or missing, and mark a gap where truncation prevents confirmation. |
+| Confidence and uncertainty | Confidence: separate API export evidence from screenshot-only claims. Uncertainty: preserve unknowns about schema change and alternatives such as client caching before updating verification_gaps. |
+| Analyst next checks | Repeat the authenticated export and compare the same identifier to close the missing-field gap before raising confidence. |
+
+**Provenance:** authored local example.
+
+#### `osint_integrity.exposure_incident_triage` — Defensive Exposure Incident Triage worked example
+
+**Request:** Use Exposure Incident Triage defensively on authorized exposure_reports, affected_scope, and initial_constraints to produce triage_report, containment_priorities, and preservation_record.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: reduce harm and keep triage_report, containment_priorities, and preservation_record minimal, without copying exposed sensitive material. |
+| Evidence and inference | Evidence: record public references, observation time, and safe hashes only. Inference: bound affected scope from reports, and mark a gap where additional copies remain unconfirmed. |
+| Confidence and uncertainty | Confidence: rate confirmed exposure separately from reported exposure. Uncertainty: preserve unknowns about affected people and alternatives such as cached mirrors before finalizing containment_priorities. |
+| Analyst next checks | Have the authorized owner validate scope and confirm platform status to close the exposure gap before raising confidence. |
+
+**Provenance:** authored local example.
+
 ### `counterintelligence`
 
 #### `counterintelligence.denial_and_deception_detection` — Defensive Denial & Deception Detection worked example
@@ -1080,6 +1544,78 @@ These deterministic local examples show the expected shape of defensive skill us
 
 **Provenance:** authored local example.
 
+#### `counterintelligence.business_email_compromise_review` — Defensive Business Email Compromise Review worked example
+
+**Request:** Use Business Email Compromise Review defensively on authorized email_thread, transaction_context to produce bec_indicator_review and verification_checklist.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Business Email Compromise Review to the authorized email_thread and transaction_context, keep the output limited to bec_indicator_review and verification_checklist, and preserve the original message for audit. |
+| Evidence and inference | Evidence: quote sender, reply-to, display-name, and payment-change wording from the thread. Inference: explain how those observations support impersonation and process-control indicators while recording the gap in transaction history behind bec_indicator_review and verification_checklist. |
+| Confidence and uncertainty | Confidence: state why the indicator review is high, medium, or low. Uncertainty: preserve unknowns, alternative vendor-error explanations, and the next callback check before reliance on bec_indicator_review or verification_checklist. |
+
+**Provenance:** authored local example.
+
+#### `counterintelligence.insider_report_triage` — Defensive Insider Report Triage worked example
+
+**Request:** Use Insider Report Triage defensively on authorized report_intake, program_scope to produce triage_disposition and indicator_gap_summary.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Insider Report Triage to the authorized report_intake and program_scope, keep findings bounded to triage_disposition and indicator_gap_summary, and avoid any adjudication. |
+| Evidence and inference | Evidence: quote the reported observations and cite program_scope limits. Inference: derive a provisional severity and routing path, record the gap in context, and populate indicator_gap_summary before finalizing triage_disposition. |
+| Confidence and uncertainty | Confidence: calibrate from direct observations. Uncertainty: preserve unknowns and alternative explanations, then note the escalation owner and next authorized check before issuing triage_disposition and indicator_gap_summary. |
+
+**Provenance:** authored local example.
+
+#### `counterintelligence.recruitment_approach_recognition` — Defensive Recruitment Approach Recognition worked example
+
+**Request:** Use Recruitment Approach Recognition defensively on authorized interaction_summary, role_and_access to produce approach_indicator_report and reporting_guidance.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Recruitment Approach Recognition to authorized interaction_summary and role_and_access, and bound the output to approach_indicator_report and reporting_guidance. |
+| Evidence and inference | Evidence: quote each contact, offer, and request in sequence. Inference: map flattery, tasking, and progression indicators, name the gap in sponsorship evidence, and keep approach_indicator_report and reporting_guidance tied to observations. |
+| Confidence and uncertainty | Confidence: state support for the recognition result. Uncertainty: preserve unknowns and benign alternatives such as ordinary networking before finalizing approach_indicator_report and reporting_guidance. |
+
+**Provenance:** authored local example.
+
+#### `counterintelligence.supply_chain_trust_assessment` — Defensive Supply Chain Trust Assessment worked example
+
+**Request:** Use Supply Chain Trust Assessment defensively on authorized supplier_profile, access_and_data_flows to produce trust_assessment and mitigation_options.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Supply Chain Trust Assessment to the authorized supplier_profile and access_and_data_flows, limiting results to trust_assessment and mitigation_options. |
+| Evidence and inference | Evidence: cite ownership, sub-tier, access, and assurance facts from the supplied profile. Inference: explain how that evidence supports the access and trust ratings, mark each gap, and rank mitigation_options inside trust_assessment. |
+| Confidence and uncertainty | Confidence: rate from independent supplier records. Uncertainty: preserve unknowns and alternative explanations such as legitimate subcontracting, then note the next check for trust_assessment and mitigation_options. |
+
+**Provenance:** authored local example.
+
+#### `counterintelligence.adversarial_deception_review` — Defensive Adversarial Deception Review worked example
+
+**Request:** Use Adversarial Deception Review defensively on authorized claim_set, expected_evidence to produce deception_assessment and verification_priorities.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Adversarial Deception Review to the authorized claim_set and expected_evidence, keeping the output bounded to deception_assessment and verification_priorities. |
+| Evidence and inference | Evidence: quote each claim and list missing expected artifacts. Inference: explain which inconsistency weakens reliability, record the gap, and set verification_priorities without declaring intent. |
+| Confidence and uncertainty | Confidence: state support for the deception reading. Uncertainty: keep unknowns and alternative explanations such as recordkeeping error, and return them alongside deception_assessment and verification_priorities. |
+
+**Provenance:** authored local example.
+
+#### `counterintelligence.voice_and_video_impersonation_triage` — Defensive Voice and Video Impersonation Triage worked example
+
+**Request:** Use Voice and Video Impersonation Triage defensively on authorized incident_account, media_artifacts to produce impersonation_triage and escalation_checklist.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: apply Voice and Video Impersonation Triage to the authorized incident_account and media_artifacts, keeping the output bounded to impersonation_triage and escalation_checklist. |
+| Evidence and inference | Evidence: cite the call timing, claimed identity, requested action, and preserved artifact. Inference: explain the synthetic-media and anomalies assessment, mark the gap in forensic review, and feed escalation_checklist only from supported observations. |
+| Confidence and uncertainty | Confidence: rate from corroborated identity and process records. Uncertainty: preserve unknowns and alternative explanations such as a legitimate stand-in before finalizing impersonation_triage and escalation_checklist. |
+
+**Provenance:** authored local example.
+
 ### `information_environment`
 
 #### `information_environment.narrative_ecosystem_mapping` — Defensive Narrative Ecosystem Mapping worked example
@@ -1166,6 +1702,78 @@ These deterministic local examples show the expected shape of defensive skill us
 
 **Provenance:** authored local example.
 
+#### `information_environment.synthetic_persona_detection` — Defensive Synthetic Persona Detection worked example
+
+**Request:** Use Synthetic Persona Detection defensively on authorized account_observations, comparison_baseline, and context_notes to produce persona_signal_matrix, persona_assessment, and defensive_actions.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: Synthetic Persona Detection examines authorized account_observations, comparison_baseline, and context_notes to bound the persona_signal_matrix, persona_assessment, and defensive_actions without attempting operator identification. This local fixture illustrates an evidence-bounded review; it is not a live validation. |
+| Evidence and inference | Evidence: each persona_signal_matrix row cites a dated public signal from account_observations and a matching baseline value before the persona_assessment rates authenticity. Inference: the gap between observed cadence and the baseline supports a provisional synthetic-persona pattern, while organizational scheduling remains an alternative explanation that the next comparison must test. |
+| Confidence and uncertainty | Confidence: state whether the persona_assessment is high, medium, or low from the number of independent signal families. Uncertainty: preserve unknowns about off-platform context, identify alternative explanations, and record that the gap in profile history limits the defensive_actions until authorized corroboration arrives. |
+
+**Provenance:** authored local example.
+
+#### `information_environment.algorithmic_amplification_review` — Defensive Algorithmic Amplification Review worked example
+
+**Request:** Use Algorithmic Amplification Review defensively on authorized content_and_account_sample, ranking_system_description, and comparison_window to produce amplification_map, amplification_findings, and amplification_mitigations.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: Algorithmic Amplification Review inspects authorized content_and_account_sample, ranking_system_description, and comparison_window to bound the amplification_map, amplification_findings, and amplification_mitigations for platform accountability rather than reach growth. |
+| Evidence and inference | Evidence: the amplification_map records observed impression ratios and timing against comparison_window, while ranking_system_description supplies a documented ranking signal. Inference: the exposure asymmetry supports a provisional amplification_findings entry, yet the gap between observed exposure and user demand means organic interest remains an alternative cause. |
+| Confidence and uncertainty | Confidence: rate each amplification_findings link separately from documented mechanism evidence. Uncertainty: preserve unknowns about unreported ranking inputs and compare alternative explanations before ranking the amplification_mitigations; a missing platform audit leaves the causal claim provisional and marks a clear evidence gap. |
+
+**Provenance:** authored local example.
+
+#### `information_environment.information_ecosystem_health_assessment` — Defensive Information Ecosystem Health Assessment worked example
+
+**Request:** Use Information Ecosystem Health Assessment defensively on authorized ecosystem_scope, indicator_data, and reference_benchmarks to produce health_indicator_scorecard, ecosystem_health_report, and ecosystem_intervention_priorities.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: Information Ecosystem Health Assessment applies ecosystem_scope, indicator_data, and reference_benchmarks to produce health_indicator_scorecard, ecosystem_health_report, and ecosystem_intervention_priorities for community resilience planning rather than surveillance. |
+| Evidence and inference | Evidence: every health_indicator_scorecard cell cites a dated indicator value and comparable benchmark before the ecosystem_health_report characterizes source diversity and access. Inference: a widening local-news gap supports a provisional resilience concern, and the evidence gap in survey coverage keeps the inferred public-trust trend open to alternative readings. |
+| Confidence and uncertainty | Confidence: state dimension-level confidence rather than a single composite judgment in the ecosystem_health_report. Uncertainty: document unknowns in indicator coverage and alternative interpretations before the ecosystem_intervention_priorities are acted on, since unmeasured offline channels could change the ranking and leave a material evidence gap. |
+
+**Provenance:** authored local example.
+
+#### `information_environment.crisis_rumor_monitoring` — Defensive Crisis Rumor Monitoring worked example
+
+**Request:** Use Crisis Rumor Monitoring defensively on authorized monitored_claims, crisis_context, and verification_sources to produce rumor_triage_log, rumor_trend_summary, and correction_and_escalation_plan.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: Crisis Rumor Monitoring reviews authorized monitored_claims, crisis_context, and verification_sources to produce rumor_triage_log, rumor_trend_summary, and correction_and_escalation_plan for public safety without repeating unverified claims as fact. |
+| Evidence and inference | Evidence: the rumor_triage_log marks each claim with its channel, timestamp, and dated official verification before the rumor_trend_summary classifies spread. Inference: repeated copies of one shelter claim indicate rapid circulation, while the evidence gap around its origin leaves both honest relay and deliberate fabrication as alternative explanations. |
+| Confidence and uncertainty | Confidence: label urgency and verification confidence separately for every rumor_triage_log row. Uncertainty: preserve unknowns about fast-changing conditions and list alternative explanations before correction_and_escalation_plan tasks are assigned; the next official briefing should resolve the sharpest gap. |
+
+**Provenance:** authored local example.
+
+#### `information_environment.transparency_report_review` — Defensive Transparency Report Review worked example
+
+**Request:** Use Transparency Report Review defensively on authorized transparency_report, reporting_standard, and earlier_transparency_reports to produce completeness_gap_matrix, transparency_findings, and follow_up_requests.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: Transparency Report Review examines authorized transparency_report, reporting_standard, and earlier_transparency_reports to produce completeness_gap_matrix, transparency_findings, and follow_up_requests for accountability analysis without inventing omissions. |
+| Evidence and inference | Evidence: each completeness_gap_matrix row quotes a report table, page, or definition against the applicable criterion before the transparency_findings assess verifiability. Inference: the unreported appeal category suggests a transparency gap, and a changed definition between earlier_transparency_reports remains an alternative explanation for the apparent drop. |
+| Confidence and uncertainty | Confidence: grade transparency_findings by the completeness of the text and independent corroboration available. Uncertainty: preserve unknowns about internal enforcement and note alternative benign explanations before finalizing follow_up_requests; a missing earlier report leaves an evidence gap that keeps the trend claim provisional. |
+
+**Provenance:** authored local example.
+
+#### `information_environment.censorship_and_overreach_risk_review` — Defensive Censorship & Overreach Risk Review worked example
+
+**Request:** Use Censorship & Overreach Risk Review defensively on authorized policy_or_decision, legal_and_rights_criteria, and decision_record to produce overreach_risk_matrix, overreach_findings, and safeguards_recommendations.
+
+| Section | Expected body |
+|---|---|
+| Defensive task boundary | Defensive use only: Censorship & Overreach Risk Review analyzes authorized policy_or_decision, legal_and_rights_criteria, and decision_record to produce overreach_risk_matrix, overreach_findings, and safeguards_recommendations for rights-impact review without assisting evasion. |
+| Evidence and inference | Evidence: each overreach_risk_matrix cell quotes the specific clause and the applicable rights criterion before the overreach_findings characterize overbreadth. Inference: the vague term paired with discretionary penalties supports a proportionality concern, while the evidence gap in the decision_record leaves an alternative reading that the rule targets only narrow abuse. |
+| Confidence and uncertainty | Confidence: rate overreach_findings by the clarity of the text, record, and jurisdictional criteria. Uncertainty: preserve unknowns about future enforcement and compare alternative interpretations before adopting safeguards_recommendations; the next reasoned decision or precedent would close the largest gap. |
+
+**Provenance:** authored local example.
+
 ### `research_methods`
 
 #### `research_methods.structured_literature_synthesis` — Defensive Structured Literature Synthesis worked example
@@ -1226,5 +1834,77 @@ These deterministic local examples show the expected shape of defensive skill us
 | Defensive task boundary | Defensive use only: apply Structured Reporting & BLUF to authorized materials and keep the output bounded to structured_report. Do not treat this local fixture as a live model run or field validation. |
 | Evidence and inference | Evidence: cite the supplied analytic_judgment, evidence_and_sources, assumptions, audience_and_purpose before each structured_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for structured_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
+
+**Provenance:** authored local example.
+
+#### `research_methods.probabilistic_forecasting_evaluation` — Defensive Probabilistic Forecasting Evaluation worked example
+
+**Request:** Use Probabilistic Forecasting Evaluation defensively on authorized forecast_record, outcome_data, and forecast_question to produce forecast_scorecard, calibration_diagnosis, and resolution_audit.
+
+| Section | Expected body |
+|---|---|
+| Defensive scope for forecast scoring | Defensive use only: apply Probabilistic Forecasting Evaluation to the authorized forecast_record, outcome_data, and forecast_question and keep the result bounded to forecast_scorecard, calibration_diagnosis, and resolution_audit. Treat this as an authored local fixture rather than live model output. |
+| Evidence and inference chain | Evidence: cite forecast timestamps, resolution criteria, base rates, and Brier score values before each forecast_scorecard and calibration_diagnosis claim. Inference: explain how proper scoring, resolution, sharpness, and reference-class comparison support the result, and mark any evidence gap that blocks a stronger conclusion for the resolution_audit. |
+| Confidence, uncertainty, and next checks | Confidence: label the strength of the forecast_scorecard and resolution_audit result for the supplied record. Uncertainty: preserve unresolved outcomes, alternative resolution readings, and unknowns, then name the next check that would change the calibration_diagnosis. |
+
+**Provenance:** authored local example.
+
+#### `research_methods.meta_analysis_appraisal` — Defensive Meta-Analysis Appraisal worked example
+
+**Request:** Use Meta-Analysis Appraisal defensively on authorized review_document, search_strategy, and study_table to produce meta_appraisal_report, heterogeneity_assessment, and bias_and_certainty_notes.
+
+| Section | Expected body |
+|---|---|
+| Defensive appraisal boundary | Defensive use only: apply Meta-Analysis Appraisal to the authorized review_document, search_strategy, and study_table and keep the output bounded to meta_appraisal_report, heterogeneity_assessment, and bias_and_certainty_notes. This is a local structural fixture, not field validation. |
+| Evidence and inference coverage | Evidence: record eligibility decisions, search completeness, risk-of-bias judgments, effect size coding, and I-squared and tau-squared readings before each heterogeneity_assessment and bias_and_certainty_notes claim. Inference: explain how heterogeneity and publication bias evidence supports the meta_appraisal_report, and mark every gap that limits certainty. |
+| Confidence, uncertainty, and remaining checks | Confidence: rate the GRADE certainty and explain which downgrade domain drives the meta_appraisal_report. Uncertainty: retain alternative exclusions, sensitivity results, and unknown protocol details, then state the next check that could change bias_and_certainty_notes. |
+
+**Provenance:** authored local example.
+
+#### `research_methods.survey_and_poll_interpretation` — Defensive Survey and Poll Interpretation worked example
+
+**Request:** Use Survey and Poll Interpretation defensively on authorized poll_document, methodology_notes, and poll_question to produce poll_audit, sampling_assessment, and wording_and_bias_notes.
+
+| Section | Expected body |
+|---|---|
+| Defensive scope for poll interpretation | Defensive use only: apply Survey and Poll Interpretation to the authorized poll_document, methodology_notes, and poll_question and keep the output bounded to poll_audit, sampling_assessment, and wording_and_bias_notes. Read it as a local fixture, not a validated prediction. |
+| Evidence and inference limits | Evidence: record field dates, sampling frame, response and nonresponse rates, weighting targets, and question wording before each poll_audit and sampling_assessment claim. Inference: explain how wording and mode effects shape the defensible reading, and mark every evidence gap that prevents a stronger conclusion. |
+| Confidence, uncertainty, and verification | Confidence: state how far the poll supports the claimed population estimate and why the poll_audit is rated at that level. Uncertainty: preserve alternative weightings, subgroup fragility, and unknown coverage details, then name the next check that would change wording_and_bias_notes. |
+
+**Provenance:** authored local example.
+
+#### `research_methods.causal_inference_review` — Defensive Causal Inference Review worked example
+
+**Request:** Use Causal Inference Review defensively on authorized study_design, analysis_tables, and causal_claim to produce causal_claim_review, assumption_audit, and confounding_diagnosis.
+
+| Section | Expected body |
+|---|---|
+| Defensive causal review boundary | Defensive use only: apply Causal Inference Review to the authorized study_design, analysis_tables, and causal_claim and keep the output bounded to causal_claim_review, assumption_audit, and confounding_diagnosis. Treat the result as a local fixture rather than a field evaluation. |
+| Evidence and counterfactual inference | Evidence: cite the estimand, counterfactual contrast, identification strategy, balance checks, and effect estimates before each causal_claim_review and assumption_audit claim. Inference: explain which assumptions carry the causal interpretation and mark each evidence gap where confounding or selection remains unresolved. |
+| Confidence, uncertainty, and falsification checks | Confidence: rate the causal_claim_review separately for design credibility and estimate precision. Uncertainty: preserve alternative mechanisms, collider risks, and unknowns about the data-generating process, then note the falsification check that would change the confounding_diagnosis. |
+
+**Provenance:** authored local example.
+
+#### `research_methods.replication_and_multiverse_review` — Defensive Replication and Multiverse Review worked example
+
+**Request:** Use Replication and Multiverse Review defensively on authorized original_study, replication_package, and analytic_choices to produce replication_assessment, multiverse_map, and robustness_findings.
+
+| Section | Expected body |
+|---|---|
+| Defensive replication review boundary | Defensive use only: apply Replication and Multiverse Review to the authorized original_study, replication_package, and analytic_choices and keep the output bounded to replication_assessment, multiverse_map, and robustness_findings. This fixture illustrates structure, not a live replication verdict. |
+| Evidence and robustness inference | Evidence: cite the preregistration, reproduction package, code deviations, and specification curve values before each replication_assessment and multiverse_map claim. Inference: explain how the analytic space supports or undercuts the headline and mark every evidence gap in robustness. |
+| Confidence, uncertainty, and next checks | Confidence: state whether the effect survives preregistered and alternative specifications and rate the replication_assessment accordingly. Uncertainty: preserve alternative exclusions, site differences, and unknowns from unreleased code, then name the next check that would change robustness_findings. |
+
+**Provenance:** authored local example.
+
+#### `research_methods.prediction_market_evidence_appraisal` — Defensive Prediction Market Evidence Appraisal worked example
+
+**Request:** Use Prediction Market Evidence Appraisal defensively on authorized market_record, benchmark_evidence, and decision_question to produce market_evidence_appraisal, liquidity_and_incentive_notes, and calibration_comparison.
+
+| Section | Expected body |
+|---|---|
+| Defensive market appraisal boundary | Defensive use only: apply Prediction Market Evidence Appraisal to the authorized market_record, benchmark_evidence, and decision_question and keep the output bounded to market_evidence_appraisal, liquidity_and_incentive_notes, and calibration_comparison. Treat this as a local fixture, not a market-tested conclusion. |
+| Evidence and calibration inference | Evidence: cite contract wording, resolution rules, volume, bid-ask spread, liquidity, and resolution risk notes before each market_evidence_appraisal and liquidity_and_incentive_notes claim. Inference: compare market calibration with base rates and the longshot bias, and mark every evidence gap that limits evidential weight. |
+| Confidence, uncertainty, and next checks | Confidence: rate the price's evidential weight given liquidity, trader incentives, and benchmark agreement. Uncertainty: preserve alternative resolution readings, thin-volume noise, and unknowns about informed trading, then state the next check that would change calibration_comparison. |
 
 **Provenance:** authored local example.

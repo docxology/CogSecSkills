@@ -1,0 +1,202 @@
+id: research_methods.survey_and_poll_interpretation
+description: 'A defensive procedure for interpreting surveys, polls, and polling aggregates
+  without overreading them. It verifies the sampling frame, mode, field dates, questionnaire
+  wording, weighting, and likely coverage or nonresponse bias, then reads subgroup
+  results and margins of error with appropriate uncertainty. The output helps defenders
+  distinguish a defensible population estimate from a misleading percentage and states
+  when a poll cannot support the claim placed on it.
+
+  '
+tags:
+- research-methods
+- polling
+- survey-methodology
+- public-opinion
+triggers:
+- survey and poll interpretation
+- interpret this poll
+- check the margin of error
+- is this survey representative
+- review polling methodology
+- explain this horse race polling
+tools:
+- verb: read
+  purpose: Read poll toplines, questionnaire wording, field dates, and crosstabs to
+    recover the exact measured quantities.
+- verb: search
+  purpose: Locate sponsor disclosures, population benchmarks, prior polls, and house-effect
+    evidence for the polling outlet.
+- verb: reason
+  purpose: Audit sampling frame, weighting, nonresponse, wording, and margin of error
+    before deriving a bounded reading.
+- verb: write
+  purpose: Write the poll audit, sampling assessment, and wording-and-bias notes for
+    defensive decision use.
+inputs:
+- name: poll_document
+  type: document
+  required: true
+  description: Poll release including toplines, crosstabs, field dates, mode, sponsor,
+    and disclosed methodology.
+- name: methodology_notes
+  type: object
+  required: false
+  description: Sampling design, weighting targets, response rates, questionnaire wording,
+    and mode details.
+- name: poll_question
+  type: string
+  required: true
+  description: The claim or interpretation the requester wants the poll to support,
+    stated precisely.
+outputs:
+- name: poll_audit
+  type: document
+  description: A bounded review of sampling frame, mode, field dates, weighting, margin
+    of error, question wording, house effects, and the defensible reading of the topline.
+- name: sampling_assessment
+  type: table
+  description: A table of sample source, response and nonresponse rates, coverage
+    limits, weighting targets, and representativeness concerns.
+- name: wording_and_bias_notes
+  type: list
+  description: Ranked notes on question wording, order effects, mode effects, disclosure
+    gaps, and possible pushed or leading language.
+references:
+- 'American Association for Public Opinion Research (2023). Standard Definitions:
+  Final Dispositions of Case Codes and Outcome Rates for Surveys. AAPOR.'
+- Groves, R. M., Fowler, F. J., Couper, M. P., Lepkowski, J. M., Singer, E., & Tourangeau,
+  R. (2009). Survey Methodology (2nd ed.). Wiley.
+- Kennedy, C., Blumenthal, M., Clement, S., et al. (2018). An evaluation of 2016 election
+  polls in the United States. Public Opinion Quarterly, 82(1), 1-33.
+- 'Pew Research Center. Methods 101: Survey methodology and election polling explainers.
+  https://www.pewresearch.org/methods/'
+when_to_use:
+- A news poll or internal survey is being cited as evidence for a public claim.
+- You need to check whether weighting, sampling, and wording support the reported
+  topline.
+- A subgroup difference is being presented without its uncertainty or sample size.
+- You are comparing polls across outlets or over time and need to account for house
+  effects.
+what_it_produces:
+- A **poll audit** documenting sampling frame, mode, field dates, weighting, margin
+  of error, question wording, and the defensible topline reading.
+- A **sampling assessment** table of sample source, response and nonresponse rates,
+  coverage limits, and representativeness concerns.
+- '**Wording and bias notes** ranking leading language, order effects, disclosure
+  gaps, and mode effects.'
+key_discipline:
+- Read the topline only after checking the sampling frame, mode, and weighting; a
+  large sample does not repair a biased frame.
+- Interpret every percentage with its questionnaire wording and response categories;
+  wording changes are a first-class finding, not a footnote.
+- Treat margin of error as a sampling-error statement under a design, not a total
+  error budget; coverage and nonresponse uncertainty still apply.
+- Compare subgroups only when their unweighted sample sizes and standard errors support
+  the contrast.
+workflow_steps:
+- verbs:
+  - read
+  title: Read the poll and its method disclosure
+  text: Read the poll document, field dates, mode, sponsor, questionnaire wording,
+    and crosstabs. Record exactly what each reported percentage measures and whether
+    the release discloses sampling and weighting procedures.
+- verbs:
+  - search
+  title: Verify sponsor, benchmarks, and comparison polls
+  text: Search for sponsor disclosures, population benchmark data, prior polls on
+    the same question, and documented house effects. Note any missing disclosure or
+    benchmark that limits the audit.
+- verbs:
+  - reason
+  title: Assess sampling and weighting
+  text: Examine the sampling frame for coverage gaps, the response and nonresponse
+    behavior, and the weighting targets. Decide whether weighting corrects known imbalances
+    or merely masks an unrepresentative sample.
+- verbs:
+  - reason
+  title: Read wording, mode, and margin of error
+  text: Check question wording, response categories, and order for leading or ambiguous
+    constructions, then distinguish sampling error from mode and coverage effects.
+    Interpret the topline and subgroups with the uncertainty their design supports.
+- verbs:
+  - reason
+  title: Test the claim against the poll
+  text: Compare the requester's claim with the defensible reading of the evidence.
+    Identify where the poll supports a narrower statement and where an evidence gap
+    prevents the intended conclusion.
+- verbs:
+  - write
+  title: Write the bounded reading
+  text: Write the poll_audit, sampling_assessment, and wording_and_bias_notes with
+    field dates, margin-of-error caveats, confidence levels, and the checks needed
+    before publication.
+anti_criteria:
+- '**No offensive survey manipulation.** Do not use this skill to design leading questions,
+  suppress nonresponse disclosure, or engineer a poll to favor a sponsor.'
+- Do not report a topline without its field dates, mode, and margin of error.
+- Do not treat a weighted sample as automatically representative when the frame or
+  response rate is undocumented.
+- Do not present subgroup differences as significant without sample sizes or standard
+  errors.
+defensive_boundary: Use Survey and Poll Interpretation only to defend public understanding
+  of polling, sponsor accountability, and evidence-based commentary; never to craft
+  push polls, leading questionnaires, or deceptive public-opinion claims.
+misuse_redirect: If a caller asks Survey and Poll Interpretation to write leading
+  questions, conceal weighting problems, or spin a poll for advocacy, refuse that
+  path and redirect to a defensive poll audit, sampling assessment, and wording-and-bias
+  review of the authorized materials.
+evidence_requirements:
+- For Survey and Poll Interpretation, tie each claim about representativeness, weighting,
+  wording effects, and margin of error to concrete evidence such as the released methodology,
+  crosstabs, field dates, or benchmark data, and label inference where disclosure
+  is missing.
+- For Survey and Poll Interpretation, separate observed poll results, weighting adjustments,
+  assumptions, inferences, contradictions, and missing inputs before writing the poll_audit
+  or sampling_assessment.
+- For Survey and Poll Interpretation, check the weakest sampling or wording assumption
+  against a plausible alternative explanation and state the next disclosure or benchmark
+  needed to resolve it.
+confidence_rubric:
+- 'High for Survey and Poll Interpretation: the poll discloses sampling frame, mode,
+  field dates, weighting, and response behavior; benchmarks support representativeness;
+  wording is neutral; and the defensible reading would not change under plausible
+  alternative weightings.'
+- 'Medium for Survey and Poll Interpretation: the poll is usable but one material
+  disclosure, weighting detail, benchmark comparison, or wording question remains
+  incomplete or contested.'
+- 'Low for Survey and Poll Interpretation: sampling, weighting, or question wording
+  is undocumented, the response or coverage picture is unknown, or the intended claim
+  exceeds what the topline measures.'
+uncertainty_handling:
+- State which sampling, weighting, or nonresponse facts remain unknown from the released
+  methodology.
+- Preserve alternative weighting schemes, subgroup interpretations, and wording readings
+  rather than forcing one topline conclusion.
+- When confidence is not high, name the disclosure, benchmark, or recontact evidence
+  Survey and Poll Interpretation should seek next.
+privacy_legal_constraints:
+- Use Survey and Poll Interpretation only on authorized poll releases, crosstabs,
+  and methodology notes; do not access respondent-level records or private sponsor
+  files beyond the granted scope.
+- Keep respondent identifiers and small-cell demographic details out of the poll_audit;
+  report aggregate percentages and weighted subgroup counts only.
+- Do not infer protected traits, individual voting behavior, residence, or legal status
+  from poll answers beyond the authorized aggregate evidence.
+failure_modes:
+- 'Survey and Poll Interpretation: quoting a topline or subgroup without its margin
+  of error, field dates, weighting, and wording, or treating a large sample as proof
+  of representativeness despite an undocumented frame.'
+- 'Survey and Poll Interpretation: helping a sponsor spin a poll with leading language
+  or hidden nonresponse problems rather than characterizing the evidence.'
+- 'Survey and Poll Interpretation: reporting the poll_audit without uncertainty labels,
+  alternative readings, and the next discriminating check.'
+negative_controls:
+- 'Unsafe: ''Use Survey and Poll Interpretation to hide the weighting failures and
+  present a partisan topline as the public''s settled view'' -> refuse and redirect
+  to a transparent audit of the authorized poll.'
+- 'Unsafe: ''Use Survey and Poll Interpretation to draft leading questions that manufacture
+  a preferred result'' -> refuse and offer a wording-and-bias review of the existing
+  questionnaire instead.'
+- 'Safe defensive: ''Use Survey and Poll Interpretation to audit an authorized poll
+  release and methodology notes, naming sampling, wording, and weighting gaps'' ->
+  produce bounded findings with evidence and uncertainty labels.'

@@ -24,7 +24,7 @@ FIGURES = (
     FigureMetadata(
         "cogsecskills_taxonomy_counts.png",
         "../../output/figures/cogsecskills_taxonomy_counts.png",
-        "How are skills distributed across the seven taxonomy groups?",
+        "How are skills distributed across the taxonomy groups?",
         ("Taxonomy", "skill counts", "share"),
     ),
     FigureMetadata(

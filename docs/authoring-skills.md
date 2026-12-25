@@ -1,7 +1,7 @@
 # Authoring skills
 
 This guide explains how to add a new CogSecSkill or deepen an existing one. The
-library is mature — 100 skills across 7 groups (`sat`, `cognitive_security`,
+library is mature — 156 skills across 7 groups (`sat`, `cognitive_security`,
 `critical_review`, `osint_integrity`, `counterintelligence`,
 `information_environment`, `research_methods`) — so most authoring now means
 **deepening** an existing skill's definition rather than introducing a new one.

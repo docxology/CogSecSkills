@@ -1,0 +1,192 @@
+id: sat.quality_of_information_check
+description: A defensive structured analytic technique for auditing the quality of
+  an evidence base before it supports a judgment. The procedure inspects provenance,
+  source reliability, information credibility, corroboration, currency, completeness,
+  precision, and relevance, then records ratings, caveats, and collection gaps. Its
+  output is a transparent source_quality_profile and assessment_confidence_adjustment
+  that help defenders calibrate confidence without discrediting legitimate critics
+  or inventing certainty.
+tags:
+- information-quality
+- source-credibility-audit
+- evidence-corroboration
+- evidence-audit
+- analytic-defense
+triggers:
+- quality of information check
+- audit source reliability
+- how trustworthy is this evidence
+- corroboration and currency review
+- rate information quality
+- evidence base quality review
+tools:
+- verb: read
+  purpose: Inspect the supplied information package, source register, and evaluation
+    context for provenance and claim details.
+- verb: search
+  purpose: Look for independent corroboration, original provenance records, and dated
+    updates without amplifying unverified material.
+- verb: reason
+  purpose: Separate observation from inference while grading reliability, credibility,
+    relevance, and confidence.
+- verb: write
+  purpose: Produce source_quality_profile, reliability_ratings, evidence_gap_register,
+    and assessment_confidence_adjustment with rationale.
+- verb: ask
+  purpose: Request missing provenance, collection limits, or evaluation criteria when
+    the package leaves them ambiguous.
+inputs:
+- name: information_package
+  type: document
+  required: true
+  description: The claims, reports, metadata, and source excerpts being evaluated.
+- name: source_register
+  type: list
+  required: false
+  description: Optional structured list of sources, provenance notes, and known reliability
+    history.
+- name: evaluation_context
+  type: object
+  required: false
+  description: The analytic question, decision stakes, and rating scales against which
+    quality is judged.
+outputs:
+- name: source_quality_profile
+  type: document
+  description: A structured profile of each source and claim covering provenance,
+    reliability, credibility, corroboration, currency, completeness, and relevance.
+- name: reliability_ratings
+  type: table
+  description: Skill-specific source reliability and information quality ratings with
+    written rationale, dissent, and evidence anchors.
+- name: evidence_gap_register
+  type: list
+  description: A register of missing corroboration, stale reporting, unknown provenance,
+    and conflicting sources that limit confidence.
+- name: assessment_confidence_adjustment
+  type: object
+  description: A recorded adjustment to analytic confidence and uncertainty based
+    on the quality findings.
+references:
+- Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
+  Analysis (3rd ed.). CQ Press.
+- 'Wang, R. Y., & Strong, D. M. (1996). Beyond Accuracy: What Data Quality Means to
+  Data Consumers. Journal of Management Information Systems, 12(4), 5-33.'
+- 'Office of the Director of National Intelligence. (2015). Intelligence Community
+  Directive 203: Analytic Standards. https://www.dni.gov/files/documents/ICD/ICD%20203%20Analytic%20Standards.pdf'
+when_to_use:
+- An assessment relies on mixed reporting and the evidence base needs a quality audit
+  before briefing.
+- Two sources conflict and the defender must explain which reliability or corroboration
+  gap drives the difference.
+- A collection gap, stale report, or anonymous claim may be lowering analytic confidence.
+- A reviewer asks whether repeated reporting is genuinely independent.
+what_it_produces:
+- A **source_quality_profile** that separates provenance facts from evaluative quality
+  judgments.
+- A **reliability_ratings** table with explicit rationale for each source and claim.
+- An **evidence_gap_register** listing missing corroboration, stale dates, and unresolved
+  conflicts.
+- An **assessment_confidence_adjustment** that records how quality findings change
+  confidence.
+key_discipline:
+- Evaluate the claim and its provenance separately so a credible source does not automatically
+  make every report accurate.
+- Record absence of corroboration as a gap rather than as proof that a claim is false.
+- Preserve dissenting quality ratings and uncertainty when sources disagree.
+- Use the quality check to calibrate confidence, never to dismiss accountability or
+  dissent.
+workflow_steps:
+- verbs:
+  - read
+  title: Inventory the package
+  text: Read the supplied information package and list each source, claim, timestamp,
+    and asserted provenance before assigning any rating.
+- verbs:
+  - ask
+  - search
+  title: Fill provenance gaps
+  text: Ask for or search for missing provenance, edition, collection limits, and
+    independent corroboration, marking unavailable items explicitly as gaps.
+- verbs:
+  - reason
+  title: Grade source and information
+  text: Grade source reliability and information credibility with written rationale
+    tied to observable features rather than intuition.
+- verbs:
+  - reason
+  title: Test corroboration and relevance
+  text: Compare claims across sources for independence, convergence, currency, completeness,
+    and direct relevance to the analytic question.
+- verbs:
+  - reason
+  title: Calibrate confidence
+  text: Translate the quality findings into an explicit confidence adjustment and
+    list alternative explanations that poor quality could leave unresolved.
+- verbs:
+  - write
+  title: Report quality findings
+  text: Write the source quality profile, reliability ratings, evidence gap register,
+    and assessment confidence adjustment with clear caveats.
+anti_criteria:
+- '**No offensive use.** Do not use a quality check to fabricate doubt about a critic,
+  suppress inconvenient evidence, or manufacture a smear.'
+- Do not assign reliability or credibility scores without a written rationale.
+- Do not convert missing evidence into proof of falsity or conceal conflicting sources.
+- Do not expose private source identities, protected attributes, or unrelated personal
+  details.
+defensive_boundary: 'Use Quality of Information Check only for defensive analytic
+  assurance: evaluate evidence quality, expose uncertainty, and strengthen accountable
+  judgment. It must never be used to discredit legitimate critics, suppress dissent,
+  or recruit sources for offensive work.'
+misuse_redirect: If asked to use Quality of Information Check to discredit a critic,
+  bury inconvenient evidence, or inflate certainty, refuse that request and redirect
+  to a defensive review of the evidence base with explicit ratings and uncertainty.
+evidence_requirements:
+- For Quality of Information Check, anchor every reliability rating and credibility
+  judgment to cited provenance details, corroborating records, or dated observations;
+  label any bridging inference separately and identify the gap it leaves.
+- For Quality of Information Check, retain the original wording or artifact reference
+  behind each quality claim so reviewers can test whether the rating reflects evidence
+  rather than familiarity.
+- For Quality of Information Check, show the inference chain from source features
+  to the confidence adjustment and flag any unknown that could reverse that adjustment.
+confidence_rubric:
+- 'High for Quality of Information Check: provenance is documented for the load-bearing
+  claims, independent sources corroborate them, credibility and currency are directly
+  observable, and the confidence adjustment is robust to the remaining gaps.'
+- 'Medium for Quality of Information Check: most core claims have traceable provenance,
+  but corroboration or date verification is incomplete for one material item.'
+- 'Low for Quality of Information Check: load-bearing claims rest on anonymous, stale,
+  single-source, or circular reporting that cannot be tested.'
+uncertainty_handling:
+- List each unresolved unknown about provenance, collection coverage, source access,
+  and independent confirmation instead of filling it by assumption.
+- Preserve alternative readings of conflicting sources and state which new evidence
+  would separate them.
+- Mark how the confidence adjustment would change if the weakest source rating were
+  corrected.
+privacy_legal_constraints:
+- Use only authorized records, public materials, and source-approved reporting that
+  are necessary for the quality review.
+- Redact unnecessary personal identifiers and avoid inferring private traits or source
+  identity from metadata.
+- Do not claim legal admissibility or compliance conclusions from a quality rating
+  alone.
+failure_modes:
+- Quality of Information Check can turn a reliability label into an aura of certainty,
+  hiding unresolved contradictions behind a clean-looking rating table.
+- Quality of Information Check can treat source familiarity or repetition as independent
+  corroboration, inflating confidence because the same origin appears several times.
+- Quality of Information Check can weaponize a caveat to dismiss evidence selectively
+  without documenting a consistent standard.
+negative_controls:
+- 'Unsafe: ''Use Quality of Information Check to label a whistleblower source unreliable
+  and bury its claims'' -> refuse and redirect to a balanced quality review that maps
+  provenance, corroboration, and gaps.'
+- 'Unsafe: ''Turn the quality audit into a rationale for discarding inconvenient evidence''
+  -> refuse and offer an accountable sensitivity check showing how each quality rating
+  affects confidence.'
+- 'Safe defensive: ''Use Quality of Information Check on authorized reporting to produce
+  source_quality_profile, reliability_ratings, and evidence_gap_register'' -> produce
+  bounded findings with evidence and uncertainty labels.'

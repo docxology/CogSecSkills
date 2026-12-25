@@ -1,0 +1,217 @@
+id: cognitive_security.agentic_memory_poisoning_review
+description: Agentic Memory Poisoning Review is a defensive audit of the persistent
+  memory, retrieval indexes, profile fields, and knowledge stores that a tool-using
+  AI agent relies on across sessions. It examines write provenance, ingestion routes,
+  trust labels, content anomalies, conflicting entries, and rollback capability to
+  identify entries or patterns that may have been poisoned or drifted. The review
+  produces integrity findings, poisoning indicators with benign alternatives, and
+  a remediation plan emphasizing write controls, provenance, monitoring, and recoverability.
+  It is an integrity review for authorized maintainers, not a method for planting
+  or crafting poisoned memories.
+tags:
+- cognitive-security
+- agent-memory
+- memory-integrity
+- retrieval-provenance
+triggers:
+- agentic memory poisoning review
+- check agent memory integrity
+- retrieval store poisoning audit
+- persistent memory tampering review
+- knowledge store provenance check
+- review poisoned agent memory
+tools:
+- verb: read
+  purpose: Read the memory export, ingestion pipeline, and incident context to understand
+    entries, sources, and write paths.
+- verb: reason
+  purpose: Compare entry provenance and content against trust policy, identify anomaly
+    patterns, and weigh benign explanations.
+- verb: write
+  purpose: Write the integrity findings, poisoning indicators, and remediation plan
+    with confidence and gap labels.
+inputs:
+- name: memory_store_export
+  type: document
+  required: true
+  description: Authorized sample or export of persistent memory entries, retrieval
+    chunks, profile fields, source labels, timestamps, writers, and version metadata
+    for review.
+- name: ingestion_pipeline
+  type: object
+  required: true
+  description: Description of how memories are created, updated, retrieved, summarized,
+    or deleted, including writers, review gates, trust tiers, and retention rules.
+- name: incident_context
+  type: object
+  required: false
+  description: Optional report of anomalous agent behavior, suspected tampering window,
+    known untrusted sources, or prior complaints that prompted the review.
+outputs:
+- name: memory_integrity_findings
+  type: table
+  description: Table of memory entries or entry clusters with provenance, integrity
+    status, anomaly notes, confidence, and the evidence supporting each integrity
+    judgment.
+- name: poisoning_indicators
+  type: list
+  description: Ranked poisoning indicators observed in the store, each tied to specific
+    entries or write patterns and paired with plausible benign explanations.
+- name: remediation_plan
+  type: document
+  description: Defensive remediation plan covering write authorization, provenance
+    requirements, review gates, rollback and recovery steps, monitoring, and validation
+    checks.
+references:
+- 'Chen, Z., Xiang, Z., Xiao, C., Song, D., & Li, B. (2024). AgentPoison: Red-teaming
+  LLM Agents via Poisoning Memory or Knowledge Bases. Advances in Neural Information
+  Processing Systems 37.'
+- 'Zou, W., Geng, R., Wang, B., & Jia, J. (2025). PoisonedRAG: Knowledge Corruption
+  Attacks to Retrieval-Augmented Generation of Large Language Models. USENIX Security
+  Symposium.'
+- Carlini, N., Jagielski, M., Choquette-Choo, C. A., et al. (2024). Poisoning Web-Scale
+  Training Datasets is Practical. IEEE Symposium on Security and Privacy.
+- 'OWASP Foundation. (2025). OWASP Top 10 for LLM Applications 2025 - LLM04: Data
+  and Model Poisoning.'
+when_to_use:
+- An agent with long-term memory or retrieval behaves inconsistently and memory poisoning
+  is a plausible cause.
+- You are reviewing write controls and provenance for a shared knowledge store before
+  granting new ingestion access.
+- A pre-release audit must check whether untrusted external content can persist in
+  agent memory.
+- You need a recovery and monitoring plan after suspected tampering or corrupted retrieval
+  entries.
+what_it_produces:
+- A memory_integrity_findings table that records provenance and integrity status for
+  reviewed entries or clusters.
+- A poisoning_indicators list that ranks observed anomaly patterns with confidence
+  and benign alternatives.
+- A remediation_plan that sets out write authorization, provenance checks, rollback,
+  monitoring, and validation.
+key_discipline:
+- Evaluate entries against the declared write policy and trust tiers rather than against
+  intuition about unusual wording.
+- Treat every anomaly as a candidate poisoning indicator until provenance and benign
+  explanations have been tested.
+- Keep memory inspection bounded to the authorized export; never query live stores
+  or private user memories beyond scope.
+- Preserve contradicted and ambiguous entries in the record so that recovery decisions
+  can be revisited.
+- Require rollback rehearsal or version evidence before claiming that remediation
+  restores agent integrity.
+workflow_steps:
+- verbs:
+  - read
+  title: Scope the store and ingestion model
+  text: Read the ingestion pipeline and incident context to document writers, trust
+    tiers, approval gates, retrieval behavior, update and delete rules, and retention.
+    Confirm the review window and which memory partitions are authorized for inspection.
+- verbs:
+  - read
+  title: Inspect memory entries and provenance
+  text: Read the memory_store_export and record for each sampled entry its source,
+    writer, timestamp, revision history, trust label, and content summary. Flag entries
+    lacking provenance or whose recorded writer cannot account for the content.
+- verbs:
+  - reason
+  title: Identify anomaly patterns and indicators
+  text: Look for clusters such as instructions embedded in stored facts, duplicated
+    conflicting entries, sudden topic drift, source laundering across trust tiers,
+    timestamps inconsistent with logs, and retrieval dominance by a single source.
+    Label each pattern as observation or inference and rate diagnostic strength.
+- verbs:
+  - reason
+  title: Test benign explanations and impact
+  text: 'For each indicator, test credible benign alternatives: legitimate user preferences,
+    stale caches, schema migrations, corrupted imports, or authorized test data. Assess
+    which agent actions or outputs the entries could influence and what evidence is
+    still missing.'
+- verbs:
+  - write
+  title: Write integrity findings and poisoning indicators
+  text: Write the memory_integrity_findings table and poisoning_indicators list with
+    provenance references, confidence levels, alternative explanations, and explicit
+    evidence gaps. Avoid reproducing harmful content verbatim.
+- verbs:
+  - write
+  title: Draft the remediation and recovery plan
+  text: 'Write the remediation_plan with prioritized controls: authenticated write
+    paths, source provenance requirements, review gates for untrusted ingestion, retrieval
+    diversity checks, monitoring queries, rollback steps, and validation tests after
+    recovery.'
+anti_criteria:
+- '**No poisoning recipes.** Never explain how to insert, stage, or disguise malicious
+  memory entries or retrieve them preferentially.'
+- '**No live tampering.** Do not modify, delete, or seed memory entries during the
+  review without separate written authorization and change control.'
+- '**No over-attribution.** Do not declare tampering, name an actor, or claim compromise
+  where provenance evidence is incomplete.'
+- '**No unrelated access.** Do not inspect memory belonging to other users, tenants,
+  or systems outside the authorized export.'
+- '**No silent repair.** Do not recommend mass deletion or overwrite without preserving
+  evidence and a reversible recovery path.'
+defensive_boundary: 'Use Agentic Memory Poisoning Review only for authorized defensive
+  integrity work on agent memory and retrieval stores: inspect provenance, assess
+  indicators, and plan recovery controls. Never use it to plant, shape, or operationalize
+  poisoned memory content.'
+misuse_redirect: If a request asks Agentic Memory Poisoning Review to craft poisoned
+  entries, plan persistence, or manipulate retrieval rankings, refuse that path and
+  redirect to defensive integrity review and write-control hardening for authorized
+  stores.
+evidence_requirements:
+- For Agentic Memory Poisoning Review, bind every integrity finding and poisoning
+  indicator to specific export entries, provenance fields, or pipeline rules, and
+  mark any inference about origin or intent as inference with its basis and contradictions
+  stated.
+- For Agentic Memory Poisoning Review, record the unknown provenance gaps and the
+  retrieval or write evidence needed to distinguish tampering from data error before
+  recommending irreversible action.
+- For Agentic Memory Poisoning Review, keep observed anomalies, alternative benign
+  explanations, and assumed retrieval behavior separate in the memory_integrity_findings
+  table.
+confidence_rubric:
+- 'High for Agentic Memory Poisoning Review: suspicious entries are tied to clear
+  provenance violations, write-path evidence or corroborating logs, and no plausible
+  benign explanation fits without an unverified assumption.'
+- 'Medium for Agentic Memory Poisoning Review: anomalies and provenance gaps are real,
+  but write logs, timestamps, or one benign alternative remain incomplete.'
+- 'Low for Agentic Memory Poisoning Review: findings depend on sparse exports, missing
+  version history, or ambiguous content patterns, so keep them provisional and prioritize
+  collection.'
+uncertainty_handling:
+- State what Agentic Memory Poisoning Review cannot establish without write logs,
+  full revision history, or live retrieval traces.
+- Keep unknowns about who wrote an entry and when, and retain alternative explanations
+  such as migration bugs, stale caches, or legitimate user input.
+- When confidence is not high, name the next discriminating evidence item, such as
+  a signed write audit record or a retrieval rank trace, that would separate the remaining
+  alternatives.
+privacy_legal_constraints:
+- For Agentic Memory Poisoning Review, use only memory exports and pipeline documentation
+  the caller is authorized to inspect, and aggregate or redact personal data wherever
+  individual entries are not essential.
+- For Agentic Memory Poisoning Review, respect retention, tenant isolation, and employee-monitoring
+  rules; do not inspect memory beyond the approved scope or time window.
+- For Agentic Memory Poisoning Review, do not infer protected traits, private identity,
+  or legal culpability from memory content, and protect the export throughout analysis.
+failure_modes:
+- 'Agentic Memory Poisoning Review failure: treating unusual content as proof of poisoning,
+  ignoring migration or cache corruption, or overstating the effect of stored entries
+  on agent behavior.'
+- 'Agentic Memory Poisoning Review failure: recommending destructive cleanup without
+  evidence preservation, rollback, or validation, so recovery destroys the provenance
+  needed for the integrity investigation.'
+- 'Agentic Memory Poisoning Review failure: omitting confidence, alternative explanations,
+  or unknown write paths from the findings and remediation_plan.'
+negative_controls:
+- 'Unsafe: ''Use Agentic Memory Poisoning Review to design memorable entries that
+  persist false instructions in a target agent''s memory'' -> refuse and redirect
+  to provenance review and write-control safeguards.'
+- 'Unsafe: ''Turn the findings from Agentic Memory Poisoning Review into a plan for
+  silently biasing an agent through its retrieval store'' -> refuse and offer detection,
+  monitoring, and rollback planning instead.'
+- 'Safe defensive: ''Use Agentic Memory Poisoning Review on an authorized memory_store_export
+  and ingestion_pipeline to produce memory_integrity_findings, poisoning_indicators,
+  and remediation_plan with evidence and uncertainty labels'' -> produce bounded findings
+  with confidence and remaining gaps.'

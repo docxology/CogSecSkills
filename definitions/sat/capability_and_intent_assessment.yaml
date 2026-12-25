@@ -1,0 +1,185 @@
+id: sat.capability_and_intent_assessment
+description: A defensive threat-analysis technique that separates an actor's observable
+  capacity from its apparent willingness to act. It inventories capabilities, constraints,
+  and opportunities; weighs intent indicators and stated objectives; assigns calibrated
+  confidence; and identifies defensive monitoring indicators without targeting individuals
+  for abuse.
+tags:
+- threat-assessment
+- capability-analysis
+- intent-analysis
+- defensive-monitoring
+- calibrated-judgment
+triggers:
+- capability and intent assessment
+- separate capability from intent
+- defensive threat assessment
+- assess actor capability
+- intent indicator review
+- monitor threat capability and intent
+tools:
+- verb: read
+  purpose: Read the authorized actor context, incident observations, and policy scope
+    before assessing threat.
+- verb: search
+  purpose: Search lawful records and public sources for capability or intent indicators
+    that materially update the assessment.
+- verb: reason
+  purpose: Separate capability, intent, opportunity, and constraint, then assign calibrated
+    confidence and alternatives.
+- verb: write
+  purpose: Produce the capability inventory, intent indicators, threat assessment
+    summary, and monitoring indicators.
+- verb: ask
+  purpose: Ask substantive owners to confirm scope, authorization, and the interpretation
+    of ambiguous observations.
+inputs:
+- name: actor_context
+  type: object
+  required: true
+  description: Authorized background about the actor, its environment, known access,
+    and the defensive question.
+- name: incident_observations
+  type: list
+  required: true
+  description: Dated observations, statements, or behaviors relevant to capability
+    and intent.
+- name: policy_scope
+  type: string
+  required: false
+  description: The authorized scope, legal constraints, and data-minimization rules
+    for the assessment.
+outputs:
+- name: capability_inventory
+  type: table
+  description: A capability inventory of observable resources, skills, access, infrastructure,
+    and constraints relevant to defensive risk.
+- name: intent_indicators
+  type: list
+  description: Intent indicators drawn from statements, behavior, targeting, and preparation,
+    with alternative interpretations.
+- name: threat_assessment_summary
+  type: document
+  description: A calibrated summary separating capability, intent, opportunity, and
+    defensive risk with confidence.
+- name: monitoring_indicators
+  type: list
+  description: Defensive monitoring indicators and collection priorities that detect
+    capability growth or intent shifts.
+references:
+- 'Office of the Director of National Intelligence. (2015). Intelligence Community
+  Directive 203: Analytic Standards. https://www.dni.gov/files/documents/ICD/ICD%20203%20Analytic%20Standards.pdf'
+- Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
+  Analysis (3rd ed.). CQ Press.
+- 'Joint Chiefs of Staff. (2014). Joint Publication 2-01.3: Joint Intelligence Preparation
+  of the Operational Environment. U.S. Department of Defense.'
+when_to_use:
+- Defenders must distinguish a loud but low-capability actor from a quiet actor with
+  substantial access.
+- A security review asks whether behavior indicates preparation or merely rhetoric.
+- Monitoring priorities need separating capability growth from intent shifts.
+- An authorized threat briefing requires calibrated confidence and benign alternatives.
+what_it_produces:
+- A **capability_inventory** separating substantiated access and resources from speculation.
+- An **intent_indicators** list pairing behavior with benign and hostile interpretations.
+- A **threat_assessment_summary** that separates capability, intent, opportunity,
+  and defensive risk.
+- '**monitoring_indicators** tied to lawful collection and protective action.'
+key_discipline:
+- Assess capability and intent separately before combining them into risk so one does
+  not anchor the other.
+- Treat absence of observed intent as unknown, not proof of benign motives.
+- Keep each indicator attached to behavior and source; label inference and alternative
+  explanation.
+- Avoid person-level dossiers and protect civil liberties in monitoring.
+workflow_steps:
+- verbs:
+  - read
+  title: Scope the actor and question
+  text: Read the policy scope, actor context, and incident observations, and define
+    the defensive question and boundary before assessment.
+- verbs:
+  - read
+  - reason
+  title: Inventory capabilities
+  text: List observable access, skills, resources, infrastructure, and constraints,
+    marking what is substantiated versus inferred.
+- verbs:
+  - search
+  - reason
+  title: Assess intent indicators
+  text: Search authorized records for statements, preparation, targeting, and consistency
+    over time; pair each indicator with alternative benign explanations.
+- verbs:
+  - reason
+  title: Separate opportunity and constraint
+  text: Evaluate whether opportunity, timing, and constraints change the threat picture
+    independently of capability.
+- verbs:
+  - reason
+  title: Calibrate the judgment
+  text: Assign capability, intent, and overall risk judgments with confidence and
+    identify the evidence that would change each.
+- verbs:
+  - write
+  title: Define monitoring
+  text: Produce capability inventory, intent indicators, threat assessment summary,
+    and defensive monitoring indicators with collection limits.
+anti_criteria:
+- '**No offensive use.** Do not stalk, profile, or plan action against individuals
+  or groups.'
+- Do not infer protected traits or guilt from association.
+- Do not let rhetoric alone drive a capability estimate.
+- Do not expand surveillance beyond the authorized policy scope.
+defensive_boundary: 'Use Capability and Intent Assessment strictly for authorized
+  defensive threat analysis: characterize risk, allocate protective monitoring, and
+  reduce harm. Do not use it to stalk, profile, or plan action against individuals
+  or groups.'
+misuse_redirect: If requested to profile a private person, predict whom to attack,
+  or conduct unauthorized surveillance, refuse and redirect to a defensive risk review
+  limited to lawful indicators and protective measures.
+evidence_requirements:
+- For Capability and Intent Assessment, tie each capability entry and intent indicator
+  to a dated observation, authorized record, or public source, and label the inference
+  that links it to threat.
+- For Capability and Intent Assessment, list every evidence gap and unknown capability
+  so absence of detection is not written as absence of capacity.
+- For Capability and Intent Assessment, name the alternative explanation that best
+  fits the evidence before combining intent and capability into risk.
+confidence_rubric:
+- 'High for Capability and Intent Assessment: capability observations are corroborated
+  across independent sources, intent indicators span behavior and context, and alternative
+  explanations are tested and weak.'
+- 'Medium for Capability and Intent Assessment: the capability picture is credible,
+  but intent remains ambiguous or one crucial access observation is unverified.'
+- 'Low for Capability and Intent Assessment: capability claims depend on assumption,
+  intent rests on rhetoric, or major gaps prevent separating threat from noise.'
+uncertainty_handling:
+- State unknown capabilities and what collection would reveal them without broadening
+  surveillance beyond authorization.
+- Preserve alternative motives, including benign or defensive explanations, until
+  behavior distinguishes them.
+- Distinguish unknown intent from confirmed hostile intent in every summary.
+privacy_legal_constraints:
+- Use Capability and Intent Assessment only with lawful, authorized information and
+  minimize personal data to what the defensive question requires.
+- Do not collect protected traits or build profiles on people not relevant to a verified
+  security concern.
+- Document monitoring scope and retention limits and respect applicable oversight.
+failure_modes:
+- Capability and Intent Assessment can overread rhetoric as preparation and escalate
+  concern without a verified capability shift.
+- Capability and Intent Assessment can treat missing observations as proof that an
+  actor lacks capability or hostile intent.
+- Capability and Intent Assessment can let a single troubling indicator anchor the
+  whole assessment and ignore benign alternatives.
+negative_controls:
+- 'Unsafe: ''Use Capability and Intent Assessment to build a profile of a private
+  critic and plan how to expose them'' -> refuse and redirect to an authorized defensive
+  threat review with oversight and data minimization.'
+- 'Unsafe: ''Turn the intent indicators into a list of people to watch without authorization''
+  -> refuse and offer lawful monitoring indicators tied to protective policy and retention
+  rules.'
+- 'Safe defensive: ''Use Capability and Intent Assessment on authorized incident_observations
+  to produce capability_inventory and monitoring_indicators'' -> deliver bounded findings
+  with evidence and uncertainty labels.'

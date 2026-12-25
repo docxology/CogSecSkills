@@ -33,10 +33,10 @@ This manuscript contributes four project-native artifacts:
 1. A description of the Plan/Build/Teach architecture that keeps `registry/`, `skills/`, and `docs/ageint/` coherent.
 2. A harness-neutral skill contract based on a closed set of tool verbs: `read`, `search`, `write`, `exec`, `reason`, `web`, `delegate`, and `ask`.
 3. A repository-local authoring and verification workflow that validates the registry, adapters, quality linting, and tests before claims are promoted into prose.
-4. Generated manuscript supplements and figures that let a reader scan all 100 skills by group, functionality, use case, AGEINT topic, tool verbs, references, source path, reference density, and harness coverage.
+4. Generated manuscript supplements and figures that let a reader scan all 156 skills by group, functionality, use case, AGEINT topic, tool verbs, references, source path, reference density, and harness coverage.
 
 ## How to Read the Main Text and Supplements
 
 The main sections explain the library boundary, methods, artifacts, and reproducibility contract. The supplemental sections are generated from the live library and should be treated as synchronized source inputs, not hand-authored narrative. `S10_skill_catalogue.md` lists every skill with one-line functionality and use conditions; `S11_skill_metadata_matrix.md` compresses the same library into matrices for group counts, verb usage, AGEINT crosswalks, harness coverage, and figure inventory.
 
-The figures are intentionally redundant with the supplements. The supplements support lookup; the figures support orientation. A reader can use the taxonomy count chart to see group concentration, the grid to scan the full 100-skill surface, the heatmap to understand capability mix, the AGEINT crosswalk to follow teaching alignment, the Reference Density view to inspect declared source backing, and the Harness Contract view to confirm that the configured adapters are part of the same multiharness package.
+The figures are intentionally redundant with the supplements. The supplements support lookup; the figures support orientation. A reader can use the taxonomy count chart to see group concentration, the grid to scan the full 156-skill surface, the heatmap to understand capability mix, the AGEINT crosswalk to follow teaching alignment, the Reference Density view to inspect declared source backing, and the Harness Contract view to confirm that the configured adapters are part of the same multiharness package.

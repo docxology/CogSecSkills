@@ -1,6 +1,6 @@
 # Research Methods for Analysis
 
-Research methods for analysis are the structured practices for gathering, grading, and synthesizing evidence and for expressing judgments with calibrated, communicable confidence. In the CogSecSkills library this is the `research_methods` group: five mature, defensively-bounded skills that together turn raw sources into a reviewable analytic product where every judgment carries its evidence, its confidence, and the conditions that would change it.
+Research methods for analysis are the structured practices for gathering, grading, and synthesizing evidence and for expressing judgments with calibrated, communicable confidence. In the CogSecSkills library this is the `research_methods` group: 11 mature, defensively-bounded skills that together turn raw sources into a reviewable analytic product where every judgment carries its evidence, its confidence, and the conditions that would change it.
 
 This primer maps the concepts to the actual skills under `skills/research_methods/`, then walks one end-to-end example so the pipeline — grade, estimate, assess confidence, synthesize, report — is concrete rather than abstract.
 
@@ -30,7 +30,7 @@ Evidence is graded on two *independent* axes: **quality** (methodological rigor,
 
 ### Calibrated estimation — outside view first
 
-Calibrated estimation follows the forecasting literature (Tetlock, Kahneman, and the prediction-tournament tradition): produce a numeric probability, anchor it in an explicitly chosen **reference class** and its **base rate**, then make case-specific adjustments that are each individually justified. The output always carries an **80% confidence interval** and **resolution criteria** specific enough that the forecast can later be scored against reality — the feedback loop (Brier-style track records) that calibration actually depends on. Moving off the base rate without supporting evidence is treated as inside-view bias, not insight.
+Calibrated estimation follows the forecasting literature (Tetlock, Kahneman, and the prediction-tournament tradition): produce a numeric probability, anchor it in an explicitly chosen **reference class** and its **base rate**, then make case-specific adjustments that are each individually justified. The output carries an explicit **probability** (and, where justified, an uncertainty range appropriate to the forecast type — a probability statement, not an outcome prediction interval) and **resolution criteria** specific enough that the forecast can later be scored against reality — the feedback loop (Brier-style track records) that calibration actually depends on. Moving off the base rate without supporting evidence is treated as inside-view bias, not insight.
 
 ### Analytic confidence — likelihood is not confidence
 

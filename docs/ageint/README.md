@@ -1,7 +1,7 @@
 # AGEINT — Educational Upstream for CogSecSkills
 
 CogSecSkills is the *applied* layer: agentic tool-use implementations of analytic
-tradecraft, delivered as 100 skills across 7 groups (`sat`,
+tradecraft, delivered as 156 skills across 7 groups (`sat`,
 `cognitive_security`, `critical_review`, `osint_integrity`,
 `counterintelligence`, `information_environment`, `research_methods`).
 **AGEINT is the educational upstream** — the curriculum that teaches the concepts
@@ -97,7 +97,7 @@ Three artifacts stay in sync, one per layer of the system:
 
 1. **Teach** — these AGEINT primers (the *why*).
 2. **Plan** — [`registry/skills.yaml`](../../registry/skills.yaml), the catalogue of
-   all 100 skill areas (the *what*).
+   all 156 skill areas (the *what*).
 3. **Build** — [`skills/`](../../skills/), the multiharness skill implementations
    (the *how*).
 
@@ -105,4 +105,4 @@ The validation gate (`python -m cogsecskills validate`) keeps plan and build
 coherent — every catalogued skill must have a real implementation, and every
 implementation must be catalogued. Each primer's mapping table keeps teach
 aligned to both, so the curriculum, the catalogue, and the code describe the same
-100 skills from three angles rather than drifting into three separate stories.
+156 skills from three angles rather than drifting into three separate stories.

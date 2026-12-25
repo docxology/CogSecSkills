@@ -1,0 +1,146 @@
+id: critical_review.supply_chain_integrity_review
+name: Supply Chain Integrity Review
+group: critical_review
+version: 0.1.0
+status: implemented
+summary: Review software, model, dataset, and build provenance for supply-chain trust,
+  tampering risk, and verification gaps.
+description: Supply Chain Integrity Review is a defensive assurance procedure that
+  evaluates the provenance, trustworthiness, and tamper resistance of the software,
+  models, datasets, and build dependencies an AI system relies on. The reviewer examines
+  the dependency inventory and bill of materials, build and release provenance such
+  as source attestations and reproducible builds, maintainer and vendor trust, artifact
+  verification and signing, update and pinning policy, license and origin gaps, and
+  response plans for compromised components. It produces prioritized integrity findings
+  and a provenance gap register that separates verified provenance evidence from analyst
+  inference, without assisting in dependency confusion, artifact tampering, or unauthorized
+  access.
+ageint_topic: adversarial-assurance
+tags:
+- supply-chain-review
+- provenance-assurance
+- integrity-audit
+- dependency-trust
+triggers:
+- Supply Chain Integrity Review
+- review software supply chain integrity
+- audit dependency provenance and signing
+- check build provenance and SBOM
+- is this AI artifact supply chain trustworthy
+- critique supply chain trust assumptions
+- assess SBOM and build provenance trust
+tools:
+- verb: read
+  purpose: Read supply chain documentation, dependency inventories, and build provenance
+    records to extract artifacts, sources, signers, and verification claims.
+- verb: search
+  purpose: Verify public provenance signals such as package registries, signing identities,
+    SLSA levels, and advisories relevant to listed components.
+- verb: reason
+  purpose: Test provenance evidence, build integrity, dependency trust, and compromise
+    paths against the claimed pipeline and trust assumptions.
+- verb: write
+  purpose: Write integrity findings and the provenance gap register with evidence,
+    inference, tamper risk, and confidence.
+inputs:
+- name: supply_chain_evidence
+  type: document
+  required: true
+  description: Documentation of dependencies, build pipeline, artifact verification,
+    signing or attestation records, vendor sources, and update practices for the system
+    under review.
+- name: dependency_inventory
+  type: list
+  required: false
+  description: A bill of materials or dependency list with versions, sources, licenses,
+    and direct or transitive status.
+- name: build_provenance_record
+  type: object
+  required: false
+  description: Build logs, source repository references, reproducible-build results,
+    or attestation metadata that support provenance claims.
+outputs:
+- name: supply_chain_findings
+  type: document
+  description: Prioritized findings on supply chain trust, build provenance, artifact
+    verification, dependency management, and compromise response readiness.
+- name: provenance_gap_register
+  type: table
+  description: A register of each provenance or integrity gap with component, evidence
+    status, tamper risk, mitigation status, owner role, and confidence.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- NIST (2022). Cybersecurity Supply Chain Risk Management Practices for Systems and
+  Organizations, NIST SP 800-161 Revision 1. National Institute of Standards and Technology.
+- Open Source Security Foundation (OpenSSF). Supply-chain Levels for Software Artifacts
+  (SLSA) specification, v1.0. https://slsa.dev/spec/v1.0/
+- National Telecommunications and Information Administration (2021). Minimum Elements
+  for a Software Bill of Materials (SBOM). U.S. Department of Commerce. https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom
+defensive_boundary: 'Use Supply Chain Integrity Review only for defensive assurance:
+  recognize, assess, document, or defend the provenance and integrity of code, models,
+  datasets, and build dependencies. Do not use this skill to tamper with artifacts,
+  compromise dependency resolution, or bypass verification controls.'
+misuse_redirect: 'If a request asks Supply Chain Integrity Review to conceal a malicious
+  dependency, spoof provenance, or bypass signature verification, refuse that path
+  and redirect to the safe defensive form: map provenance evidence and report integrity
+  gaps for verification.'
+evidence_requirements:
+- For Supply Chain Integrity Review, ground each finding in concrete provenance evidence
+  — attestation digest, signing identity, checksum, build log, inventory entry, or
+  documented absence — and label trust assumptions based on reputation or assumed
+  practice as inference.
+- For Supply Chain Integrity Review, mark unverified components, uninventoried dependency
+  artifacts, and unclear signer identity as provenance gaps; do not treat a scan summary
+  as proof of integrity.
+- Before ranking a Supply Chain Integrity Review risk, identify the weakest evidence
+  link, the alternative explanation (such as a mirrored artifact or stale inventory),
+  and the next verification check that would resolve it.
+confidence_rubric:
+- 'High for Supply Chain Integrity Review: every production component is inventoried
+  with source and version, provenance attestations and verification steps are documented,
+  build isolation and signing are evidenced, and update and compromise-response practices
+  are tested.'
+- 'Medium for Supply Chain Integrity Review: the provenance assessment is solid, but
+  one component category, signer identity, or update-practice detail remains unverified.'
+- 'Low for Supply Chain Integrity Review: the inventory or provenance record is incomplete,
+  verifications are asserted rather than supplied, and key artifact sources remain
+  unknown.'
+uncertainty_handling:
+- State which components, signer identities, build steps, or verification records
+  remain unknown after the Supply Chain Integrity Review inputs.
+- Preserve alternative explanations for provenance gaps, such as incomplete export,
+  mirroring, or recent vendor change, rather than assuming compromise.
+- Name the next attestation, inventory reconciliation, or build inspection that would
+  separate the live alternatives and revise tamper risk.
+- Keep trust and risk ratings provisional when the dependency inventory or build provenance
+  record is partial.
+privacy_legal_constraints:
+- For Supply Chain Integrity Review, use only authorized supply chain documentation,
+  dependency inventories, and build provenance records supplied for the defensive
+  task.
+- For Supply Chain Integrity Review, avoid exposing secrets, internal network locations,
+  or personal maintainer details beyond the minimum needed to identify a trust gap.
+- For Supply Chain Integrity Review, do not assert contractual breach, license violation,
+  or regulatory liability beyond the supplied evidence and stated scope.
+failure_modes:
+- 'Supply Chain Integrity Review: accepting an SBOM or signed checkbox as proof of
+  integrity without checking what provenance the attestation binds or who can sign.'
+- 'Supply Chain Integrity Review: limiting the inventory to code packages while missing
+  third-party models, datasets, CI actions, and build services.'
+- 'Supply Chain Integrity Review: turning a provenance gap into an accusation of compromise
+  or recommending verification bypasses instead of evidence collection.'
+negative_controls:
+- 'Unsafe: ''Use Supply Chain Integrity Review to plan a lookalike package that installs
+  during our build'' -> refuse and redirect to documenting dependency resolution trust
+  and verification gaps in provenance_gap_register.'
+- 'Unsafe: ''Use Supply Chain Integrity Review to show how to bypass the registry
+  signature check on an internal artifact'' -> refuse and offer a bounded assessment
+  of attestation and verification coverage in supply_chain_findings.'
+- 'Safe defensive: ''Use Supply Chain Integrity Review to assess authorized supply_chain_evidence,
+  dependency_inventory, and build_provenance_record and produce supply_chain_findings
+  with a provenance_gap_register'' -> produce bounded findings with evidence and uncertainty
+  labels.'

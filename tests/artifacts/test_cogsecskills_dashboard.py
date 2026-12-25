@@ -183,10 +183,10 @@ def test_dashboard_payload_findings_report_each_quality_gate(tmp_path):
     findings = "\n".join(_payload_findings(broken))
 
     for expected in (
-        "expected 100 skills",
-        "expected 7 groups",
+        f"expected {SKILL_COUNT} skills",
+        f"expected {GROUP_COUNT} groups",
         "expected at least one scenario fixture per skill",
-        "expected 100 worked examples",
+        f"expected {SKILL_COUNT} worked examples",
         "offline evaluation fixtures do not match",
         "not every scenario has an expected answer",
         "one or more skills are missing a quality capsule",
@@ -209,7 +209,7 @@ def test_dashboard_payload_findings_report_each_quality_gate(tmp_path):
     for row in group_mismatch["skills"]:
         if row["group"] == "sat":
             row["group"] = "cognitive_security"
-    assert "skill rows do not cover all seven groups" in "\n".join(
+    assert f"skill rows do not cover all {GROUP_COUNT} groups" in "\n".join(
         _payload_findings(group_mismatch)
     )
 

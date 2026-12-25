@@ -264,7 +264,7 @@ def _write_cover_installation(
     ax.text(
         0.060,
         0.706,
-        f"Seven defensive taxonomy groups · {total_skills} skills",
+        f"{len(_group_summaries(rows))} defensive taxonomy groups · {total_skills} skills",
         ha="left",
         va="top",
         fontsize=COVER_LABEL_SIZE,

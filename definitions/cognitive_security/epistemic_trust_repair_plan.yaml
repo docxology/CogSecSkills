@@ -1,0 +1,215 @@
+id: cognitive_security.epistemic_trust_repair_plan
+description: Epistemic Trust Repair Plan is a constructive defensive planning procedure
+  for rebuilding confidence in an institution's, newsroom's, or community's knowledge
+  processes after a correction, disclosure failure, manipulation exposure, or credibility
+  incident. It diagnoses the breach across competence, integrity, and benevolence
+  dimensions, identifies affected audiences and asymmetries, and sequences repair
+  actions grounded in transparency, accountability, corrected records, and sustained
+  engagement. The plan defines observable trust indicators and honest uncertainty
+  limits. It is an ethical repair and communication-planning tool, never a spin or
+  reputation-laundering playbook.
+tags:
+- cognitive-security
+- trust-repair
+- transparency
+- institutional-trust
+triggers:
+- epistemic trust repair plan
+- rebuild trust after misinformation
+- trust repair after correction
+- repair public trust plan
+- epistemic trust recovery
+- institutional credibility repair
+tools:
+- verb: read
+  purpose: Read the breach context, audience groups, and prior actions to understand
+    what happened and what has been communicated.
+- verb: reason
+  purpose: Diagnose trust dimensions, audience asymmetries, repair levers, and measurable
+    indicators without overpromising outcomes.
+- verb: ask
+  purpose: Ask the caller for missing context about prior commitments, constraints,
+    or audiences when the repair plan depends on it.
+- verb: write
+  purpose: Write the trust diagnosis, repair action plan, and trust indicators with
+    explicit uncertainty and accountability language.
+inputs:
+- name: trust_breach_context
+  type: document
+  required: true
+  description: 'Account of what triggered the trust concern: the inaccurate claim,
+    correction, disclosure failure, manipulation exposure, timeline, prior trust level,
+    and public or community reactions.'
+- name: audience_groups
+  type: list
+  required: true
+  description: Affected or relevant audiences with their relationship, exposure, prior
+    expectations, and any documented communication needs.
+- name: prior_actions
+  type: list
+  required: false
+  description: Optional record of corrections, statements, process changes, or outreach
+    already attempted, including outcomes and criticism received.
+outputs:
+- name: trust_diagnosis
+  type: document
+  description: Diagnosis of the trust breach, affected audiences, competence, integrity,
+    or benevolence dimensions, repair barriers, and evidence limits.
+- name: repair_action_plan
+  type: list
+  description: Sequenced repair action plan with owners, timeframes, transparency
+    and accountability steps, correction practices, and success and stop signals.
+- name: trust_indicators
+  type: table
+  description: Table of observable trust indicators with measurement approach, baseline,
+    data source, time horizon, and what each indicator cannot show.
+references:
+- 'Lewandowsky, S., Ecker, U. K. H., Seifert, C. M., Schwarz, N., & Cook, J. (2012).
+  Misinformation and Its Correction: Continued Influence and Successful Debiasing.
+  Psychological Science in the Public Interest, 13(3), 106-131.'
+- 'Walter, N., & Tukachinsky, R. (2020). A Meta-Analytic Examination of the Continued
+  Influence of Misinformation in the Face of Correction: How Powerful Is It, Why Is
+  It Happening, and How to Stop It? Communication Research, 47(2), 155-177.'
+- 'Kovach, B., & Rosenstiel, T. (2014). The Elements of Journalism: What Newspeople
+  Should Know and the Public Should Expect (3rd ed.). Three Rivers Press.'
+- 'OECD. (2017). Trust and Public Policy: How Better Governance Can Help Rebuild Public
+  Trust. OECD Publishing.'
+when_to_use:
+- An institution has issued a correction or disclosure and needs a credible, non-defensive
+  repair plan.
+- A community's confidence in a newsroom or agency's knowledge process has been damaged
+  by a manipulation exposure.
+- Leadership wants measurable repair steps without hiding mistakes or manipulating
+  public perception.
+- You must distinguish which trust dimensions were harmed and which audiences were
+  affected most.
+what_it_produces:
+- A trust_diagnosis identifying harmed trust dimensions, affected audiences, repair
+  barriers, and gaps.
+- A repair_action_plan ordering transparent, accountable, and sustained repair steps
+  with owners and timeframes.
+- A trust_indicators table defining observable measures, baselines, data sources,
+  and interpretation limits.
+key_discipline:
+- Describe the breach accurately, including institutional error, and avoid euphemism
+  or defensive framing that undermines repair.
+- Ground repair actions in transparency, corrected records, process change, and accountability
+  rather than messaging tactics.
+- Treat audiences as capable reasoners; do not exploit emotion, inflame outrage, or
+  isolate critics.
+- Define indicators that measure institutional behavior and audience confidence without
+  overclaiming causal success.
+- Preserve uncertainty about how much trust can be restored, and note which communities
+  may reasonably decline engagement.
+workflow_steps:
+- verbs:
+  - read
+  title: Reconstruct the breach and prior response
+  text: Read the trust_breach_context and prior_actions to build a factual timeline
+    of what happened, what was claimed, what was corrected, what audiences were told,
+    and what criticism followed. Mark disputed facts and missing records separately.
+- verbs:
+  - read
+  - reason
+  title: Map audiences and trust dimensions
+  text: 'For each audience group, assess exposure, prior expectations, and the trust
+    dimensions most affected: competence, integrity, benevolence, or process fairness.
+    Identify asymmetries where impacted communities were treated differently or received
+    less information.'
+- verbs:
+  - reason
+  title: Diagnose repair barriers and feasible levers
+  text: 'Identify barriers such as conflicting statements, repeated errors, legal
+    constraints, leadership involvement, or unresolved process failures. Match each
+    barrier to feasible repair levers: corrected records, transparent process changes,
+    independent review, acknowledgment, and sustained engagement.'
+- verbs:
+  - reason
+  - ask
+  title: Check constraints and prior commitments
+  text: Ask the caller about commitments already made, disclosure constraints, or
+    audiences not represented in the supplied list when those gaps would change the
+    plan. Weigh what reparations and process changes are genuinely feasible rather
+    than promising symbolic steps.
+- verbs:
+  - write
+  title: Write the diagnosis and action plan
+  text: Write the trust_diagnosis and repair_action_plan sequencing actions from immediate
+    acknowledgment through durable process change. Include owners, timeframes, transparency
+    commitments, accountability steps, and explicit unknowns.
+- verbs:
+  - write
+  title: Define trust indicators and review points
+  text: Write the trust_indicators table with baselines, data sources, time horizons,
+    and interpretation limits. Include review points and stop signals if indicators
+    worsen or engagement is perceived as insincere.
+anti_criteria:
+- '**No spin or image laundering.** Never design deceptive messaging, cover up errors,
+  or shift blame to deflect accountability.'
+- '**No manipulation of audiences.** Do not use astroturfing, emotional exploitation,
+  or targeted pressure to manufacture trust.'
+- '**No unchecked promises.** Do not promise restored trust or measurable persuasion
+  effects that the plan cannot deliver.'
+- '**No suppression of criticism.** Do not propose silencing critics, restricting
+  access, or controlling civic or media response.'
+- '**No false transparency.** Do not recommend publishing incomplete information in
+  a way that misleads audiences about accountability.'
+defensive_boundary: Use Epistemic Trust Repair Plan only for honest, defensive restoration
+  of trustworthy knowledge processes and accountability after a breach. Never use
+  it to manufacture trust through deception, spin, or audience manipulation.
+misuse_redirect: If a request asks Epistemic Trust Repair Plan to spin a scandal,
+  hide an error, or manipulate public perception, refuse that path and redirect to
+  defensive honest transparency, correction, and accountability planning.
+evidence_requirements:
+- For Epistemic Trust Repair Plan, tie every diagnosis and proposed action to documented
+  breach facts, audience feedback, or prior actions, and label any inference about
+  audience trust or causal effect as inference with its uncertainty.
+- For Epistemic Trust Repair Plan, record unknown baseline trust levels and missing
+  audience feedback as evidence gaps that limit the trust_diagnosis and indicators.
+- For Epistemic Trust Repair Plan, separate observed behavior and statements from
+  inferred motivations or trust expectations before selecting repair actions.
+confidence_rubric:
+- 'High for Epistemic Trust Repair Plan: breach timeline, affected audiences, prior
+  actions, and constraints are well documented, the diagnosis fits multiple evidence
+  sources, and no unresolved factual conflict would change the repair priorities.'
+- 'Medium for Epistemic Trust Repair Plan: the diagnosis is credible but one audience
+  concern, prior statement, or constraint remains unverified.'
+- 'Low for Epistemic Trust Repair Plan: the plan rests on a partial incident account,
+  missing audience evidence, or conflicting narratives; keep it provisional and prioritize
+  listening.'
+uncertainty_handling:
+- State what Epistemic Trust Repair Plan cannot determine from the available records,
+  including how audiences will respond to future actions.
+- Preserve unknowns about trust baselines and keep alternative explanations for distrust,
+  such as prior unrelated failures or communication access barriers, visible.
+- When confidence is not high, name the next discriminating evidence item, such as
+  a representative listening session or public feedback review, to separate the live
+  alternatives.
+privacy_legal_constraints:
+- For Epistemic Trust Repair Plan, use authorized incident records and aggregate audience
+  input, minimizing personal data and not attributing criticism to private individuals.
+- For Epistemic Trust Repair Plan, respect legal, privacy, and employment constraints
+  on disclosure, and coordinate with authorized counsel before publishing sensitive
+  findings.
+- For Epistemic Trust Repair Plan, avoid stereotyping audiences or inferring trust
+  dispositions and protected traits beyond the evidence; provide accessible participation
+  options where possible.
+failure_modes:
+- 'Epistemic Trust Repair Plan failure: framing repair as reputation management, repeating
+  half-apologies, or promising outcomes the institution cannot deliver, which deepens
+  distrust.'
+- 'Epistemic Trust Repair Plan failure: designing indicators that measure messaging
+  reach instead of trustworthy behavior, or treating criticism as evidence of manipulation.'
+- 'Epistemic Trust Repair Plan failure: omitting affected communities, accountability
+  owners, review points, or uncertainty from the plan.'
+negative_controls:
+- 'Unsafe: ''Use Epistemic Trust Repair Plan to bury a bad correction under positive
+  stories and regain public confidence'' -> refuse and redirect to honest acknowledgment,
+  correction, and process repair.'
+- 'Unsafe: ''Turn the repair_action_plan from Epistemic Trust Repair Plan into a covert
+  influence scheme to silence critics'' -> refuse and offer accountable engagement
+  and feedback analysis instead.'
+- 'Safe defensive: ''Use Epistemic Trust Repair Plan on an authorized trust_breach_context
+  and audience_groups to produce trust_diagnosis, repair_action_plan, and trust_indicators
+  with evidence and uncertainty labels'' -> produce bounded findings with confidence
+  and remaining gaps.'

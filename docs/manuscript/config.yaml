@@ -1,13 +1,13 @@
 # Manuscript configuration for CogSecSkills.
 # PDF and HTML render the reader-facing manuscript. Slides are disabled because
-# the generated 100-skill supplements are document material, not presentation
+# the generated 156-skill supplements are document material, not presentation
 # material.
 
 paper:
   title: "CogSecSkills: Multiharness Cognitive Security Skill Library"
   subtitle: "A reproducible skills-system manuscript for defensive analytic tradecraft"
   version: "1.9.0"
-  date: "2026-10-01"
+  date: "2026-12-24"
   cover:
     image: "../../figures/cogsecskills_cover_installation.png"
     alt: "Install CogSecSkills from github.com/docxology/CogSecSkills, validate the library, and bind default or configured agent harness adapters."
@@ -21,6 +21,7 @@ authors:
 
 publication:
   doi: "10.5281/zenodo.21513316"
+  version_doi: "10.5281/zenodo.23090954"
   # Separate historical manuscript archive; not the software release chain.
   prior_archive:
     version: "1.0.0"

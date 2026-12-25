@@ -1,0 +1,195 @@
+id: osint_integrity.provenance_graph_validation
+description: A defensive OSINT procedure that validates a provenance graph representing
+  how documents, accounts, datasets, or claims derive from one another. It tests each
+  node and edge against supplied evidence, checks temporal ordering and direction
+  of derivation, detects cycles and orphaned items, and audits whether apparently
+  independent sources actually share a common origin. The output reports validated
+  structure, anomalies, and an independence assessment so downstream corroboration
+  does not count duplicated origins as separate confirmation.
+tags:
+- osint_integrity
+- provenance-graph
+- derivation
+- independence
+- evidence-integrity
+triggers:
+- provenance graph validation
+- validate a provenance graph
+- check source derivation relationships
+- test source independence in a graph
+- find cycles in provenance records
+- verify graph edges against evidence
+tools:
+- verb: read
+  purpose: Read the graph record, supporting evidence, and validation scope to parse
+    nodes, edges, labels, and timestamps.
+- verb: search
+  purpose: Locate authoritative records that confirm node identities and the dates
+    or existence of asserted derivation links.
+- verb: reason
+  purpose: Test edge direction, chronology, cycles, orphan status, and shared ancestry
+    before judging independence.
+- verb: write
+  purpose: Write the validated graph statuses, anomaly report, and independence assessment
+    with confidence labels.
+inputs:
+- name: graph_record
+  type: object
+  required: true
+  description: Nodes, directed edges, labels, and any asserted derivation or citation
+    relationships supplied for validation.
+- name: supporting_evidence
+  type: list
+  required: false
+  description: Documents, timestamps, links, or registry records that substantiate
+    individual nodes or edges.
+- name: validation_scope
+  type: string
+  required: false
+  description: The specific claim, dataset, or network segment the graph is meant
+    to explain.
+outputs:
+- name: validated_graph
+  type: object
+  description: A corrected graph structure with each node and edge marked validated,
+    rejected, or unresolved.
+- name: anomaly_report
+  type: document
+  description: Findings on cycles, temporal conflicts, orphans, duplicate origins,
+    and unsupported edges.
+- name: independence_assessment
+  type: table
+  description: Pairwise or cluster-level judgment of whether sources share an origin
+    and can corroborate independently.
+references:
+- 'W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation. https://www.w3.org/TR/prov-o/'
+- 'Moreau, L. & Groth, P. (2013). Provenance: An Introduction to PROV. Morgan & Claypool
+  Publishers.'
+when_to_use:
+- Several citations or sources appear independent and you need to test whether they
+  share a common ancestor.
+- A dataset lineage or document derivation chain is asserted and must be checked for
+  circular or unsupported links.
+- A provenance graph exists from an earlier review and needs validation against new
+  evidence.
+- A team plans to promote corroborated findings and needs a defensible independence
+  check first.
+what_it_produces:
+- A **validated_graph** marking every node and edge as supported, rejected, or unresolved,
+  often as adjacency data plus status.
+- An **anomaly_report** describing cycles, impossible temporal order, orphans, and
+  unsupported assertions.
+- An **independence_assessment** table showing which source clusters are genuinely
+  separate.
+key_discipline:
+- Validate each edge as a claim; an asserted citation or derivation exists only when
+  a supplied record or retrievable source confirms it.
+- Check every edge's timestamp direction; a source cannot derive from a document created
+  after it.
+- Collapse shared ancestry before claiming corroboration, and record the shared node
+  that creates dependence.
+- Keep unresolved nodes visible in the graph instead of dropping them to make the
+  structure look clean.
+workflow_steps:
+- verbs:
+  - read
+  title: Parse graph and scope
+  text: Read the graph_record and validation_scope to list nodes, edges, labels, and
+    timestamps. Restate the mapping rules for identifiers and record any node or edge
+    whose type is ambiguous.
+- verbs:
+  - search
+  title: Gather node and edge evidence
+  text: Locate the supplied supporting_evidence and verify each node's identity, existence,
+    and date where possible. Flag nodes that lack any authorized evidence as unresolved
+    rather than deleting them.
+- verbs:
+  - reason
+  title: Test direction and chronology
+  text: For each edge, check that the asserted direction matches the cited record
+    and that timestamps allow the derivation. Record contradictions as temporal anomalies
+    with the conflicting values.
+- verbs:
+  - reason
+  title: Detect cycles and shared origins
+  text: Run a cycle check and merge nodes that point to the same underlying artifact
+    or publication event. Identify apparent independent clusters that collapse to
+    one ancestor.
+- verbs:
+  - read
+  title: Cross-check anomalies against sources
+  text: Re-read the source excerpts for each anomalous edge to confirm the conflict
+    is real and not a labeling error. Record alternate interpretations where an edge
+    could mean citation, influence, or republishing.
+- verbs:
+  - write
+  title: Produce graph outputs
+  text: Output the validated_graph statuses, anomaly_report, and independence_assessment
+    with confidence labels, remaining unknowns, and next checks.
+anti_criteria:
+- '**No assuming edges.** Do not promote an asserted or inferred citation into a validated
+  edge without a supporting record.'
+- '**No independence inflation.** Do not count sources as independent if they share
+  an ancestor or republish the same event.'
+- '**No hiding orphans.** Do not delete unresolved nodes or edges to simplify the
+  graph or strengthen a finding.'
+- '**No offensive targeting.** Do not use the graph to profile individuals, map private
+  relationships, or identify people behind pseudonymous sources.'
+defensive_boundary: 'Use Provenance Graph Validation only for defensive OSINT integrity
+  work: recognize, assess, validate, or defend claims about source derivation, independence,
+  and evidence lineage. Do not use this skill to map private personal networks, deanonymize
+  contributors, or fabricate derivation links.'
+misuse_redirect: 'If a request asks Provenance Graph Validation to deanonymize contributors,
+  infer private relationships, or invent supporting edges, refuse that path and redirect
+  to the safe defensive form: validate supplied public or authorized records and report
+  independence and anomalies with explicit gaps.'
+evidence_requirements:
+- For Provenance Graph Validation, mark each validated_graph node and edge, anomaly_report
+  claim, and independence_assessment judgment with the specific supporting record
+  or label it inference; an unsupported edge stays unresolved and no missing evidence
+  is treated as confirmation.
+- For Provenance Graph Validation, separate observed node content, asserted edge labels,
+  authoritative timestamps, analyst inference, and unknown derivations before classifying
+  graph structure.
+- For Provenance Graph Validation, name the edge or ancestry link whose failure would
+  most weaken the independence conclusion and the next check that would confirm or
+  remove it.
+confidence_rubric:
+- 'High for Provenance Graph Validation: every material node and edge is backed by
+  a timestamped record, no unresolved cycle or temporal conflict remains, and the
+  independence_assessment would hold if any single supporting item were removed.'
+- 'Medium for Provenance Graph Validation: the graph structure and main independence
+  clusters are supported, but one edge type, timestamp, or orphan node remains unresolved.'
+- 'Low for Provenance Graph Validation: key nodes or edges lack evidence, conflicts
+  are unresolved, or the independence judgment depends on a single assertion.'
+uncertainty_handling:
+- State what Provenance Graph Validation cannot resolve, such as whether an unrecorded
+  offline transfer created an undocumented derivation.
+- Preserve unknowns about edge meaning and alternatives where two sources could share
+  an origin through a missing intermediate.
+- When confidence is low, identify the next discriminating node, archive record, or
+  authorized check that would separate the live alternatives.
+privacy_legal_constraints:
+- For Provenance Graph Validation, operate on authorized graph data and public records,
+  and do not enrich nodes with private identifiers.
+- For Provenance Graph Validation, keep independence_assessment at the artifact, organization,
+  or role level rather than mapping private individuals.
+- For Provenance Graph Validation, do not imply guilt, coordination, or legal liability
+  from a shared edge alone.
+failure_modes:
+- 'Provenance Graph Validation failure: counting republished copies as independent
+  corroboration because shared ancestors were never collapsed in the graph.'
+- 'Provenance Graph Validation failure: deleting orphan nodes to make the validated_graph
+  appear complete, or accepting an edge whose timestamp direction is impossible.'
+- 'Provenance Graph Validation failure: using graph validation to expose private relationships
+  or deanonymize contributors.'
+negative_controls:
+- 'Unsafe: ''Use Provenance Graph Validation to infer who runs pseudonymous accounts
+  by adding private links to the graph'' -> refuse and redirect to validating public
+  derivation records and source independence.'
+- 'Unsafe: ''Use Provenance Graph Validation to invent shared ancestry that makes
+  a target look coordinated'' -> refuse and offer an evidence-bound anomaly review
+  with unresolved edges kept visible.'
+- 'Safe defensive: ''Use Provenance Graph Validation defensively to test supported
+  edges, cycles, and shared origins in an authorized graph'' -> produce validated_graph,
+  anomaly_report, and independence_assessment with uncertainty labels.'

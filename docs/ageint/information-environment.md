@@ -2,7 +2,7 @@
 
 The information environment is the connected system of actors, content, platforms, and audiences through which information flows — and the structure of that system shapes which narratives spread, stall, or distort. A claim's fate is rarely decided by the claim itself; it is decided by who carries it, through which platform mechanics, to which audiences, at what tempo. Reading the environment structurally is the precondition for defending it.
 
-This primer introduces the `information_environment` group: seven skills that turn that structural reading into repeatable, reviewable analysis. Each skill is summarized below and lives under [`skills/information_environment/`](../../skills/information_environment/).
+This primer introduces the `information_environment` group: 13 skills that turn that structural reading into repeatable, reviewable analysis. Each skill is summarized below and lives under [`skills/information_environment/`](../../skills/information_environment/).
 
 - [Why it matters for cognitive security](#why-it-matters)
 - [Core concepts](#core-concepts)

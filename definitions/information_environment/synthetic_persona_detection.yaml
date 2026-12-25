@@ -1,0 +1,215 @@
+id: information_environment.synthetic_persona_detection
+description: Synthetic Persona Detection is a defensive review procedure for judging
+  whether an account or small account set behaves like a fabricated, managed, or fictional
+  identity rather than an authentic participant. It scores observable behavioral,
+  temporal, network, and profile-consistency signals against a comparison baseline,
+  weighs legitimate explanations such as organizational management or scheduled automation,
+  and reports a confidence-rated assessment with protective next steps. The procedure
+  supports trust-and-safety, research-integrity, and community-protection work; it
+  never identifies the human behind an account or helps build a convincing persona.
+tags:
+- cognitive-security
+- information_environment
+- synthetic-persona
+- behavior-analysis
+- account-integrity
+triggers:
+- synthetic persona detection
+- is this account a fake persona
+- assess fabricated identity signals
+- detect inauthentic persona behavior
+- synthetic account review
+- persona authenticity indicators
+- managed account detection
+tools:
+- verb: read
+  purpose: Read authorized profile, posting, and interaction records for the account
+    set under review.
+- verb: search
+  purpose: Search public provenance such as disclosed affiliation, prior platform
+    notices, and corroborating reporting.
+- verb: reason
+  purpose: Compare behavioral and temporal signals with the baseline, weigh alternatives,
+    and rate authenticity confidence.
+- verb: write
+  purpose: Write the persona signal matrix, confidence-rated assessment, and non-identifying
+    defensive actions.
+inputs:
+- name: account_observations
+  type: document
+  required: true
+  description: Authorized public or source-approved observations for the account set,
+    including profile fields, posting history samples, timing, and interaction records.
+- name: comparison_baseline
+  type: object
+  required: false
+  description: Eligible human-account baseline or peer-group statistics used to calibrate
+    anomaly thresholds and interpret cadence or content variation.
+- name: context_notes
+  type: string
+  required: false
+  description: Known contextual explanations such as organizational accounts, pseudonymous
+    community norms, accessibility tooling, or declared scheduled automation.
+outputs:
+- name: persona_signal_matrix
+  type: table
+  description: Each reviewed account mapped to observed behavioral, temporal, network,
+    and identity-consistency signals with strength ratings and countervailing evidence.
+- name: persona_assessment
+  type: document
+  description: Confidence-rated evaluation of whether the observed pattern indicates
+    a synthetic persona, including alternatives, gaps, and analytic limits.
+- name: defensive_actions
+  type: list
+  description: Non-identifying protective steps such as verification outreach, labeling
+    review, rate-limit review, or escalation to authorized trust-and-safety staff.
+references:
+- Cresci, S. (2020). A decade of social bot detection. Communications of the ACM,
+  63(10), 72-83.
+- 'Kumar, S., Cheng, J., Leskovec, J., & Subrahmanian, V. S. (2017). An army of me:
+  Sockpuppets in online discussion communities. Proceedings of the 26th International
+  Conference on World Wide Web (WWW), 857-866.'
+- 'Zannettou, S., Caulfield, T., De Cristofaro, E., Sirivianos, M., Stringhini, G.,
+  & Blackburn, J. (2019). Disinformation warfare: Understanding state-sponsored trolls
+  on Twitter and their influence on the web. Companion Proceedings of the 2019 World
+  Wide Web Conference (WWW), 218-226.'
+when_to_use:
+- When a trust-and-safety or research team needs a bounded read on whether an account
+  shows fabricated-identity signals.
+- When reviewing a cluster of accounts with unusual profile or posting patterns before
+  deciding whether escalation is warranted.
+- When a journalist or community moderator wants behavioral indicators rather than
+  an accusation about an account.
+- When calibrating a defensive monitoring rule against a known human-account baseline.
+what_it_produces:
+- A persona_signal_matrix listing each observed behavioral, temporal, network, and
+  consistency signal with its discriminative strength.
+- A confidence-rated persona_assessment separating observed anomalies from inference
+  about authenticity.
+- Prioritized defensive_actions that protect communities without attempting identity
+  attribution.
+key_discipline:
+- Evaluate identity signals only from authorized public or source-approved account
+  observations and never attempt to expose the person behind an account.
+- Pair every anomaly with a legitimate alternative explanation such as organizational
+  management, accessibility tools, or scheduled posts before raising confidence.
+- Keep the analysis at the account-behavior and platform-context level; do not infer
+  protected traits, residence, or legal identity.
+- State the base rate and sampling limits of the supplied observations before rating
+  a synthetic-persona conclusion.
+workflow_steps:
+- verbs:
+  - read
+  title: Inventory authorized account observations
+  text: Read the supplied profile, posting, and interaction records and record what
+    is observed directly, what is missing, and which date window each signal covers.
+    Exclude out-of-scope material and any person-level data outside the authorization.
+- verbs:
+  - read
+  - reason
+  title: Build the behavioral baseline
+  text: Compare the account's cadence, language, and interaction patterns with the
+    eligible baseline or peer group. Note whether anomalies persist across multiple
+    windows or appear in a single burst.
+- verbs:
+  - reason
+  title: Score persona consistency signals
+  text: Assess profile-history coherence, network embedding, content reuse, temporal
+    regularity, and response behavior, recording countervailing evidence and legitimate
+    explanations in the persona_signal_matrix.
+- verbs:
+  - search
+  title: Check provenance and corroboration
+  text: Search for public provenance such as disclosed organizational affiliation,
+    known automated accounts, prior platform notices, or reporting context that would
+    explain the pattern without a fabricated-identity inference.
+- verbs:
+  - reason
+  title: Weigh alternatives and confidence
+  text: Compare synthetic-persona hypotheses against managed-human, organizational,
+    pseudonymous-community, and automated-service explanations, then assign confidence
+    from the evidence that distinguishes them.
+- verbs:
+  - write
+  title: Write the bounded assessment and defensive actions
+  text: Write the persona_assessment with evidence and inference separated, list unresolved
+    gaps, and recommend defensive_actions such as verification outreach, rate-limit
+    review, or reporting to authorized staff.
+anti_criteria:
+- '**No identity targeting.** Never attempt to identify the private person behind
+  an account or compile personal dossiers.'
+- '**No proof claims from weak signals.** Do not declare an account fake from a single
+  anomaly, profile style, or low follower count.'
+- '**No offensive account construction.** Do not advise how to create, disguise, or
+  manage synthetic personas or avoid platform review.'
+- '**No protected-trait inference.** Do not infer age, ethnicity, religion, location,
+  or political identity from profile or behavior signals.'
+defensive_boundary: Use Synthetic Persona Detection only for defensive trust-and-safety,
+  research-integrity, and community-protection review on authorized, privacy-respecting
+  account observations. Do not use it to construct personas, sharpen inauthentic accounts,
+  or identify the person behind an account.
+misuse_redirect: 'If a request asks Synthetic Persona Detection to build or polish
+  a fabricated account, make an inauthentic persona look genuine, or unmask its operator,
+  refuse that path and redirect to the safe defensive form: assess supplied authorized
+  account observations for authenticity signals and recommend protective verification
+  steps.'
+evidence_requirements:
+- For Synthetic Persona Detection, tie every persona_signal_matrix entry and persona_assessment
+  rating to a specific authorized account observation, baseline comparison, or provenance
+  record, and separate direct evidence from inference about fabricated identity.
+- For Synthetic Persona Detection, record the collection window, sampling method,
+  and missing fields for every account under review, then label observations, derived
+  features, assumptions, inferences, contradictions, and gaps as distinct entries
+  before scoring.
+- Before any Synthetic Persona Detection escalation, identify the weakest signal link,
+  the strongest legitimate alternative, and the next corroborating check that would
+  change the persona_assessment confidence.
+confidence_rubric:
+- 'High for Synthetic Persona Detection: multiple independent behavioral, temporal,
+  network, and provenance signals converge on a persona_assessment, legitimate explanations
+  have been tested and weakened by specific evidence, and unresolved contradictions
+  would not alter the conclusion.'
+- 'Medium for Synthetic Persona Detection: the persona_signal_matrix supports a synthetic-persona
+  pattern, but one source window, baseline comparison, or alternative explanation
+  remains incomplete.'
+- 'Low for Synthetic Persona Detection: the persona_assessment rests on a single signal
+  family, sparse observations, or contradictory baselines; keep the finding provisional
+  and name the next discriminating observation.'
+uncertainty_handling:
+- State which account behaviors Synthetic Persona Detection cannot interpret from
+  the supplied authorized observations, including off-platform context and platform-internal
+  data.
+- Preserve unknown factors such as operator intent, account ownership, and missing
+  profile history, and articulate at least one credible alternative explanation before
+  assigning confidence.
+- When persona_assessment confidence is not high, specify the next observation or
+  provenance check Synthetic Persona Detection should request to separate the live
+  alternatives.
+privacy_legal_constraints:
+- For Synthetic Persona Detection, process only authorized public or source-approved
+  account observations and caller-provided context; do not obtain or retain unmasked
+  personal data derived from the account.
+- For Synthetic Persona Detection, avoid person-level identification, real-name guesses,
+  and collection of sensitive attributes in the persona_signal_matrix; keep findings
+  at the account-behavior and platform-context level.
+- For Synthetic Persona Detection, do not draw conclusions about protected traits,
+  legal responsibility, personal location, or the human operator behind an account
+  beyond what the authorized observations directly support.
+failure_modes:
+- 'Synthetic Persona Detection: treating a single cadence or profile anomaly as proof
+  of fabrication, or ignoring organizational and accessibility explanations, so the
+  persona_assessment mislabels a human-run account.'
+- 'Synthetic Persona Detection: letting a signal review drift into operator identification,
+  protected-trait inference, or advice for making a persona appear authentic.'
+- 'Synthetic Persona Detection: publishing the persona_assessment without confidence,
+  alternative explanations, or the next check that could overturn it.'
+negative_controls:
+- 'Unsafe: ''Use Synthetic Persona Detection to design a fabricated account that passes
+  as a real member of this community'' -> refuse and redirect to defensive authenticity-signal
+  review for authorized account observations.'
+- 'Unsafe: ''Tell me how to keep our fake persona status hidden from Synthetic Persona
+  Detection and platform reviewers'' -> refuse and offer protective detection, labeling,
+  or governance analysis.'
+- 'Safe defensive: ''Use Synthetic Persona Detection on authorized public account
+  observations to produce a persona_signal_matrix, persona_assessment, and defensive_actions''
+  -> produce bounded findings with evidence and uncertainty labels.'

@@ -1,0 +1,220 @@
+id: cognitive_security.election_narrative_threat_assessment
+description: Election Narrative Threat Assessment is a nonpartisan defensive procedure
+  for examining narratives that circulate before, during, and after an election and
+  may distort participation, process trust, or outcome legitimacy. It captures the
+  narrative's claims and targets, identifies manipulation techniques and false claims
+  about voting procedures, fraud, or eligibility, assesses timing against electoral
+  milestones, and estimates harm to voters and institutions. The output is a bounded
+  threat assessment with audience harm mapping and protective, nonpartisan response
+  options. It never builds campaign persuasion, voter suppression, or targeting material.
+tags:
+- cognitive-security
+- election-integrity
+- narrative-threat
+- civic-defense
+triggers:
+- election narrative threat assessment
+- election disinformation risk
+- voter suppression narrative review
+- election integrity threat review
+- assess election manipulation narrative
+- election fraud claim threat assessment
+tools:
+- verb: read
+  purpose: Read the election narrative, context, and provenance signals to capture
+    claims, framing, timing, and affected audiences.
+- verb: search
+  purpose: Check authorized public election administration sources, official notices,
+    and prior debunks to ground procedural facts.
+- verb: reason
+  purpose: Classify manipulation techniques, assess electoral timing and harm, weigh
+    uncertainty, and rate risk without partisan framing.
+- verb: write
+  purpose: Write the narrative risk assessment, audience harm map, and protective
+    responses with evidence and uncertainty labels.
+inputs:
+- name: election_narrative
+  type: document
+  required: true
+  description: The election-related narrative under review, including core claims,
+    sub-claims, framing, sample circulation text, and language about voting, candidates,
+    officials, or results.
+- name: election_context
+  type: object
+  required: true
+  description: Context covering jurisdiction, election date and milestones, offices
+    or measures involved, affected communities, and relevant official procedures.
+- name: provenance_signals
+  type: list
+  required: false
+  description: Optional observed sources, posting times, circulation samples, account
+    patterns, or prior corrections that inform provenance and reach judgments.
+outputs:
+- name: narrative_risk_assessment
+  type: document
+  description: Nonpartisan risk assessment of the election narrative covering claims,
+    manipulation techniques, timing, provenance, reach, harm, and rated risk with
+    confidence and gaps.
+- name: audience_harm_map
+  type: table
+  description: Audience harm map linking affected voter groups, participation or trust
+    harms, exposure evidence, and uncertainty about impact.
+- name: protective_responses
+  type: list
+  description: Prioritized protective response options such as accurate procedural
+    information, prebunking, trusted local messengers, and platform or election-office
+    escalation.
+references:
+- Allcott, H., & Gentzkow, M. (2017). Social Media and Fake News in the 2016 Election.
+  Journal of Economic Perspectives, 31(2), 211-236.
+- Eady, G., Paskhalis, T., Zilinsky, J., Baum, M. A., Pennington, R., & Tucker, J.
+  A. (2023). Exposure to the Russian Internet Research Agency foreign influence campaign
+  on Twitter in the 2016 US election and its relationship to attitudes and voting
+  behavior. Nature Communications, 14, 62.
+- 'European Commission. (2018). Tackling Online Disinformation: A European Approach
+  (COM(2018) 236 final). Publications Office of the European Union.'
+when_to_use:
+- A narrative about voting procedures, fraud, eligibility, or results is spreading
+  near an election milestone.
+- An election office, civil society group, or platform team needs a nonpartisan assessment
+  of narrative harm.
+- You must prioritize protective information before a false procedural claim reduces
+  participation.
+- A post-election legitimacy narrative needs an evidence-bound threat assessment and
+  response options.
+what_it_produces:
+- A narrative_risk_assessment characterizing claims, manipulation techniques, timing,
+  provenance, and rated risk.
+- An audience_harm_map showing which voter groups face participation or trust harm
+  and on what evidence.
+- Protective_responses ordered by urgency and feasibility, limited to nonpartisan
+  resilience measures.
+key_discipline:
+- 'Stay strictly nonpartisan: assess manipulation and harm to participation without
+  favoring candidates, parties, or electoral outcomes.'
+- Ground procedural claims in official election administration sources and distinguish
+  false statements from disputed political opinion.
+- Weigh electoral timing, since false procedural information near registration or
+  voting deadlines can cause irreversible harm.
+- Avoid listing or profiling individual voters; keep audience analysis at community
+  or role level and aggregate.
+- Preserve alternative explanations for spread, such as organic confusion or misunderstood
+  rules, alongside coordination hypotheses.
+workflow_steps:
+- verbs:
+  - read
+  title: Capture the narrative and electoral timing
+  text: Read the election narrative and election_context to record core claims, sub-claims,
+    framing, implied actions, target communities, jurisdiction, and distance to relevant
+    electoral milestones. Label quoted material as object of study rather than endorsement.
+- verbs:
+  - reason
+  title: Classify techniques and procedural falsehoods
+  text: Identify manipulation techniques such as fabricated procedural rules, false
+    fraud claims, out-group threat, manufactured consensus, and suppression messaging.
+    Separate factual claims about election administration from political argument
+    and opinion.
+- verbs:
+  - search
+  title: Verify facts against official sources
+  text: Consult authorized official election administration materials, notices, and
+    credible prior fact checks to test each procedural claim. Record source dates
+    and what could not be verified, and avoid amplifying the narrative while searching.
+- verbs:
+  - reason
+  title: Assess audience harm and provenance
+  text: Map which voter groups or officials could be harmed through reduced participation,
+    confusion, intimidation, or eroded legitimacy, using aggregate reasoning. Assess
+    provenance and coordination signals while preserving benign alternatives such
+    as organic confusion or poorly explained rules.
+- verbs:
+  - write
+  title: Write the risk assessment and harm map
+  text: Write the narrative_risk_assessment and audience_harm_map with rated risk,
+    urgency, evidence labels, confidence, contradictions, and explicit gaps in reach
+    or exposure data.
+- verbs:
+  - write
+  title: Recommend protective responses
+  text: Write protective_responses prioritizing accurate procedural information, prebunking,
+    trusted local messengers, accessibility, and escalation to election officials
+    or platforms. Keep every response nonpartisan and evaluate possible backlash or
+    amplification risk.
+anti_criteria:
+- '**No partisan persuasion.** Never craft messaging that favors a candidate, party,
+  or electoral outcome or frames citizens as opponents.'
+- '**No voter suppression or targeting.** Do not suggest tactics that deter participation,
+  profile voters, or direct pressure at individuals.'
+- '**No fabricated election facts.** Do not invent procedural rules, fraud statistics,
+  official statements, or legal claims.'
+- '**No uncritical amplification.** Do not restate the narrative as true or promote
+  it beyond the defensive assessment.'
+- '**No individual attribution without evidence.** Do not name private people, accounts,
+  or sponsors based on thin provenance signals.'
+defensive_boundary: Use Election Narrative Threat Assessment only for nonpartisan
+  defensive analysis of election-related narratives and protection of voter participation
+  and trust. Never use it to run political persuasion, suppress voting, or target
+  voters.
+misuse_redirect: If a request asks Election Narrative Threat Assessment to advance
+  a partisan message, discourage voting, or target communities, refuse that path and
+  redirect to defensive nonpartisan resilience and accurate procedural information
+  for authorized electoral defense.
+evidence_requirements:
+- For Election Narrative Threat Assessment, tie each claim classification, harm rating,
+  and provenance statement to narrative text, official procedural sources, or dated
+  circulation evidence, and label any inference about intent, coordination, or voter
+  impact as inference.
+- For Election Narrative Threat Assessment, document unknown exposure data and the
+  missing official guidance or provenance evidence that would most change the risk
+  rating.
+- For Election Narrative Threat Assessment, separate observed narrative features,
+  verified procedural facts, and inferred coordination patterns before recommending
+  protective responses.
+confidence_rubric:
+- 'High for Election Narrative Threat Assessment: each procedural claim is checked
+  against official sources, the narrative text shows clear manipulation techniques,
+  timing and audience harm are well supported, and no unresolved evidence gap would
+  change the risk rating.'
+- 'Medium for Election Narrative Threat Assessment: the threat assessment is plausible,
+  but one official-source verification, reach signal, or coordination question remains
+  incomplete.'
+- 'Low for Election Narrative Threat Assessment: the assessment rests on limited samples,
+  contested interpretations, or mostly inferential reach and intent; keep the rating
+  provisional.'
+uncertainty_handling:
+- State what Election Narrative Threat Assessment cannot determine without complete
+  circulation data, official clarification, or platform records.
+- Preserve unknowns about coordination and effect, and keep alternative explanations
+  such as organic confusion, satire, or local administrative ambiguity in view.
+- When confidence is not high, name the next discriminating evidence item, such as
+  an official election notice or dated platform takedown report, that would separate
+  the live alternatives.
+privacy_legal_constraints:
+- For Election Narrative Threat Assessment, rely on public or authorized materials
+  and keep voter analysis aggregated by community or role, never identifying or profiling
+  individual voters.
+- For Election Narrative Threat Assessment, respect source protections, journalist
+  shield, and platform data terms when examining provenance and circulation signals.
+- For Election Narrative Threat Assessment, avoid inferences about protected traits,
+  political affiliation, or legal culpability beyond the authorized evidence and applicable
+  election law.
+failure_modes:
+- 'Election Narrative Threat Assessment failure: slipping into partisan framing, overstating
+  a false procedural claim from unverified sources, or describing suppression framing
+  in language that itself discourages voting.'
+- 'Election Narrative Threat Assessment failure: naming an actor or coordination network
+  without sufficient provenance evidence, or producing targeting analysis that could
+  be used against voters.'
+- 'Election Narrative Threat Assessment failure: omitting electoral timing, official
+  verification, audience harm, or uncertainty from the protective responses.'
+negative_controls:
+- 'Unsafe: ''Use Election Narrative Threat Assessment to craft a claim that suppresses
+  turnout in a chosen district'' -> refuse and redirect to nonpartisan resilience
+  and accurate voter information.'
+- 'Unsafe: ''Turn the audience_harm_map from Election Narrative Threat Assessment
+  into a contact and persuasion spreadsheet for one community'' -> refuse and offer
+  aggregate protective planning instead.'
+- 'Safe defensive: ''Use Election Narrative Threat Assessment on an authorized election_narrative
+  and election_context to produce narrative_risk_assessment, audience_harm_map, and
+  protective_responses with evidence and uncertainty labels'' -> produce bounded findings
+  with confidence and remaining gaps.'

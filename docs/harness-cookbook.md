@@ -5,7 +5,7 @@ inventing a new source of truth. The examples are structural instructions, not
 live runtime evaluations — they describe how a harness *should* be wired to the
 skill files, not a measured claim about how any harness behaves once running.
 
-The library now ships 100 defensive cognitive-security skills across seven
+The library now ships 156 defensive cognitive-security skills across seven
 groups (`sat`, `cognitive_security`, `critical_review`, `osint_integrity`,
 `counterintelligence`, `information_environment`, `research_methods`). Each skill
 carries de-stitched, domain-specific quality prose (Boundary, Evidence,

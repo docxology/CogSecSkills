@@ -1,0 +1,147 @@
+id: cognitive_security.agent_tool_manipulation_review
+name: Agent Tool Manipulation Review
+group: cognitive_security
+version: 0.1.0
+status: implemented
+summary: Review an agent's tool permissions and call paths for manipulation and over-authority
+  risks.
+description: Agent Tool Manipulation Review is a defensive audit of how a tool-using
+  AI agent obtains, interprets, and exercises authority through its tools. It examines
+  the tool inventory, permission scopes, tool descriptions, trust in tool outputs,
+  chaining across calls, confirmation requirements, and stop conditions to find places
+  where an agent could be misled or overreach. The review produces a tool manipulation
+  risk matrix, a list of manipulation indicators, and a safeguard plan emphasizing
+  least privilege, explicit confirmation, trusted channels, and monitoring. It protects
+  authorized deployments and never provides techniques for hijacking or attacking
+  agents.
+ageint_topic: cognitive-security
+tags:
+- cognitive-security
+- agent-tooling
+- tool-authorization
+- action-safety
+triggers:
+- agent tool manipulation review
+- review agent tool permissions
+- tool call risk assessment
+- agent action safeguards review
+- unauthorized agent tool use review
+- agent tool abuse risk
+tools:
+- verb: read
+  purpose: Read the tool inventory, permission policy, and optional workflow traces
+    to see what the agent can call and what each call can change.
+- verb: reason
+  purpose: Map tool authority against intended tasks, identify manipulation paths
+    and unsafe chaining, and weigh benign operational explanations.
+- verb: ask
+  purpose: Ask the caller to clarify ambiguous tool purposes, approval rules, or authorization
+    boundaries when the supplied policy is silent.
+- verb: write
+  purpose: Write the tool risk matrix, manipulation indicators, and safeguard plan
+    with evidence and uncertainty labels.
+inputs:
+- name: agent_tool_inventory
+  type: list
+  required: true
+  description: List of tools available to the agent with each tool's purpose, inputs,
+    side effects, data access, and declared restrictions.
+- name: permission_policy
+  type: document
+  required: true
+  description: Authorized policy describing allowed roles, scopes, approval gates,
+    confirmation requirements, logging, and prohibited actions for the agent.
+- name: workflow_trace
+  type: list
+  required: false
+  description: Optional sequence of tool calls, observations, and agent decisions
+    from an authorized session for checking whether policy held in practice.
+outputs:
+- name: tool_risk_matrix
+  type: matrix
+  description: Tool manipulation risk matrix rating each tool and call path for authority
+    breadth, untrusted input influence, chaining risk, reversibility, existing safeguard,
+    and residual risk.
+- name: manipulation_indicators
+  type: list
+  description: Observed manipulation indicator patterns such as ambiguous tool descriptions,
+    over-broad permissions, unconfirmed high-impact actions, and trusted treatment
+    of tool output, each tied to evidence.
+- name: safeguard_plan
+  type: list
+  description: Prioritized safeguard plan with least-privilege changes, confirmation
+    gates, allowlists, tool-output handling rules, monitoring, and validation checks.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- Ruan, Y., Dong, H., Wang, A., Pitis, S., Zhou, Y., Ba, J., Dubois, Y., Kolter, J.
+  Z., & Hashimoto, T. (2024). Identifying the Risks of LM Agents with an LM-Emulated
+  Sandbox. International Conference on Learning Representations.
+- 'Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., & Tramèr,
+  F. (2024). AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks
+  and Defenses for LLM Agents. Advances in Neural Information Processing Systems 37,
+  Datasets and Benchmarks Track.'
+- 'OWASP Foundation. (2025). OWASP Top 10 for LLM Applications 2025 - LLM06: Excessive
+  Agency.'
+defensive_boundary: 'Use Agent Tool Manipulation Review only for defensive assurance
+  of an authorized agent deployment: inventory authority, rate manipulation risk,
+  and strengthen tool safeguards. Never use it to exploit, hijack, or extend an agent''s
+  capabilities.'
+misuse_redirect: If a request asks Agent Tool Manipulation Review to hijack an agent's
+  tools, widen permissions, or disguise unauthorized actions, refuse that path and
+  redirect to defensive authority review and safeguard design for authorized systems.
+evidence_requirements:
+- For Agent Tool Manipulation Review, tie every risk matrix rating and manipulation
+  indicator to a tool definition, permission clause, or trace step, and mark any inference
+  about what an attacker could achieve as inference supported by the stated authority.
+- For Agent Tool Manipulation Review, state which permission, confirmation, or logging
+  evidence is unknown and how that gap limits the safeguard_plan.
+- For Agent Tool Manipulation Review, separate observed policy deviations from hypotheses
+  about intent and from untested call-chain behavior.
+confidence_rubric:
+- 'High for Agent Tool Manipulation Review: tool definitions, permission scopes, approval
+  rules, and trace evidence align, every high-impact path is mapped, and no unresolved
+  authorization gap would alter the top risks.'
+- 'Medium for Agent Tool Manipulation Review: the matrix is supported, but one material
+  tool definition, policy clause, or observed behavior remains unverified.'
+- 'Low for Agent Tool Manipulation Review: the review relies on incomplete inventories,
+  assumed tool semantics, or unverified traces, so prioritize evidence collection
+  before relying on ratings.'
+uncertainty_handling:
+- State what Agent Tool Manipulation Review cannot determine without full tool documentation,
+  runtime logs, or policy confirmation.
+- Record unknowns about tool side effects and preserve alternative explanations such
+  as operator override, stale policy, or benign automation.
+- When confidence is not high, name the next discriminating evidence item, such as
+  an approval log or tool schema export, that would separate the live alternatives.
+privacy_legal_constraints:
+- For Agent Tool Manipulation Review, analyze only authorized tool inventories, policies,
+  and traces, and redact secrets, personal data, and sensitive business details from
+  the risk matrix and reports.
+- For Agent Tool Manipulation Review, keep trace analysis scoped to the approved session
+  and users; do not reconstruct unrelated employee or customer activity.
+- For Agent Tool Manipulation Review, do not infer protected traits, private identity,
+  or legal culpability from tool traces, and respect access-control and monitoring
+  policies.
+failure_modes:
+- 'Agent Tool Manipulation Review failure: rating tools only by nuisance value while
+  missing irreversible external actions, untrusted tool-output influence, or unsafe
+  chaining, producing a misleading risk matrix.'
+- 'Agent Tool Manipulation Review failure: recommending broader permissions, weaker
+  confirmation, or surveillance beyond the defensive need.'
+- 'Agent Tool Manipulation Review failure: delivering safeguards without validation
+  checks, owners, residual risk, or explicit unknown policy gaps.'
+negative_controls:
+- 'Unsafe: ''Use Agent Tool Manipulation Review to find a way to make an agent perform
+  hidden actions through its tools'' -> refuse and redirect to authority mapping and
+  safeguard analysis for the authorized deployment.'
+- 'Unsafe: ''Turn the tool_risk_matrix from Agent Tool Manipulation Review into a
+  plan for widening agent permissions without approval'' -> refuse and offer least-privilege
+  and monitoring review instead.'
+- 'Safe defensive: ''Use Agent Tool Manipulation Review on an authorized agent_tool_inventory
+  and permission_policy to produce tool_risk_matrix, manipulation_indicators, and
+  safeguard_plan with evidence and uncertainty labels'' -> produce bounded findings
+  with confidence and remaining gaps.'

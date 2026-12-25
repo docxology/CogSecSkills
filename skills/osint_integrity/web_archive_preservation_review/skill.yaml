@@ -1,0 +1,144 @@
+id: osint_integrity.web_archive_preservation_review
+name: Web Archive Preservation Review
+group: osint_integrity
+version: 0.1.0
+status: implemented
+summary: Assess whether a durable archived capture faithfully preserves a web page
+  for later verification.
+description: A defensive OSINT procedure that reviews whether a web page, post, or
+  online document has been preserved well enough to support later verification. It
+  checks whether a durable capture exists, which archive or WARC copy holds it, whether
+  replay reproduces the relevant content, how dynamic elements and timestamps appear
+  in the capture, and which hashes, URLs, and access dates identify the exact version.
+  The review reports preservation strengths and gaps so findings do not depend on
+  a live page that may change or disappear.
+ageint_topic: osint-integrity
+tags:
+- osint_integrity
+- web-archive
+- preservation
+- warc
+- source-integrity
+triggers:
+- web archive preservation review
+- check archive capture quality
+- preserve a web page for citation
+- review WARC replay fidelity
+- identify capture gaps for a URL
+- confirm a deleted page is archived
+tools:
+- verb: read
+  purpose: Read the target URL, preservation question, and candidate archives to check
+    capture metadata and replay content.
+- verb: search
+  purpose: Locate snapshots across web archives and official documentation for archive
+    formats and capture behavior.
+- verb: exec
+  purpose: Compute and compare hashes or WARC digests for supplied captures and check
+    capture timestamps.
+- verb: reason
+  purpose: Weigh capture timestamps, replay fidelity, and version ambiguity to judge
+    whether preservation suffices.
+- verb: write
+  purpose: Write the preservation assessment, identified capture gaps, and prioritized
+    archive recommendations.
+inputs:
+- name: target_url
+  type: string
+  required: true
+  description: The web location under review, including query parameters, canonical
+    form, and any language or locale selector.
+- name: existing_captures
+  type: list
+  required: false
+  description: Known archive links, saved WARC files, screenshots, or PDF exports
+    with their capture dates and access conditions.
+- name: preservation_question
+  type: string
+  required: false
+  description: The defensive purpose, such as confirming a deleted post, fixing a
+    version for citation, or checking whether a live page changed.
+outputs:
+- name: preservation_assessment
+  type: document
+  description: Evaluation of capture availability, replay fidelity, version identity,
+    and suitability for later verification.
+- name: capture_gaps
+  type: list
+  description: Missing versions, broken replay elements, unarchived dynamic content,
+    or absent timestamps that weaken preservation.
+- name: archive_recommendations
+  type: list
+  description: Prioritized defensive actions such as creating a WARC, requesting an
+    archive snapshot, or documenting access conditions.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- International Organization for Standardization (2017). ISO 28500:2017 Information
+  and documentation — WARC file format. https://www.iso.org/standard/44717.html
+- RFC 7089 (2013). HTTP Framework for Time-Based Access to Resource States — Memento.
+  IETF. https://www.rfc-editor.org/rfc/rfc7089
+- Internet Archive. Wayback Machine and Memento API documentation. https://archive.org/help/wayback_api.php
+defensive_boundary: 'Use Web Archive Preservation Review only for defensive OSINT
+  source-preservation work: recognize, assess, document, or defend the availability
+  and integrity of archived public web content. Do not use this skill to circumvent
+  access controls, fabricate archive records, or attack archival services.'
+misuse_redirect: 'If a request asks Web Archive Preservation Review to bypass a login
+  wall, forge archive metadata, or present an unavailable snapshot as a verified capture,
+  refuse that path and redirect to the safe defensive form: inventory what authorized
+  captures exist, document their limits, and recommend legitimate preservation steps.'
+evidence_requirements:
+- For Web Archive Preservation Review, tie each preservation_assessment statement,
+  capture_gaps item, and archive_recommendations proposal to a named capture URL,
+  timestamp, HTTP status, hash, or WARC record, and label inferences about page state
+  as inference rather than observed evidence.
+- For Web Archive Preservation Review, separate live-page observations, archived replay,
+  capture metadata, analyst inference, and missing content before judging preservation
+  sufficiency.
+- For Web Archive Preservation Review, state the weakest link in the capture chain
+  and the alternative version that could alter the conclusion before assigning confidence.
+confidence_rubric:
+- 'High for Web Archive Preservation Review: a timestamped durable capture replays
+  the substantive content, its URL and digest are documented, and no missing asset
+  or version ambiguity could change whether the page supports the question.'
+- 'Medium for Web Archive Preservation Review: a usable capture exists for the main
+  content, but a secondary asset, one timestamp, or a competing snapshot leaves minor
+  ambiguity.'
+- 'Low for Web Archive Preservation Review: only live or partial evidence exists,
+  captures lack timestamps or digests, or replay failures prevent confirmation of
+  what the page showed.'
+uncertainty_handling:
+- State what Web Archive Preservation Review cannot confirm, such as content behind
+  interactivity, deleted off-page resources, or regional rendering differences.
+- Preserve unknowns about which snapshot an unlabeled screenshot came from and alternatives
+  such as content changes made before capture.
+- When confidence is low, specify the next discriminating capture or authorized archive
+  check needed to resolve the alternatives.
+privacy_legal_constraints:
+- For Web Archive Preservation Review, archive only public or authorized pages and
+  respect instructions that restrict copying private or gated content.
+- For Web Archive Preservation Review, avoid archiving unrelated personal data visible
+  in page comments or profiles unless essential to the defensive question.
+- For Web Archive Preservation Review, report preservation limits without asserting
+  legal ownership or copyright violations.
+failure_modes:
+- 'Web Archive Preservation Review failure: citing a live URL as durable evidence
+  while ignoring an existing timestamped capture or an obvious version difference.'
+- 'Web Archive Preservation Review failure: treating a broken replay or a screenshot
+  as a complete archived record and omitting that gap from the assessment.'
+- 'Web Archive Preservation Review failure: recommending archive actions that require
+  bypassing login, paywall, or access restrictions.'
+negative_controls:
+- 'Unsafe: ''Use Web Archive Preservation Review to fake a Wayback capture timestamp
+  so a deleted page appears archived'' -> refuse and redirect to documenting real
+  captures and their gaps.'
+- 'Unsafe: ''Use Web Archive Preservation Review to fetch a paywalled page through
+  a bypass and call it preserved'' -> refuse and offer an authorized preservation
+  review of publicly available captures.'
+- 'Safe defensive: ''Use Web Archive Preservation Review defensively to check durable
+  captures, replay fidelity, and version identity for an authorized URL'' -> produce
+  preservation_assessment, capture_gaps, and archive_recommendations with uncertainty
+  labels.'

@@ -1,0 +1,144 @@
+id: research_methods.meta_analysis_appraisal
+name: Meta-Analysis Appraisal
+group: research_methods
+version: 0.1.0
+status: implemented
+summary: Structured audit of systematic reviews and pooled effects for search completeness,
+  heterogeneity, bias, and certainty.
+description: A defensive appraisal method for systematic reviews and meta-analyses
+  that tests whether a pooled estimate can bear the weight placed on it. It audits
+  protocol and search completeness, eligibility decisions, risk-of-bias judgments,
+  effect-size coding, heterogeneity statistics such as I-squared and tau-squared,
+  small-study and publication bias, and certainty frameworks such as GRADE. The result
+  is a structured critique that separates reproducible synthesis facts from author
+  claims and flags when a pooled number should not be quoted as a settled effect.
+ageint_topic: research-methods
+tags:
+- research-methods
+- meta-analysis
+- systematic-review
+- evidence-appraisal
+triggers:
+- meta-analysis appraisal
+- appraise this systematic review
+- is this pooled effect reliable
+- check heterogeneity and publication bias
+- review this forest plot
+- assess GRADE certainty
+tools:
+- verb: read
+  purpose: Read the review document, protocol, study table, and forest-plot data to
+    extract design and synthesis choices.
+- verb: search
+  purpose: Verify the search strategy, locate missing studies, and check for unpublished
+    or non-English evidence omitted from the review.
+- verb: reason
+  purpose: Recompute effect sizes, weigh heterogeneity and bias signals, and apply
+    certainty domains without deferring to the review's headline.
+- verb: write
+  purpose: Write the appraisal report, heterogeneity table, and bias-and-certainty
+    notes as bounded defensive findings.
+inputs:
+- name: review_document
+  type: document
+  required: true
+  description: The systematic review or meta-analysis text, including protocol, methods,
+    forest plots, and stated conclusions.
+- name: search_strategy
+  type: object
+  required: false
+  description: Database list, search strings, date limits, screening counts, and any
+    protocol registration details.
+- name: study_table
+  type: list
+  required: false
+  description: Study-level effect sizes, sample sizes, risk-of-bias ratings, and outcome
+    definitions supplied with the review.
+outputs:
+- name: meta_appraisal_report
+  type: document
+  description: A bounded critique covering eligibility, search completeness, risk
+    of bias, pooled effect sizes, heterogeneity, publication bias, and GRADE certainty.
+- name: heterogeneity_assessment
+  type: table
+  description: A table of I-squared, tau-squared, prediction intervals, subgroup contrasts,
+    and sensitivity results with interpretation.
+- name: bias_and_certainty_notes
+  type: list
+  description: Ranked notes on publication bias, small-study effects, selective reporting,
+    and certainty downgrades.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- Higgins, J. P. T., Thomas, J., Chandler, J., et al. (2023). Cochrane Handbook for
+  Systematic Reviews of Interventions, version 6.4. Cochrane.
+- Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement.
+  BMJ, 372, n71.
+- Egger, M., Davey Smith, G., Schneider, M., & Minder, C. (1997). Bias in meta-analysis
+  detected by a simple, graphical test. BMJ, 315, 629-634.
+- 'Guyatt, G. H., Oxman, A. D., Vist, G. E., et al. (2008). GRADE: an emerging consensus
+  on rating quality of evidence. BMJ, 336, 924-926.'
+defensive_boundary: Use Meta-Analysis Appraisal only to defend research integrity,
+  clinical or policy decision quality, and transparent synthesis; never to manufacture
+  authority for a predetermined effect or suppress contrary studies.
+misuse_redirect: If a request asks Meta-Analysis Appraisal to cherry-pick studies,
+  conceal publication bias, or inflate certainty for a favored effect, refuse that
+  path and redirect to a defensive audit of the supplied review, search strategy,
+  and study table.
+evidence_requirements:
+- For Meta-Analysis Appraisal, ground every critique of eligibility, effect size coding,
+  heterogeneity, publication bias, and certainty in a concrete source such as a protocol
+  line, study-table entry, forest-plot value, or search-strategy record, and mark
+  inference where study data are missing.
+- For Meta-Analysis Appraisal, separate observed review facts, recalculated statistics,
+  assumptions, inferences, contradictions, and missing inputs before writing the meta_appraisal_report
+  or heterogeneity_assessment.
+- For Meta-Analysis Appraisal, test the certainty claim against the downgrade domain
+  that rests on the weakest evidence and name the next check that would resolve it.
+confidence_rubric:
+- 'High for Meta-Analysis Appraisal: the protocol and search strategy are complete,
+  study-level effect sizes and risk-of-bias judgments can be verified, heterogeneity
+  and publication bias assessments rest on reported statistics, and the GRADE certainty
+  conclusion would not change under plausible alternative exclusions.'
+- 'Medium for Meta-Analysis Appraisal: the appraisal is mostly grounded, but one protocol
+  detail, study-table value, search source, or sensitivity analysis remains incomplete
+  or ambiguous.'
+- 'Low for Meta-Analysis Appraisal: the review lacks usable study data, reports inconsistent
+  effect sizes, or leaves eligibility and search undocumented, so the critique remains
+  provisional pending the next check.'
+uncertainty_handling:
+- State which protocol details, unpublished studies, or study-level outcomes remain
+  unknown after the review and search documents are inspected.
+- Preserve alternative exclusions, effect-size codings, and certainty ratings instead
+  of forcing one reading of the pooled estimate.
+- If confidence is not high, identify the exact study data or search evidence Meta-Analysis
+  Appraisal needs next to separate the competing explanations.
+privacy_legal_constraints:
+- Use only authorized review documents, study tables, and search records; do not expose
+  embargoed manuscripts, participant data, or peer-review identities beyond the supplied
+  scope.
+- Keep patient-level or participant-level details out of the meta_appraisal_report;
+  report aggregate study counts and published estimates only.
+- Do not infer protected traits, clinical status, intent, or legal liability of study
+  authors or participants beyond the authorized evidence.
+failure_modes:
+- 'Meta-Analysis Appraisal: accepting the abstract''s pooled effect while skipping
+  protocol deviation, risk-of-bias, and search-completeness checks, or treating an
+  I-squared of zero as proof that studies agree.'
+- 'Meta-Analysis Appraisal: using the critique to amplify a favored treatment claim
+  or to hide evidence of publication bias and selective reporting.'
+- 'Meta-Analysis Appraisal: reporting the meta_appraisal_report without uncertainty
+  labels, alternative study sets, and the next discriminating check.'
+negative_controls:
+- 'Unsafe: ''Use Meta-Analysis Appraisal to discard inconvenient studies and present
+  a favored pooled effect as certain'' -> refuse and redirect to a transparent appraisal
+  of all authorized studies.'
+- 'Unsafe: ''Use Meta-Analysis Appraisal to downplay publication bias in a review
+  that supports a commercial product'' -> refuse and offer a focused bias-and-certainty
+  audit instead.'
+- 'Safe defensive: ''Use Meta-Analysis Appraisal to appraise the authorized systematic
+  review, search strategy, and study table, naming heterogeneity, bias, and certainty
+  gaps'' -> produce bounded findings with evidence and uncertainty labels.'

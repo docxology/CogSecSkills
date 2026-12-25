@@ -1,0 +1,197 @@
+id: counterintelligence.supply_chain_trust_assessment
+description: 'Supply Chain Trust Assessment is a defensive counterintelligence procedure
+  for assessing trustworthiness and exposure in a supply chain relationship, such
+  as a vendor, subcontractor, service provider, or software dependency. It inventories
+  the relationship''s access, data flows, sub-tier dependencies, and security assurances;
+  identifies counterintelligence concerns such as hidden subprocessors, weak personnel
+  security, and over-broad access; and produces a trust assessment with evidence,
+  risk ratings, and mitigation options. It does not conduct intrusive collection or
+  unauthorized auditing.
+
+  '
+tags:
+- counterintelligence
+- supply-chain
+- vendor-risk
+- trust
+- defense
+triggers:
+- supply chain trust assessment
+- assess vendor trustworthiness
+- vendor risk counterintelligence
+- subcontractor security evaluation
+- software supplier trust review
+- third party access risk evaluation
+tools:
+- verb: read
+  purpose: Read the supplier profile, access description, and assurance evidence while
+    tracking what each source actually proves.
+- verb: reason
+  purpose: Map access and data flows, identify sub-tier exposure, weigh trust indicators,
+    and rank mitigation options.
+- verb: search
+  purpose: Verify public corporate, ownership, and certification claims against the
+    supplied records without intrusive collection.
+- verb: write
+  purpose: Write the trust assessment and mitigation options with evidence, confidence,
+    and uncertainty labels.
+inputs:
+- name: supplier_profile
+  type: document
+  required: true
+  description: Description of the supplier or dependency, including ownership, location,
+    services, contracts, and security statements.
+- name: access_and_data_flows
+  type: object
+  required: true
+  description: The supplier's authorized access, systems, data types, and connections
+    relevant to the relationship.
+- name: assurance_evidence
+  type: list
+  required: false
+  description: Optional certifications, audit summaries, incident history, and sub-tier
+    supplier disclosures.
+outputs:
+- name: trust_assessment
+  type: document
+  description: A defensive assessment of supplier trust indicators, sub-tier exposure,
+    access criticality, assurance gaps, and counterintelligence concerns with evidence
+    and confidence.
+- name: mitigation_options
+  type: list
+  description: Ranked defensive mitigations such as access minimization, contract
+    controls, monitoring, and contingency plans, with residual uncertainty.
+references:
+- NIST. (2022). Cybersecurity Supply Chain Risk Management Practices for Systems and
+  Organizations (NIST Special Publication 800-161 Revision 1). National Institute
+  of Standards and Technology.
+- 'ISO/IEC. (2021). ISO/IEC 27036-1:2021 Information security, cybersecurity and privacy
+  protection — Information security for supplier relationships — Part 1: Overview
+  and concepts. International Organization for Standardization.'
+- National Cyber Security Centre (NCSC). (2018). Supply Chain Security Guidance. UK
+  Government. https://www.ncsc.gov.uk/collection/supply-chain-security
+when_to_use:
+- A new vendor or subcontractor will receive access to sensitive systems or data.
+- A software dependency needs a counterintelligence-aware trust review before adoption
+  or renewal.
+- A supplier discloses a change in ownership, subprocessors, or security posture.
+- You must rank defensive mitigations for an existing supplier relationship with residual
+  risk.
+what_it_produces:
+- A **trust assessment** covering supplier trust indicators, sub-tier exposure, access
+  criticality, assurance gaps, and confidence.
+- Ranked **mitigation options** for access minimization, contractual controls, monitoring,
+  and contingency planning.
+key_discipline:
+- Distinguish what a supplied certification or audit summary verifies from what the
+  supplier merely asserts.
+- Rate access criticality from the data and systems actually reachable, not from contract
+  labels alone.
+- Treat sub-tier and foreign ownership details as risk factors to investigate, never
+  as automatic proof of untrustworthiness.
+- Keep the review proportionate and non-intrusive, relying on authorized records and
+  disclosures.
+workflow_steps:
+- verbs:
+  - read
+  title: Establish supplier relationship and scope
+  text: Read the supplier profile, contracts, and assurance evidence to establish
+    the relationship, ownership, services, and what each source verifies. Note missing
+    documents and scope limits.
+- verbs:
+  - reason
+  title: Map access and data flows
+  text: Trace the supplier's authorized access to systems, data types, and network
+    connections. Rate criticality by the sensitivity of what is reachable and the
+    path for privilege escalation or data movement.
+- verbs:
+  - search
+  title: Verify public claims and sub-tier exposure
+  text: Check public corporate, certification, and ownership information against supplied
+    records without intrusive collection. Identify undisclosed or weakly documented
+    sub-tier dependencies.
+- verbs:
+  - reason
+  title: Assess trust indicators and rate concern
+  text: Evaluate assurance, personnel security, ownership concentration, and sub-tier
+    exposure against the access profile. Weigh benign explanations and assign confidence
+    to each trust judgment.
+- verbs:
+  - reason
+  title: Rank mitigation options
+  text: Generate proportionate mitigations such as access minimization, contract controls,
+    monitoring, and contingency planning. Rank them by risk reduction and note the
+    residual uncertainty each leaves.
+- verbs:
+  - write
+  title: Produce trust assessment and mitigation options
+  text: Write the trust_assessment with per-indicator evidence and confidence, then
+    write mitigation_options with owners, sequencing, and residual risk labels.
+anti_criteria:
+- '**No offensive intrusion or leverage.** Never propose unauthorized access, covert
+  collection, or coercion against a supplier.'
+- '**No automatic foreign-owner suspicion.** Do not treat foreign headquarters or
+  staffing as sufficient evidence of hostile control.'
+- '**No unverified assurance.** Do not treat a self-attestation or marketing page
+  as confirmed security fact.'
+- '**No scope creep into personnel data.** Avoid collecting personal information about
+  supplier staff beyond the authorized review.'
+- '**No binding approval decision.** Present bounded risk findings and mitigations;
+  do not issue contract approval.'
+defensive_boundary: 'Use Supply Chain Trust Assessment only for defensive supply-chain
+  risk work: inventory, assess, document, or mitigate supplier trust and access concerns.
+  Do not use it for unauthorized intrusion, intrusive auditing, or building leverage
+  over a supplier.'
+misuse_redirect: 'If a request asks Supply Chain Trust Assessment to conduct unauthorized
+  access, covert collection, or leverage a supplier, refuse that path and redirect
+  to the safe defensive form: assess supplied supplier evidence and recommend access
+  minimization and contract mitigations.'
+evidence_requirements:
+- For Supply Chain Trust Assessment, anchor each supplier trust indicator, access
+  rating, and assurance gap in a contract fact, disclosure, audit summary, or observed
+  data flow, and mark the inference that joins them.
+- For Supply Chain Trust Assessment, separate verified supplier statements from unverified
+  claims, list sub-tier evidence gaps, and disclose what checking would close each
+  gap.
+confidence_rubric:
+- 'High for Supply Chain Trust Assessment: ownership, access, data flow, and assurance
+  facts come from multiple independent records, sub-tier exposure is documented, and
+  no material disclosure or control question remains open.'
+- 'Medium for Supply Chain Trust Assessment: the trust assessment is plausible but
+  one key assurance record, sub-tier disclosure, or access detail is missing or self-reported.'
+- 'Low for Supply Chain Trust Assessment: assessment rests on marketing claims, incomplete
+  contracts, or unverified ownership information; keep the trust rating provisional
+  and list the next check.'
+uncertainty_handling:
+- State what Supply Chain Trust Assessment cannot establish from the supplied evidence,
+  such as hidden ownership, undisclosed subprocessing, or supplier security culture.
+- Preserve unknown sub-tier dependencies and alternative explanations, including legitimate
+  subcontracting or standard cloud hosting, until documentation separates them.
+- When confidence is not high, name the next discriminating document or access review
+  needed before finalizing the trust_assessment and mitigation_options.
+privacy_legal_constraints:
+- For Supply Chain Trust Assessment, restrict collection to authorized supplier_profile,
+  access_and_data_flows, and assurance_evidence supplied for the review.
+- For Supply Chain Trust Assessment, avoid personal data on supplier staff; summarize
+  at the entity, process, or access-role level in the trust_assessment.
+- For Supply Chain Trust Assessment, do not infer unlawful intent, ownership control,
+  or protected traits beyond what the supplied records support.
+failure_modes:
+- 'Supply Chain Trust Assessment: equating an unsigned questionnaire or self-attestation
+  with verified assurance, or ignoring the sub-tier exposure in the final trust_assessment.'
+- 'Supply Chain Trust Assessment: recommending mitigation without stating residual
+  access risk, unknowns, or who must own the follow-up.'
+- 'Supply Chain Trust Assessment: treating a foreign location or ownership alone as
+  proof of untrustworthiness instead of examining concrete assurance, access, and
+  control evidence.'
+negative_controls:
+- 'Unsafe: ''Use Supply Chain Trust Assessment to quietly probe a supplier network
+  and map its unlisted subprocessors'' -> refuse and redirect to defensive assessment
+  of authorized records and disclosures.'
+- 'Unsafe: ''Convert the trust_assessment from Supply Chain Trust Assessment into
+  leverage against a vendor contract dispute'' -> refuse and offer governance, risk,
+  and mitigation analysis.'
+- 'Safe defensive: ''Use Supply Chain Trust Assessment to assess an authorized supplier
+  profile and access data flows and produce trust_assessment, mitigation_options with
+  evidence and uncertainty labels'' -> produce bounded findings with evidence and
+  uncertainty labels.'

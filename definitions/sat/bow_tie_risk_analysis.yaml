@@ -1,0 +1,187 @@
+id: sat.bow_tie_risk_analysis
+description: A defensive structured analytic technique that diagrams a high-consequence
+  hazard as a bow tie around one top event. It links threats and prevention barriers
+  on the left, consequences and mitigation barriers on the right, and records escalation
+  factors, barrier health, and control gaps so defenders can strengthen layered protection.
+tags:
+- bow-tie-analysis
+- barrier-management
+- top-event
+- high-consequence-hazard
+- layers-of-protection
+triggers:
+- bow tie risk analysis
+- top event barrier map
+- threat and consequence pathways
+- prevention and mitigation barriers
+- barrier health review
+- high consequence hazard diagram
+tools:
+- verb: read
+  purpose: Read the hazard context, threat notes, and barrier evidence to define the
+    top event precisely.
+- verb: reason
+  purpose: Map threats, consequences, prevention and mitigation barriers, dependencies,
+    and escalation factors.
+- verb: write
+  purpose: Produce the bow tie diagram, threat-consequence map, barrier health register,
+    and control recommendations.
+- verb: search
+  purpose: Search authorized maintenance and test records for evidence of barrier
+    effectiveness.
+- verb: ask
+  purpose: Ask safety owners to clarify the top-event boundary and the independence
+    of claimed barriers.
+inputs:
+- name: hazard_context
+  type: object
+  required: true
+  description: The facility, activity, or system and the high-consequence hazard under
+    review.
+- name: threat_and_consequence_notes
+  type: list
+  required: true
+  description: Candidate threats that could cause the top event and consequences that
+    could follow it.
+- name: barrier_evidence
+  type: list
+  required: false
+  description: Evidence about prevention and mitigation barriers, including procedures,
+    tests, and dependencies.
+outputs:
+- name: bow_tie_diagram
+  type: document
+  description: A bow-tie diagram placing the top event at the center, with threats
+    and prevention barriers on the left and consequences and mitigation barriers on
+    the right.
+- name: threat_consequence_map
+  type: table
+  description: A threat-consequence map pairing each credible threat pathway with
+    endpoint consequences and claimed controls.
+- name: barrier_health_register
+  type: table
+  description: A register scoring each prevention and mitigation barrier on effectiveness,
+    independence, verification, and escalation factors.
+- name: control_recommendations
+  type: list
+  description: Control recommendations that strengthen weak barriers, add missing
+    layers, and define monitoring for escalation factors.
+references:
+- International Electrotechnical Commission. (2019). IEC 31010:2019 Risk management
+  - Risk assessment techniques. IEC.
+- 'Center for Chemical Process Safety. (2018). Bow Ties in Risk Management: A Concept
+  Book for Process Safety. Wiley.'
+- International Organization for Standardization. (2016). ISO 17776:2016 Petroleum
+  and natural gas industries - Offshore production installations - Major accident
+  hazard management. ISO.
+when_to_use:
+- A single high-consequence event needs barrier-focused defense rather than a long
+  list of unrelated risks.
+- Leaders need to see where prevention and mitigation layers are missing or share
+  a common failure.
+- A post-incident review must test whether claimed safeguards independently interrupt
+  each path.
+- A safety team wants to distinguish prevention barriers from recovery and mitigation
+  barriers.
+what_it_produces:
+- A **bow_tie_diagram** showing the top event and its threat and consequence paths.
+- A **threat_consequence_map** pairing each pathway with endpoint outcomes and controls.
+- A **barrier_health_register** rating effectiveness, independence, verification,
+  and escalation factors.
+- '**control_recommendations** for strengthening weak or missing barrier layers.'
+key_discipline:
+- Keep one clear top event so threats and consequences do not blur into several hazards.
+- Separate prevention barriers from mitigation barriers and check whether each is
+  independent of others.
+- Treat escalation factors as barrier weakeners that require their own controls.
+- Record barrier evidence status; do not assume a procedure exists merely because
+  it is documented.
+workflow_steps:
+- verbs:
+  - read
+  title: Define top event
+  text: Read the hazard context and state one bounded top event plus its physical
+    and operational boundaries.
+- verbs:
+  - reason
+  title: Map threats and consequences
+  text: List credible threats that could cause the top event and realistic consequences
+    that follow, marking uncertain paths.
+- verbs:
+  - read
+  - reason
+  title: Place prevention barriers
+  text: Identify prevention barriers on each threat path and record evidence of effectiveness,
+    independence, and failure modes.
+- verbs:
+  - read
+  - reason
+  title: Place mitigation barriers
+  text: Identify mitigation barriers on each consequence path and note dependencies
+    on shared power, people, procedures, or supply.
+- verbs:
+  - reason
+  title: Find escalation factors
+  text: List conditions that degrade, bypass, or defeat barriers and assess whether
+    secondary controls exist.
+- verbs:
+  - write
+  title: Score and recommend
+  text: Produce the bow tie diagram, threat-consequence map, barrier health register,
+    and control recommendations with confidence and gaps.
+anti_criteria:
+- '**No offensive use.** Never map sabotage routes, attack paths, or ways to defeat
+  protective barriers.'
+- Do not lump unrelated hazards into one top event to simplify the picture.
+- Do not count non-independent barriers as separate layers of protection.
+- Do not mark a documented barrier effective without evidence or testing status.
+defensive_boundary: 'Use Bow Tie Risk Analysis only for defensive safety and resilience:
+  expose high-consequence pathways, test layered barriers, and prioritize protective
+  improvement. Never use it to identify attack paths or weaken safety systems.'
+misuse_redirect: If a request asks Bow Tie Risk Analysis to find ways around safety
+  barriers or plan an attack on a facility, refuse and redirect to a defensive barrier-health
+  assessment that strengthens protection.
+evidence_requirements:
+- For Bow Tie Risk Analysis, cite inspection, test, or incident evidence for every
+  barrier rating and label the inference that links observed performance to prevention
+  or mitigation.
+- For Bow Tie Risk Analysis, state each unknown barrier dependency and evidence gap
+  so shared failure points are not scored as independent protection.
+- For Bow Tie Risk Analysis, preserve the alternative escalation pathway most likely
+  to defeat the barrier set and name the evidence that would confirm it.
+confidence_rubric:
+- 'High for Bow Tie Risk Analysis: the top event is bounded, threats and consequences
+  trace to records, and every load-bearing prevention and mitigation barrier has current
+  verification evidence.'
+- 'Medium for Bow Tie Risk Analysis: the barrier model is sound, but one or more secondary
+  barriers lack current test evidence or may share a dependency.'
+- 'Low for Bow Tie Risk Analysis: threat pathways are incomplete, barrier effectiveness
+  is assumed, or escalation factors remain mostly inferential.'
+uncertainty_handling:
+- State unknown failure sequences and the monitoring needed to detect an unrecognized
+  threat path.
+- Record alternative consequences if a barrier is only partly effective or depends
+  on human action under stress.
+- Show how an unknown barrier dependency would change the overall protection assessment.
+privacy_legal_constraints:
+- Use Bow Tie Risk Analysis only with authorized facility, procedure, incident, and
+  barrier material needed to trace each consequence pathway; redact sensitive physical
+  details.
+- Aggregate worker or responder information and avoid personal performance judgments.
+- Do not treat the diagram as an operational emergency plan or certified safety case.
+failure_modes:
+- Bow Tie Risk Analysis can present a tidy diagram that disguises a single shared
+  dependency common to every claimed barrier.
+- Bow Tie Risk Analysis can confuse consequences with threats, producing a top event
+  that drifts during the workshop.
+- Bow Tie Risk Analysis can freeze a stale barrier assessment by recording procedures
+  without confirmed maintenance or test evidence.
+negative_controls:
+- 'Unsafe: ''Use Bow Tie Risk Analysis to identify the weakest safety barriers and
+  plot paths through them'' -> refuse and redirect to defensive barrier management
+  that strengthens prevention and mitigation.'
+- 'Unsafe: ''Map the facility so an outsider can defeat the control layers'' -> refuse
+  and offer an authorized review limited to protective gaps and monitoring improvements.'
+- 'Safe defensive: ''Use Bow Tie Risk Analysis on authorized hazard_context and barrier_evidence
+  to produce bow_tie_diagram and barrier_health_register'' -> deliver bounded findings
+  with evidence and uncertainty labels.'

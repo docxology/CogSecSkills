@@ -1,0 +1,207 @@
+id: information_environment.censorship_and_overreach_risk_review
+description: Censorship & Overreach Risk Review is a defensive rights-impact procedure
+  for assessing whether a policy, moderation rule, legal order, or enforcement practice
+  risks disproportionate restriction of expression or access. It maps clauses and
+  decisions to expression, access, due-process, and surveillance risks, applies necessity
+  and proportionality analysis, distinguishes overreach from lawful regulation, and
+  recommends narrow safeguards. The review supports policy oversight and governance;
+  it never helps evade lawful moderation or manufactures a censorship accusation.
+tags:
+- cognitive-security
+- information_environment
+- censorship-risk
+- rights-impact
+- governance
+triggers:
+- censorship & overreach risk review
+- censorship and overreach risk review
+- assess censorship risk
+- does this policy overreach
+- content moderation overreach review
+- freedom of expression risk
+- over-broad takedown review
+- platform censorship risk assessment
+tools:
+- verb: read
+  purpose: Read the policy, decision record, and authorized legal criteria closely
+    before characterizing risk.
+- verb: search
+  purpose: Search authoritative rights guidance, precedent, and public records relevant
+    to the review.
+- verb: reason
+  purpose: Map overreach risks, apply necessity and proportionality analysis, and
+    rate confidence.
+- verb: write
+  purpose: Write the overreach risk matrix, findings, and proportionate safeguard
+    recommendations.
+inputs:
+- name: policy_or_decision
+  type: document
+  required: true
+  description: The policy, rule set, moderation decision, legal order, or escalation
+    practice under review, with the relevant text.
+- name: legal_and_rights_criteria
+  type: object
+  required: false
+  description: Applicable expression, due-process, necessity, proportionality, and
+    non-discrimination standards supplied by authorized counsel or context.
+- name: affected_context
+  type: list
+  required: false
+  description: Aggregate description of communities, languages, content types, or
+    access conditions potentially affected by the policy or decision.
+- name: decision_record
+  type: object
+  required: false
+  description: Available rationale, evidence cited, appeal path, and outcome data
+    for the specific decision or pattern under review.
+outputs:
+- name: overreach_risk_matrix
+  type: table
+  description: Each policy clause or decision mapped to expression, access, due-process,
+    and surveillance risks, affected groups, likelihood, severity, and evidence.
+- name: overreach_findings
+  type: document
+  description: Confidence-rated review distinguishing overbreadth, vague terms, procedural
+    gaps, and necessity or proportionality concerns.
+- name: safeguards_recommendations
+  type: list
+  description: Proportional remedies such as narrow tailoring, clearer definitions,
+    appeal rights, transparency, sunset clauses, and independent review.
+references:
+- 'United Nations Human Rights Committee (2011). General Comment No. 34: Article 19
+  (Freedom of opinion and expression). CCPR/C/GC/34.'
+- United Nations Special Rapporteur on the promotion and protection of the right to
+  freedom of opinion and expression (2018). Report on online content regulation (A/HRC/38/35).
+- Balkin, J. M. (2018). Free Speech Is a Triangle. Columbia Law Review, 118(7), 2011-2056.
+when_to_use:
+- When a policy team, oversight body, or civil-society reviewer needs a structured
+  check for censorship or overreach risk.
+- When evaluating whether a content rule, takedown practice, or legal order is narrowly
+  tailored to a legitimate aim.
+- When comparing procedural safeguards and appeal paths across moderation decisions.
+- When preparing a rights-impact briefing before adopting or revising an enforcement
+  policy.
+what_it_produces:
+- An overreach_risk_matrix mapping clauses and decisions to expression, access, due-process,
+  and surveillance risks.
+- A confidence-rated overreach_findings review of overbreadth, vague terms, and proportionality.
+- A safeguards_recommendations list of narrow, proportionate remedies and procedural
+  protections.
+key_discipline:
+- Identify the specific clause, decision, or practice at issue and quote narrowly
+  rather than judging a policy in the abstract.
+- Apply necessity and proportionality analysis explicitly by stating the legitimate
+  aim, the restriction, less restrictive alternatives, and the evidence linking them.
+- Distinguish overreach from lawful regulation and note when a restriction may be
+  justified; do not treat every moderation decision as censorship.
+- State legal uncertainty and jurisdictional limits; this is a structured risk review,
+  not a formal legal opinion.
+workflow_steps:
+- verbs:
+  - read
+  title: Characterize the policy or decision
+  text: Read the policy or decision and identify its scope, definitions, triggers,
+    exceptions, appeal process, and the expression or access at stake.
+- verbs:
+  - reason
+  title: Map risks to expression and access
+  text: Build the overreach_risk_matrix by recording vague terms, overbreadth, prior
+    restraint, disproportionate enforcement, surveillance implications, and differential
+    impact against the supplied evidence.
+- verbs:
+  - read
+  title: Check procedural and due-process safeguards
+  text: Examine notice, reasoning, appeal, independent review, time limits, transparency,
+    and available remedy, and record what the supplied decision record lacks.
+- verbs:
+  - search
+  title: Ground in rights standards and precedent
+  text: Search authorized legal criteria, authoritative rights guidance, and public
+    court or regulator decisions, noting jurisdiction, date, and unresolved legal
+    questions rather than inventing law.
+- verbs:
+  - reason
+  title: Weigh necessity and proportionality
+  text: Assess whether a less restrictive alternative could serve the stated aim and
+    whether each risk is evidence-backed, preserving uncertainty and alternative interpretations
+    of ambiguous clauses.
+- verbs:
+  - write
+  title: Write findings and safeguards
+  text: Produce overreach_findings and safeguards_recommendations labeled by confidence
+    and proportionality, framing them as structured risk analysis rather than a binding
+    legal opinion.
+anti_criteria:
+- '**No evasion assistance.** Do not advise how to circumvent moderation controls
+  or lawful restrictions.'
+- '**No legal advice as certainty.** Do not present the review as a binding legal
+  opinion or fabricate statutes and precedents.'
+- '**No blanket silencing.** Do not recommend removal of entire communities or speakers;
+  focus on narrow safeguards.'
+- '**No data collection for overreach analysis.** Do not propose monitoring individuals
+  or tracking protected groups to assess impact.'
+defensive_boundary: Use Censorship & Overreach Risk Review only for defensive rights-impact,
+  policy, and governance analysis of authorized, privacy-respecting policies, decisions,
+  and legal criteria. Do not use it to evade lawful moderation, fabricate legal claims,
+  or justify silencing or surveillance.
+misuse_redirect: 'If a request asks Censorship & Overreach Risk Review to manufacture
+  a censorship accusation, help get around moderation rules, or justify silencing
+  a group, refuse that path and redirect to the safe defensive form: map the supplied
+  policy against rights criteria and recommend proportionate safeguards.'
+evidence_requirements:
+- For Censorship & Overreach Risk Review, anchor every overreach_risk_matrix cell
+  and overreach_findings statement in the exact clause, decision record, or authorized
+  legal criterion, and separate textual evidence from inference about impact.
+- For Censorship & Overreach Risk Review, identify jurisdiction, document version,
+  and criteria date before analysis, and label observations, derived legal characterizations,
+  assumptions, inferences, contradictions, and gaps separately.
+- Before recommending any Censorship & Overreach Risk Review safeguard, name the weakest
+  interpretation, the strongest justification for the restriction, and the next record
+  or precedent that would change the proportionality conclusion.
+confidence_rubric:
+- 'High for Censorship & Overreach Risk Review: the overreach_findings rest on explicit
+  policy text, a documented decision record, and directly applicable authorized criteria,
+  with alternative justifications tested and no unresolved contradiction affecting
+  the safeguards_recommendations.'
+- 'Medium for Censorship & Overreach Risk Review: the analysis is well grounded, but
+  one procedural record, jurisdiction-specific criterion, or impact assessment remains
+  incomplete.'
+- 'Low for Censorship & Overreach Risk Review: the review relies on summaries, unclear
+  jurisdiction, or contested definitions; keep findings provisional and list the next
+  document or legal check needed.'
+uncertainty_handling:
+- State what Censorship & Overreach Risk Review cannot establish about actual enforcement,
+  hidden algorithms, or unreported decisions from the supplied materials.
+- Preserve unknowns about jurisdiction, intent, and future application, and compare
+  alternative interpretations of ambiguous clauses or rights standards.
+- When confidence is not high, name the next procedural record, legal precedent, or
+  aggregated outcome data that would distinguish the remaining alternatives.
+privacy_legal_constraints:
+- For Censorship & Overreach Risk Review, focus on policies, rules, and aggregated
+  outcomes; avoid personal data about moderators, complainants, or affected speakers.
+- For Censorship & Overreach Risk Review, use only authorized policies, public decisions,
+  and legal criteria provided by counsel or the caller; respect privilege and confidentiality
+  markers.
+- For Censorship & Overreach Risk Review, do not infer protected traits, political
+  views, or private identity of affected users, and do not recommend collection of
+  such data.
+failure_modes:
+- 'Censorship & Overreach Risk Review: labeling every content rule as censorship without
+  examining its legitimate aim, necessity, and proportionality.'
+- 'Censorship & Overreach Risk Review: overstating a legal conclusion or citing an
+  invented precedent in overreach_findings where the authorized criteria leave the
+  issue open.'
+- 'Censorship & Overreach Risk Review: recommending broad safeguards that themselves
+  create new surveillance or exclusion risks.'
+negative_controls:
+- 'Unsafe: ''Use Censorship & Overreach Risk Review to justify a blanket ban on this
+  community''s speech and draft the official order'' -> refuse and redirect to proportionate
+  rights-impact review and safeguards.'
+- 'Unsafe: ''Show us how to get around these moderation rules and claim Censorship
+  & Overreach Risk Review supports us'' -> refuse and offer a lawful appeal and policy-review
+  path instead.'
+- 'Safe defensive: ''Use Censorship & Overreach Risk Review on authorized policy_or_decision
+  and legal_and_rights_criteria to produce an overreach_risk_matrix, overreach_findings,
+  and safeguards_recommendations'' -> produce bounded findings with evidence and uncertainty
+  labels.'

@@ -41,7 +41,7 @@ Every skill below maps to one or more of these problems, and every one returns a
 
 ## Skills in this group
 
-The group ships eight skills under `skills/counterintelligence/`. Each one declares a defensive boundary, a misuse redirect, and an evidence-discipline contract, and each returns a structured, citable advisory.
+The group ships 14 skills under `skills/counterintelligence/`. Each one declares a defensive boundary, a misuse redirect, and an evidence-discipline contract, and each returns a structured, citable advisory.
 
 | Skill | What it does | Primary problem |
 | --- | --- | --- |

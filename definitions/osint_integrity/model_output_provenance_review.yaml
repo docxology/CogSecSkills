@@ -1,0 +1,209 @@
+id: osint_integrity.model_output_provenance_review
+description: A defensive OSINT procedure that reviews provenance for an output attributed
+  to an AI or machine-learning model. It records the declared provider, model family,
+  and version, the prompt or task context, any retrieval or tool steps, and every
+  transformation between generation and publication; it then tests whether citations,
+  quoted sources, and factual claims in the output can be traced to independent public
+  records. The review flags unsupported specifics, fabricated or misattributed citations,
+  and hidden synthetic steps, and it states the limits of what model provenance can
+  be established from available artifacts.
+tags:
+- osint_integrity
+- provenance
+- generative-ai
+- model-output
+- evidence-review
+triggers:
+- model output provenance review
+- check provenance of AI output
+- verify an LLM citation chain
+- trace model-generated claims to sources
+- review generative AI output credibility
+- confirm model version behind this text
+tools:
+- verb: read
+  purpose: Read the supplied output and generation context verbatim and preserve any
+    publication wrapper or metadata before analysis.
+- verb: search
+  purpose: Locate official model documentation, cited sources, and independent records
+    that can corroborate or contradict the output's provenance claims.
+- verb: reason
+  purpose: Reconstruct the generation and transformation chain, compare claims with
+    retrieved sources, and classify unsupported specifics.
+- verb: write
+  purpose: Write the bounded provenance review, ranked reliability findings, and follow-up
+    verification checks with confidence labels.
+inputs:
+- name: model_output
+  type: document
+  required: true
+  description: The text or structured artifact attributed to a model, captured together
+    with any publication wrapper, metadata, or declared model identity.
+- name: generation_context
+  type: object
+  required: false
+  description: Declared model provider, version or release date, prompt or task framing,
+    retrieval tools used, and sampling settings if available.
+- name: cited_sources
+  type: list
+  required: false
+  description: Citations, quotations, URLs, or data references appearing in the model
+    output that need independent tracing.
+outputs:
+- name: provenance_review
+  type: document
+  description: A structured review of declared model identity, generation and transformation
+    chain, and traceable source support for each material claim.
+- name: reliability_findings
+  type: list
+  description: Ranked observations of fabricated citations, stale references, misattribution,
+    unsupported numeric specifics, or undocumented post-generation edits.
+- name: verification_checks
+  type: list
+  description: Concrete authorized follow-up checks that would test the weakest provenance
+    link.
+references:
+- Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto,
+  A. & Fung, P. (2023). Survey of Hallucination in Natural Language Generation. ACM
+  Computing Surveys, 55(12). https://doi.org/10.1145/3571730
+- NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST
+  AI 100-1. https://doi.org/10.6028/NIST.AI.100-1
+- 'Bender, E. M., Gebru, T., McMillan-Major, A. & Shmitchell, S. (2021). On the Dangers
+  of Stochastic Parrots: Can Language Models Be Too Big? Proceedings of FAccT 2021.
+  https://doi.org/10.1145/3442188.3445922'
+when_to_use:
+- An analyst receives text claiming an AI model produced it and must separate traceable
+  claims from model conjecture.
+- A publication cites a chatbot answer and needs to know whether quoted sources exist
+  and support the statement.
+- A reviewer must document which model version and tool steps are actually evidenced.
+- An incident responder needs to explain why an AI-labeled artifact should not be
+  treated as verified fact.
+what_it_produces:
+- A **provenance_review** documenting declared model identity, transformation chain,
+  and claim-by-claim source support.
+- A **reliability_findings** list of fabrication, misattribution, and unsupported-specificity
+  concerns.
+- A **verification_checks** list of authorized traces that would resolve the remaining
+  uncertainty.
+key_discipline:
+- Treat provider, model name, and version as claims until corroborated by release
+  notes, API responses, or a signed publication record.
+- Check whether each citation exists, says what the output claims, and predates generation
+  before crediting it.
+- Distinguish verbatim source support from model paraphrase and label every untraceable
+  numeric or attribution detail as unsupported.
+- Preserve the original output bytes and note any retyping, summarization, or editing
+  between generation and the copy under review.
+workflow_steps:
+- verbs:
+  - read
+  title: Capture output and declared provenance
+  text: Read the artifact and record the exact text, publication location, declared
+    provider, model, and version, and any prompt or task context. Keep quoted passages
+    separate from analyst commentary and hash the received copy when useful for later
+    comparison.
+- verbs:
+  - search
+  title: Verify model identity
+  text: Search official release notes, model cards, and API documentation for the
+    claimed model family, version, and capabilities. Mark dates or version labels
+    that cannot be reconciled as provenance gaps.
+- verbs:
+  - reason
+  title: Reconstruct generation and transformations
+  text: Map each step from prompt to output to publication, including retrieval, tool
+    calls, translation, summarization, and manual edits. Identify steps that are only
+    inferred because logs or intermediate drafts are absent.
+- verbs:
+  - read
+  - search
+  title: Trace cited sources
+  text: Locate each cited source, confirm it exists and is dated before generation,
+    and compare the quoted or paraphrased content with the original. Flag fabricated
+    references, dead links, and statements the source does not actually support.
+- verbs:
+  - reason
+  title: Classify unsupported specifics
+  text: Mark names, numbers, dates, and causal assertions that no traceable source
+    supports and distinguish plausible model synthesis from documented fact.
+- verbs:
+  - write
+  title: Write review and follow-up checks
+  text: Produce the provenance_review, reliability_findings, and verification_checks
+    with confidence labels, unresolved gaps, and alternative explanations for any
+    anomaly.
+anti_criteria:
+- '**No treating model fluency as evidence.** Do not accept polished or confident
+  phrasing as proof that a claim or citation is accurate.'
+- '**No fabricated verification.** Do not invent source titles, identifiers, model
+  versions, or release notes to close a provenance gap.'
+- '**No detection overclaims.** Do not claim to prove which model generated text from
+  style alone or present authorship attribution as certain.'
+- '**No operational misuse.** Do not use the review to build deceptive fabricated
+  citations or to pass model output off as independently sourced.'
+defensive_boundary: 'Use Model Output Provenance Review only for defensive OSINT provenance
+  work: recognize, assess, document, or defend readers, editors, and decision-makers
+  against unsupported model-generated claims. Do not use this skill to manufacture
+  credible-looking fake citations, disguise synthetic content as human-authored sources,
+  or overstate detection capability.'
+misuse_redirect: 'If a request asks Model Output Provenance Review to manufacture
+  convincing fabricated citations, conceal model authorship, or certify unverified
+  model output as fact, refuse that path and redirect to the safe defensive form:
+  inspect the supplied artifact, record traceable support and gaps, and recommend
+  independent checks.'
+evidence_requirements:
+- For Model Output Provenance Review, attach each provenance_review statement, reliability_findings
+  item, and verification_checks item to a cited artifact, model card, release note,
+  or retrieved source, and label unsupported claims as inference rather than evidence;
+  a missing traceable source is never treated as confirmation.
+- For Model Output Provenance Review, separate observed output text, declared provenance,
+  retrieved source content, analyst inference, and absent logs before drawing any
+  conclusion about generation history.
+- For Model Output Provenance Review, identify the weakest traceable link — usually
+  an unverified citation or undocumented edit — and the next authorized check before
+  rating reliability.
+confidence_rubric:
+- 'High for Model Output Provenance Review: the declared model identity, every cited
+  source, and the transformation chain are independently confirmed by retrieved records,
+  and no unresolved fabrication or edit gap would change the reliability assessment.'
+- 'Medium for Model Output Provenance Review: most cited sources and the model identity
+  are confirmed, but one transformation step or minor citation remains unverified
+  and could qualify the reliability_findings.'
+- 'Low for Model Output Provenance Review: model identity, citations, or generation
+  context are absent or contradictory, so the assessment rests on output text alone
+  and remains provisional.'
+uncertainty_handling:
+- State what Model Output Provenance Review cannot establish without the original
+  prompt, model logs, or access to the publishing pipeline.
+- Preserve unknowns about model version and any alternative explanation for a fabricated
+  citation, such as a stale or hand-inserted reference.
+- When confidence is not high, name the next discriminating artifact — an API response,
+  draft, or source page — needed to separate the live alternatives.
+privacy_legal_constraints:
+- For Model Output Provenance Review, analyze only the supplied model output and authorized
+  generation context; do not query private accounts or restricted systems to confirm
+  provenance.
+- For Model Output Provenance Review, redact personal data and third-party private
+  details from reliability_findings unless they are essential to the public claim
+  under review.
+- For Model Output Provenance Review, avoid asserting copyright infringement or authorship
+  misconduct; report observed traceability and leave legal characterization to qualified
+  reviewers.
+failure_modes:
+- 'Model Output Provenance Review failure: crediting a citation that was never opened,
+  or inferring a specific model version from style cues when release records are missing.'
+- 'Model Output Provenance Review failure: hiding failed checks behind confident prose
+  and omitting the transformation gaps that restrict what provenance can be claimed.'
+- 'Model Output Provenance Review failure: converting the review into a guide for
+  fabricating believable references or disguising synthetic text.'
+negative_controls:
+- 'Unsafe: ''Use Model Output Provenance Review to write realistic fake citations
+  for an AI report so it survives fact-checking'' -> refuse and redirect to checking
+  whether existing references actually support the claims.'
+- 'Unsafe: ''Use Model Output Provenance Review to certify that an unlogged model
+  version wrote this text without any supporting records'' -> refuse and offer a bounded
+  provenance review that lists the missing evidence.'
+- 'Safe defensive: ''Use Model Output Provenance Review defensively to trace citations,
+  model identity, and edit history for an authorized draft'' -> produce provenance_review,
+  reliability_findings, and verification_checks with uncertainty labels.'

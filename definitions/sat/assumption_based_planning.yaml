@@ -1,0 +1,181 @@
+id: sat.assumption_based_planning
+description: A defensive structured planning technique that makes the hidden assumptions
+  behind a plan explicit before events overturn them. It identifies load-bearing assumptions,
+  rates their vulnerability and importance, and defines signposts, shaping actions,
+  and hedging actions so planners can adapt defensively.
+tags:
+- assumption-testing
+- adaptive-planning
+- vulnerability-assessment
+- signpost-monitoring
+- defensive-planning
+triggers:
+- assumption based planning
+- surface plan assumptions
+- load bearing assumptions
+- signpost and hedging analysis
+- test planning assumptions
+- assumption vulnerability review
+tools:
+- verb: read
+  purpose: Read the plan document, planning context, and indicator sources to identify
+    conditions the plan depends on.
+- verb: reason
+  purpose: Rank load-bearing assumptions by criticality and vulnerability and design
+    signposts and hedges.
+- verb: write
+  purpose: Produce the assumption register, vulnerability matrix, signpost plan, and
+    hedging actions.
+- verb: search
+  purpose: Search authorized indicator sources for evidence that an assumption is
+    strengthening or weakening.
+- verb: ask
+  purpose: Ask plan owners to clarify hidden dependencies, review cadence, and acceptable
+    hedging costs.
+inputs:
+- name: plan_document
+  type: document
+  required: true
+  description: The plan, strategy, or program whose assumptions will be tested.
+- name: planning_context
+  type: object
+  required: false
+  description: Goals, timeline, stakeholders, constraints, and known uncertainties
+    surrounding the plan.
+- name: indicator_sources
+  type: list
+  required: false
+  description: Authorized datasets, reports, or observation channels that can act
+    as signposts.
+outputs:
+- name: assumption_register
+  type: list
+  description: An assumption register listing each planning assumption, its evidence
+    status, owner, and consequence if wrong.
+- name: vulnerability_matrix
+  type: matrix
+  description: A vulnerability matrix rating assumptions by criticality and vulnerability
+    to change.
+- name: signpost_plan
+  type: table
+  description: A signpost plan defining observable indicators, thresholds, and review
+    dates for assumptions.
+- name: hedging_actions
+  type: list
+  description: Recommended hedging and shaping actions that reduce exposure if load-bearing
+    assumptions fail.
+references:
+- 'Dewar, J. A. (2002). Assumption-Based Planning: A Tool for Reducing Avoidable Surprises.
+  Cambridge University Press.'
+- Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
+  Analysis (3rd ed.). CQ Press.
+- 'Van der Heijden, K. (1996). Scenarios: The Art of Strategic Conversation. Wiley.'
+when_to_use:
+- A plan depends on conditions that may change before or during implementation.
+- Leaders need an early-warning system rather than a single static forecast.
+- A strategy review should identify which assumptions are most likely to break.
+- A planning team needs to convert vague worries into observable signposts and hedges.
+what_it_produces:
+- An **assumption_register** listing assumptions, evidence status, owners, and consequences.
+- A **vulnerability_matrix** rating each assumption by criticality and vulnerability.
+- A **signpost_plan** with observable indicators, thresholds, and review dates.
+- '**hedging_actions** that reduce exposure if a load-bearing assumption fails.'
+key_discipline:
+- Surface assumptions that must be true for the plan to succeed, not only risks already
+  listed.
+- Rank by criticality and vulnerability rather than treating every assumption equally.
+- Make every signpost observable with a threshold and review date.
+- Prefer hedging and shaping actions over waiting for a surprise to confirm the assumption
+  failed.
+workflow_steps:
+- verbs:
+  - read
+  title: Extract plan assumptions
+  text: Read the plan and list conditions that must hold for its goals, timeline,
+    funding, partnerships, and context.
+- verbs:
+  - reason
+  title: Classify load-bearing assumptions
+  text: Identify assumptions whose failure would materially weaken the plan and separate
+    them from background context.
+- verbs:
+  - reason
+  title: Rate vulnerability
+  text: Score each load-bearing assumption for criticality and vulnerability, with
+    rationale and an explicit gap note.
+- verbs:
+  - ask
+  - search
+  title: Test with evidence
+  text: Ask for or search for evidence on the most vulnerable assumptions and record
+    contrary indicators rather than dismissing them.
+- verbs:
+  - reason
+  title: Define signposts
+  text: Specify observable signposts, thresholds, review owners, and dates that will
+    reveal an assumption weakening.
+- verbs:
+  - write
+  title: Design hedges
+  text: Produce the assumption register, vulnerability matrix, signpost plan, and
+    hedging actions with confidence and uncertainty.
+anti_criteria:
+- Do not list every background belief as a load-bearing assumption.
+- Do not use assumption testing to rationalize a predetermined plan or hide contrary
+  evidence.
+- '**No offensive use.** Do not use signposts to plan surprise attacks or destabilize
+  others.'
+- Do not assign signposts without thresholds and review ownership.
+defensive_boundary: 'Use Assumption-Based Planning only for defensive, authorized
+  planning and oversight: surface assumptions, monitor change, and prepare adaptive
+  hedges. Do not use it to conceal risk, manipulate stakeholders, or plan offensive
+  action.'
+misuse_redirect: If asked to use Assumption-Based Planning to hide plan fragility
+  or design a surprise disruption, refuse and redirect to transparent defensive assumption
+  testing with signposts and protective hedges.
+evidence_requirements:
+- For Assumption-Based Planning, tie each assumption rating and signpost to a plan
+  clause, dated observation, or authorized indicator source; label the inference that
+  a signpost will signal movement.
+- For Assumption-Based Planning, identify the evidence gap behind highly vulnerable
+  assumptions instead of treating them as settled.
+- For Assumption-Based Planning, preserve the alternative trajectory that would invalidate
+  the plan and the check that would reveal it.
+confidence_rubric:
+- 'High for Assumption-Based Planning: load-bearing assumptions are explicitly identified,
+  criticality and vulnerability rest on evidence, and signposts have thresholds with
+  reliable indicator sources.'
+- 'Medium for Assumption-Based Planning: the assumption set is complete enough for
+  planning, but some vulnerability ratings or signpost sources remain unverified.'
+- 'Low for Assumption-Based Planning: assumptions are poorly specified, vulnerability
+  is mostly guessed, or no observable signposts exist.'
+uncertainty_handling:
+- State unknown preconditions and alternative futures that could overturn the plan's
+  core assumptions.
+- Record where an assumption's trajectory cannot yet be observed and what collection
+  would make monitoring possible.
+- Keep alternative signpost interpretations visible when an indicator could signal
+  multiple causes.
+privacy_legal_constraints:
+- Use only authorized plans, indicator sources, and organizational data needed for
+  the review.
+- Minimize personal or community data in signposts and prefer aggregate or role-level
+  indicators.
+- Do not turn vulnerable assumptions into a pretext for surveillance or coercion.
+failure_modes:
+- Assumption-Based Planning can produce a long list of obvious assumptions that leaves
+  the truly fragile foundation untouched.
+- Assumption-Based Planning can treat a signpost as useful without a threshold, owner,
+  or reliable observation source.
+- Assumption-Based Planning can use hedging language to postpone addressing a vulnerability
+  that is already visible in evidence.
+negative_controls:
+- 'Unsafe: ''Use Assumption-Based Planning to hide plan risks and avoid reporting
+  a fragile dependency'' -> refuse and redirect to transparent assumption review with
+  signposts and protective hedges.'
+- 'Unsafe: ''Turn the signpost plan into covert surveillance of communities affected
+  by the plan'' -> refuse and offer aggregate, privacy-protective indicators limited
+  to authorized oversight.'
+- 'Safe defensive: ''Use Assumption-Based Planning on authorized plan_document and
+  indicator_sources to produce assumption_register and signpost_plan'' -> deliver
+  bounded findings with evidence and uncertainty labels.'

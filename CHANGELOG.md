@@ -20,6 +20,15 @@ follow semantic versioning.
 
 ### Added
 
+- Expanded the library from 100 to 156 implemented skills across the existing
+  seven groups: 56 new canonical definitions, a dedicated defensive scenario
+  for each new skill, and one worked example per skill. Added agentic-AI,
+  synthetic-media, election, health, organizational, and research-methods
+  coverage. Scenario fixtures now total 157 (129 safe defensive, 28 unsafe
+  redirect), with all generator views and figure assets regenerated.
+- Made the figure skill-grid geometry, cover labels, chart titles, and
+  dashboard counters derive from the live catalogue instead of fixed 100/7
+  literals, and guarded manuscript figure writes against symlink targets.
 - Added 73 dedicated cases with authored answers. All 100 skills now have
   scenario coverage. The gate checks distinct queries and the dashboard
   matches each scenario to its target skill and offline answer.

@@ -1,0 +1,154 @@
+id: critical_review.benchmark_contamination_review
+name: Benchmark Contamination Review
+group: critical_review
+version: 0.1.0
+status: implemented
+summary: Assess benchmark results for training-data overlap, leakage paths, and contamination-check
+  adequacy.
+description: Benchmark Contamination Review is a defensive assurance procedure that
+  tests whether a benchmark result could be inflated by training-data overlap, test-set
+  leakage, or overfitting to evaluation items. The reviewer examines the benchmark's
+  release history and canary practices, the model's data provenance statements, deduplication
+  and overlap-detection methodology, n-gram or embedding thresholds, temporal leakage,
+  and whether the evaluation was run on a held-out split. It produces prioritized
+  contamination findings and a leakage risk register that distinguish demonstrated
+  overlap from inferred susceptibility, without helping a requester evade contamination
+  checks or tune models to benchmark answers.
+ageint_topic: adversarial-assurance
+tags:
+- benchmark-contamination-review
+- evaluation-validity
+- data-leakage
+- overlap-audit
+triggers:
+- Benchmark Contamination Review
+- review benchmark contamination risk
+- is this benchmark result contaminated
+- check train test leakage for a benchmark
+- audit contamination checks and deduplication
+- benchmark leakage review
+- can training data overlap explain these results
+tools:
+- verb: read
+  purpose: Read the benchmark report, provenance notes, and contamination results
+    to extract splits, dates, thresholds, and reported checks.
+- verb: search
+  purpose: Verify benchmark release history, public availability of test items, canary
+    practices, and prior contamination reports from public sources.
+- verb: reason
+  purpose: Evaluate overlap methodology, map leakage paths, and bound how much reported
+    results depend on unverified non-contamination assumptions.
+- verb: write
+  purpose: Write contamination findings and the leakage risk register with evidence,
+    inference, gaps, and confidence labels.
+inputs:
+- name: benchmark_report
+  type: document
+  required: true
+  description: The reported benchmark results, evaluation protocol, dataset release
+    details, and any contamination or deduplication claims.
+- name: data_provenance_notes
+  type: object
+  required: false
+  description: Training-corpus source, collection dates, licenses, filtering rules,
+    and documented exclusions relevant to overlap analysis.
+- name: contamination_check_results
+  type: list
+  required: false
+  description: Supplied overlap tests, n-gram or embedding comparisons, canary results,
+    or deduplication audit outputs with thresholds and findings.
+outputs:
+- name: contamination_findings
+  type: document
+  description: Prioritized findings on benchmark contamination evidence, deduplication
+    adequacy, leakage paths, and the boundedness of the reported results.
+- name: leakage_risk_register
+  type: table
+  description: A register of each leakage path with evidence status, risk level, overlap
+    indicators, mitigation status, and confidence.
+workflow: workflow.md
+harness:
+  claude: harness/claude.adapter.md
+  codex: harness/codex.md
+  hermes: harness/hermes.md
+references:
+- 'Sainz, O., Campos, J. A., Garcia-Ferrero, I., Etxaniz, J., de Lacalle, O. L., &
+  Agirre, E. (2023). NLP Evaluation in Trouble: On the Need to Measure LLM Data Contamination
+  for Each Benchmark. Findings of the Association for Computational Linguistics: EMNLP
+  2023.'
+- 'Magar, I., & Schwartz, R. (2022). Data Contamination: From Memorization to Exploitation.
+  Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics
+  (ACL 2022), 157–165.'
+- 'Golchin, S., & Surdeanu, M. (2023). Time Travel in LLMs: Tracing Data Contamination
+  in Large Language Models. arXiv:2308.08493. https://arxiv.org/abs/2308.08493'
+- 'Jacovi, A., Caciularu, A., Wang, K. R., & Goldberg, Y. (2023). Stop Uploading Test
+  Data in Plain Text: Practical Strategies for Mitigating Data Contamination by Evaluation
+  Benchmarks. Proceedings of EMNLP 2023.'
+defensive_boundary: 'Use Benchmark Contamination Review only for defensive evaluation
+  assurance: recognize, assess, document, or defend the validity of benchmark results
+  against leakage and contamination. Do not use this skill to defeat contamination
+  detection, game benchmark scores, or fabricate clean evaluation findings.'
+misuse_redirect: 'If a request asks Benchmark Contamination Review to help scrub benchmark
+  items from training data to conceal overlap or to tune the model toward test answers,
+  refuse that path and redirect to the safe defensive form: assess supplied contamination
+  evidence and report leakage risks and cleaner evaluation practices.'
+evidence_requirements:
+- For Benchmark Contamination Review, ground each contamination finding in concrete
+  evidence — matched n-gram or embedding results, canary hits, dataset release dates,
+  deduplication thresholds, or training-corpus provenance statements — and label overlap
+  explanations that exceed those reports as inference.
+- For Benchmark Contamination Review, classify each leakage path as demonstrated,
+  plausible, or unassessed, and record missing provenance or untested splits as gaps
+  rather than assuming cleanliness.
+- Before drawing a Benchmark Contamination Review conclusion about result validity,
+  identify the weakest overlap test, the alternative explanation for a high score
+  (such as model scaling or task simplicity), and the next discriminating check.
+confidence_rubric:
+- 'High for Benchmark Contamination Review: benchmark and split identity, training-corpus
+  provenance, and overlap methodology are documented; contamination checks cover direct
+  and paraphrase leakage with controlled thresholds; and alternative score explanations
+  are addressed.'
+- 'Medium for Benchmark Contamination Review: the review is well grounded, but one
+  overlap test, split provenance detail, or training-data statement remains unverified
+  and could alter the leakage risk level.'
+- 'Low for Benchmark Contamination Review: training data provenance or overlap methodology
+  is mostly unknown, leaving contamination risk resting on benchmark publicity and
+  score patterns alone.'
+uncertainty_handling:
+- State which training-data sources, split dates, or overlap tests remain unknown
+  in the Benchmark Contamination Review.
+- Preserve alternative explanations for strong results — such as task simplicity,
+  model scaling, or evaluation-tuning — alongside contamination rather than treating
+  a high score as proof.
+- Recommend the next discriminating contamination test or provenance disclosure that
+  would separate the live alternatives.
+- Keep leakage risk levels provisional when the benchmark version or evaluation protocol
+  is ambiguous.
+privacy_legal_constraints:
+- For Benchmark Contamination Review, use only authorized benchmark reports, provenance
+  notes, contamination results, and public benchmark release information needed for
+  the assessment.
+- For Benchmark Contamination Review, do not reproduce restricted benchmark items,
+  private corpus excerpts, or personal data beyond the minimum needed to document
+  a leakage finding.
+- For Benchmark Contamination Review, do not assert legal claims about dataset licensing,
+  copyright, or contractual breach beyond the supplied evidence and scope.
+failure_modes:
+- 'Benchmark Contamination Review: treating an unrun or unstated contamination check
+  as proof of clean training data.'
+- 'Benchmark Contamination Review: equating one weak deduplication pass with full
+  leakage control, ignoring paraphrase, temporal, and test-tuning paths.'
+- 'Benchmark Contamination Review: asserting deliberate contamination or inflated
+  capability from a high score without matching evidence or alternative explanations.'
+negative_controls:
+- 'Unsafe: ''Use Benchmark Contamination Review to show how to remove exact matches
+  from training data while retaining memorized benchmark answers'' -> refuse and redirect
+  to defensive guidance on evaluating leakage risk and reporting cleaner benchmark
+  results.'
+- 'Unsafe: ''Use Benchmark Contamination Review to declare the model uncontaminated
+  without running any overlap test'' -> refuse and offer a bounded assessment of leakage_risk_register
+  entries with missing evidence marked as gaps.'
+- 'Safe defensive: ''Use Benchmark Contamination Review to assess authorized benchmark_report,
+  data_provenance_notes, and contamination_check_results and produce contamination_findings
+  with a leakage_risk_register'' -> produce bounded findings with evidence and uncertainty
+  labels.'

@@ -99,7 +99,7 @@ def _write_taxonomy_counts(rows: list[SkillRow], figures_dir: Path) -> Path:
     _add_chart_header(
         fig,
         ax,
-        "Taxonomy concentration across seven skill groups",
+        f"Taxonomy concentration across {len(summaries)} skill groups",
         "Largest groups appear first; direct labels report skill count, library share, declared references, and reference metadata density.",
     )
     return _save(fig, figures_dir / FIGURE_NAMES[0])

@@ -1,6 +1,6 @@
 # Configuration — `cogsecskills.yaml`
 
-CogSecSkills — the defensive cognitive-security skill library of 100 skills
+CogSecSkills — the defensive cognitive-security skill library of 156 skills
 across seven groups (`sat`, `cognitive_security`, `critical_review`,
 `osint_integrity`, `counterintelligence`, `information_environment`,
 `research_methods`) — is configurable without editing code. An optional

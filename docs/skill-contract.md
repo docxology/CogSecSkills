@@ -26,7 +26,7 @@ Both must pass before a skill is committed.
 `validate` is binary and hard: any failure is an error and the skill does not
 ship. `doctor` runs `validate` first, then layers on quality findings (`warn`
 level) about *depth* rather than *form* — short workflows, thin quality fields,
-generic negative controls, and quality language copied between skills. The 100
+generic negative controls, and quality language copied between skills. The 156
 implemented areas in this mature library are expected to pass both cleanly.
 
 Parts 1–4 below specify the conformance contract. [Part 5](#part-5--quality-lint-doctor)
@@ -219,7 +219,7 @@ validation-asymmetry lesson):
 | On-disk skill not in the registry | **ERROR** | A skill ships that the catalogue never accounted for. |
 | On-disk skill whose group disagrees with the registry | **ERROR** | The plan and build name the same skill differently. |
 
-The current library has 100 implemented areas, but the contract still supports
+The current library has 156 implemented areas, but the contract still supports
 future planned rows. A registry may list a future area as `planned` before its
 folder exists. Only `implemented`-without-build, and on-disk-without-catalogue,
 are errors. `conformance_report` summarizes the totals
@@ -300,7 +300,7 @@ against thin, boilerplate, or copy-pasted quality language:
 The reuse check (`_reused_quality_field_findings`) is library-wide: it compares
 every implemented skill against every other, so a phrase copied between two
 skills is caught even though each skill passes on its own. This is what keeps
-100 skills from collapsing into one templated voice.
+156 skills from collapsing into one templated voice.
 
 ### Author self-check, in order
 

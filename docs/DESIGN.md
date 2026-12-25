@@ -1,6 +1,6 @@
 # CogSecSkills Design System
 
-CogSecSkills uses a print-first analytic style: dense enough for a 100-skill
+CogSecSkills uses a print-first analytic style: dense enough for a 156-skill
 library, restrained enough for a manuscript, and high-contrast enough for PDF,
 HTML, and screenshot review.
 

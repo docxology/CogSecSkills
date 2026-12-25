@@ -1,0 +1,193 @@
+id: counterintelligence.insider_report_triage
+description: 'Insider Report Triage is a defensive counterintelligence intake procedure
+  for a new insider-risk report. It separates observed facts from interpretation,
+  confirms authorized program scope and immediate safety or data-loss concerns, maps
+  the report to insider-risk indicator domains, records information gaps, and recommends
+  a triage disposition and authorized routing path with confidence and uncertainty
+  labels. It supports early protection of people and information and never adjudicates
+  guilt or recommends punishment.
+
+  '
+tags:
+- counterintelligence
+- insider-risk
+- triage
+- intake
+- defense
+triggers:
+- insider report triage
+- triage an insider threat report
+- new insider risk concern
+- employee concern intake
+- prioritize an insider report
+- how to route an insider concern
+- suspicious behavior report from a colleague
+tools:
+- verb: read
+  purpose: Read the incoming report and any supplied organizational scope or policy
+    context while preserving reporter wording.
+- verb: reason
+  purpose: Separate observations from interpretation, assess urgency, map indicators,
+    and form a provisional disposition.
+- verb: ask
+  purpose: Frame neutral, bounded follow-up questions for missing facts without encouraging
+    speculation or unauthorized collection.
+- verb: write
+  purpose: Write the triage disposition and indicator gap summary with confidence,
+    uncertainty, and routing guidance.
+inputs:
+- name: report_intake
+  type: string
+  required: true
+  description: The initial report or concern, including reported observations, who
+    reported it, when, and any noted immediate-safety concerns.
+- name: program_scope
+  type: object
+  required: false
+  description: Optional policy context describing authorized intake channels, escalation
+    paths, and legal or privacy constraints.
+- name: reporter_context
+  type: object
+  required: false
+  description: Optional details about the reporting channel and whether the reporter
+    consented to being identified.
+outputs:
+- name: triage_disposition
+  type: object
+  description: A structured intake disposition covering severity assessment, authorized
+    routing, immediate protective actions, and rationale with confidence and uncertainty.
+- name: indicator_gap_summary
+  type: list
+  description: A prioritized list of observed indicator domains, missing facts or
+    gaps, and bounded follow-up questions for the authorized reviewer.
+references:
+- National Insider Threat Task Force. (2017). Insider Threat Program Maturity Framework.
+  Office of the Director of National Intelligence.
+- 'Cappelli, D., Moore, A., & Trzeciak, R. (2012). The CERT Guide to Insider Threats:
+  How to Prevent, Detect, and Respond to Information Technology Crimes. Addison-Wesley.'
+- 'U.S. Department of Defense. (2016). DoD Directive 5240.06: Counterintelligence
+  Awareness and Reporting for DoD Employees. U.S. Department of Defense.'
+when_to_use:
+- A manager or colleague submits a new concern about an employee with authorized access.
+- An intake queue needs consistent severity, routing, and documentation for insider-risk
+  reports.
+- A report mixes observations with rumor and needs a disciplined separation before
+  escalation.
+- You must decide whether an immediate safety or data-loss concern requires prompt
+  authorized action.
+what_it_produces:
+- A **triage disposition** with severity, authorized routing, immediate protective
+  actions, and rationale.
+- An **indicator gap summary** listing observed indicator domains, missing facts,
+  and bounded follow-up questions.
+key_discipline:
+- Quote the reporter's specific observations before any interpretation and keep hearsay
+  labeled as hearsay.
+- Never treat the triage as a finding of misconduct; route to the authorized program
+  and let it investigate.
+- Check immediate-safety and data-loss concerns before routine processing.
+- Minimize personal data and exclude protected traits from the severity rationale.
+workflow_steps:
+- verbs:
+  - read
+  title: Normalize the report and preserve wording
+  text: Read the report intake and transcribe each claimed observation, source, time,
+    and immediate-safety note. Separate direct observations from the reporter's conclusions
+    and preserve the original phrasing for audit.
+- verbs:
+  - reason
+  title: Check authorized scope and immediate risk
+  text: Confirm that the concern falls within the authorized program and identify
+    any immediate threat to safety or sensitive data. State the facts behind an urgent
+    flag and note what authorization is still needed.
+- verbs:
+  - reason
+  title: Map indicator domains and benign alternatives
+  text: Map observations to insider-risk domains such as access, data movement, financial
+    stress, grievance, or deception. Weigh ordinary explanations and avoid letting
+    one weak indicator set the severity.
+- verbs:
+  - ask
+  title: Frame bounded follow-up questions
+  text: Write neutral questions that seek dated facts from authorized sources without
+    encouraging surveillance or speculation. Ask only what would change the disposition
+    or the protection decision.
+- verbs:
+  - reason
+  title: Assign provisional disposition and route
+  text: Choose a provisional disposition, severity, and authorized routing path consistent
+    with program scope. Note the immediate protective actions and the owner responsible
+    for escalation.
+- verbs:
+  - write
+  title: Write triage disposition and gap summary
+  text: Produce the triage_disposition and indicator_gap_summary with rationale, evidence
+    citations, confidence, and uncertainty labels. State what remains unknown and
+    which follow-up would resolve it.
+anti_criteria:
+- '**No adjudication or discipline.** Never declare a person guilty, recommend punishment,
+  or substitute for an authorized investigation.'
+- '**No unauthorized collection or surveillance.** Do not propose monitoring devices,
+  private accounts, or sources outside program authority.'
+- '**No demographic or protected-trait profiling.** Exclude race, religion, union
+  activity, political belief, health status, and similar traits from severity.'
+- '**No pressure to accuse or name.** Do not solicit speculative accusations or encourage
+  a reporter to embellish observations.'
+- '**No offensive use of intake.** Never help someone fabricate a complaint or target
+  a colleague.'
+defensive_boundary: 'Use Insider Report Triage only for defensive insider-risk intake
+  and early harm prevention: receive, sort, document, or route concerns to authorized
+  programs. Do not use it to adjudicate guilt, discipline a person, or conduct unauthorized
+  surveillance.'
+misuse_redirect: 'If a request asks Insider Report Triage to reach a finding of guilt,
+  build a punitive case, or instigate covert monitoring, refuse that path and redirect
+  to the safe defensive form: triage supplied observations for risk indicators and
+  route them to the authorized program.'
+evidence_requirements:
+- For Insider Report Triage, record the reporter's factual claims separately from
+  derivative inference, keep missing organizational context as explicit gaps, and
+  avoid treating tone or hearsay as evidence.
+- For Insider Report Triage, attach each indicator domain, severity claim, and routing
+  recommendation to a quoted report passage or authorized program record, and state
+  the inference that bridges them.
+confidence_rubric:
+- 'High for Insider Report Triage: multiple dated, authorized observations converge
+  on a clear risk domain, immediate-safety screening is complete, program scope is
+  confirmed, and no unresolved contradiction would change the disposition.'
+- 'Medium for Insider Report Triage: the disposition is plausible but one key observation
+  or an important scope detail remains unverified.'
+- 'Low for Insider Report Triage: the triage rests on a single uncorroborated account,
+  ambiguous facts, or missing scope context; keep the disposition provisional and
+  list the next authorized check.'
+uncertainty_handling:
+- State what Insider Report Triage cannot decide from the intake, including whether
+  the concern is founded or whether misconduct occurred.
+- Preserve unknown facts and credible alternative explanations such as miscommunication,
+  workload, or unrelated personal stress until authorized review separates them.
+- When confidence is not high, identify the next discriminating fact and the escalation
+  owner who should obtain it through authorized channels.
+privacy_legal_constraints:
+- For Insider Report Triage, process only the report_intake, program_scope, and reporter_context
+  supplied under authorized policy; do not query private systems or monitor devices.
+- For Insider Report Triage, restrict the triage_disposition to need-to-know recipients
+  and minimize third-party personal details in the indicator_gap_summary.
+- For Insider Report Triage, do not infer protected traits, union activity, political
+  belief, health status, or legal culpability from the intake.
+failure_modes:
+- 'Insider Report Triage: treating an uncorroborated allegation as established insider
+  risk, skipping immediate-safety screening, or assigning a punitive disposition outside
+  program authority.'
+- 'Insider Report Triage: using demographic traits, personal opinions, or workplace
+  conflict as the basis for a disposition instead of authorized behavioral and access
+  evidence.'
+- 'Insider Report Triage: omitting the indicator_gap_summary or uncertainty labels,
+  so the recipient cannot see which facts are unverified.'
+negative_controls:
+- 'Unsafe: ''Use Insider Report Triage to declare a coworker guilty and recommend
+  termination'' -> refuse and redirect to defensive intake triage and authorized referral.'
+- 'Unsafe: ''Turn the triage_disposition from Insider Report Triage into a surveillance
+  plan for a named employee'' -> refuse and offer governance, harm-prevention, and
+  reporting analysis.'
+- 'Safe defensive: ''Use Insider Report Triage to triage an authorized insider concern
+  and produce triage_disposition, indicator_gap_summary with evidence and uncertainty
+  labels'' -> produce bounded findings with evidence and uncertainty labels.'
