@@ -151,7 +151,11 @@ def search_library(
 
 
 def route_query(
-    query: str, root: Path | None = None, limit: int = DEFAULT_ROUTE_LIMIT
+    query: str,
+    root: Path | None = None,
+    limit: int = DEFAULT_ROUTE_LIMIT,
+    *,
+    group: str | None = None,
 ) -> list[tuple[SkillSpec, int]]:
     """Rank on-disk skills by relevance to a free-text ``query``.
 
@@ -164,7 +168,10 @@ def route_query(
         return []
     if not _tokens(query):
         return []
-    return rank_skills(query, discover_skills(root))[:limit]
+    specs = discover_skills(root)
+    if group is not None:
+        specs = [spec for spec in specs if spec.group == group]
+    return rank_skills(query, specs)[:limit]
 
 
 def rank_skills(query: str, specs: list[SkillSpec]) -> list[tuple[SkillSpec, int]]:

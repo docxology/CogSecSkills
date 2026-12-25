@@ -10,8 +10,8 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Read the maintained manuscript** | [Canonical manuscript](manuscript/README.md) — sections, bibliography, and render commands |
 | **Understand the design** | [`architecture.md`](architecture.md) — three artifacts, runner modules, harness model, authoring pipeline |
 | **Install into an agent harness** | [`harness-installation.md`](harness-installation.md) — clone, validate, route, and bind `SKILL.md`/`workflow.md`/`harness/<adapter>.md` |
-| **Install as native Claude Code `/` skills** | [`claude-code-skills.md`](claude-code-skills.md) and `cogsecskills install --harness claude --dest DIR` — flatten rendered skills into `.claude/skills/` with preflight collision refusal and `SKILL.md` name rewriting; preview with `--dry-run` |
-| **Discover, inspect, or check from the CLI** | [`cli.md`](cli.md) — `search`, `route --details`, `show --markdown`, `check`, and native `install` (`--all`, `--group`, `--skill`) |
+| **Install as native skills for Claude Code, Codex, or Hermes** | [`claude-code-skills.md`](claude-code-skills.md), [`harness-installation.md`](harness-installation.md), and `cogsecskills install --harness {claude,codex,hermes} --dest DIR` — flatten rendered skills with preflight collision refusal and `SKILL.md` name rewriting; preview with `--dry-run` |
+| **Discover, inspect, or check from the CLI** | [`cli.md`](cli.md) — `search`, `route --group --details`, `show --markdown`, `related`, `check`, and native `install` (`--all`, `--group`, `--skill`) |
 | **Use harness-specific snippets** | [`harness-cookbook.md`](harness-cookbook.md) — Codex, Claude, Hermes, and custom-harness handoff patterns |
 | **See sample harness transcripts** | [`../examples/harness-smoke-transcripts.md`](../examples/harness-smoke-transcripts.md) — local non-secret transcript fixtures |
 | **See one worked example per group** | [`../examples/group-worked-examples.md`](../examples/group-worked-examples.md) — defensive output shapes across all seven groups |

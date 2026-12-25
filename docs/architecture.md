@@ -162,7 +162,7 @@ Each module in detail:
 | [`author.py`](../src/cogsecskills/authoring/author.py) | The deterministic renderer. `render_definition` turns a structured JSON or YAML definition into the conforming files; adapters are generated to bind **exactly** the declared verbs. Renders the self-contained `SKILL.md` entry point (inputs/outputs tables, procedure outline, quality gate, anti-criteria, and related skills). `author_batch` remains as a compatibility path for `_def.json`. |
 | related-skill relation map (`authoring/`) | Deterministic `## Related skills` derivation. Selects up to four links from explicit skill mentions, shared tags, shared triggers, then a same-group fallback, excluding self. A navigation aid, not an empirical routing score. |
 | [`definitions.py`](../src/cogsecskills/authoring/definitions.py) | The canonical definition layer. `definitions --write` renders all 156 skills from `definitions/<group>/<slug>.yaml`; `definitions --check` proves the YAML definitions and rendered skill files have not drifted. |
-| [`install.py`](../src/cogsecskills/authoring/install.py) | Native Claude Code install. Flattens `skills/<group>/<slug>/` into `cogsec-<group>-<slug>/` under `--dest`, rewrites each `SKILL.md` frontmatter `name` to the kebab folder name, preflights every destination before writing, and refuses existing folders, files, or symlinks. Supports `--all`, `--group`, repeated `--skill`, `--dry-run`, and text/JSON output. |
+| [`install.py`](../src/cogsecskills/authoring/install.py) | Native harness install for Claude Code, Codex, and Hermes. Flattens `skills/<group>/<slug>/` into `cogsec-<group>-<slug>/` under `--dest`, rewrites each `SKILL.md` frontmatter `name` to the kebab folder name, preflights every destination before writing, and refuses existing folders, files, or symlinks. Supports `--harness {claude,codex,hermes}`, `--all`, `--group`, repeated `--skill`, `--dry-run`, and text/JSON output. |
 | [`config.py`](../src/cogsecskills/core/config.py) | Configuration. Optional `cogsecskills.yaml` overrides the harness set and `doctor` quality thresholds; everything has a default, so the file is never required. A present-but-malformed config raises rather than silently falling back. |
 | [`locate.py`](../src/cogsecskills/core/locate.py) | Project-root discovery. First finds `registry/skills.yaml` above the current directory; then checks module ancestors for the same registry. Installed wheels can discover a library from its checkout. Pass `--root` when working from an unrelated directory or inspecting an incomplete checkout. |
 | [`quality_constants.py`](../src/cogsecskills/core/quality_constants.py) | Shared quality-policy constants (field names, generic-phrase lists, sensitive groups/terms, normalization helper) used by both `insights.py` and `definitions.py`. Prevents drift between the two quality-check modules. |
@@ -170,7 +170,7 @@ Each module in detail:
 | [`insights.py`](../src/cogsecskills/quality/insights.py) | Affordances over the catalogue: `route_query` (rank skills for a free-text need), `library_stats` (counts by group/status/verb), `render_catalogue_markdown` (navigable index), `doctor` (quality lint vs configurable thresholds — depth, not conformance). |
 | [`scenarios.py`](../src/cogsecskills/artifacts/scenarios.py) | Deterministic defensive-readiness checks. Loads curated safe-use and unsafe-redirect fixtures, confirms route matches, output terms, quality metadata, and refusal/redirect markers without calling external model runtimes. |
 | [`manuscript_assets.py`](../src/cogsecskills/artifacts/manuscript_assets/__init__.py) | Generated manuscript layer. Joins registry entries to live skill specs and writes `S10_skill_catalogue.md`, `S11_skill_metadata_matrix.md`, data exports, and eight figures under `output/figures/`; `check_assets` detects drift. |
-| [`cli.py`](../src/cogsecskills/cli.py) | Thin orchestrator. Parses args, calls the library API, prints results — `list`, `show`, `validate`, `report`, `route`, `search`, `check`, `stats`, `groups`, `catalogue`, `doctor`, `definitions`, `scenarios`, `manuscript-assets`, `export`, `scaffold`, `author`, `author-batch`, and `install`. No business logic. |
+| [`cli.py`](../src/cogsecskills/cli.py) | Thin orchestrator. Parses args, calls the library API, prints results — `list`, `show`, `validate`, `report`, `route`, `search`, `related`, `check`, `stats`, `groups`, `catalogue`, `doctor`, `definitions`, `scenarios`, `manuscript-assets`, `export`, `scaffold`, `author`, `author-batch`, and `install`. No business logic. |
 
 ## Anatomy of a skill (BUILD)
 
@@ -289,20 +289,21 @@ links. These links are in-library navigation, not retrieval rankings or
 empirical evidence that one skill routes to another; `route`, `search`, and the
 scenario routing report remain the routing evidence surfaces.
 
-### Native Claude Code install
+### Native harness install
 
 The install module (`src/cogsecskills/authoring/install.py`) turns the rendered
-`skills/` tree into the flat layout Claude Code discovers under a destination
-directory such as `.claude/skills/` or `~/.claude/skills/`. Each selected skill becomes
-`cogsec-<group>-<slug>/` (with underscores converted to hyphens), its full
-folder is copied so `workflow.md` and `harness/` remain intact, and its
-`SKILL.md` frontmatter `name` is rewritten to the kebab-case folder name. The
-installer preflights every destination before writing: if any target folder,
-file, or symlink already exists, it refuses the run rather than replacing user
-content. `--all`, `--group GROUP`, and repeated `--skill ID` select the set;
-`--dry-run` reports the plan without writing, and `--format json` emits the plan
-for automation. The canonical source remains `definitions/`; an installed copy
-is a generated target, not a place to edit skill substance.
+`skills/` tree into the flat layout used by Claude Code, Codex, and Hermes under
+a destination directory such as `.claude/skills/`, `.codex/skills/`, or
+`.hermes/skills/`. Each selected skill becomes `cogsec-<group>-<slug>/` (with
+underscores converted to hyphens), its full folder is copied so `workflow.md`
+and `harness/` remain intact, and its `SKILL.md` frontmatter `name` is rewritten
+to the kebab-case folder name. The installer preflights every destination before
+writing: if any target folder, file, or symlink already exists, it refuses the
+run rather than replacing user content. `--all`, `--group GROUP`, and repeated
+`--skill ID` select the set; `--dry-run` reports the plan without writing, and
+`--format json` emits the plan for automation. The canonical source remains
+`definitions/`; an installed copy is a generated target, not a place to edit
+skill substance.
 
 ### The generate → check drift discipline
 

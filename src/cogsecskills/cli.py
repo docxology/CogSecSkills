@@ -9,8 +9,9 @@ Usage::
     python -m cogsecskills show <skill-id> [--markdown]
     python -m cogsecskills validate
     python -m cogsecskills report
-    python -m cogsecskills route "free text need" [--limit N] [--details]
+    python -m cogsecskills route "free text need" [--group G] [--limit N] [--details]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
+    python -m cogsecskills related <skill-id> [--format F]
     python -m cogsecskills check
     python -m cogsecskills catalogue --markdown [--output docs/catalogue.md]
     python -m cogsecskills doctor
@@ -24,7 +25,7 @@ Usage::
     python -m cogsecskills [--root PATH] scaffold <skill-id>
     python -m cogsecskills author <definition.(json|yaml)>
     python -m cogsecskills author-batch [--keep-defs]
-    python -m cogsecskills install --harness claude --dest DIR (--all | --group GROUP | --skill ID [--skill ID ...]) [--dry-run] [--format F]
+    python -m cogsecskills install --harness {claude,codex,hermes} --dest DIR (--all | --group GROUP | --skill ID [--skill ID ...]) [--dry-run] [--format F]
     python -m cogsecskills eval-live --harness H [--scenario ID] [--mode M]
     python -m cogsecskills export
     python -m cogsecskills stats
@@ -57,11 +58,16 @@ from cogsecskills.authoring.author import (
     load_definition_file,
     render_definition,
 )
-from cogsecskills.authoring.definitions import check_definitions, write_definitions
+from cogsecskills.authoring.definitions import (
+    check_definitions,
+    load_definitions,
+    write_definitions,
+)
 from cogsecskills.authoring.install import (
     SUPPORTED_INSTALL_HARNESSES,
     install_skills,
 )
+from cogsecskills.authoring.relations import related_skill_map
 from cogsecskills.authoring.scaffold import scaffold_skill
 from cogsecskills.core.config import load_config
 from cogsecskills.core.loader import discover_skills, skills_root
@@ -195,7 +201,12 @@ def _skill_relative_doc(spec: SkillSpec) -> str:
 
 
 def _cmd_route(args: argparse.Namespace) -> int:
-    matches = route_query(args.query, root=args.root, limit=args.limit)
+    matches = route_query(
+        args.query,
+        root=args.root,
+        limit=args.limit,
+        group=getattr(args, "group", None),
+    )
     if not matches:
         if args.format == "json":
             print(json.dumps({"query": args.query, "matches": [], "count": 0}))
@@ -263,6 +274,46 @@ def _cmd_search(args: argparse.Namespace) -> int:
         fields = ", ".join(hit.matched_fields)
         print(f"  [{hit.score:3}] {hit.spec.id:48}  {hit.spec.name}")
         print(f"        matched: {fields} · path: {_skill_relative_doc(hit.spec)}")
+    return 0
+
+
+def _cmd_related(args: argparse.Namespace) -> int:
+    definitions = load_definitions(args.root)
+    if args.skill_id not in definitions:
+        print(f"unknown skill id: {args.skill_id}", file=sys.stderr)
+        return 1
+    relation_map = related_skill_map(definitions, load_registry(args.root).entries)
+    related = relation_map.get(args.skill_id, ())
+    specs = {spec.id: spec for spec in discover_skills(args.root)}
+    rows = []
+    for related_id, name in related:
+        spec = specs.get(related_id)
+        rows.append(
+            {
+                "skill_id": related_id,
+                "name": name,
+                "group": spec.group
+                if spec is not None
+                else related_id.split(".", 1)[0],
+                "summary": spec.summary if spec is not None else "",
+                "path": _skill_relative_doc(spec) if spec is not None else "",
+            }
+        )
+    if args.format == "json":
+        payload = {
+            "skill_id": args.skill_id,
+            "count": len(rows),
+            "related": rows,
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+    if not rows:
+        print(f"no related skills for {args.skill_id}")
+        return 0
+    print(f"skills related to {args.skill_id}:")
+    for row in rows:
+        print(f"  {row['skill_id']:48}  {row['name']}")
+        print(f"        {row['path']}")
     return 0
 
 
@@ -752,7 +803,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--harness",
         required=True,
         choices=SUPPORTED_INSTALL_HARNESSES,
-        help="target agent harness (only claude is supported today)",
+        help="target agent harness (claude, codex, or hermes)",
     )
     p_install.add_argument(
         "--dest",
@@ -805,6 +856,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="include summary, path, and trigger details in output",
     )
+    p_route.add_argument("--group", help="restrict results to one group")
     p_route.set_defaults(func=_cmd_route)
 
     p_search = sub.add_parser(
@@ -822,6 +874,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="output format (default: text)",
     )
     p_search.set_defaults(func=_cmd_search)
+
+    p_related = sub.add_parser(
+        "related", help="show deterministic related skills for one skill"
+    )
+    p_related.add_argument("skill_id")
+    p_related.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_related.set_defaults(func=_cmd_related)
 
     p_check = sub.add_parser(
         "check", help="run every repository validation and generated-file gate"

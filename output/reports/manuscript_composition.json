@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "d8d996b97c17388a512f45e977df77007e8425ed2658c5a2cff96573b84b1ffa",
+  "binding_sha256": "2dbae782daf4eeaf298733694c8b11c5eff92c6cd8555e36a445bbd339d2bce2",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "f31c9e4098a2bfaa95896a632e457fa7493818d1d07a1cc7a5a6ca9d94e94780",
-  "combined_size_bytes": 860993,
+  "combined_sha256": "6735174b14e221863dc301f22cf03f46d317bbe63b27ed803f42a74891955061",
+  "combined_size_bytes": 861241,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -39,8 +39,8 @@
     {
       "ordinal": 6,
       "path": "docs/manuscript/05_reproducibility.md",
-      "sha256": "849f207d03e903fa3e62fc8a0bcf25ed3a50aed3621c39bee88279f3d7c27023",
-      "size_bytes": 6113
+      "sha256": "6467efb94a84ee7dd7973676aa37c050ac5585a4adf71d2be64ab29ba58579ba",
+      "size_bytes": 6150
     },
     {
       "ordinal": 7,
@@ -63,8 +63,8 @@
     {
       "ordinal": 10,
       "path": "docs/manuscript/09_ergonomics_and_discovery.md",
-      "sha256": "6d16fe6ade7b316902b35f27dc993afba29886e119a6fa4289251d8aba927cf9",
-      "size_bytes": 15405
+      "sha256": "e2312d0498a090b288910744d26ef884c37a99f2513dd70d840d8590939690c9",
+      "size_bytes": 15616
     },
     {
       "ordinal": 11,
@@ -103,7 +103,7 @@
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "c1fdf32ae95906a482b941a2b9588d5c7b8b0c306197bc8c14097f78bdcf7e07",
+  "ordered_inputs_sha256": "c856b56acc2b420f28d34a47d559afce4f780910ba059a33db780ac90daa71da",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }

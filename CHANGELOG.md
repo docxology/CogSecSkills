@@ -20,6 +20,15 @@ follow semantic versioning.
 
 ### Added
 
+- Added `related <skill-id>` to print the deterministic related-skill graph with
+  text or JSON output, added `route --group` filtering, and exposed `related`
+  through the Codex gateway.
+- Extended native `install` from Claude Code only to Claude Code, Codex, and
+  Hermes (`--harness {claude,codex,hermes}`), with the same preflight,
+  dry-run, collision refusal, flattened naming, and frontmatter rewrite.
+- Documented multi-harness install destinations and the `related` discovery
+  handoff across CLI, harness, architecture, cookbook, README, and manuscript
+  guides; re-rendered the local v1.9.0 manuscript with the updated text.
 - Added deterministic `## Related skills` links to every rendered `SKILL.md`,
   derived from explicit valid skill-id mentions, shared non-generic tags,
   shared trigger/name tokens, and a same-group fallback; added the pure relation

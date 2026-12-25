@@ -342,7 +342,7 @@ def test_install_selection_errors(tmp_path):
     with pytest.raises(ValueError, match="safe non-empty path component"):
         select_install_skills(tmp_path, group="../sat")
     with pytest.raises(ValueError, match="unsupported harness"):
-        install_skills(dest, root=tmp_path, harness="codex", all_skills=True)
+        install_skills(dest, root=tmp_path, harness="unknown", all_skills=True)
 
 
 def test_install_unsafe_skill_id_error(tmp_path):
@@ -388,13 +388,23 @@ def test_install_cli_unsupported_harness_exits_two(tmp_path, capsys):
         _run(
             tmp_path,
             "--harness",
-            "codex",
+            "unknown",
             "--dest",
             str(tmp_path / "d"),
             "--all",
         )
     assert exc.value.code == 2
     assert "invalid choice" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("harness", ["codex", "hermes"])
+def test_install_native_harness_variants(tmp_path, harness):
+    _write_skill(tmp_path, "sat", "alpha")
+    dest = tmp_path / f".{harness}" / "skills"
+    result = install_skills(dest, root=tmp_path, harness=harness, all_skills=True)
+    assert result.harness == harness
+    assert result.count == 1
+    assert (dest / "cogsec-sat-alpha" / "SKILL.md").is_file()
 
 
 def test_install_cli_unknown_skill_exits_one(tmp_path, capsys):
@@ -419,5 +429,15 @@ def test_install_cli_help_is_registered(capsys):
         main(["install", "--help"])
     assert exc.value.code == 0
     out = capsys.readouterr().out
-    for flag in ("--harness", "--dest", "--all", "--group", "--skill", "--dry-run"):
+    for flag in (
+        "--harness",
+        "--dest",
+        "--all",
+        "--group",
+        "--skill",
+        "--dry-run",
+        "claude",
+        "codex",
+        "hermes",
+    ):
         assert flag in out

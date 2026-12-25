@@ -116,6 +116,13 @@ def test_route_limit_and_tag_match(tmp_path):
     assert matches[0][1] > 0
 
 
+def test_route_query_group_filter(tmp_path):
+    _library(tmp_path)
+    matches = route_query("evidence", root=tmp_path, group="osint_integrity")
+    assert [spec.id for spec, _ in matches] == ["osint_integrity.verify"]
+    assert route_query("evidence", root=tmp_path, group="missing") == []
+
+
 def test_search_library_ranks_triggers_and_phrases(tmp_path):
     _library(tmp_path)
     hits = search_library("competing hypotheses", root=tmp_path)
@@ -404,6 +411,29 @@ def test_cli_route_details_text_and_json(tmp_path, capsys):
     assert match["path"] == "skills/sat/ach/SKILL.md"
     assert match["triggers"]
     assert "summary" in match
+
+
+def test_cli_route_group_filter(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _library(tmp_path)
+    assert (
+        main(
+            [
+                "--root",
+                str(tmp_path),
+                "route",
+                "evidence",
+                "--group",
+                "osint_integrity",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert [row["skill_id"] for row in payload["matches"]] == ["osint_integrity.verify"]
 
 
 def test_cli_show_markdown(tmp_path, capsys):

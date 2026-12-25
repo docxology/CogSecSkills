@@ -70,20 +70,26 @@ uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
  non-generic tags, shared trigger/name tokens, and same-group fallback. Print it
  with `show <skill-id> --markdown`. Use
  `search "<keyword>" [--group G]` to browse metadata when a task description is
- not yet clear, and `check` to run every repository gate in one pass.
+ not yet clear, `related <skill-id>` to follow the deterministic handoff graph,
+ and `check` to run every repository gate in one pass.
 
-## Native Claude Code Install
+## Native Harness Install (Claude Code, Codex, Hermes)
 
 Claude Code discovers skills as `.claude/skills/<name>/SKILL.md` (or
-`~/.claude/skills/<name>/SKILL.md`). The CLI installs the rendered skills into
-that flattened layout, rewriting each installed `SKILL.md` frontmatter `name:`
-to `cogsec-<group-hyphens>-<slug-hyphens>`:
+`~/.claude/skills/<name>/SKILL.md`), Codex as `.codex/skills/<name>/SKILL.md`
+(or `~/.codex/skills/<name>/SKILL.md`), and Hermes as
+`.hermes/skills/<name>/SKILL.md` (or `~/.hermes/skills/<name>/SKILL.md`). The CLI
+installs the rendered skills into that flattened layout, rewriting each
+installed `SKILL.md` frontmatter `name:` to
+`cogsec-<group-hyphens>-<slug-hyphens>`:
 
 ```bash
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
 uv run python -m cogsecskills install --harness claude --dest "$HOME/.claude/skills" --group sat
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --skill sat.analysis_of_competing_hypotheses
+uv run python -m cogsecskills install --harness codex --dest .codex/skills --all --dry-run
+uv run python -m cogsecskills install --harness hermes --dest .hermes/skills --all --dry-run
 ```
 
 `install` preflights every destination before writing, refuses existing skill

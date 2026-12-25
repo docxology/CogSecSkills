@@ -25,9 +25,9 @@ The current candidate's local source and render acceptance is recorded in
 - Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.
 - Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
 - Composite gate: `check` -> `10/10 gates passed`.
-- Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; native Claude Code install preflights collisions and supports dry-run.
+- Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.
 - Manuscript render: 92-page PDF and 16-fragment HTML rendered from 16 source files; template validation all 9 checks passed; PDF contains 156/156 exact skill identifiers.
-- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1679 passed`, `99.41% total coverage` with branch measurement enabled.
+- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1686 passed`, `99.41% total coverage` with branch measurement enabled.
 - Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 56 source files`.
 
 ## Historical verification (2026-10-18 and earlier)
