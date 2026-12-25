@@ -1,6 +1,7 @@
 """Install rendered skills into a harness-native skill directory.
 
-Claude Code discovers each skill as a direct child of ``.claude/skills/`` with a
+Claude Code, Codex, and Hermes discover skills as direct children of their
+skills directory (for example ``.claude/skills/`` or ``.codex/skills/``) with a
 kebab-case folder name. This module flattens the library's
 ``skills/<group>/<slug>/`` tree into that shape, rewriting each installed
 ``SKILL.md`` frontmatter ``name:`` to the installed folder name. The whole
@@ -25,8 +26,8 @@ from cogsecskills.core.paths import (
 from cogsecskills.core.source_io import read_source
 from cogsecskills.core.spec import SkillSpec
 
-#: Harnesses with a native install layout implemented here.
-SUPPORTED_INSTALL_HARNESSES: tuple[str, ...] = ("claude",)
+#: Harnesses with a flat native skill layout implemented here.
+SUPPORTED_INSTALL_HARNESSES: tuple[str, ...] = ("claude", "codex", "hermes")
 
 
 @dataclass(frozen=True)

@@ -33,9 +33,10 @@ uv run python -m cogsecskills validate     # 0 errors over all 156 skills
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
 uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdown
+uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
 uv run python -m cogsecskills check   # all validation and drift gates
 
-# Install native Claude Code skills into a destination directory (preflight first)
+# Install native skills for Claude Code, Codex, or Hermes (preflight first)
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
 ```
@@ -49,12 +50,13 @@ The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).
 
-`cogsecskills install` flattens rendered skills into native Claude Code folders
-(`cogsec-<group>-<slug>`), rewrites each `SKILL.md` frontmatter `name`, and
-preflights every destination before writing. It refuses to overwrite an existing
-folder, file, or symlink. Select all skills with `--all`, one group with
-`--group GROUP`, or individual ids with repeated `--skill ID`; use `--dry-run`
-to preview the plan and `--format json` for machine-readable output.
+`cogsecskills install --harness claude`, `--harness codex`, or `--harness hermes`
+flattens rendered skills into native kebab-case folders (`cogsec-<group>-<slug>`),
+rewrites each `SKILL.md` frontmatter `name`, and preflights every destination
+before writing. It refuses to overwrite an existing folder, file, or symlink.
+Select all skills with `--all`, one group with `--group GROUP`, or individual
+ids with repeated `--skill ID`; use `--dry-run` to preview the plan and
+`--format json` for machine-readable output.
 
 For discoverable Codex access to all 156 techniques, install the optional
 [Codex gateway](docs/harness-installation.md#discoverable-codex-gateway).
@@ -194,8 +196,9 @@ uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdo
 # Search by names, triggers, tags, and metadata; or route a free-text need
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
+uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
 
-# Install native Claude Code skills (dry-run first; refuses collisions)
+# Install native skills for Claude Code, Codex, or Hermes (dry-run first; refuses collisions)
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
 

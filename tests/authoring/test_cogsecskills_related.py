@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from cogsecskills.authoring.author import (
@@ -489,3 +490,47 @@ def test_definitions_write_and_check_agree_on_related_sections(tmp_path):
         "sat.alpha: stale rendered file: skills/sat/alpha/SKILL.md" in finding
         for finding in findings
     )
+
+
+def test_cli_related_text_and_json(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _seed_registry(
+        tmp_path,
+        [
+            ("sat.alpha", "Alpha Technique"),
+            ("sat.beta", "Beta Technique"),
+        ],
+    )
+    render_definition(_definition("sat.alpha", tags=["shared-tag"]), root=tmp_path)
+    render_definition(_definition("sat.beta", tags=["shared-tag"]), root=tmp_path)
+    write_definitions(tmp_path)
+
+    assert main(["--root", str(tmp_path), "related", "sat.alpha"]) == 0
+    out = capsys.readouterr().out
+    assert "skills related to sat.alpha:" in out
+    assert "sat.beta" in out
+    assert "skills/sat/beta/SKILL.md" in out
+
+    assert (
+        main(["--root", str(tmp_path), "related", "sat.alpha", "--format", "json"]) == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["skill_id"] == "sat.alpha"
+    assert payload["count"] == 1
+    assert payload["related"][0]["skill_id"] == "sat.beta"
+    assert payload["related"][0]["group"] == "sat"
+
+    assert main(["--root", str(tmp_path), "related", "sat.missing"]) == 1
+    assert "unknown skill id" in capsys.readouterr().err
+
+
+def test_cli_related_handles_empty_related_list(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _seed_registry(tmp_path, [("sat.alpha", "Alpha Technique")])
+    render_definition(_definition("sat.alpha"), root=tmp_path)
+    write_definitions(tmp_path)
+
+    assert main(["--root", str(tmp_path), "related", "sat.alpha"]) == 0
+    assert "no related skills for sat.alpha" in capsys.readouterr().out

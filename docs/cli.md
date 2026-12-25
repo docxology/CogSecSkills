@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search` found no match, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search` found no match, `related` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -624,6 +624,7 @@ analytic confidence.
 | --- | --- |
 | `query` | The free-text need (quote it if it contains spaces). |
 | `--limit N` | Maximum number of matches to return. Default `5`. |
+| `--group G` | Restrict candidates to one taxonomy group (for example `sat`). |
  | `--format text` | (default) Human-readable `[score] id  name` rows. |
  | `--format json` | Machine-readable JSON payload with `query`, `count`, and `matches` array. In JSON mode, no matches returns `{"matches": [], "count": 0}` and exit `0` (not `1`). |
  | `--details` | Add `path`, `summary`, and `triggers` to each JSON match, and a group/path/summary line under each text row. |
@@ -689,6 +690,48 @@ cogsecskills search "analysis of competing hypotheses" --group sat --limit 1 --f
       "matched_fields": ["id", "name", "triggers", "summary", "references"],
       "summary": "Score rival explanations and hypotheses against every observation by diagnosticity to disconfirm each alternative and find the least-disconfirmed explanation.",
       "path": "skills/sat/analysis_of_competing_hypotheses/SKILL.md"
+    }
+  ]
+}
+```
+
+ ---
+
+### `related` — inspect deterministic related-skill links
+
+Print the related skills declared for one skill in the rendered `SKILL.md`
+`## Related skills` section. Links are derived from explicit valid skill-id
+mentions, shared non-generic tags, shared trigger/name tokens, and a
+same-group fallback; the list is capped and deterministically ordered.
+
+```
+cogsecskills related <skill-id> [--format text|json]
+```
+
+| Argument / flag | Meaning |
+| --- | --- |
+| `skill_id` | One skill id, `<group>.<slug>`. Unknown ids exit `1` with a message on stderr. |
+| `--format text` | (default) Human-readable id, name, and entry-point path for each related skill. |
+| `--format json` | JSON payload with `skill_id`, `count`, and `related` entries (`skill_id`, `name`, `group`, `summary`, `path`). |
+
+Text mode exits `0` even when one skill has no related entries, printing `no
+related skills for <skill_id>`.
+
+```bash
+cogsecskills related sat.analysis_of_competing_hypotheses --format json
+```
+
+```json
+{
+  "skill_id": "sat.analysis_of_competing_hypotheses",
+  "count": 4,
+  "related": [
+    {
+      "skill_id": "cognitive_security.source_credibility_evaluation",
+      "name": "Source Credibility Evaluation",
+      "group": "cognitive_security",
+      "summary": "Grade a source on reliability and a claim on credibility using the Admiralty/NATO scale.",
+      "path": "skills/cognitive_security/source_credibility_evaluation/SKILL.md"
     }
   ]
 }
@@ -950,23 +993,24 @@ cogsecskills export > skills.json
 ### `install` — install skills into a native harness layout
 
 Copy selected rendered skills into a flattened, name-rewritten layout for a
-native harness. Currently `--harness claude` installs Claude Code skills. Each
+native harness. `--harness claude`, `--harness codex`, and `--harness hermes`
+all install the shared flat skill layout into the destination you choose. Each
 selected skill folder is copied whole (keeping `workflow.md` and `harness/`
 intact) into `<dest>/cogsec-<group-hyphens>-<slug-hyphens>/`, and the installed
-`SKILL.md` frontmatter `name:` is rewritten to that folder name so Claude Code
-accepts it. For example, `sat.analysis_of_competing_hypotheses` installs as
+`SKILL.md` frontmatter `name:` is rewritten to that folder name. For example,
+`sat.analysis_of_competing_hypotheses` installs as
 `cogsec-sat-analysis-of-competing-hypotheses`.
 
 ```
-cogsecskills install --harness claude --dest DIR
+cogsecskills install --harness {claude,codex,hermes} --dest DIR
                      (--all | --group GROUP | --skill ID [--skill ID ...])
                      [--dry-run] [--format text|json]
 ```
 
 | Argument / flag | Meaning |
 | --- | --- |
-| `--harness HARNESS` | Required. Only `claude` is supported: installs the native Claude Code skill layout. |
-| `--dest DIR` | Required destination directory, such as `.claude/skills` or `$HOME/.claude/skills`. Created on a real install after preflight; not created by `--dry-run`. |
+| `--harness HARNESS` | Required. One of `claude`, `codex`, or `hermes`. Selects the harness label recorded in the output and the documented destination convention. |
+| `--dest DIR` | Required destination directory, such as `.claude/skills`, `.codex/skills`, `.hermes/skills`, or the corresponding home-directory path. Created on a real install after preflight; not created by `--dry-run`. |
 | `--all` | Select every implemented skill. |
 | `--group GROUP` | Select every implemented skill in one group (for example `sat`). |
 | `--skill ID` | Select one skill id, `<group>.<slug>`. Repeat `--skill` to select several skills. |
@@ -986,9 +1030,9 @@ on stderr, and writes nothing. There is no overwrite flag; review, move, or
 remove the conflicting target, or choose a fresh `--dest`, before installing.
 A `--dry-run` performs the same preflight and writes nothing.
 
-Text mode prints `planned N skill(s) for claude in <dest>:` followed by one
+Text mode prints `planned N skill(s) for <harness> in <dest>:` followed by one
 line per skill with the skill id padded to 48 characters and the destination
-path, `  <skill_id padded>  <path>` (or `installed N skill(s) for claude in
+path, `  <skill_id padded>  <path>` (or `installed N skill(s) for <harness> in
 <dest>:` after a real install). Use `--format json` for a machine-readable
 payload:
 
@@ -1021,17 +1065,21 @@ rejected selector or group, unknown skill id, collision, or symlinked path, and
 `2` for an argparse usage error.
 
 ```bash
-# Preview a personal install of the SAT group
-cogsecskills install --harness claude --dest "$HOME/.claude/skills" --group sat --dry-run
-
-# Install two specific skills into a project
-cogsecskills install --harness claude --dest .claude/skills \
-  --skill osint_integrity.claim_provenance_verification \
-  --skill sat.analysis_of_competing_hypotheses
-
-# Install the whole library
-cogsecskills install --harness claude --dest .claude/skills --all
-```
+ # Preview a personal install of the SAT group
+ cogsecskills install --harness claude --dest "$HOME/.claude/skills" --group sat --dry-run
+ 
+ # Install two specific skills into a project
+ cogsecskills install --harness claude --dest .claude/skills \
+   --skill osint_integrity.claim_provenance_verification \
+   --skill sat.analysis_of_competing_hypotheses
+ 
+ # Install the whole library for Codex or Hermes
+ cogsecskills install --harness codex --dest .codex/skills --all
+ cogsecskills install --harness hermes --dest .hermes/skills --all
+ 
+ # Install the whole library into Claude Code
+ cogsecskills install --harness claude --dest .claude/skills --all
+ ```
 
 ---
 
@@ -1087,11 +1135,13 @@ cogsecskills manuscript-assets --write
 cogsecskills manuscript-assets --check
 ```
 
-**Install skills into Claude Code.**
+**Install skills into Claude Code, Codex, or Hermes.**
 
 ```bash
 cogsecskills install --harness claude --dest .claude/skills --all --dry-run
 cogsecskills install --harness claude --dest .claude/skills --all
+cogsecskills install --harness codex --dest .codex/skills --all
+cogsecskills install --harness hermes --dest .hermes/skills --all
 ```
 
 **Survey the library.**
@@ -1114,6 +1164,8 @@ cogsecskills list --status implemented
   `doctor` quality thresholds.
 - [claude-code-skills.md](claude-code-skills.md) — installing the library as
   native Claude Code skills, including `install`, preflight, and verification.
+- [harness-installation.md](harness-installation.md) — native installs for
+  Claude Code, Codex, and Hermes plus generic harness loading.
 - [skill-contract.md](skill-contract.md) — the validation contract enforced by
   `validate` and `doctor`.
 - [catalogue.md](catalogue.md) — the generated catalogue (`catalogue --markdown`).

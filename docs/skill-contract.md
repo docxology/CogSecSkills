@@ -151,9 +151,11 @@ overridden from `cogsecskills.yaml` when the CLI runs; every configured harness
 is part of the same structural contract.
 
 - [ ] **`SKILL.md` is present.** Missing the harness-facing `SKILL.md` entry
-  point is an error. Native Claude discovery also needs the flatten/name install
-  transformation provided by `cogsecskills install --harness claude --dest DIR`
-  and described in [`claude-code-skills.md`](claude-code-skills.md).
+  point is an error. Native Claude Code, Codex, and Hermes discovery also needs
+  the flatten/name install transformation provided by
+  `cogsecskills install --harness {claude,codex,hermes} --dest DIR` and
+  described in [`claude-code-skills.md`](claude-code-skills.md) and
+  [`harness-installation.md`](harness-installation.md).
 - [ ] **The workflow document is present.** The file named by the spec's
   `workflow:` field must exist. Its declared path may not escape the skill
   directory — `_safe_declared_path` rejects an absolute path or any path

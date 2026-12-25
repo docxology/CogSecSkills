@@ -80,13 +80,13 @@ trigger detail. By default `show` prints the harness-neutral JSON contract;
 its inputs/outputs tables, procedure outline, quality gate, anti-criteria, and
 `Related skills` links.
 
-## Install Native Claude Code Skills
+## Install Native Skills (Claude Code, Codex, Hermes)
 
-For Claude Code's `/` skill menu, use the native installer. It flattens each
-selected skill into a `cogsec-<group>-<slug>` folder, rewrites the `SKILL.md`
-frontmatter `name` to the kebab-case folder name, and preflights every
-destination. Existing folders, files, and symlinks are refused rather than
-overwritten.
+Use the native installer for Claude Code, Codex, or Hermes skills. It flattens
+each selected skill into a `cogsec-<group>-<slug>` folder, rewrites the
+`SKILL.md` frontmatter `name` to the kebab-case folder name, and preflights
+every destination. Existing folders, files, and symlinks are refused rather
+than overwritten.
 
 ```bash
 # Preview the plan without writing anything
@@ -97,11 +97,16 @@ uv run python -m cogsecskills install --harness claude --dest .claude/skills --a
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --group osint_integrity
 uv run python -m cogsecskills install --harness claude --dest .claude/skills \
   --skill osint_integrity.claim_provenance_verification --skill sat.analysis_of_competing_hypotheses
+
+# Same flattened layout for other native harnesses
+uv run python -m cogsecskills install --harness codex --dest .codex/skills --all --dry-run
+uv run python -m cogsecskills install --harness hermes --dest .hermes/skills --all --dry-run
 ```
 
-For a personal install use `--dest "$HOME/.claude/skills"`. Add
-`--format json` for machine-readable output. See
-[`docs/claude-code-skills.md`](docs/claude-code-skills.md) for discovery
+For personal installs use `$HOME/.claude/skills`, `$HOME/.codex/skills`, or
+`$HOME/.hermes/skills`. Add `--format json` for machine-readable output. See
+[`docs/claude-code-skills.md`](docs/claude-code-skills.md) and
+[`docs/harness-installation.md`](docs/harness-installation.md) for discovery
 locations and verification.
 
 ## Bind A Skill Into An Agent Harness

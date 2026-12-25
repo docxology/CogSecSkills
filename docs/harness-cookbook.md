@@ -97,11 +97,13 @@ uv run python -m cogsecskills install --harness claude --dest .claude/skills --a
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
 ```
 
-The install preflights every destination, refuses existing skill targets
-(files, directories, or symlinks), a symlinked destination directory, and
-symlinked source paths, and writes nothing on `--dry-run`; see
-[`claude-code-skills.md`](claude-code-skills.md). Installed skills remain
-self-contained, including the `## Related skills` links.
+ The install preflights every destination, refuses existing skill targets
+ (files, directories, or symlinks), a symlinked destination directory, and
+ symlinked source paths, and writes nothing on `--dry-run`; see
+ [`claude-code-skills.md`](claude-code-skills.md). The same installer accepts
+ `--harness codex` and `--harness hermes` for their corresponding
+ `.codex/skills` and `.hermes/skills` destinations. Installed skills remain
+ self-contained, including the `## Related skills` links.
 
 Claude loads the same three layers and keeps the chain-of-evidence discipline in
 the visible answer:
