@@ -20,6 +20,9 @@ follow semantic versioning.
 
 ### Added
 
+- Added `cogsecskills plan <query>` to combine route ranking with bounded
+  related handoffs, added `related --limit`, and exposed `plan` through the
+  Codex gateway.
 - Added `related <skill-id>` to print the deterministic related-skill graph with
   text or JSON output, added `route --group` filtering, and exposed `related`
   through the Codex gateway.

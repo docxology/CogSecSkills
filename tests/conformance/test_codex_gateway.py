@@ -86,6 +86,16 @@ def test_gateway_related_follows_handoff_graph(tmp_path):
     assert payload["related"][0]["path"].endswith("/SKILL.md")
 
 
+def test_gateway_plan_combines_route_and_related(tmp_path):
+    script = ROOT / GATEWAY_PATH
+    result = run_gateway(script, tmp_path, "plan", SKILL_ID, "--format", "json")
+    assert result.returncode == 0, result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["count"] >= 1
+    assert payload["seeds"][0]["skill_id"] == SKILL_ID
+    assert payload["seeds"][0]["related"][0]["path"].endswith("/SKILL.md")
+
+
 def test_gateway_empty_route_and_browse(tmp_path):
     script = ROOT / GATEWAY_PATH
     query = "and the of"
@@ -152,7 +162,7 @@ def test_gateway_refuses_commands_before_validating_checkout(
     result = run_gateway(unprepared_gateway, tmp_path, *args)
     assert (
         result.returncode == 2
-        and "expected route, list, show, search, or related" in (result.stderr)
+        and "expected route, list, show, search, related, or plan" in (result.stderr)
     )
     assert result.stdout == ""
     assert not (tmp_path / ".venv").exists()

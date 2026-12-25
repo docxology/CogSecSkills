@@ -47,6 +47,7 @@ before loading any files:
 
 ```bash
  PYTHONPATH="src:." python -m cogsecskills route "trace a claim to its earliest source"
+ PYTHONPATH="src:." python -m cogsecskills plan "trace a claim to its earliest source" --related-limit 3
  PYTHONPATH="src:." python -m cogsecskills search "claim provenance"
  PYTHONPATH="src:." python -m cogsecskills show osint_integrity.claim_provenance_verification
 ```

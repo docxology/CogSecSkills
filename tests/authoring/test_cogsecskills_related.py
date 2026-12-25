@@ -534,3 +534,81 @@ def test_cli_related_handles_empty_related_list(tmp_path, capsys):
 
     assert main(["--root", str(tmp_path), "related", "sat.alpha"]) == 0
     assert "no related skills for sat.alpha" in capsys.readouterr().out
+
+
+def test_cli_related_limit(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _seed_registry(
+        tmp_path,
+        [
+            ("sat.alpha", "Alpha Technique"),
+            ("sat.beta", "Beta Technique"),
+        ],
+    )
+    render_definition(_definition("sat.alpha", tags=["shared-tag"]), root=tmp_path)
+    render_definition(_definition("sat.beta", tags=["shared-tag"]), root=tmp_path)
+    write_definitions(tmp_path)
+
+    assert main(["--root", str(tmp_path), "related", "sat.alpha", "--limit", "0"]) == 0
+    assert "no related skills for sat.alpha" in capsys.readouterr().out
+
+
+def test_cli_plan_text_and_json(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _seed_registry(
+        tmp_path,
+        [
+            ("sat.alpha", "Alpha Technique"),
+            ("sat.beta", "Beta Technique"),
+        ],
+    )
+    render_definition(_definition("sat.alpha", tags=["shared-tag"]), root=tmp_path)
+    render_definition(_definition("sat.beta", tags=["shared-tag"]), root=tmp_path)
+    write_definitions(tmp_path)
+
+    assert main(["--root", str(tmp_path), "plan", "sat.alpha"]) == 0
+    out = capsys.readouterr().out
+    assert "plan for 'sat.alpha':" in out
+    assert "1. sat.alpha — Alpha Technique" in out
+    assert "next:" in out
+    assert "sat.beta" in out
+
+    assert main(["--root", str(tmp_path), "plan", "sat.alpha", "--format", "json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["count"] >= 1
+    assert payload["seeds"][0]["skill_id"] == "sat.alpha"
+    assert payload["seeds"][0]["related"][0]["skill_id"] == "sat.beta"
+    assert payload["seeds"][0]["related"][0]["path"] == "skills/sat/beta/SKILL.md"
+
+
+def test_cli_plan_no_matches(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _seed_registry(tmp_path, [("sat.alpha", "Alpha Technique")])
+    render_definition(_definition("sat.alpha"), root=tmp_path)
+    write_definitions(tmp_path)
+
+    assert main(["--root", str(tmp_path), "plan", "zzz-no-match"]) == 1
+    assert "no skill matches" in capsys.readouterr().out
+
+    assert (
+        main(
+            [
+                "--root",
+                str(tmp_path),
+                "plan",
+                "zzz-no-match",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload == {
+        "query": "zzz-no-match",
+        "count": 0,
+        "seeds": [],
+    }

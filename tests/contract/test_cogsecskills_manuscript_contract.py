@@ -417,6 +417,7 @@ def test_manuscript_describes_ergonomics_discovery_and_entry_point_contract():
     }
     assert "python -m cogsecskills search" in text
     assert "python -m cogsecskills route" in text
+    assert "python -m cogsecskills plan" in text
     assert "python -m cogsecskills related <skill_id>" in text
     assert "python -m cogsecskills check" in text
     assert "python -m cogsecskills install --harness {claude,codex,hermes}" in text

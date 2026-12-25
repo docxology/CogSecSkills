@@ -891,11 +891,21 @@ mjx-container[display="true"] {
 <td>Rank candidates for a described task or need</td>
 <td>Corpus-rarity-weighted token overlap with an exact-id priority</td>
 </tr>
+<tr>
+<td><code>python -m cogsecskills plan &lt;query&gt;</code></td>
+<td>Turn a need into a shortlist with immediate related handoffs</td>
+<td>Route ranking plus the deterministic related-skill graph</td>
+</tr>
+<tr>
+<td><code>python -m cogsecskills related &lt;skill_id&gt;</code></td>
+<td>Follow deterministic neighboring skills for handoff</td>
+<td>Explicit ids, shared non-generic tags/triggers, then same-group fallback</td>
+</tr>
 </tbody>
 </table></div>
 <p><code>search</code> scores matches across the skill id, name, triggers, tags, summary and description, declared references, and group, with id and name weighted most strongly. A verbatim phrase match adds a bonus so an exact phrase outranks incidental token overlap. The command accepts <code>--group</code> to restrict results to one taxonomy group, <code>--limit</code> to cap the returned hits, and <code>--format json</code> for a machine-readable payload carrying the query, count, and per-match id, name, group, score, matched fields, summary, and skill path. In text mode, each result shows its score, id, name, matched fields, and declared entry-point path.</p>
-<p><code>route</code> weights token overlap across each skill’s name, triggers, tags, summary, and group, ignoring grammatical stop words and scaling each matched token by its corpus rarity. An exact skill id ranks first, followed by other positive-scoring matches in descending order. <code>--limit</code> caps the shortlist, <code>--details</code> adds summary, path, and trigger detail, and <code>--format json</code> exposes the same candidates to an agent workflow.</p>
-<p>Both commands are lexical retrieval over local metadata. Their scores measure token overlap under explicit weights, not semantic similarity, analytic confidence, or likely defensive value. A deterministic shortlist shows that a query can be mapped to named skills in the current repository state; it does not show that a live model will select the right skill, interpret it correctly, or outperform an alternative interface. For inspecting one candidate, <code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code> prints the rendered <code>SKILL.md</code> entry point instead of the JSON contract, so the reader can see exactly what an agent would receive.</p>
+<p><code>route</code> weights token overlap across each skill’s name, triggers, tags, summary, and group, ignoring grammatical stop words and scaling each matched token by its corpus rarity. An exact skill id ranks first, followed by other positive-scoring matches in descending order. <code>--limit</code> caps the shortlist, <code>--details</code> adds summary, path, and trigger detail, and <code>--format json</code> exposes the same candidates to an agent workflow. <code>plan</code> composes <code>route</code> with the deterministic related-skill graph so each seed carries its declared entry-point path, summary, and bounded handoff links; <code>--limit</code>, <code>--related-limit</code>, <code>--group</code>, and <code>--format json</code> make the result inspectable without loading the full catalogue.</p>
+<p>These commands are lexical retrieval over local metadata. Their scores measure token overlap under explicit weights, not semantic similarity, analytic confidence, or likely defensive value. A deterministic shortlist shows that a query can be mapped to named skills in the current repository state; it does not show that a live model will select the right skill, interpret it correctly, or outperform an alternative interface. For inspecting one candidate, <code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code> prints the rendered <code>SKILL.md</code> entry point instead of the JSON contract, so the reader can see exactly what an agent would receive.</p>
 <h2 data-number="10.2" id="the-self-contained-skill.md-entry-point"><span class="header-section-number">10.2</span> The Self-Contained <code>SKILL.md</code> Entry Point</h2>
 <p>Every implemented skill has a rendered <code>SKILL.md</code> entry point generated from its canonical definition. The entry point is designed to be self-contained at the point of use: an agent or reviewer reading only that file should be able to see the skill’s authority boundary, applicability, promised products, input and output contract, defensive constraints, procedure outline, quality bar, and stopping conditions without first loading the full definition layer.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">

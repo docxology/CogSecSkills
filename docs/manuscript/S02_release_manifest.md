@@ -96,6 +96,6 @@ PDF and is not the current software concept.
 | `mypy` | `Success: no issues found in 51 source files` |
 | `uv run pytest --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` | `1291 passed` in `103.27s`; total coverage `99.54%` with branch measurement enabled (Python 3.14.8, macOS) |
 | Template Markdown and pre-render validation | No issues found; no render-blocking pitfalls or undefined citations |
-| Template PDF/HTML render | Required: all 15 source sections, seven body figures, and resolved references; the PDF includes the title-page cover; both formats retain all 156 catalogue rows; final receipt accompanies the generated artifacts |
+| Template PDF/HTML render | Required: all source sections, seven body figures, and resolved references; the PDF includes the title-page cover; both formats retain all 156 catalogue rows; final receipt accompanies the generated artifacts |
 | PDF content smoke | Required: References, Supplemental 156-Skill Catalogue, Reference Density, Harness Contract, Evidence Ladder, Skill Worked Examples, Scenario Readiness, expected answers, Quality Dashboard, Release Manifest, and install cover text |
 | PDF render log error scan | Required: no unresolved-reference, missing-character, missing-file, or package-error findings |

@@ -32,6 +32,7 @@ uv run python -m cogsecskills validate     # 0 errors over all 156 skills
 # Find the right skill by keyword or task, then read its entry point
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
+uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
 uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdown
 uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
 uv run python -m cogsecskills check   # all validation and drift gates
@@ -196,6 +197,7 @@ uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdo
 # Search by names, triggers, tags, and metadata; or route a free-text need
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
+uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
 uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
 
 # Install native skills for Claude Code, Codex, or Hermes (dry-run first; refuses collisions)
