@@ -21,12 +21,17 @@ uv run python -m cogsecskills playbooks --id verify_viral_claim --format json
 
 # Validate the playbook registry against registered skills and groups
 uv run python -m cogsecskills playbooks --check
+
+# Report implemented-skill coverage by group
+uv run python -m cogsecskills playbooks --coverage
 ```
 
 Text search exits `1` when a query has no match; JSON returns `count: 0`.
 Playbook matching uses lexical overlap over id, title, triggers, summary, tags,
 and step text. The `playbooks` repository gate checks that every step names a
-registered implemented skill and every group is valid.
+registered implemented skill and every group is valid, and requires every
+implemented skill to appear in at least one playbook. `--coverage` reports the
+per-group coverage and any missing skill ids.
 
 ## Catalogue
 
@@ -52,6 +57,26 @@ registered implemented skill and every group is valid.
 | `health_claim_review` | `cognitive_security` | 4 | health misinformation assessment → source vetting → claim-evidence audit → BLUF |
 | `election_observation_osint` | `osint_integrity` | 4 | collection planning → geolocation → timestamp/timezone verification → source vetting |
 | `public_ai_trust_audit` | `critical_review` | 4 | human oversight review → ethics and harms → AI governance policy → project critical review |
+| `trust_resilience_program` | `cognitive_security` | 5 | epistemic trust repair → epistemic security posture → media literacy → resilience metrics → prebunking inoculation |
+| `influence_campaign_anatomy` | `cognitive_security` | 5 | cognitive attack kill chain → belief attack surface → audience vulnerability → narrative threat → disinformation campaign |
+| `persuasion_fallacy_audit` | `cognitive_security` | 5 | propaganda classification → manipulation identification → logical fallacy detection → framing/priming → emotional manipulation |
+| `provenance_laundering_audit` | `cognitive_security` | 5 | source credibility → information provenance → information laundering → trust modeling → synthetic media provenance |
+| `coordinated_influence_review` | `cognitive_security` | 5 | astroturfing detection → algorithmic feed manipulation → rumor and virality → AI-generated text triage → cognitive bias audit |
+| `social_engineering_agent_review` | `cognitive_security` | 3 | prompt injection risk → social engineering pretext → voice clone triage |
+| `deception_detection_review` | `counterintelligence` | 4 | adversarial deception → denial and deception → disinformation attribution → analytic process hardening |
+| `human_source_risk_program` | `counterintelligence` | 4 | tradecraft profiling → recruitment recognition → elicitation recognition → honeypot/canary design |
+| `research_and_security_review` | `critical_review` | 5 | citation integrity → logical coherence → research design critique → code security → red-team review |
+| `information_ecosystem_risk_review` | `information_environment` | 5 | ecosystem health → information-flow network → platform affordance risk → censorship/overreach → synthetic persona |
+| `dataset_and_model_provenance` | `osint_integrity` | 4 | dataset provenance → model output provenance → metadata integrity → platform metadata forensics |
+| `crowdsourced_and_exposure_triage` | `osint_integrity` | 3 | crowdsourced evidence → sock puppet detection → exposure incident triage |
+| `quantitative_evidence_review` | `research_methods` | 5 | causal inference → replication/multiverse → calibrated estimation → forecasting evaluation → prediction market appraisal |
+| `scenario_planning_suite` | `sat` | 5 | alternative futures → assumption-based planning → what-if analysis → outside-in thinking → structured analogies |
+| `risk_resilience_workshop` | `sat` | 5 | bow-tie risk → risk assessment matrix → premortem → cross-impact matrix → signposts of change |
+| `structured_deliberation` | `sat` | 5 | structured brainstorming → nominal group → red-hat → Team A/Team B → devil's advocacy |
+| `mapping_workshop` | `sat` | 5 | concept maps → argument mapping → causal flow → network analysis → process/Gantt |
+| `decision_quality_suite` | `sat` | 5 | decision matrix → ranking/prioritization → analysis of alternatives → diagnostic reasoning → capability and intent |
+| `analytic_triage_suite` | `sat` | 5 | getting started → quality of information → indicators validation → sorting → analytic matrices |
+| `morphological_stakeholder_review` | `sat` | 4 | quadrant crunching → morphological analysis → stakeholder analysis → structured self-critique |
 
 ## Boundaries
 

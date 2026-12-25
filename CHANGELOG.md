@@ -20,6 +20,12 @@ follow semantic versioning.
 
 ### Added
 
+- Expanded operational playbooks to 40 sequences and 175 ordered handoffs
+  covering all 156 implemented skills across all 7 taxonomy groups. Added
+  `cogsecskills playbooks --coverage` text/JSON reporting, enforced full
+  implemented-skill coverage in `playbooks --check` and the composite gate,
+  expanded the playbook catalogue, and integrated coverage into the manuscript
+  and acceptance records.
 - Added operational playbooks in `registry/playbooks.yaml`: 20 authored
   multi-skill sequences (83 handoffs) across all 7 groups for recurring
   defensive tasks. Added `cogsecskills playbooks` list/search/show JSON and text

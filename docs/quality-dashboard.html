@@ -220,7 +220,7 @@
 <li>Library gate: `validate` -&gt; `0 error(s), 0 warning(s)`.</li>
 <li>Quality gate: `doctor` -&gt; `validation: 0 error(s); quality: 0 finding(s)`.</li>
 <li>Definition gate: `definitions --check` -&gt; `canonical definitions are current`.</li>
-<li>Playbook gate: `playbooks --check` -&gt; `playbook registry is current: 20 playbooks across 7 groups; 83 steps`.</li>
+<li>Playbook gate: `playbooks --check` -&gt; `playbook registry is current: 40 playbooks across 7 groups; 175 steps; 156/156 skills covered`.</li>
 <li>Scenario gate: `scenarios --check` -&gt; `157 scenarios across 7 groups; 157 expected answers checked`.</li>
 <li>Example gate: `examples --check` -&gt; `worked examples are current`.</li>
 <li>Eval gate: `evals --check` -&gt; `offline evaluation fixtures are current`.</li>
@@ -229,11 +229,11 @@
 <li>Manuscript gate: `manuscript-assets --check` -&gt; `manuscript assets are current`.</li>
 <li>Routing gate: `scenarios --routing` -&gt; 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.</li>
 <li>Composite gate: `check` -&gt; `11/11 gates passed`.</li>
-<li>Operational playbooks: `registry/playbooks.yaml` defines 20 authored multi-skill sequences (83 steps) across all 7 groups; `playbooks` lists, searches, or prints one sequence with `--id`, and the `playbooks` gate checks group and skill resolution.</li>
+<li>Operational playbooks: `registry/playbooks.yaml` defines 40 authored multi-skill sequences (175 steps) across all 7 groups and references all 156 implemented skills; `playbooks` lists, searches, or prints one sequence with `--id`, `--coverage` reports per-group coverage, and the `playbooks` gate enforces group, skill, and full coverage resolution.</li>
 <li>Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.</li>
 <li>Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.</li>
-<li>Manuscript render: 93-page PDF and 17-fragment HTML rendered from 17 source files; template validation all 9 checks passed; PDF contains 156/156 exact skill identifiers.</li>
-<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1700 passed`, `99.38% total coverage` with branch measurement enabled.</li>
+<li>Manuscript render: 94-page PDF and 17-fragment HTML rendered from 17 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.</li>
+<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1701 passed`, `99.35% total coverage` with branch measurement enabled.</li>
 <li>Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -&gt; `Success: no issues found in 57 source files`.</li>
         </ul>
       </section>

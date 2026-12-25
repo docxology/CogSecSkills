@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "24cdc418c53640bbffc2b3ee36bbc287db408afbe493937500ffe3c3ef6d7ce6",
+  "binding_sha256": "139ede61b7c6ca13413213a5f642bcea6b7f8863a53269c5f1ef70ec9fa0f1f4",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "a4429b9630ddda4df421923dc0466426e3ea908fa1d967d1474b219f1202d2aa",
-  "combined_size_bytes": 867059,
+  "combined_sha256": "e03f8fccb63498823653053a60c3066ce7e6cd24ce00cb0dfd25e9e9773d89d2",
+  "combined_size_bytes": 867809,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -63,14 +63,14 @@
     {
       "ordinal": 10,
       "path": "docs/manuscript/09_ergonomics_and_discovery.md",
-      "sha256": "ef884ca126db592e484be03f76cff16a73cd0094027ccbc0aabd696e9fe93673",
-      "size_bytes": 16376
+      "sha256": "4ab0f5ebee94fde6f8b88ff68c5f8d9dc225fdb5a80c036868441870ae7d22f8",
+      "size_bytes": 16425
     },
     {
       "ordinal": 11,
       "path": "docs/manuscript/10_operational_playbooks.md",
-      "sha256": "539a02b838cde930c3bad1b8197792f02c356713f673fa8e1c7895c19e2fd369",
-      "size_bytes": 4771
+      "sha256": "ef72156c58fe8830e2698d094047420b0313aa57b2361d0c407b9fc4e56b5d60",
+      "size_bytes": 5472
     },
     {
       "ordinal": 12,
@@ -109,7 +109,7 @@
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "1f109125e46690e336cdc5c8538490940343633927e8ff842e2d396ebcf807e2",
+  "ordered_inputs_sha256": "ade164cf06588a26c3bab8f7bebee11945ef816cbd216fd41e614aa0fc9fd891",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }

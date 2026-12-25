@@ -140,7 +140,8 @@ def run_library_checks(root: Path | None = None) -> ChecksReport:
         summary = playbook_summary(base)
         detail = (
             f"{summary['count']} playbooks across {summary['groups']} groups; "
-            f"{summary['steps']} steps"
+            f"{summary['steps']} steps; "
+            f"{summary['skills']}/{summary['skills_total']} skills covered"
         )
         return _outcome("playbooks", True, detail)
 

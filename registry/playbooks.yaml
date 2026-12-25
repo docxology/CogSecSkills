@@ -471,3 +471,487 @@ playbooks:
         action: Map the written policy, operational controls, and accountability gaps.
       - skill: critical_review.project_critical_review
         action: Consolidate findings into prioritized conditions, residual risk, and follow-up checks.
+
+  - id: trust_resilience_program
+    title: Trust Resilience Program
+    group: cognitive_security
+    summary: Design a practical program for repairing trust, building resilience, and measuring progress against manipulation.
+    triggers:
+      - trust repair program
+      - epistemic resilience plan
+      - media literacy program
+      - prebunking campaign
+    tags:
+      - epistemic-security
+      - resilience
+      - program-design
+    steps:
+      - skill: cognitive_security.epistemic_trust_repair_plan
+        action: Define the trust breach, the affected community, and the concrete repair actions required.
+      - skill: cognitive_security.epistemic_security_posture_review
+        action: Assess current epistemic security controls, gaps, and vulnerable decision points.
+      - skill: cognitive_security.media_literacy_assessment
+        action: Identify the audience's literacy strengths and the specific verification skills to strengthen.
+      - skill: cognitive_security.resilience_metrics_design
+        action: Choose observable resilience indicators and a baseline-to-follow-up measurement plan.
+      - skill: cognitive_security.prebunking_inoculation_design
+        action: Design an inoculation message that warns about the manipulation tactic without amplifying false details.
+
+  - id: influence_campaign_anatomy
+    title: Influence Campaign Anatomy
+    group: cognitive_security
+    summary: Map an influence campaign from its vulnerable audience and belief targets through narrative infrastructure and intended effects.
+    triggers:
+      - influence campaign analysis
+      - narrative threat assessment
+      - disinformation campaign map
+      - belief attack surface
+    tags:
+      - influence-operations
+      - narrative
+      - threat-assessment
+    steps:
+      - skill: cognitive_security.cognitive_attack_kill_chain
+        action: Reconstruct the campaign's staged activities from reconnaissance and targeting through persistence and effect.
+      - skill: cognitive_security.attack_surface_of_belief_mapping
+        action: Identify the beliefs, identities, and decision points the campaign is attempting to shift.
+      - skill: cognitive_security.audience_vulnerability_segmentation
+        action: Segment affected audiences by vulnerability, reach, and likely response.
+      - skill: cognitive_security.narrative_threat_assessment
+        action: Assess the narrative's spread, coherence, and threat to the defended institution or public.
+      - skill: cognitive_security.disinformation_campaign_analysis
+        action: Synthesize tactics, actors, channels, and countermeasure priorities into one campaign picture.
+
+  - id: persuasion_fallacy_audit
+    title: Persuasion and Fallacy Audit
+    group: cognitive_security
+    summary: Break down a persuasive artifact into its techniques, fallacies, framing, and emotional appeals.
+    triggers:
+      - propaganda analysis
+      - persuasion technique audit
+      - logical fallacy check
+      - framing analysis
+    tags:
+      - persuasion
+      - rhetoric
+      - fallacy-analysis
+    steps:
+      - skill: cognitive_security.propaganda_technique_classification
+        action: Identify propaganda techniques present in the artifact and cite concrete textual evidence.
+      - skill: cognitive_security.manipulation_technique_identification
+        action: Mark manipulation tactics that exploit emotion, urgency, identity, or social proof.
+      - skill: cognitive_security.logical_fallacy_detection
+        action: Separate formal and informal fallacies from merely weak or incomplete argumentation.
+      - skill: cognitive_security.framing_and_priming_analysis
+        action: Explain the frame, salient cues, and priming effects shaping the audience's interpretation.
+      - skill: cognitive_security.emotional_manipulation_analysis
+        action: Document the emotional levers used and the proportionate defensive response.
+
+  - id: provenance_laundering_audit
+    title: Provenance and Laundering Audit
+    group: cognitive_security
+    summary: Follow content across sources and quoting chains to find where origin, authority, or credibility was laundered.
+    triggers:
+      - information laundering
+      - provenance tracing
+      - source credibility audit
+      - synthetic media provenance
+    tags:
+      - provenance
+      - source-credibility
+      - laundering
+    steps:
+      - skill: cognitive_security.source_credibility_evaluation
+        action: Grade the immediate source's reliability and the assertion's intrinsic credibility.
+      - skill: cognitive_security.information_provenance_tracing
+        action: Reconstruct the path from the current artifact back to the earliest observed origin.
+      - skill: cognitive_security.information_laundering_tracing
+        action: Identify where origin, context, or uncertainty was stripped and re-attributed.
+      - skill: cognitive_security.trust_and_credibility_modeling
+        action: Model the trust signals the audience is relying on and where those signals were manufactured.
+      - skill: cognitive_security.synthetic_media_provenance_review
+        action: Review claimed provenance for synthetic media and state what the evidence does and does not establish.
+
+  - id: coordinated_influence_review
+    title: Coordinated Influence Review
+    group: cognitive_security
+    summary: Review automated, coordinated, or biased activity across platforms, narratives, and generated content.
+    triggers:
+      - coordinated inauthentic behavior
+      - astroturfing review
+      - algorithmic amplification
+      - viral rumor assessment
+    tags:
+      - coordination
+      - platform-amplification
+      - assessment
+    steps:
+      - skill: cognitive_security.astroturfing_detection
+        action: Test whether apparent grassroots support shows signs of coordination or manufactured consensus.
+      - skill: cognitive_security.algorithmic_feed_manipulation_review
+        action: Examine ranking, recommendation, and targeting effects that amplify the activity.
+      - skill: cognitive_security.rumor_and_virality_assessment
+        action: Measure spread patterns, catalysts, and the narrative's current phase.
+      - skill: cognitive_security.ai_generated_text_triage
+        action: Screen suspicious text for generation artifacts while recording the limits of detection.
+      - skill: cognitive_security.cognitive_bias_audit
+        action: Name biases the activity is exploiting and the defensive reframing needed.
+
+  - id: social_engineering_agent_review
+    title: Social Engineering and Agent Review
+    group: cognitive_security
+    summary: Review pretexting, impersonation, and prompt-injection risks that cross human and agentic systems.
+    triggers:
+      - social engineering pretext
+      - voice clone impersonation
+      - prompt injection risk
+      - agent manipulation review
+    tags:
+      - social-engineering
+      - agentic-ai
+      - impersonation
+    steps:
+      - skill: cognitive_security.prompt_injection_risk_assessment
+        action: Map untrusted inputs that can steer agent instructions, tools, or outputs.
+      - skill: cognitive_security.social_engineering_pretext_review
+        action: Evaluate the pretext's authority claims, urgency, and requested actions.
+      - skill: cognitive_security.voice_clone_impersonation_triage
+        action: Triage a suspected voice clone and define verification steps outside the suspect channel.
+
+  - id: deception_detection_review
+    title: Deception Detection Review
+    group: counterintelligence
+    summary: Review a suspected deception case for denial, deception indicators, attribution, and analyst-process hardening.
+    triggers:
+      - deception detection
+      - denial and deception review
+      - disinformation attribution
+      - adversarial deception
+    tags:
+      - counterintelligence
+      - deception
+      - attribution
+    steps:
+      - skill: counterintelligence.adversarial_deception_review
+        action: Frame the deception problem, adversary objectives, and observable telltales.
+      - skill: counterintelligence.denial_and_deception_detection
+        action: Examine inconsistencies, planting signals, and alternative explanations.
+      - skill: counterintelligence.disinformation_attribution
+        action: Assess plausible actors and confidence bounds without overclaiming attribution.
+      - skill: counterintelligence.analytic_process_hardening
+        action: Add challenge points and process safeguards to reduce analyst vulnerability to deception.
+
+  - id: human_source_risk_program
+    title: Human Source Risk Program
+    group: counterintelligence
+    summary: Review tradecraft profiling, recruitment and elicitation exposure, and canary-based detection for a defended organization.
+    triggers:
+      - human source risk
+      - recruitment approach
+      - elicitation attempt
+      - canary risk program
+    tags:
+      - counterintelligence
+      - human-source
+      - risk-program
+    steps:
+      - skill: counterintelligence.adversary_tradecraft_profiling
+        action: Profile the adversary's likely collection methods and preferred access paths.
+      - skill: counterintelligence.recruitment_approach_recognition
+        action: Recognize signs that an approach is escalating toward recruitment or tasking.
+      - skill: counterintelligence.elicitation_attempt_recognition
+        action: Identify elicitation attempts and the information being probed.
+      - skill: counterintelligence.honeypot_and_canary_design
+        action: Design lawful canaries and detection tripwires with clear escalation and no entrapment.
+
+  - id: research_and_security_review
+    title: Research and Security Review
+    group: critical_review
+    summary: Run a combined integrity review over citations, logical coherence, research design, code, and red-team claims.
+    triggers:
+      - research integrity review
+      - citation audit
+      - code security review
+      - red-team review
+    tags:
+      - research-integrity
+      - critical-review
+      - assurance
+    steps:
+      - skill: critical_review.citation_integrity_review
+        action: Verify that cited sources exist, support the sentences attributed to them, and preserve context.
+      - skill: critical_review.logical_coherence_review
+        action: Test the argument's structure, definitional consistency, and claim-to-evidence links.
+      - skill: critical_review.research_design_critique
+        action: Check whether the design can answer the stated question and identify confounds and alternative explanations.
+      - skill: critical_review.code_security_review
+        action: Review implementation paths for security-relevant defects, unsafe defaults, and missing controls.
+      - skill: critical_review.red_team_review
+        action: Synthesize adversarial findings into prioritized, proportionate remediation.
+
+  - id: information_ecosystem_risk_review
+    title: Information Ecosystem Risk Review
+    group: information_environment
+    summary: Assess ecosystem health, network flows, platform affordances, censorship risk, and synthetic personas together.
+    triggers:
+      - information ecosystem assessment
+      - platform risk review
+      - network flow analysis
+      - synthetic persona detection
+    tags:
+      - information-environment
+      - ecosystem-health
+      - platform-risk
+    steps:
+      - skill: information_environment.information_ecosystem_health_assessment
+        action: Establish the ecosystem's health baseline and accountability gaps.
+      - skill: information_environment.information_flow_network_analysis
+        action: Trace flows, hubs, bottlenecks, and propagation paths across the network.
+      - skill: information_environment.platform_affordance_risk_assessment
+        action: Evaluate how product features shape amplification, friction, and harm.
+      - skill: information_environment.censorship_and_overreach_risk_review
+        action: Separate legitimate moderation from overreach, suppression, and transparency failures.
+      - skill: information_environment.synthetic_persona_detection
+        action: Identify evidence of coordinated synthetic personas while preserving uncertainty.
+
+  - id: dataset_and_model_provenance
+    title: Dataset and Model Provenance
+    group: osint_integrity
+    summary: Audit data and model outputs back through metadata, platform records, and preservation evidence.
+    triggers:
+      - dataset provenance audit
+      - model output provenance
+      - metadata integrity check
+      - platform metadata forensics
+    tags:
+      - provenance
+      - metadata
+      - model-audit
+    steps:
+      - skill: osint_integrity.dataset_provenance_audit
+        action: Establish dataset origin, collection method, transformations, and known limitations.
+      - skill: osint_integrity.model_output_provenance_review
+        action: Trace a model output to the inputs, model identity, version, and evaluation context.
+      - skill: osint_integrity.metadata_integrity_check
+        action: Check metadata for tampering, stripping, inconsistent toolchains, and preservation gaps.
+      - skill: osint_integrity.platform_metadata_forensics
+        action: Interpret platform identifiers and timestamps with documented platform limits.
+
+  - id: crowdsourced_and_exposure_triage
+    title: Crowdsourced and Exposure Triage
+    group: osint_integrity
+    summary: Verify crowdsourced evidence, test for sock puppets, and triage a personal exposure incident.
+    triggers:
+      - crowdsourced evidence check
+      - sock puppet detection
+      - exposure incident triage
+      - open-source evidence verification
+    tags:
+      - crowdsourcing
+      - sock-puppets
+      - incident-triage
+    steps:
+      - skill: osint_integrity.crowdsourced_evidence_verification
+        action: Verify contributor identity, provenance, and independence for crowdsourced material.
+      - skill: osint_integrity.sock_puppet_detection
+        action: Test whether accounts or identities show signs of coordinated fabrication.
+      - skill: osint_integrity.exposure_incident_triage
+        action: Contain and prioritize an exposure incident while preserving evidence and avoiding harm.
+
+  - id: quantitative_evidence_review
+    title: Quantitative Evidence Review
+    group: research_methods
+    summary: Review causal claims, replication evidence, calibrated estimates, and forecasting or market evidence.
+    triggers:
+      - causal inference review
+      - replication review
+      - calibrated estimation
+      - forecasting evidence
+    tags:
+      - quantitative
+      - inference
+      - forecasting
+    steps:
+      - skill: research_methods.causal_inference_review
+        action: Test whether the design supports a causal claim and enumerate rival explanations.
+      - skill: research_methods.replication_and_multiverse_review
+        action: Check replication status, analytic choices, and specification robustness.
+      - skill: research_methods.calibrated_estimation
+        action: Elicit an explicit estimate with uncertainty and calibration checks.
+      - skill: research_methods.probabilistic_forecasting_evaluation
+        action: Score forecast calibration and resolution rather than headline accuracy alone.
+      - skill: research_methods.prediction_market_evidence_appraisal
+        action: Assess whether prediction-market prices are informative for the question at issue.
+
+  - id: scenario_planning_suite
+    title: Scenario Planning Suite
+    group: sat
+    summary: Build alternative futures, stress assumptions, test what-ifs, and use structured analogies and outside-in views.
+    triggers:
+      - scenario planning
+      - alternative futures
+      - what-if analysis
+      - structured analogies
+    tags:
+      - sat
+      - scenarios
+      - planning
+    steps:
+      - skill: sat.alternative_futures_scenarios
+        action: Develop a small set of plausible futures with distinct drivers and signposts.
+      - skill: sat.assumption_based_planning
+        action: Surface load-bearing assumptions and plan fallbacks for their failure.
+      - skill: sat.what_if_analysis
+        action: Stress-test the plan against plausible disruptive events using if-then reasoning.
+      - skill: sat.outside_in_thinking
+        action: Reframe the problem from external actors' and constraints' perspectives.
+      - skill: sat.structured_analogies
+        action: Compare the situation with a well-chosen historical analogy and record disanalogies.
+
+  - id: risk_resilience_workshop
+    title: Risk and Resilience Workshop
+    group: sat
+    summary: Connect bow-tie risk analysis, assessment matrices, premortems, cross-impact analysis, and change signposts.
+    triggers:
+      - bow tie workshop
+      - risk assessment matrix
+      - premortem session
+      - cross impact analysis
+    tags:
+      - sat
+      - risk
+      - resilience
+    steps:
+      - skill: sat.bow_tie_risk_analysis
+        action: Map the hazard, threats, top event, consequences, prevention, and recovery barriers.
+      - skill: sat.risk_assessment_matrix
+        action: Rate likelihood and impact transparently and record uncertainty.
+      - skill: sat.premortem_analysis
+        action: Imagine failure and list the most plausible causes with early warnings.
+      - skill: sat.cross_impact_matrix
+        action: Model how the identified risks reinforce or cancel one another.
+      - skill: sat.signposts_of_change
+        action: Define leading indicators and decision triggers for plan adjustment.
+
+  - id: structured_deliberation
+    title: Structured Deliberation
+    group: sat
+    summary: Run a disciplined group session using brainstorming, nominal-group technique, red-hat thinking, Team A/Team B, and Devil's Advocacy.
+    triggers:
+      - group deliberation
+      - brainstorming workshop
+      - team a team b
+      - devil advocate session
+    tags:
+      - sat
+      - facilitation
+      - deliberation
+    steps:
+      - skill: sat.structured_brainstorming
+        action: Generate options with explicit rules that separate quantity from evaluation.
+      - skill: sat.nominal_group_technique
+        action: Collect independent judgments before discussion to reduce anchoring.
+      - skill: sat.red_hat_analysis
+        action: Make room for intuition, anxiety, and unstated concerns without treating them as evidence.
+      - skill: sat.team_a_team_b
+        action: Develop the strongest competing cases and expose their assumptions.
+      - skill: sat.devils_advocacy
+        action: Challenge the favored conclusion and require it to answer the strongest objection.
+
+  - id: mapping_workshop
+    title: Mapping Workshop
+    group: sat
+    summary: Map the problem's concepts, arguments, causal flows, actors, and process dependencies.
+    triggers:
+      - concept mapping
+      - argument mapping
+      - causal flow diagram
+      - network and process mapping
+    tags:
+      - sat
+      - mapping
+      - systems
+    steps:
+      - skill: sat.mind_maps_and_concept_maps
+        action: Expose the problem's key concepts and relationships before committing to a structure.
+      - skill: sat.argument_mapping
+        action: Lay out claims, reasons, objections, and evidence links explicitly.
+      - skill: sat.causal_flow_diagramming
+        action: Diagram proposed causal links and distinguish evidence from conjecture.
+      - skill: sat.network_analysis
+        action: Map actors, dependencies, flows, and structural vulnerabilities.
+      - skill: sat.process_and_gantt_mapping
+        action: Sequence the workflow, owners, dependencies, and decision gates.
+
+  - id: decision_quality_suite
+    title: Decision Quality Suite
+    group: sat
+    summary: Improve a consequential decision using matrices, prioritization, alternatives, diagnostic reasoning, and capability-intent assessment.
+    triggers:
+      - decision matrix
+      - option prioritization
+      - analysis of alternatives
+      - diagnostic reasoning
+    tags:
+      - sat
+      - decision-support
+      - prioritization
+    steps:
+      - skill: sat.structured_decision_matrix
+        action: Make criteria, weights, scores, and uncertainty visible before selecting.
+      - skill: sat.ranking_and_prioritization
+        action: Rank actions with explicit value, cost, urgency, and risk trade-offs.
+      - skill: sat.analysis_of_alternatives
+        action: Compare alternatives against the baseline and document why each was accepted or rejected.
+      - skill: sat.diagnostic_reasoning
+        action: Work backward from symptoms to candidate causes and discriminating tests.
+      - skill: sat.capability_and_intent_assessment
+        action: Separate what an actor can do from what it appears motivated to do.
+
+  - id: analytic_triage_suite
+    title: Analytic Triage Suite
+    group: sat
+    summary: Start a structured analysis from checklist discipline, information quality, indicator validation, sorting, and analytic matrices.
+    triggers:
+      - analytic triage
+      - getting started checklist
+      - information quality check
+      - indicator validation
+    tags:
+      - sat
+      - triage
+      - quality-control
+    steps:
+      - skill: sat.getting_started_checklist
+        action: Establish the question, decision context, sources, and scope before deeper analysis.
+      - skill: sat.quality_of_information_check
+        action: Evaluate source reliability and information validity with explicit uncertainty.
+      - skill: sat.indicators_validation
+        action: Check that proposed indicators are observable, discriminating, and not double-counted.
+      - skill: sat.sorting
+        action: Group evidence or items by explicit criteria and record boundary cases.
+      - skill: sat.analytic_matrices
+        action: Compare hypotheses or options in a transparent matrix and document scoring rationale.
+
+  - id: morphological_stakeholder_review
+    title: Morphological and Stakeholder Review
+    group: sat
+    summary: Generate combinations, map stakeholders, and close the analysis with structured self-critique.
+    triggers:
+      - morphological analysis
+      - stakeholder mapping
+      - structured self critique
+      - quadrant crunching
+    tags:
+      - sat
+      - synthesis
+      - self-critique
+    steps:
+      - skill: sat.quadrant_crunching
+        action: Plot key factors on two meaningful dimensions to expose clusters and outliers.
+      - skill: sat.morphological_analysis
+        action: Enumerate dimensions and combinations to generate non-obvious options and test coverage.
+      - skill: sat.stakeholder_analysis
+        action: Map stakeholder interests, influence, incentives, and likely reactions.
+      - skill: sat.structured_self_critique
+        action: Record the analysis's key uncertainties, blind spots, and next checks before delivery.

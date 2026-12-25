@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `playbooks --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -787,7 +787,7 @@ short sequence of existing skills and the intended action at each handoff. Use
 than one isolated skill.
 
 ```
-cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--format text|json]
+cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--check|--coverage] [--format text|json]
 ```
 
 | Argument / flag | Meaning |
@@ -795,7 +795,8 @@ cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--format text|
 | `query` | Optional free-text need used to rank playbooks. With no query, list playbooks. |
 | `--group G` | Restrict results to one taxonomy group. |
 | `--id ID` | Show the full ordered step sequence for one playbook. Unknown ids exit `1` on stderr. |
-| `--check` | Validate the playbook registry against registered groups and implemented skills; `--format json` emits `ok` and `findings`. |
+| `--check` | Validate the playbook registry against registered groups and implemented skills, including full implemented-skill coverage; `--format json` emits `ok` and `findings`. |
+| `--coverage` | Report how many implemented skills appear in at least one playbook, with per-group totals and missing ids. `--format json` emits the structured coverage payload. |
 | `--limit N` | Maximum results to list. Default `10`; `0` returns no results. |
 | `--format text` | (default) Summary rows, or a numbered step sequence with `--id`. |
 | `--format json` | JSON payload with the full playbook and ordered `steps` for `--id`; otherwise `query`, `count`, and summary playbooks with scores. |
@@ -804,6 +805,8 @@ Playbook matching is lexical scoring over id, title, triggers, summary, tags,
 and step text. Text mode exits `1` when a query has no match; JSON mode returns
 `count: 0`. Playbooks are navigation aids over canonical skills; they do not add
 new skill substance or authorize actions beyond each skill's defensive boundary.
+The validation gate requires every implemented skill to be referenced by at
+least one playbook, and `--coverage` exposes any missing skill ids directly.
 
 ```bash
 cogsecskills playbooks "verify a viral claim"

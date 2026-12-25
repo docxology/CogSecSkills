@@ -56,7 +56,7 @@ The handoff graph is a metadata-derived navigation aid, not a recommendation eng
 | `validate` | Structural conformance of skills, configured harness adapters, and registry coherence. |
 | `doctor` | Quality lint over depth, specificity, and defensive completeness beyond structural validity. |
 | `definitions` | Canonical definitions and rendered skill files agree and are current. |
-| `playbooks` | Authored operational sequences resolve to registered groups and implemented skill ids. |
+| `playbooks` | Authored operational sequences resolve to registered groups and implemented skill ids, and cover every implemented skill at least once. |
 | `scenarios` | Curated defensive readiness fixtures remain valid and target the intended skills. |
 | `examples` | Authored local worked examples are complete, bounded, and synchronized with generated views. |
 | `evals` | Offline output-review fixtures and generated evaluation payloads are current and bounded. |
