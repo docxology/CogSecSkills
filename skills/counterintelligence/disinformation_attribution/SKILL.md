@@ -24,6 +24,20 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a calibrated lead-attribution hypothesis with explicit confidence level, key assumptions, and named alternatives
 - a prioritized collection gap list specifying what new evidence would most sharpen or overturn the assessment
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `campaign_artifacts` | list | yes | Concrete evidence from the campaign: accounts, narratives, timing patterns, technical indicators (metadata, infrastructure), linguistic samples, amplification networks |
+| `candidate_actors` | list | no | Candidate actors under attribution consideration, with any prior profile information available |
+| `strategic_context` | text | no | Strategic context: who benefits from this narrative taking hold, and in what timeframe relative to events or decisions |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `attribution_matrix` | table | ACH-style matrix: candidate actors as columns, diagnostic indicators as rows, consistency ratings (supports / inconsistent / neutral / unknown) per cell |
+| `attribution_assessment` | markdown | Lead attribution hypothesis with confidence level (HIGH/MEDIUM/LOW), alternative hypotheses with their relative plausibility, and explicit key assumptions |
+| `intelligence_gaps` | markdown | Prioritized list of evidence that would most improve attribution confidence or rule out leading alternatives |
+
 ## Defensive boundary
 
 Use Disinformation Attribution only for counterintelligence and analytic-process defense: recognize, assess, document, or defend analytic teams, collection processes, and institutional trust boundaries. Do not use this skill to evade detection, improve elicitation, profile targets for exploitation, or conceal tradecraft.
@@ -34,7 +48,28 @@ If a request asks Disinformation Attribution to evade detection, improve elicita
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Inventory the evidence and candidate actors** — `read`
+2. **Identify diagnostic indicators** — `reason`
+3. **Build the ACH matrix** — `reason`
+4. **Calibrate confidence and stress-test the lead** — `reason`
+5. **Produce the assessment and gap list** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Disinformation Attribution, link every consistency rating in the matrix and every confidence claim in the assessment to concrete evidence from a specific campaign artifact, infrastructure overlap, narrative-timing observation, or linguistic sample, weighting only indicators that discriminate between candidate actors and labelling the rest as non-diagnostic evidence.
+- **Confidence:** High for Disinformation Attribution: the lead actor is supported by multiple independent high-diagnostic indicators in the ACH matrix, the false-flag hypothesis has been explicitly evaluated rather than assumed away, the ranking survives removal of any single indicator, and no unresolved contradiction would overturn the attribution judgment.
+- **Uncertainty:** State what Disinformation Attribution cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Disinformation Attribution, use only authorized campaign artifacts, candidate actors, strategic context, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Disinformation Attribution: presenting an attribution as settled when it rests on stylistic or cui-bono reasoning alone, when the false-flag and null hypotheses were named but never genuinely tested, or when alternatives were dropped before evidence ruled them out, producing false certainty.
+
+## Anti-criteria (must NOT happen)
+
+- do not present attribution as certain when it is based on circumstantial or stylistic indicators alone; false certainty in attribution assessments has caused serious diplomatic and policy errors
+- do not eliminate the false-flag hypothesis without explicitly addressing it — it must be evaluated, not merely mentioned
+- do not allow 'who benefits' (cui bono) to drive attribution without corroborating behavioral or technical evidence; cui bono identifies candidates, not conclusions
+- do not suppress alternative hypotheses once the lead is identified; they must remain live until definitively ruled out by evidence
 
 ## Key discipline
 

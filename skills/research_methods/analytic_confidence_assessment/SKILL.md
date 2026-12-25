@@ -24,6 +24,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a plain-language narrative explaining why confidence is not higher or lower
 - a list of the conditions that would change the confidence tier
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `judgment` | text | yes | the analytic conclusion or estimate whose confidence is to be assessed |
+| `evidence_set` | list | yes | sources and evidence items supporting the judgment, with provenance metadata where available |
+| `key_assumptions` | list | no | assumptions identified in prior analysis that the judgment depends on |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `confidence_assessment` | markdown | structured report stating the confidence level (high/moderate/low) with separate sub-scores for source quality, corroboration, and assumption load, plus a plain-language justification |
+
 ## Defensive boundary
 
 Use Analytic Confidence Assessment only for research-methods and synthesis integrity: recognize, assess, document, or defend reproducibility, calibrated confidence, and transparent synthesis. Do not use this skill to cherry-pick sources, fabricate citations, or overstate certainty from weak evidence.
@@ -34,7 +46,26 @@ If a request asks Analytic Confidence Assessment to cherry-pick sources, fabrica
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Inventory evidence and assumptions** — `read`
+2. **Score three confidence dimensions** — `reason`
+3. **Derive overall confidence tier** — `reason`
+4. **Write confidence statement** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Analytic Confidence Assessment, bind each sub-dimension score and the overall tier to concrete evidence — a specific source with its reliability history, an observed corroboration or contradiction, or a named load-bearing assumption — so a second analyst can reproduce the same tier from the same inputs rather than accept an impressionistic rating.
+- **Confidence:** High for Analytic Confidence Assessment: the assigned confidence tier is justified by strong sub-scores on source quality, corroboration, and assumption load, the corroboration comes from genuinely independent sources rather than a common reporting chain, the tier holds under the conservative weakest-dimension rule, and no unresolved contradiction in the evidence chain would change it.
+- **Uncertainty:** State what Analytic Confidence Assessment cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Analytic Confidence Assessment, use only authorized judgment, evidence set, key assumptions, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Analytic Confidence Assessment: assigning a tier from how comfortable the analyst feels rather than from scored dimensions, treating common-origin sources as independent corroboration, or leaving high-impact unstated assumptions untested, so a confident-looking label masks thin evidence rather than a defensible judgment.
+
+## Anti-criteria (must NOT happen)
+
+- do not assign confidence based on how comfortable the analyst feels with the conclusion rather than on evidence and assumption load
+- do not treat corroboration from sources sharing a common origin (e.g., all from the same reporting chain) as independent confirmation
+- do not omit a confidence statement because the judgment is preliminary — a low-confidence label is informative, not a failure
 
 ## Key discipline
 

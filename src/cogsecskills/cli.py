@@ -6,10 +6,12 @@ this file only parses arguments, calls them, and prints results.
 Usage::
 
     python -m cogsecskills list [--group G] [--status S]
-    python -m cogsecskills show <skill-id>
+    python -m cogsecskills show <skill-id> [--markdown]
     python -m cogsecskills validate
     python -m cogsecskills report
-    python -m cogsecskills route "free text need" [--limit N]
+    python -m cogsecskills route "free text need" [--limit N] [--details]
+    python -m cogsecskills search "free text query" [--group G] [--limit N]
+    python -m cogsecskills check
     python -m cogsecskills catalogue --markdown [--output docs/catalogue.md]
     python -m cogsecskills doctor
     python -m cogsecskills definitions --write|--check
@@ -57,16 +59,20 @@ from cogsecskills.authoring.author import (
 from cogsecskills.authoring.definitions import check_definitions, write_definitions
 from cogsecskills.authoring.scaffold import scaffold_skill
 from cogsecskills.core.config import load_config
-from cogsecskills.core.loader import discover_skills
+from cogsecskills.core.loader import discover_skills, skills_root
 from cogsecskills.core.locate import resolve_root
+from cogsecskills.core.paths import contained_path, skill_components
 from cogsecskills.core.registry import load_registry
 from cogsecskills.core.spec import SkillSpec
+from cogsecskills.quality.checks import run_library_checks
 from cogsecskills.quality.insights import (
     DEFAULT_ROUTE_LIMIT,
+    DEFAULT_SEARCH_LIMIT,
     doctor,
     library_stats,
     render_catalogue_markdown,
     route_query,
+    search_library,
 )
 from cogsecskills.runtime_eval import (
     MODES,
@@ -119,6 +125,17 @@ def _cmd_list(args: argparse.Namespace) -> int:
 
 
 def _cmd_show(args: argparse.Namespace) -> int:
+    if getattr(args, "markdown", False):
+        for spec in discover_skills(args.root):
+            if spec.id == args.skill_id:
+                group, slug = skill_components(spec.id, spec.group)
+                path = contained_path(
+                    skills_root(args.root), Path(group) / slug / "SKILL.md"
+                )
+                print(path.read_text(encoding="utf-8"), end="")
+                return 0
+        print(f"skill {args.skill_id} has no rendered SKILL.md")
+        return 1
     for spec in discover_skills(args.root):
         if spec.id == args.skill_id:
             print(json.dumps(_spec_dict(spec), indent=2))
@@ -167,6 +184,11 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     return 0 if result.ok else 1
 
 
+def _skill_relative_doc(spec: SkillSpec) -> str:
+    group, slug = skill_components(spec.id, spec.group)
+    return f"skills/{group}/{slug}/SKILL.md"
+
+
 def _cmd_route(args: argparse.Namespace) -> int:
     matches = route_query(args.query, root=args.root, limit=args.limit)
     if not matches:
@@ -176,24 +198,66 @@ def _cmd_route(args: argparse.Namespace) -> int:
         print(f"no skill matches: {args.query!r}")
         return 1
     if args.format == "json":
-        payload = {
-            "query": args.query,
-            "count": len(matches),
-            "matches": [
-                {
-                    "skill_id": spec.id,
-                    "name": spec.name,
-                    "group": spec.group,
-                    "score": score,
-                }
-                for spec, score in matches
-            ],
-        }
+        rows = []
+        for spec, score in matches:
+            row: dict[str, object] = {
+                "skill_id": spec.id,
+                "name": spec.name,
+                "group": spec.group,
+                "score": score,
+            }
+            if getattr(args, "details", False):
+                row.update(
+                    {
+                        "path": _skill_relative_doc(spec),
+                        "summary": spec.summary,
+                        "triggers": list(spec.triggers),
+                    }
+                )
+            rows.append(row)
+        payload = {"query": args.query, "count": len(matches), "matches": rows}
         print(json.dumps(payload, indent=2))
         return 0
     print(f"skills matching {args.query!r}:")
     for spec, score in matches:
         print(f"  [{score:3}] {spec.id:48}  {spec.name}")
+        if getattr(args, "details", False):
+            print(f"        group: {spec.group} · path: {_skill_relative_doc(spec)}")
+            print(f"        {spec.summary}")
+    return 0
+
+
+def _cmd_search(args: argparse.Namespace) -> int:
+    hits = search_library(
+        args.query, root=args.root, group=args.group, limit=args.limit
+    )
+    if args.format == "json":
+        payload = {
+            "query": args.query,
+            "count": len(hits),
+            "matches": [
+                {
+                    "skill_id": hit.spec.id,
+                    "name": hit.spec.name,
+                    "group": hit.spec.group,
+                    "score": hit.score,
+                    "matched_fields": list(hit.matched_fields),
+                    "summary": hit.spec.summary,
+                    "path": _skill_relative_doc(hit.spec),
+                }
+                for hit in hits
+            ],
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+    if not hits:
+        print(f"no skill matches: {args.query!r}")
+        return 1
+    print(f"search results for {args.query!r}:")
+    for hit in hits:
+        fields = ", ".join(hit.matched_fields)
+        print(f"  [{hit.score:3}] {hit.spec.id:48}  {hit.spec.name}")
+        print(f"        matched: {fields} · path: {_skill_relative_doc(hit.spec)}")
     return 0
 
 
@@ -253,6 +317,23 @@ def _cmd_catalogue(args: argparse.Namespace) -> int:
         return 0
     print(markdown)
     return 0
+
+
+def _cmd_check(args: argparse.Namespace) -> int:
+    report = run_library_checks(args.root)
+    if args.format == "json":
+        print(json.dumps(report.to_dict(), indent=2))
+        return 0 if report.ok else 1
+    for gate in report.gates:
+        status = "PASS" if gate.ok else "FAIL"
+        print(f"{status:4}  {gate.name:18}  {gate.detail}")
+        if not gate.ok:
+            for finding in gate.findings[:20]:
+                print(f"        {finding}")
+            if len(gate.findings) > 20:
+                print(f"        … {len(gate.findings) - 20} more")
+    print(f"\n{report.passed_count}/{len(report.gates)} gates passed")
+    return 0 if report.ok else 1
 
 
 def _cmd_doctor(args: argparse.Namespace) -> int:
@@ -595,6 +676,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_show = sub.add_parser("show", help="show one skill")
     p_show.add_argument("skill_id")
+    p_show.add_argument(
+        "--markdown",
+        action="store_true",
+        help="print the rendered SKILL.md instead of the JSON contract",
+    )
     p_show.set_defaults(func=_cmd_show)
 
     p_validate = sub.add_parser("validate", help="validate the library")
@@ -645,7 +731,39 @@ def build_parser() -> argparse.ArgumentParser:
         default="text",
         help="output format (default: text)",
     )
+    p_route.add_argument(
+        "--details",
+        action="store_true",
+        help="include summary, path, and trigger details in output",
+    )
     p_route.set_defaults(func=_cmd_route)
+
+    p_search = sub.add_parser(
+        "search", help="search skill names, triggers, tags, and metadata"
+    )
+    p_search.add_argument("query")
+    p_search.add_argument("--group", help="restrict results to one group")
+    p_search.add_argument(
+        "--limit", type=_nonnegative_integer, default=DEFAULT_SEARCH_LIMIT
+    )
+    p_search.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_search.set_defaults(func=_cmd_search)
+
+    p_check = sub.add_parser(
+        "check", help="run every repository validation and generated-file gate"
+    )
+    p_check.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_check.set_defaults(func=_cmd_check)
 
     sub.add_parser("stats", help="library statistics (JSON)").set_defaults(
         func=_cmd_stats

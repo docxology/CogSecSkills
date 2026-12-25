@@ -27,6 +27,20 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a content and identity indicator profile: profile image reverse-search result, biographic inconsistency, language register inconsistency, topic monoculture
 - a confidence-tiered verdict: likely inauthentic / possible inauthentic / insufficient evidence / likely authentic
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `account_identifier` | text | yes | Username, URL, or account ID on the platform being investigated |
+| `platform` | text | yes | The social media platform or online community where the account operates |
+| `related_accounts` | list | no | Other accounts suspected of being part of the same coordinated network, if already identified |
+| `narrative_context` | text | no | The information operation or narrative environment where the account is being encountered |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `indicator_assessment` | table | Table of evaluated indicators across behavioral, temporal, network, and content dimensions, each rated as present, absent, or unknown |
+| `inauthenticity_report` | markdown | Structured report: flagged indicators, alternative explanations considered, confidence tier, and recommended action |
+
 ## Defensive boundary
 
 Use Sock-Puppet Detection only for OSINT integrity and source-verification defense: recognize, assess, document, or defend source provenance, privacy, chain of custody, and public-source accountability. Do not use this skill to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.
@@ -37,7 +51,27 @@ If a request asks Sock-Puppet Detection to dox, deanonymize, harass, bypass acce
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Collect account baseline data** — `read`
+2. **Run cross-platform and image lookups** — `web`
+3. **Apply indicator framework** — `reason`
+4. **Synthesize verdict and disposition** — `reason`, `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Sock-Puppet Detection, tie every flagged indicator in the assessment to concrete evidence — the archived creation date, posting-pace data, follower-growth curve, reverse-image result, or interaction-cluster overlap that supports it — record alternative explanations considered, and treat account signals as support for a hypothesis rather than a definitive identification, because an unsupported inauthenticity label is speculation, not evidence.
+- **Confidence:** High for Sock-Puppet Detection: indicators converge across the behavioral, temporal, network, and content classes rather than resting on any single signature, the account is compared against an authentic baseline from the same community, alternative explanations such as an obsessive lone real user are weighed and excluded, and no unresolved contradiction would change the inauthenticity verdict.
+- **Uncertainty:** State what Sock-Puppet Detection cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Sock-Puppet Detection, use only authorized account identifier, platform, related accounts, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Sock-Puppet Detection: labelling an account inauthentic from one indicator such as high posting volume or a stock-looking photo, conflating automation with inauthenticity, or publishing operator attribution from behavioral OSINT alone, so a hypothesis is mistaken for identification and legitimate adversarial speech risks being suppressed.
+
+## Anti-criteria (must NOT happen)
+
+- do not label an account inauthentic from a single indicator — high posting volume, new account age, or a stock-looking profile photo each have innocent explanations in isolation
+- do not conflate automation (bot) with inauthenticity (sock puppet) — a bot can post for an authentic person, and a sock puppet can post manually
+- do not use this technique to suppress legitimate political speech — the standard is coordinated inauthentic behavior, not simply unpopular or adversarial viewpoints
+- do not publish attribution to a specific operator without corroborating intelligence beyond behavioral OSINT — account signals support a hypothesis, not a definitive identification
 
 ## Key discipline
 

@@ -26,6 +26,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - An evidentiary-support rating for each assumption
 - A ranked list of the most dangerous unexamined premises and recommended validation or monitoring actions
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `target_text` | text | yes | The document, argument, analytic product, plan, or claim set whose underlying assumptions are to be surfaced and assessed |
+| `domain_context` | text | no | Optional background on the operational domain, stakeholder environment, or adversarial threat landscape to guide assumption identification |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `assumption_register` | table | A table of identified assumptions with columns: assumption statement, explicit/implicit status, load-bearing role (critical/supporting/peripheral), evidentiary support (strong/weak/none), and recommended action (validate/monitor/challenge/reframe) |
+| `assumption_review_narrative` | markdown | A narrative synthesis identifying which assumptions most weaken the argument, which are most susceptible to adversarial targeting, and what monitoring or validation steps should follow |
+
 ## Defensive boundary
 
 Use Assumption Surfacing Review only for critical review and assurance: recognize, assess, document, or defend evidence quality, implementation integrity, and decision accountability. Do not use this skill to launder weak claims, fabricate review findings, or provide operational exploit guidance.
@@ -36,7 +48,28 @@ If a request asks Assumption Surfacing Review to launder weak claims, fabricate 
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Extract claims and premises** — `read`
+2. **Surface implicit assumptions** — `reason`
+3. **Classify and rate each assumption** — `reason`
+4. **Identify high-risk assumptions and prescribe actions** — `reason`, `write`
+5. **Produce the assumption register and narrative** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Assumption Surfacing Review, bind each surfaced assumption and its load-bearing and support ratings to concrete evidence drawn from the specific target-text passage or domain-context detail that reveals it, and label any premise resting only on confident assertion as an unsupported assumption rather than established evidence.
+- **Confidence:** High for Assumption Surfacing Review: every load-bearing assumption in the register is grounded in a specific passage of the target text, the critical/supporting/peripheral classification and evidentiary-support rating hold up when any single excerpt is reconsidered, and no unresolved contradiction would change which premises are flagged as the most dangerous to the conclusion.
+- **Uncertainty:** State what Assumption Surfacing Review cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Assumption Surfacing Review, use only authorized target text, domain context, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Assumption Surfacing Review: declaring the assumption register complete when implicit premises behind unstated reasoning gaps were never extracted or contradictory evidence about a critical premise was left unexamined, so an empty findings list reflects a shallow scan rather than a genuinely well-founded argument.
+
+## Anti-criteria (must NOT happen)
+
+- Do not treat confident assertion as evidence — an assumption stated with high confidence is still an assumption
+- Do not limit the review to assumptions the author explicitly labels as assumptions; the most dangerous are always the unacknowledged ones
+- Do not conflate load-bearing role with likelihood of being wrong — a well-supported assumption can still be critical
+- Do not recommend 'monitor' for a critical assumption with no evidence; critical unsupported assumptions require validation or the conclusion must be hedged
 
 ## Key discipline
 

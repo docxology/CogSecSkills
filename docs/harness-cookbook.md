@@ -29,23 +29,24 @@ below exist so that those contracts survive the trip into a harness intact.
 Every harness follows the same loop. The harness name only changes *how* tool
 verbs are bound; it never changes the skill's defensive contract.
 
-1. Route the user request to a skill id.
-2. Inspect the selected skill so you load the correct group and slug.
+1. Route the user request to a skill id (or `search` metadata when browsing).
+2. Inspect the selected skill so you load the correct group and slug; use
+   `show <id> --markdown` for the self-contained `SKILL.md` entry point.
 3. Load `SKILL.md`, `workflow.md`, and the adapter listed for your harness in `skill.yaml`.
 4. Produce only the bounded defensive output declared by the skill — no extra
    fields, no inferred capabilities.
 5. Label evidence, inference, confidence, and uncertainty in the answer.
-6. Use `cogsecskills scenarios --check`, `cogsecskills examples --check`, and
-   `cogsecskills dashboard --check` as local drift checks before treating
+6. Run `cogsecskills check` (or the focused `--check` gates) before treating
    fixtures as current.
 
-The two commands below cover steps 1 and 2 — route a free-text request, then
-show the resolved skill so you can confirm the group and slug before loading any
-files:
+The commands below cover steps 1 and 2 — route a free-text request (or search
+metadata), then show the resolved skill so you can confirm the group and slug
+before loading any files:
 
 ```bash
-PYTHONPATH="src:." python -m cogsecskills route "trace a claim to its earliest source"
-PYTHONPATH="src:." python -m cogsecskills show osint_integrity.claim_provenance_verification
+ PYTHONPATH="src:." python -m cogsecskills route "trace a claim to its earliest source"
+ PYTHONPATH="src:." python -m cogsecskills search "claim provenance"
+ PYTHONPATH="src:." python -m cogsecskills show osint_integrity.claim_provenance_verification
 ```
 
 `route` returns a skill id; `show` prints that skill's boundary, evidence

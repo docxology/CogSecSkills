@@ -24,6 +24,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a completeness audit showing which pairs overlap, which were merged, and whether any logical remainder (unaddressed possibility) was identified
 - a clear distinguishing claim for each hypothesis that enables targeted evidence collection
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `evidence_set` | list | yes | The collection of observations, reporting items, or anomalies to be explained — each as a distinct numbered item |
+| `initial_hypotheses` | list | no | Any hypotheses already under consideration; MHG will check these for mutual exclusivity and completeness and augment them |
+| `domain_context` | text | no | Background information about the actor space, base rates, and analytic context that constrains plausible hypotheses |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `hypothesis_set` | markdown | A labeled, MECE list of hypotheses (H1, H2, …, Hn), each with a one-paragraph description, its key distinguishing claim, and the evidence most relevant to it |
+| `completeness_check` | markdown | A structured audit documenting: (a) the MECE test result for each pair of hypotheses, (b) any logical remainder (the space not covered by any hypothesis), and (c) hypotheses that overlap and were merged or split |
+
 ## Defensive boundary
 
 Use Multiple Hypothesis Generation only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -34,7 +47,26 @@ If a request asks Multiple Hypothesis Generation to force a preferred conclusion
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Inventory the evidence and initial frame** — `read`
+2. **Generate a candidate hypothesis set** — `reason`
+3. **Apply MECE discipline** — `reason`
+4. **Emit labeled hypothesis set and completeness audit** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Multiple Hypothesis Generation, ground each hypothesis and the completeness audit in concrete evidence from the evidence set, initial hypotheses, and domain context, recording every merge, split, and identified gap; a hypothesis admitted or excluded without evidence tied to its distinguishing claim weakens the MECE guarantee and must be documented as such.
+- **Confidence:** High for Multiple Hypothesis Generation: the hypothesis set passes pairwise mutual-exclusivity testing, the collective-exhaustiveness check includes an explicit residual for the uncovered logical space, each hypothesis carries a unique distinguishing claim, and no unresolved overlap or remainder would change the completeness of the set before evaluation begins.
+- **Uncertainty:** State what Multiple Hypothesis Generation cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Multiple Hypothesis Generation, use only authorized evidence set, initial hypotheses, domain context, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Multiple Hypothesis Generation: declaring the set complete when no test for a logical remainder was run or low-probability but possible explanations were excluded on perceived likelihood, leaving an artificially narrow set that confirmation bias can then exploit downstream in ACH.
+
+## Anti-criteria (must NOT happen)
+
+- do not allow the perceived likelihood of a hypothesis to determine whether it is included — low-probability hypotheses belong in the set if they are logically possible given the evidence
+- do not declare the hypothesis set complete without explicitly testing for a logical remainder (the space covered by none of the stated hypotheses)
+- do not merge two hypotheses that lead to different action recommendations, even if their descriptions sound similar
 
 ## Key discipline
 

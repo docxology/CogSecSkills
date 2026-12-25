@@ -52,13 +52,14 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route` found no match, `show` got an unknown id or missing implemented spec, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, or `author-batch` had at least one failed definition. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search` found no match, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, or `author-batch` had at least one failed definition. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
 
-`validate`, `doctor`, `scaffold`, `author`, `author-batch`, and `definitions`
-load `cogsecskills.yaml` (via `cogsecskills.core.config.load_config`) and honour its
+`validate`, `doctor`, `check`, `scaffold`, `author`, `author-batch`, and
+`definitions` load `cogsecskills.yaml` (via
+`cogsecskills.core.config.load_config`) and honour its
 `harnesses` list and `quality` thresholds. Harness names must be unique safe path components;
 quality counts must be nonnegative integers and reference policy a YAML boolean. With no config file the defaults are
 used: harnesses `claude, codex, hermes`, `min_workflow_steps: 3`,
@@ -143,7 +144,16 @@ cogsecskills show sat.sorting
 }
 ```
 
-A registry-only planned entry has `"note": "not yet built on disk"` and exits `0`.
+ A registry-only planned entry has `"note": "not yet built on disk"` and exits `0`.
+
+Pass `--markdown` to print the rendered `SKILL.md` for an on-disk skill instead
+of its JSON contract. That document now carries the self-contained entry point:
+inputs/outputs tables, a numbered procedure outline, the minimum quality gate,
+and anti-criteria, alongside the defensive boundary and harness links.
+
+```bash
+cogsecskills show sat.analysis_of_competing_hypotheses --markdown
+```
 
 ---
 
@@ -599,16 +609,17 @@ Only skills with a positive score are returned. An exact skill id
 other matches in descending score order. Scores measure lexical overlap, not
 analytic confidence.
 
-```
-cogsecskills route <query> [--limit N] [--format text|json]
-```
+ ```
+ cogsecskills route <query> [--limit N] [--format text|json] [--details]
+ ```
 
 | Argument / flag | Meaning |
 | --- | --- |
 | `query` | The free-text need (quote it if it contains spaces). |
 | `--limit N` | Maximum number of matches to return. Default `5`. |
-| `--format text` | (default) Human-readable `[score] id  name` rows. |
-| `--format json` | Machine-readable JSON payload with `query`, `count`, and `matches` array. In JSON mode, no matches returns `{"matches": [], "count": 0}` and exit `0` (not `1`). |
+ | `--format text` | (default) Human-readable `[score] id  name` rows. |
+ | `--format json` | Machine-readable JSON payload with `query`, `count`, and `matches` array. In JSON mode, no matches returns `{"matches": [], "count": 0}` and exit `0` (not `1`). |
+ | `--details` | Add `path`, `summary`, and `triggers` to each JSON match, and a group/path/summary line under each text row. |
 
 Each match is printed as `[score] id  name`, with an exact id match first and
 remaining matches in descending score order. With no matches, text mode
@@ -626,6 +637,54 @@ skills matching 'detect manipulation in a message':
   [630] information_environment.platform_affordance_risk_assessment  Platform Affordance Risk Assessment
   [540] cognitive_security.propaganda_technique_classification  Propaganda Technique Classification
   [540] information_environment.coordinated_inauthentic_behavior_detection  Coordinated Inauthentic Behavior Detection
+```
+
+ ---
+
+### `search` — full-text discovery over skill metadata
+
+Search across skill ids, names, triggers, tags, summary/description,
+references, and group with field-weighted token scoring. The id and name carry
+the strongest weights, followed by triggers, tags, summary, references, and
+group. A verbatim phrase match adds a bonus so an exact phrase outranks
+incidental token overlap. Use `search` when you want to browse by keyword;
+use `route` when you have a task description and want the top candidates.
+
+```
+cogsecskills search <query> [--group G] [--limit N] [--format text|json]
+```
+
+| Argument / flag | Meaning |
+| --- | --- |
+| `query` | Free-text search terms (quote multi-word queries). |
+| `--group G` | Restrict hits to a taxonomy group (for example `sat`). |
+| `--limit N` | Maximum hits; default `20`; `0` returns no results. |
+| `--format text` | (default) Score, id, name, matched fields, and skill path. |
+| `--format json` | JSON payload with `query`, `count`, and `matches` (`skill_id`, `name`, `group`, `score`, `matched_fields`, `summary`, `path`). |
+
+Text mode exits `1` when nothing matches; JSON mode returns `count: 0` and exits
+`0`. No-match queries containing only stop words also return no hits.
+
+```bash
+cogsecskills search "analysis of competing hypotheses" --group sat --limit 1 --format json
+```
+
+```json
+{
+  "query": "analysis of competing hypotheses",
+  "count": 1,
+  "matches": [
+    {
+      "skill_id": "sat.analysis_of_competing_hypotheses",
+      "name": "Analysis of Competing Hypotheses (ACH)",
+      "group": "sat",
+      "score": 93,
+      "matched_fields": ["id", "name", "triggers", "summary", "references"],
+      "summary": "Score rival explanations and hypotheses against every observation by diagnosticity to disconfirm each alternative and find the least-disconfirmed explanation.",
+      "path": "skills/sat/analysis_of_competing_hypotheses/SKILL.md"
+    }
+  ]
+}
 ```
 
 ---
@@ -818,9 +877,41 @@ cogsecskills doctor --format json
 }
 ```
 
-The payload separates the validation and quality halves, each with its tally and
-issue list; the top-level `ok` mirrors the exit code (`1` on validation errors
-or quality findings).
+ The payload separates the validation and quality halves, each with its tally and
+ issue list; the top-level `ok` mirrors the exit code (`1` on validation errors
+ or quality findings).
+
+---
+
+### `check` — run every repository gate in one command
+
+Run the full local gate set in a fixed order: `validate`, `doctor`,
+`definitions`, `scenarios`, `examples`, `evals`, `dashboard`,
+`release-metadata`, `catalogue`, and `manuscript-assets`. Each gate is reported
+independently so a failure in one does not hide the others. Use this before
+opening a PR or handing a candidate to another harness.
+
+```
+cogsecskills check [--format text|json]
+```
+
+Text output prints `PASS`/`FAIL`, the gate name, and a one-line detail, followed
+by up to 20 findings for each failed gate and a final `passed/total gates passed`
+line. JSON output returns:
+
+```json
+{
+  "ok": true,
+  "passed": 10,
+  "failed": 0,
+  "gates": [
+    {"name": "validate", "ok": true, "detail": "0 error(s), 0 warning(s)", "findings": []}
+  ]
+}
+```
+
+Exit `0` only when every gate passes and `1` otherwise. `--format json` makes
+the command usable in CI wrappers without scraping human text.
 
 ---
 

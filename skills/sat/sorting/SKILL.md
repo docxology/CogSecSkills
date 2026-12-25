@@ -24,6 +24,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - cluster labels that name the dominant groupings in the evidence
 - a flagged outlier list with analytic notes on why each item is anomalous
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `evidence_set` | list | yes | the collection of evidence items, indicators, or data points to be sorted |
+| `sort_dimensions` | list | no | analyst-selected attributes to sort by (e.g., date, source reliability, geography, significance); if omitted the agent proposes dimensions |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `sorted_table` | table | evidence items reorganized by the selected dimensions with cluster labels |
+| `outlier_flags` | markdown | items that do not fit dominant clusters, with analytic significance noted |
+
 ## Defensive boundary
 
 Use Sorting only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -34,7 +46,26 @@ If a request asks Sorting to force a preferred conclusion, hide uncertainty, or 
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Inventory the evidence** — `read`
+2. **Select and apply sort dimensions** — `reason`
+3. **Identify clusters and outliers** — `reason`, `write`
+4. **Produce sorted table and outlier flags** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Sorting, bind every cluster label and every outlier flag to concrete evidence from a specific item in the evidence set, citing the attribute value or source excerpt that places it in or outside a cluster, and record which dimension was primary so reviewers can re-sort and test whether the anomaly survives.
+- **Confidence:** High for Sorting: the cluster labels and outlier flags are each grounded in evidence items whose attributes were inventoried before any sorting dimension was chosen, the same clusters and anomalies recur under independently selected primary and secondary axes, and no unresolved contradiction in the underlying data would change which items the technique flags as anomalous.
+- **Uncertainty:** State what Sorting cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Sorting, use only authorized evidence set, sort dimensions, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Sorting: declaring the sorted table complete when the sort dimensions were picked after viewing the data to favour a hypothesis, or when flagged outliers were dropped without written justification, so the structure reflects the analyst's expectation rather than the genuine distribution of the evidence.
+
+## Anti-criteria (must NOT happen)
+
+- do not select sort dimensions after viewing the data in a way that guarantees the preferred hypothesis dominates — dimension selection must precede sorting
+- do not discard outliers without written justification; unexplained outliers are the technique's most valuable output
+- do not collapse all items into a single undifferentiated list if multiple meaningful dimensions exist
 
 ## Key discipline
 

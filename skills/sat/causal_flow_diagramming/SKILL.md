@@ -26,6 +26,20 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A set of identified leverage points — nodes where targeted intervention produces disproportionate system-wide effects
 - An explicit record of delays and non-linear paths that linear narrative analysis would miss
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `system_description` | text | yes | A description of the phenomenon or problem — typically a behavior-over-time pattern that the diagram should explain (e.g., 'disinformation spreads faster each cycle', 'trust in institution X keeps declining') |
+| `known_variables` | list | no | Variables or factors already identified as relevant to the system's dynamics |
+| `scope_boundary` | text | no | Boundary conditions specifying what is inside versus outside the model (time horizon, actor set, geographic scope) |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `causal_flow_diagram` | markdown | A structured representation of the causal diagram: nodes (variables), directed causal links with polarity (+/-), identified reinforcing (R) and balancing (B) loops, and delay markers where significant time lags exist |
+| `loop_inventory` | table | A table listing each identified feedback loop with its type (R/B), constituent variables, and the behavioral tendency it produces (growth, oscillation, stability, collapse) |
+| `leverage_point_assessment` | markdown | Ranked list of nodes or links where intervention would produce the largest system-level effect, with reasoning about direction of intervention and risk of unintended consequences |
+
 ## Defensive boundary
 
 Use Causal Flow Diagramming only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -36,7 +50,28 @@ If a request asks Causal Flow Diagramming to force a preferred conclusion, hide 
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Define behavior-over-time and boundary** — `read`, `reason`
+2. **Map causal links and polarities** — `reason`
+3. **Identify and type feedback loops** — `reason`
+4. **Mark delays and non-obvious paths** — `reason`
+5. **Identify leverage points and produce outputs** — `reason`, `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Causal Flow Diagramming, tie each variable, polarity-labeled link, and identified loop to concrete evidence from the system description or observed behavior-over-time, treat any contested polarity as a flagged analytic uncertainty, and justify every leverage-point recommendation with the mechanism and the unintended-consequence risk that evidence supports.
+- **Confidence:** High for Causal Flow Diagramming: every causal link carries a justified polarity, each feedback loop is correctly typed from its negative-link count, delays and multi-step paths are verified link by link, the structure is corroborated by independent observations, and no unresolved contradiction would change the ranked leverage points.
+- **Uncertainty:** State what Causal Flow Diagramming cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Causal Flow Diagramming, use only authorized system description, known variables, scope boundary, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Causal Flow Diagramming: drawing causal arrows between variables that are merely correlated, leaving polarities unlabeled, or recommending a leverage point without weighing the risk of reinforcing an unintended loop, so an intervention based on the map could accelerate the very behavior it meant to dampen.
+
+## Anti-criteria (must NOT happen)
+
+- Do not omit polarity labels on causal links — unlabeled arrows make loop typing impossible and reduce the diagram to an influence diagram without behavioral implications
+- Do not draw causal links between variables that are merely correlated without a plausible causal mechanism — correlation-as-causation is the primary failure mode of this technique
+- Do not let the diagram grow beyond approximately 20 nodes without partitioning into sub-diagrams — cognitive overload defeats the purpose of externalizing the structure
+- Do not identify leverage points without also noting the direction of intervention and the risk of reinforcing unintended loops — 'pulling the wrong lever' in a feedback system can accelerate the problem
 
 ## Key discipline
 

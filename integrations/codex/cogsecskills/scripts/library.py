@@ -6,8 +6,8 @@ import subprocess
 import sys
 
 
-_COMMANDS = ("route", "list", "show")
-_USAGE = "usage: library.py {route,list,show} [arguments]"
+_COMMANDS = ("route", "list", "show", "search")
+_USAGE = "usage: library.py {route,list,show,search} [arguments]"
 _TIMEOUT_SECONDS = 30
 
 # Use the runner from this checkout and dependencies from its prepared environment.
@@ -38,7 +38,7 @@ def main() -> int:
         print(_USAGE)
         return 0
     if not args or args[0] not in _COMMANDS:
-        return _error(f"expected route, list, or show. {_USAGE}", status=2)
+        return _error(f"expected route, list, show, or search. {_USAGE}", status=2)
 
     root = Path(__file__).resolve().parent.joinpath("../../../..").resolve()
     if not (root / "src/cogsecskills/cli.py").is_file():

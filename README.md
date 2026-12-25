@@ -29,13 +29,17 @@ cd CogSecSkills
 uv sync --locked
 uv run python -m cogsecskills validate     # 0 errors over all 156 skills
 
-# Find the right skill for an analytic need, then inspect it
-uv run python -m cogsecskills route "verify a viral claim before sharing it"
-uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses
+# Find the right skill by keyword or task, then read its entry point
+uv run python -m cogsecskills search "competing hypotheses" --group sat
+uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
+uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdown
+uv run python -m cogsecskills check   # all validation and drift gates
 ```
 
 To connect an agent harness, point it at `skills/<group>/<slug>/SKILL.md`, run
 `workflow.md`, and bind tools through the adapter path in the `skill.yaml` harness map.
+Each `SKILL.md` carries its inputs/outputs contract, numbered procedure outline,
+minimum quality gate, and anti-criteria so the entry point is self-contained.
 The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).

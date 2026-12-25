@@ -26,6 +26,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - the manipulation vectors (narrative frames, emotional appeals, messenger types) most likely to exploit each high-exposure belief
 - a prioritized intervention menu for defenders (prebunking, counter-messaging, source diversification, social norm reframing)
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `audience_profile` | text | yes | Description of the target audience: demographics, information diet, prior belief commitments, cultural context |
+| `belief_inventory` | list | yes | A list or structured description of beliefs the audience holds that are relevant to the defensive concern |
+| `adversary_playbook` | text | no | Known or suspected adversary manipulation techniques and narratives relevant to this audience |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `belief_attack_surface_map` | table | Ranked table of belief clusters scored on vulnerability dimensions (evidence thinness, emotional salience, identity anchoring, social proof dependence) with exposure rating and recommended defensive action |
+| `priority_interventions` | markdown | Narrative summary of the top vulnerable belief areas, the specific manipulation vectors most likely to target them, and prioritized defensive recommendations |
+
 ## Defensive boundary
 
 Use Belief Attack-Surface Mapping only for cognitive-security defense: recognize, assess, document, or defend audiences, decision-makers, and public discourse. Do not use this skill to increase persuasive impact, exploit audience vulnerabilities, or optimize narrative manipulation.
@@ -36,7 +49,27 @@ If a request asks Belief Attack-Surface Mapping to increase persuasive impact, e
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Ingest audience and belief landscape** — `read`
+2. **Score each belief on vulnerability dimensions** — `reason`
+3. **Map manipulation vectors to vulnerable beliefs** — `reason`
+4. **Produce ranked map and defensive priorities** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Belief Attack-Surface Mapping, tie every exposure rating and every recommended intervention to concrete evidence from the audience profile, belief inventory, or adversary playbook that justifies each dimension score, and distinguish observed belief commitments from inferred vulnerability so the map is not mistaken for a targeting document.
+- **Confidence:** High for Belief Attack-Surface Mapping: each high-exposure belief in the ranked map scores consistently across the four independent vulnerability dimensions — evidence thinness, emotional salience, identity anchoring, and social-proof dependence — the exposure ranking is stable when any single dimension score is set aside, and no unresolved contradiction in the audience profile would change the defensive prioritization.
+- **Uncertainty:** State what Belief Attack-Surface Mapping cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Belief Attack-Surface Mapping, use only authorized audience profile, belief inventory, adversary playbook, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Belief Attack-Surface Mapping: treating the ranked map as defensible when beliefs were scored on only one dimension or the audience's information environment was never characterized, so a belief flagged low-exposure is actually fragile, or a recommended intervention carries unexamined backfire risk against an identity-anchored belief.
+
+## Anti-criteria (must NOT happen)
+
+- do not treat this map as a targeting document — it is a defensive tool and must not be used to design manipulation campaigns
+- do not rank beliefs by political valence or policy preference — vulnerability is an epistemic property, not a content judgment
+- do not reduce all vulnerability to a single score without documenting the component dimension scores — defenders need the breakdown to choose the right intervention type
+- do not assume high emotional salience alone equals high vulnerability — emotional investment can also motivate verification behavior
 
 ## Key discipline
 

@@ -28,8 +28,9 @@ This generated dashboard is a local navigation and drift surface. It summarizes 
 - Release gate: `release-metadata --check` -> `release metadata is current (local mode)`.
 - Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.
 - Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
-- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1621 passed`, `99.32% total coverage` with branch measurement enabled.
-- Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 53 source files`.
+- Composite gate: `check` -> `10/10 gates passed`.
+- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1632 passed`, `99.27% total coverage` with branch measurement enabled.
+- Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 54 source files`.
 
 ## Evidence Ladder
 

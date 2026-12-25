@@ -17,6 +17,7 @@ from cogsecskills.quality.insights import (
     library_stats,
     render_catalogue_markdown,
     route_query,
+    search_library,
 )
 
 
@@ -113,6 +114,29 @@ def test_route_limit_and_tag_match(tmp_path):
     matches = route_query("evidence", root=tmp_path, limit=1)
     assert len(matches) == 1
     assert matches[0][1] > 0
+
+
+def test_search_library_ranks_triggers_and_phrases(tmp_path):
+    _library(tmp_path)
+    hits = search_library("competing hypotheses", root=tmp_path)
+    assert hits
+    assert hits[0].spec.id == "sat.ach"
+    assert "triggers" in hits[0].matched_fields
+    assert hits[0].score > 0
+
+
+def test_search_library_exact_id_group_filter_and_limits(tmp_path):
+    _library(tmp_path)
+    assert search_library("sat.ach", root=tmp_path)[0].spec.id == "sat.ach"
+    osint_hits = search_library(
+        "evidence", root=tmp_path, group="osint_integrity", limit=5
+    )
+    assert [hit.spec.id for hit in osint_hits] == ["osint_integrity.verify"]
+    assert search_library("evidence", root=tmp_path, group="missing") == []
+    assert search_library("evidence", root=tmp_path, limit=0) == []
+    assert search_library("the and", root=tmp_path) == []
+    assert search_library("   ", root=tmp_path) == []
+    assert search_library("zzzznomatch", root=tmp_path) == []
 
 
 def test_library_stats_shape(tmp_path):
@@ -300,6 +324,98 @@ def test_cli_route_no_match_exit_1(tmp_path, capsys):
 
     _library(tmp_path)
     assert main(["--root", str(tmp_path), "route", "zzzznomatch"]) == 1
+
+
+def test_cli_search_text_and_json(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _library(tmp_path)
+    assert main(["--root", str(tmp_path), "search", "competing hypotheses"]) == 0
+    out = capsys.readouterr().out
+    assert "sat.ach" in out and "triggers" in out
+    assert "path: skills/sat/ach/SKILL.md" in out
+
+    assert (
+        main(
+            [
+                "--root",
+                str(tmp_path),
+                "search",
+                "evidence",
+                "--group",
+                "osint_integrity",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["count"] == 1
+    assert payload["matches"][0]["skill_id"] == "osint_integrity.verify"
+    assert payload["matches"][0]["path"] == ("skills/osint_integrity/verify/SKILL.md")
+    assert "summary" in payload["matches"][0]
+
+    assert main(["--root", str(tmp_path), "search", "zzzznomatch"]) == 1
+    assert "no skill matches" in capsys.readouterr().out
+    assert (
+        main(["--root", str(tmp_path), "search", "zzzznomatch", "--format", "json"])
+        == 0
+    )
+    assert json.loads(capsys.readouterr().out)["count"] == 0
+
+
+def test_cli_route_details_text_and_json(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _library(tmp_path)
+    assert (
+        main(
+            [
+                "--root",
+                str(tmp_path),
+                "route",
+                "competing hypotheses",
+                "--details",
+            ]
+        )
+        == 0
+    )
+    out = capsys.readouterr().out
+    assert "group: sat" in out
+    assert "skills/sat/ach/SKILL.md" in out
+    assert "Score evidence by diagnosticity" in out
+
+    assert (
+        main(
+            [
+                "--root",
+                str(tmp_path),
+                "route",
+                "competing hypotheses",
+                "--details",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    match = json.loads(capsys.readouterr().out)["matches"][0]
+    assert match["path"] == "skills/sat/ach/SKILL.md"
+    assert match["triggers"]
+    assert "summary" in match
+
+
+def test_cli_show_markdown(tmp_path, capsys):
+    from cogsecskills.cli import main
+
+    _library(tmp_path)
+    assert main(["--root", str(tmp_path), "show", "sat.ach", "--markdown"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("---")
+    assert "## Inputs and outputs" in out
+    assert main(["--root", str(tmp_path), "show", "sat.missing", "--markdown"]) == 1
+    assert "has no rendered SKILL.md" in capsys.readouterr().out
 
 
 def test_cli_doctor(tmp_path, capsys):

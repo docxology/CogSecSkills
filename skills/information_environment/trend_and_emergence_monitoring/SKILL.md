@@ -25,6 +25,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - escalation recommendations indicating which signals warrant deeper investigation (attribution, network mapping, content analysis)
 - a new baseline for the next monitoring cycle, enabling trend-over-time comparisons
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `monitoring_scope` | text | yes | Definition of the information space: topic domain, platform set, language(s), geographic focus, and time window for this monitoring cycle |
+| `watchlist` | list | no | Keywords, hashtags, account handles, or narrative themes that are priority signals for this monitoring cycle |
+| `baseline_report` | text | no | Prior monitoring cycle output establishing the baseline volume and topic distribution against which emergence is measured |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `signal_log` | table | Each detected signal with: signal type, observed platform, estimated volume or velocity, emergence stage (seeding/early-growth/acceleration/plateau), and initial authenticity assessment |
+| `monitoring_report` | markdown | Analyst narrative covering the top emerging signals, evidence for each, assessment of organic vs. coordinated origin, and escalation/follow-on recommendations |
+
 ## Defensive boundary
 
 Use Trend & Emergence Monitoring only for information-environment monitoring and platform-risk defense: recognize, assess, document, or defend platform integrity, narrative context, and authentic community behavior. Do not use this skill to amplify coordinated behavior, tune platform manipulation, or design inauthentic engagement.
@@ -35,7 +48,28 @@ If a request asks Trend & Emergence Monitoring to amplify coordinated behavior, 
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Refresh scope and baseline** — `read`
+2. **Collect current signals** — `search`, `web`
+3. **Detect and classify emergence** — `reason`
+4. **Assess authenticity and coordination** — `reason`
+5. **Produce report and update baseline** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Trend & Emergence Monitoring, tie each logged signal, emergence-stage classification, and escalation recommendation to concrete evidence from the supplied monitoring scope, watchlist, and baseline report, citing the specific velocity change or coordination indicator that supports it, and treat coordination signals as evidence of synthetic amplification rather than actor attribution.
+- **Confidence:** High for Trend & Emergence Monitoring: each escalated signal in the log clears the three-signal corroboration threshold across independent sources, shows velocity above the established baseline rather than mere volume, carries a defensible emergence-stage and organic-versus-coordinated assessment, and no unresolved contradiction would change which signals warrant deeper investigation.
+- **Uncertainty:** State what Trend & Emergence Monitoring cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Trend & Emergence Monitoring, use only authorized monitoring scope, watchlist, baseline report, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Trend & Emergence Monitoring: escalating a single-instance observation before the three-signal corroboration threshold is met, mistaking a consistently high-volume topic for emergence, or letting watchlist tunnel-vision suppress novel signals, so the early-warning output raises false alarms or misses genuine nascent narratives.
+
+## Anti-criteria (must NOT happen)
+
+- do not escalate a single-instance observation as an emerging trend — the three-signal corroboration threshold must be met before escalation
+- do not conflate high volume with emergence — a consistently high-volume topic is the baseline, not an emergence signal; only velocity above baseline constitutes emergence
+- do not attribute coordinated appearance to a state or non-state actor without separate attribution evidence — coordination indicators establish synthetic amplification, not actor identity
+- do not allow watchlist tunnel-vision to prevent detection of novel signals outside the existing watchlist — include an unstructured scan component each cycle
 
 ## Key discipline
 

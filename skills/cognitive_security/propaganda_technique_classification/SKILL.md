@@ -23,6 +23,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - a technique classification table mapping each excerpt to its canonical IPA/extended-taxonomy label, mechanism, and cognitive lever
 - an analytical interpretation of the overall technique mix, strategic intent, and countermeasures
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `content` | text | yes | The text, speech excerpt, advertisement, social media post, or media item to be analyzed for propaganda techniques |
+| `context_metadata` | text | no | Source, publication date, intended audience, platform, and any known campaign context that informs technique interpretation |
+| `taxonomy_scope` | text | no | Optional: restrict analysis to a specific taxonomy or technique family (IPA seven, Da San Martino et al. 2019 18-technique set, Bernays/Ellul framing, contemporary DISARM techniques) |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `technique_classification_table` | table | Table mapping each identified technique to: canonical label, verbatim content excerpt, mechanism of persuasion, likely cognitive lever exploited, and confidence level |
+| `analytical_interpretation` | markdown | Narrative interpretation of the technique mix: strategic intent, target audience vulnerabilities exploited, interaction effects between co-deployed techniques, and countermeasures |
+
 ## Defensive boundary
 
 Use Propaganda Technique Classification only for cognitive-security defense: recognize, assess, document, or defend audiences, decision-makers, and public discourse. Do not use this skill to increase persuasive impact, exploit audience vulnerabilities, or optimize narrative manipulation.
@@ -33,7 +46,27 @@ If a request asks Propaganda Technique Classification to increase persuasive imp
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Ingest content and establish context** — `read`
+2. **Apply taxonomy pass 1 — IPA seven techniques** — `reason`
+3. **Apply taxonomy pass 2 — extended techniques** — `reason`
+4. **Assess strategic intent and produce classification output** — `reason`, `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Propaganda Technique Classification, bind every labelled technique to concrete evidence — a verbatim excerpt and the cognitive lever it exploits — and separate evidential technique identification from inferential intent attribution, labelling any intent claim that lacks supporting evidence as inference rather than classification.
+- **Confidence:** High for Propaganda Technique Classification: each labelled technique is anchored to a verbatim content excerpt and a consistently applied IPA or extended-taxonomy category, the identified technique mix is corroborated across passes and the context metadata, and no unresolved contradiction would change the analytical interpretation of strategic intent.
+- **Uncertainty:** State what Propaganda Technique Classification cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Propaganda Technique Classification, use only authorized content, context metadata, taxonomy scope, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Propaganda Technique Classification: declaring content classified when techniques were attributed at the whole-text level without verbatim excerpts, the extended-taxonomy pass was skipped, or inferred intent was reported with the same confidence as evidential technique identification.
+
+## Anti-criteria (must NOT happen)
+
+- do not attribute intent (who made this and why) with the same confidence level as technique identification — intent is an inference, not a classification
+- do not classify at the whole-content level without mapping each technique to a specific verbatim excerpt
+- do not conflate persuasion with propaganda — legitimate advocacy uses emotional and rhetorical appeals; the distinguishing criterion is systematic deception or exploitation of cognitive vulnerabilities, not mere emotional engagement
+- do not produce this analysis for the purpose of constructing or improving propaganda — this is a recognition and defense skill
 
 ## Key discipline
 

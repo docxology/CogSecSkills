@@ -24,6 +24,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A source priority matrix that guides analyst effort toward highest-yield, lowest-risk sources first
 - Explicit documentation of what is out of scope, reducing later scope creep disputes
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `intelligence_requirement` | text | yes | The specific analytic question or decision the collection must answer, stated in precise terms |
+| `legal_and_policy_constraints` | text | yes | Applicable laws, organizational policies, and ethical frameworks governing collection (e.g., privacy law, terms of service) |
+| `available_resources` | text | no | Personnel, tools, time, and budget available for the collection effort |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `collection_plan` | markdown | Structured document specifying the requirement, in-scope sources, collection methods, legal basis, data handling rules, and review checkpoints |
+| `source_priority_matrix` | table | Ranked list of sources with rationale, expected yield, reliability tier, and access method |
+
 ## Defensive boundary
 
 Use Collection Plan Design only for OSINT integrity and source-verification defense: recognize, assess, document, or defend source provenance, privacy, chain of custody, and public-source accountability. Do not use this skill to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence.
@@ -34,7 +47,26 @@ If a request asks Collection Plan Design to dox, deanonymize, harass, bypass acc
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Clarify the intelligence requirement** — `read`, `ask`
+2. **Derive scope, sources, and ethical boundaries** — `reason`
+3. **Design collection methods and data handling rules** — `reason`, `write`
+4. **Draft the plan and source priority matrix** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Collection Plan Design, ground every source selection, method, and exclusion in concrete evidence — the precise wording of the intelligence requirement, the applicable legal or terms-of-service constraint, and the available resources — and record the tasking authority's approval, because a plan that cites no authorizing basis is an assumption, not an approved collection mandate.
+- **Confidence:** High for Collection Plan Design: each in-scope source in the priority matrix is justified by its ability to answer the stated intelligence requirement, the legal basis for every collection method is explicit and authorized, scope exclusions are documented, and no unresolved ambiguity in the requirement or legal environment would change the approved plan.
+- **Uncertainty:** State what Collection Plan Design cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Collection Plan Design, use only authorized intelligence requirement, legal and policy constraints, available resources, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Collection Plan Design: treating the requirement as settled and beginning collection when the legal basis and scope were never documented and approved, when sources were included merely because they were accessible, or when the plan was left static as the analytic question evolved, producing scope creep and legal exposure rather than disciplined collection.
+
+## Anti-criteria (must NOT happen)
+
+- Do not begin collection before legal basis and scope are documented and approved
+- Do not include sources in the plan simply because they are accessible — include only those that can plausibly answer the stated requirement
+- Do not treat the collection plan as static — it must be updated if the analytic question or legal environment changes mid-effort
 
 ## Key discipline
 

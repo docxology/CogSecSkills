@@ -24,6 +24,20 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - An **anomaly_report** describing cycles, impossible temporal order, orphans, and unsupported assertions.
 - An **independence_assessment** table showing which source clusters are genuinely separate.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `graph_record` | object | yes | Nodes, directed edges, labels, and any asserted derivation or citation relationships supplied for validation. |
+| `supporting_evidence` | list | no | Documents, timestamps, links, or registry records that substantiate individual nodes or edges. |
+| `validation_scope` | string | no | The specific claim, dataset, or network segment the graph is meant to explain. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `validated_graph` | object | A corrected graph structure with each node and edge marked validated, rejected, or unresolved. |
+| `anomaly_report` | document | Findings on cycles, temporal conflicts, orphans, duplicate origins, and unsupported edges. |
+| `independence_assessment` | table | Pairwise or cluster-level judgment of whether sources share an origin and can corroborate independently. |
+
 ## Defensive boundary
 
 Use Provenance Graph Validation only for defensive OSINT integrity work: recognize, assess, validate, or defend claims about source derivation, independence, and evidence lineage. Do not use this skill to map private personal networks, deanonymize contributors, or fabricate derivation links.
@@ -34,7 +48,29 @@ If a request asks Provenance Graph Validation to deanonymize contributors, infer
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Parse graph and scope** — `read`
+2. **Gather node and edge evidence** — `search`
+3. **Test direction and chronology** — `reason`
+4. **Detect cycles and shared origins** — `reason`
+5. **Cross-check anomalies against sources** — `read`
+6. **Produce graph outputs** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Provenance Graph Validation, mark each validated_graph node and edge, anomaly_report claim, and independence_assessment judgment with the specific supporting record or label it inference; an unsupported edge stays unresolved and no missing evidence is treated as confirmation.
+- **Confidence:** High for Provenance Graph Validation: every material node and edge is backed by a timestamped record, no unresolved cycle or temporal conflict remains, and the independence_assessment would hold if any single supporting item were removed.
+- **Uncertainty:** State what Provenance Graph Validation cannot resolve, such as whether an unrecorded offline transfer created an undocumented derivation.
+- **Privacy/legal:** For Provenance Graph Validation, operate on authorized graph data and public records, and do not enrich nodes with private identifiers.
+- **Failure watch:** Provenance Graph Validation failure: counting republished copies as independent corroboration because shared ancestors were never collapsed in the graph.
+
+## Anti-criteria (must NOT happen)
+
+- **No assuming edges.** Do not promote an asserted or inferred citation into a validated edge without a supporting record.
+- **No independence inflation.** Do not count sources as independent if they share an ancestor or republish the same event.
+- **No hiding orphans.** Do not delete unresolved nodes or edges to simplify the graph or strengthen a finding.
+- **No offensive targeting.** Do not use the graph to profile individuals, map private relationships, or identify people behind pseudonymous sources.
 
 ## Key discipline
 

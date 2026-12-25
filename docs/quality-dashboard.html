@@ -227,8 +227,9 @@
 <li>Release gate: `release-metadata --check` -&gt; `release metadata is current (local mode)`.</li>
 <li>Manuscript gate: `manuscript-assets --check` -&gt; `manuscript assets are current`.</li>
 <li>Routing gate: `scenarios --routing` -&gt; 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.</li>
-<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1621 passed`, `99.32% total coverage` with branch measurement enabled.</li>
-<li>Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -&gt; `Success: no issues found in 53 source files`.</li>
+<li>Composite gate: `check` -&gt; `10/10 gates passed`.</li>
+<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1632 passed`, `99.27% total coverage` with branch measurement enabled.</li>
+<li>Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -&gt; `Success: no issues found in 54 source files`.</li>
         </ul>
       </section>
     </div>

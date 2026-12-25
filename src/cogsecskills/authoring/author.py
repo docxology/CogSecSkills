@@ -415,6 +415,81 @@ def _bullets(items: object, fallback: str) -> str:
     return "\n".join(f"- {x}" for x in seq)
 
 
+def _procedure_outline(definition: dict) -> str:
+    steps = definition.get("workflow_steps")
+    if not isinstance(steps, list) or not steps:
+        return "Apply the steps in [workflow.md](workflow.md)."
+    lines: list[str] = []
+    for index, step in enumerate(steps, start=1):
+        if not isinstance(step, dict):
+            continue
+        title = str(step.get("title", f"Step {index}")).strip() or f"Step {index}"
+        raw_verbs = step.get("verbs")
+        verbs = (
+            [str(verb).strip() for verb in raw_verbs if str(verb).strip()]
+            if isinstance(raw_verbs, list)
+            else []
+        ) or ["reason"]
+        verb_text = ", ".join(f"`{verb}`" for verb in verbs)
+        lines.append(f"{index}. **{title}** — {verb_text}")
+    if not lines:
+        return "Apply the steps in [workflow.md](workflow.md)."
+    return "\n".join(lines)
+
+
+def _io_contract(definition: dict) -> str:
+    inputs = definition.get("inputs") or [
+        {
+            "name": "context",
+            "type": "text",
+            "required": True,
+            "description": "the situation or material to analyse",
+        }
+    ]
+    outputs = definition.get("outputs") or [
+        {
+            "name": "product",
+            "type": "markdown",
+            "description": "the structured analytic product",
+        }
+    ]
+    lines = ["## Inputs and outputs", "", "| Input | Type | Required | Purpose |"]
+    lines.append("| --- | --- | --- | --- |")
+    for item in inputs:
+        if not isinstance(item, dict):
+            continue
+        name = clean_cell(str(item.get("name", "")))
+        kind = clean_cell(str(item.get("type", "any")))
+        required = "yes" if item.get("required") else "no"
+        description = clean_cell(str(item.get("description", "")))
+        lines.append(f"| `{name}` | {kind} | {required} | {description} |")
+    lines.extend(["", "| Output | Type | Delivers |", "| --- | --- | --- |"])
+    for item in outputs:
+        if not isinstance(item, dict):
+            continue
+        name = clean_cell(str(item.get("name", "")))
+        kind = clean_cell(str(item.get("type", "any")))
+        description = clean_cell(str(item.get("description", "")))
+        lines.append(f"| `{name}` | {kind} | {description} |")
+    return "\n".join(lines)
+
+
+def _minimum_quality_gate(quality: QualityFieldMap) -> str:
+    summaries = (
+        ("Evidence", "evidence_requirements"),
+        ("Confidence", "confidence_rubric"),
+        ("Uncertainty", "uncertainty_handling"),
+        ("Privacy/legal", "privacy_legal_constraints"),
+        ("Failure watch", "failure_modes"),
+    )
+    lines: list[str] = []
+    for label, key in summaries:
+        items = _quality_list(quality, key)
+        if items:
+            lines.append(f"- **{label}:** {items[0]}")
+    return "\n".join(lines)
+
+
 def _source_authority() -> str:
     """Shared execution boundary for entry points and runtime adapters."""
     return (
@@ -442,16 +517,22 @@ def _skill_md(entry: RegistryEntry, definition: dict) -> str:
         f"{_bullets(definition.get('when_to_use'), entry.name.lower())}\n\n"
         f"## What it produces\n\n"
         f"{_bullets(definition.get('what_it_produces'), 'a structured analytic product')}\n\n"
+        f"{_io_contract(definition)}\n\n"
         f"## Defensive boundary\n\n"
         f"{quality['defensive_boundary']}\n\n"
         f"## Misuse redirect\n\n"
         f"{quality['misuse_redirect']}\n\n"
         f"## Procedure\n\n"
-        f"Read [workflow.md](workflow.md) for the steps, evidence requirements, "
-        f"confidence rubric, privacy constraints, and failure modes. Use the "
-        f"[matching harness adapter](harness/) for tool bindings. "
-        f"See [skill.yaml](skill.yaml) for the full technique description and input "
-        f"and output contracts.\n\n"
+        f"{_procedure_outline(definition)}\n\n"
+        f"Run the full procedure, including evidence requirements, confidence rubric, "
+        f"privacy constraints, failure modes, and negative controls, in "
+        f"[workflow.md](workflow.md). Use the [matching harness adapter](harness/) "
+        f"for tool bindings; see [skill.yaml](skill.yaml) for the full technique "
+        f"description.\n\n"
+        f"## Minimum quality gate\n\n"
+        f"{_minimum_quality_gate(quality)}\n\n"
+        f"## Anti-criteria (must NOT happen)\n\n"
+        f"{_bullets(definition.get('anti_criteria'), 'do not fabricate evidence')}\n\n"
         f"## Key discipline\n\n"
         f"{_bullets(definition.get('key_discipline'), 'bind every finding to evidence')}\n"
     )

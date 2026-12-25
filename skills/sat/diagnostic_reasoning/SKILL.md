@@ -25,6 +25,20 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - an updated relative ranking of hypotheses that is traceable to the specific datum just evaluated
 - an assessment of the datum's actual diagnostic value and a pointer toward more diagnostic collection
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `new_datum` | text | yes | The specific piece of evidence or information to be evaluated — one item at a time for proper diagnostic analysis |
+| `competing_hypotheses` | list | yes | The current list of mutually exclusive (or nearly so) hypotheses being considered, ideally from a prior Multiple Hypothesis Generation or ACH step |
+| `prior_assessments` | text | no | Current confidence levels for each hypothesis before this datum (can be qualitative: unlikely / roughly even / likely) |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `diagnostic_table` | table | Table with one row per hypothesis showing: expected likelihood of the datum if H is true, expected likelihood if H is false, comparative likelihood ratio (qualitative), and direction of update (supports / refutes / neutral) |
+| `updated_ranking` | markdown | Revised ranking of hypotheses after incorporating this datum, with explicit reasoning for any change in relative standing |
+| `diagnostic_value_assessment` | markdown | One-paragraph assessment of how diagnostic this datum actually is — high, moderate, or low — and what additional evidence would be more diagnostic |
+
 ## Defensive boundary
 
 Use Diagnostic Reasoning only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -35,7 +49,27 @@ If a request asks Diagnostic Reasoning to force a preferred conclusion, hide unc
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **State the datum and the hypothesis set** — `read`
+2. **Assess expected likelihood per hypothesis** — `reason`
+3. **Determine direction and magnitude of update** — `reason`
+4. **Assess diagnostic value** — `reason`, `write`
+5. **Produce updated ranking and table** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Diagnostic Reasoning, bind every entry in the diagnostic table and every shift in the updated ranking to concrete evidence drawn from the specific new datum and the stated priors, naming the comparative likelihood that justifies it; a ranking change unsupported by an explicit likelihood-ratio judgment is an assertion, not a diagnostic finding.
+- **Confidence:** High for Diagnostic Reasoning: each hypothesis's likelihood ratio is grounded in the specific datum rather than mere consistency, multiple independent considerations corroborate the same update direction, the revised ranking stays stable under reasonable reweighting, and no unresolved contradiction would change which hypothesis the datum best supports.
+- **Uncertainty:** State what Diagnostic Reasoning cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Diagnostic Reasoning, use only authorized new datum, competing hypotheses, prior assessments, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Diagnostic Reasoning: declaring the assessment complete when the datum's likelihood under each rival hypothesis was never genuinely compared, so evidence merely consistent with the favored hypothesis is mistaken for strong support and contradictory readings of the datum go unexamined.
+
+## Anti-criteria (must NOT happen)
+
+- do not treat evidence as confirming simply because it is consistent with the favored hypothesis — consistency without a high likelihood ratio is not confirmation
+- do not process multiple data items simultaneously in one diagnostic assessment — each datum must be evaluated in isolation to preserve the logic
+- do not allow the qualitative likelihood labels to substitute for explicit comparative reasoning across hypotheses — the ratio is the finding, not the label in isolation
 
 ## Key discipline
 

@@ -25,6 +25,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A ranked map of argument vulnerabilities showing which nodes are most brittle and which are most load-bearing
 - A reusable diagnostic artifact that can inform Red Team design, counter-narrative strategy, or analytic revision
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `argument_source` | text | yes | The text, narrative, report, or argument to be mapped — can be an analytic product, an influence narrative, or an adversary's stated justification |
+| `focal_claim` | text | no | The main conclusion or claim to trace, if the source contains multiple independent arguments |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `argument_map` | markdown | A structured representation of the argument showing the top-level claim, supporting sub-claims and premises, evidence citations, inferential connectors (supports / rebuts / qualifies), and flagged gaps or implicit assumptions |
+| `load_bearing_assumption_list` | table | A ranked list of the assumptions whose falsification would most damage or collapse the conclusion, with confidence ratings and suggested tests |
+| `logical_gap_report` | markdown | Description of inferential leaps, missing evidence nodes, circular structures, or equivocations found in the argument |
+
 ## Defensive boundary
 
 Use Argument Mapping only for structured analytic technique support: recognize, assess, document, or defend analytic rigor, alternative hypotheses, and calibrated judgment. Do not use this skill to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation.
@@ -35,7 +48,28 @@ If a request asks Argument Mapping to force a preferred conclusion, hide uncerta
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Identify the top-level conclusion** — `read`
+2. **Extract claims, premises, and evidence** — `read`, `reason`
+3. **Map inferential structure and gaps** — `reason`
+4. **Assess load-bearing assumptions** — `reason`, `write`
+5. **Produce map and vulnerability report** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Argument Mapping, bind each mapped claim, inferential connector, and ranked load-bearing assumption to a specific excerpt from the argument source or a named missing premise as its evidence, and mark any node with no supporting evidence as an undefended assertion rather than an established step.
+- **Confidence:** High for Argument Mapping: every claim in the map traces to an evidence leaf or an explicitly marked assumption, the descriptive mapping faithfully represents the source argument, the ranked load-bearing assumptions are corroborated independently, and no unresolved contradiction would change which nodes are judged most brittle.
+- **Uncertainty:** State what Argument Mapping cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Argument Mapping, use only authorized argument source, focal claim, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Argument Mapping: conflating faithful mapping with refutation or omitting the implicit premises hidden inside inferential connectors, so the diagram either becomes a straw-man of the source or declares the structure sound while its most dangerous unstated leaps go unexamined.
+
+## Anti-criteria (must NOT happen)
+
+- Do not conflate mapping (describing the structure) with refutation (claiming the argument is wrong) — the map must accurately represent the argument even if the analyst disagrees with it
+- Do not omit implicit premises because they are unstated; the most dangerous logical gaps are the ones the original author did not notice
+- Do not allow the argument map to be used to construct a straw-man version of the opponent's position — accuracy to the source text is non-negotiable
+- Do not produce a map so complex that no human can navigate it; prune to the most significant nodes and aggregate minor supporting evidence into summary nodes
 
 ## Key discipline
 

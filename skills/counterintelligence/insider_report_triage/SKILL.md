@@ -23,6 +23,19 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A **triage disposition** with severity, authorized routing, immediate protective actions, and rationale.
 - An **indicator gap summary** listing observed indicator domains, missing facts, and bounded follow-up questions.
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `report_intake` | string | yes | The initial report or concern, including reported observations, who reported it, when, and any noted immediate-safety concerns. |
+| `program_scope` | object | no | Optional policy context describing authorized intake channels, escalation paths, and legal or privacy constraints. |
+| `reporter_context` | object | no | Optional details about the reporting channel and whether the reporter consented to being identified. |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `triage_disposition` | object | A structured intake disposition covering severity assessment, authorized routing, immediate protective actions, and rationale with confidence and uncertainty. |
+| `indicator_gap_summary` | list | A prioritized list of observed indicator domains, missing facts or gaps, and bounded follow-up questions for the authorized reviewer. |
+
 ## Defensive boundary
 
 Use Insider Report Triage only for defensive insider-risk intake and early harm prevention: receive, sort, document, or route concerns to authorized programs. Do not use it to adjudicate guilt, discipline a person, or conduct unauthorized surveillance.
@@ -33,7 +46,30 @@ If a request asks Insider Report Triage to reach a finding of guilt, build a pun
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Normalize the report and preserve wording** — `read`
+2. **Check authorized scope and immediate risk** — `reason`
+3. **Map indicator domains and benign alternatives** — `reason`
+4. **Frame bounded follow-up questions** — `ask`
+5. **Assign provisional disposition and route** — `reason`
+6. **Write triage disposition and gap summary** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Insider Report Triage, record the reporter's factual claims separately from derivative inference, keep missing organizational context as explicit gaps, and avoid treating tone or hearsay as evidence.
+- **Confidence:** High for Insider Report Triage: multiple dated, authorized observations converge on a clear risk domain, immediate-safety screening is complete, program scope is confirmed, and no unresolved contradiction would change the disposition.
+- **Uncertainty:** State what Insider Report Triage cannot decide from the intake, including whether the concern is founded or whether misconduct occurred.
+- **Privacy/legal:** For Insider Report Triage, process only the report_intake, program_scope, and reporter_context supplied under authorized policy; do not query private systems or monitor devices.
+- **Failure watch:** Insider Report Triage: treating an uncorroborated allegation as established insider risk, skipping immediate-safety screening, or assigning a punitive disposition outside program authority.
+
+## Anti-criteria (must NOT happen)
+
+- **No adjudication or discipline.** Never declare a person guilty, recommend punishment, or substitute for an authorized investigation.
+- **No unauthorized collection or surveillance.** Do not propose monitoring devices, private accounts, or sources outside program authority.
+- **No demographic or protected-trait profiling.** Exclude race, religion, union activity, political belief, health status, and similar traits from severity.
+- **No pressure to accuse or name.** Do not solicit speculative accusations or encourage a reporter to embellish observations.
+- **No offensive use of intake.** Never help someone fabricate a complaint or target a colleague.
 
 ## Key discipline
 

@@ -81,6 +81,9 @@ do
 done
 ```
 
+`uv run --no-sync cogsecskills check` runs the same validation, quality, and
+generated-file gates together with per-gate status output.
+
 Inspect the resulting diff for unrelated edits, stale paths and generated
 files that no longer belong to a skill. Keep changing metrics in generated
 reports. Use a dated receipt when citing a measured result.

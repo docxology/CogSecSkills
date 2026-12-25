@@ -64,6 +64,18 @@ def test_gateway_handoff_through_symlink_from_unrelated_directory(tmp_path):
     assert sorted(re.findall(r"(?m)^\| `([a-z]+)` \|", adapter)) == spec["verbs"]
 
 
+def test_gateway_search_discovers_skill(tmp_path):
+    script = ROOT / GATEWAY_PATH
+    result = run_gateway(
+        script, tmp_path, "search", "claim provenance", "--format", "json"
+    )
+    assert result.returncode == 0, result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["count"] >= 1
+    assert payload["matches"][0]["skill_id"] == SKILL_ID
+    assert payload["matches"][0]["matched_fields"]
+
+
 def test_gateway_empty_route_and_browse(tmp_path):
     script = ROOT / GATEWAY_PATH
     query = "and the of"
@@ -128,7 +140,9 @@ def test_gateway_refuses_commands_before_validating_checkout(
     unprepared_gateway, tmp_path, args
 ):
     result = run_gateway(unprepared_gateway, tmp_path, *args)
-    assert result.returncode == 2 and "expected route, list, or show" in result.stderr
+    assert result.returncode == 2 and "expected route, list, show, or search" in (
+        result.stderr
+    )
     assert result.stdout == ""
     assert not (tmp_path / ".venv").exists()
 

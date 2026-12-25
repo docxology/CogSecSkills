@@ -23,6 +23,18 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 - A line-by-line or claim-by-claim catalogue of fallacies with formal names, explanations, and severity ratings
 - An overall verdict on whether the argument is valid (structure) and/or sound (premises + structure), and which conclusions are genuinely supported by non-fallacious moves
 
+## Inputs and outputs
+
+| Input | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `argument_text` | text | yes | The argument, article, speech, post, or persuasive piece to analyze — ideally verbatim or close paraphrase |
+| `context` | text | no | Audience, speaker identity, or rhetorical context if relevant to assessing appeal-to-authority or ad hominem claims |
+
+| Output | Type | Delivers |
+| --- | --- | --- |
+| `fallacy_catalogue` | table | Table of identified fallacies: location in text (quote), fallacy name (formal name + common name), category (formal/informal), explanation, severity (fatal to argument / weakens / minor), and whether the conclusion could still be true by other means |
+| `argument_assessment` | markdown | Overall assessment of the argument's logical validity and soundness, distinguishing persuasive force from epistemic warrant, and noting which conclusions survive removal of the fallacious moves |
+
 ## Defensive boundary
 
 Use Logical Fallacy Detection only for cognitive-security defense: recognize, assess, document, or defend audiences, decision-makers, and public discourse. Do not use this skill to increase persuasive impact, exploit audience vulnerabilities, or optimize narrative manipulation.
@@ -33,7 +45,28 @@ If a request asks Logical Fallacy Detection to increase persuasive impact, explo
 
 ## Procedure
 
-Read [workflow.md](workflow.md) for the steps, evidence requirements, confidence rubric, privacy constraints, and failure modes. Use the [matching harness adapter](harness/) for tool bindings. See [skill.yaml](skill.yaml) for the full technique description and input and output contracts.
+1. **Segment the argument into claims and inferences** — `read`
+2. **Check formal validity of each inferential step** — `reason`
+3. **Scan premises and appeals for informal fallacies** — `reason`
+4. **Rate severity and assess what survives** — `reason`
+5. **Emit fallacy catalogue and argument assessment** — `write`
+
+Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
+
+## Minimum quality gate
+
+- **Evidence:** For Logical Fallacy Detection, tie every catalogued fallacy and severity rating to concrete evidence — a specific quoted passage and the numbered premise or inferential step it occupies — and state explicitly that a fallacy unsupported by such evidence is an assertion about reasoning, not a demonstrated flaw.
+- **Confidence:** High for Logical Fallacy Detection: each catalogued fallacy is anchored to a quoted passage and a precisely named formal or informal type, the validity verdict is stable after the argument is segmented into premises and inferential steps, and no unresolved contradiction would change which conclusions survive removal of the fallacious moves.
+- **Uncertainty:** State what Logical Fallacy Detection cannot determine from the supplied or authorized evidence.
+- **Privacy/legal:** For Logical Fallacy Detection, use only authorized argument text, context, public or source-approved records, and caller-provided context needed for the defensive task.
+- **Failure watch:** Logical Fallacy Detection: treating the presence of a fallacy as proof the conclusion is false, or over-calling minor moves as fatal, while overlooking implicit premises where many informal fallacies hide, so the catalogue misstates the argument's true epistemic standing.
+
+## Anti-criteria (must NOT happen)
+
+- Do not treat the presence of any fallacy as automatic proof the conclusion is false — clearly state that a fallacy means the argument does not establish the conclusion, not that the conclusion is wrong
+- Do not use vague labels like 'emotional manipulation' without mapping to a specific named fallacy (e.g., appeal to fear, appeal to pity) — precision is the analytic standard
+- Do not overlook implicit premises — many informal fallacies hide in what the argument assumes rather than what it states
+- Do not conflate bad rhetoric with bad faith — fallacious arguments are often made by people who genuinely hold the conclusion; intent is separate from logical assessment
 
 ## Key discipline
 
