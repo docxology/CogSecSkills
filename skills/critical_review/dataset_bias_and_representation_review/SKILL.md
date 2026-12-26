@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `bias_findings` | document | Prioritized findings on sampling bias, representation gaps, annotation provenance, label quality, proxy variables, and the scope limits of dataset claims. |
 | `representation_matrix` | matrix | Rows for groups, domains, or segments, columns for expected share, observed share, label coverage, known omissions, and coverage confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

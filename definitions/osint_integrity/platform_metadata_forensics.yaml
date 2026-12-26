@@ -68,6 +68,8 @@ references:
 - W3C (2017). Activity Streams 2.0. W3C Recommendation. https://www.w3.org/TR/activitystreams-core/
 - X Developer Platform. API documentation and changelog. https://developer.x.com/en/docs
 - Mastodon (2024). Mastodon API documentation. https://docs.joinmastodon.org/api/
+- 'Golder, S. A., & Macy, M. W. (2014). Digital Footprints: Opportunities and Challenges
+  for Online Social Research. Annual Review of Sociology, 40, 129-152.'
 when_to_use:
 - A report relies on a post identifier, creation date, or edit history and the field
   must be verified against platform behavior.

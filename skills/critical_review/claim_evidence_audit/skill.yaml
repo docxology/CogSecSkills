@@ -63,6 +63,10 @@ outputs:
     the most serious overclaims and unsupported assertions, patterns of rhetorical
     amplification or evidence cherry-picking, and a recommendation on whether the
     document's conclusions can be trusted as stated
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

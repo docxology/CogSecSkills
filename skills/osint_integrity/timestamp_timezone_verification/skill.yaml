@@ -82,6 +82,8 @@ references:
 - IANA Time Zone Database. https://www.iana.org/time-zones
 - 'International Organization for Standardization (2019). ISO 8601-1:2019 Date and
   time — Representations for information interchange — Part 1: Basic rules.'
+- 'Golder, S. A., & Macy, M. W. (2014). Digital Footprints: Opportunities and Challenges
+  for Online Social Research. Annual Review of Sociology, 40, 129-152.'
 defensive_boundary: 'Use Timestamp & Timezone Verification only for defensive OSINT
   integrity work: recognize, assess, normalize, or defend chronological claims in
   authorized records. Do not use this skill to infer private locations, fabricate

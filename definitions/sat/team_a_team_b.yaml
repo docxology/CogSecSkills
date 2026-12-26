@@ -57,6 +57,14 @@ outputs:
     case, the key points of evidentiary disagreement, evidence both teams agree is
     diagnostic, unresolved questions, and an assessment of which hypothesis is better
     supported and why
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis. 2nd ed. CQ Press. Chapter 9 (Team A/Team B Analysis).
@@ -64,6 +72,8 @@ references:
   (3rd ed.). SAGE/CQ Press.
 - Rieber, S. (2004). Intelligence Analysis and Judgmental Calibration. International
   Journal of Intelligence and CounterIntelligence, 17(1), 97-112.
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 when_to_use:
 - two or more substantially different explanations of the same evidence are genuinely
   plausible and the analytic community has begun consolidating prematurely around

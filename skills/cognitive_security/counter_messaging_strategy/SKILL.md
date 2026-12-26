@@ -41,6 +41,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `counter_messaging_strategy` | markdown | Full strategy document covering: framework selection rationale (pre-bunk vs de-bunk), core accurate narrative to center, manipulation technique to name, messenger recommendations, channel and format guidance, what NOT to say (amplification risks), and sample counter-message language |
 | `message_variants_table` | table | Table of message variants by channel/audience segment with key framing elements, recommended messenger type, and estimated exposure timing |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

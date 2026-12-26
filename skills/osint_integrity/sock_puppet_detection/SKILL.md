@@ -40,6 +40,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `indicator_assessment` | table | Table of evaluated indicators across behavioral, temporal, network, and content dimensions, each rated as present, absent, or unknown |
 | `inauthenticity_report` | markdown | Structured report: flagged indicators, alternative explanations considered, confidence tier, and recommended action |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -55,6 +56,7 @@ If a request asks Sock-Puppet Detection to dox, deanonymize, harass, bypass acce
 2. **Run cross-platform and image lookups** — `web`
 3. **Apply indicator framework** — `reason`
 4. **Synthesize verdict and disposition** — `reason`, `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

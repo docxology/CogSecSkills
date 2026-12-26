@@ -57,6 +57,10 @@ outputs:
   type: structured
   description: Verified/partially/unverified/false/unverifiable with confidence and
     the single weakest link.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

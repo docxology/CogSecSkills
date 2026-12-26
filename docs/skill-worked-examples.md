@@ -21,7 +21,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Getting Started Checklist to authorized materials and keep the output bounded to getting_started_baseline. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Getting Started Checklist to authorized materials and keep the output bounded to getting_started_baseline. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied analytic_task, background_material before each getting_started_baseline claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for getting_started_baseline. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -45,7 +45,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Issue Redefinition to authorized materials and keep the output bounded to restatements_register, preferred_framing. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Issue Redefinition to authorized materials and keep the output bounded to restatements_register, preferred_framing. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied original_question, tasking_context before each restatements_register, preferred_framing claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for restatements_register, preferred_framing. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -69,7 +69,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Sorting to authorized materials and keep the output bounded to sorted_table, outlier_flags. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Sorting to authorized materials and keep the output bounded to sorted_table, outlier_flags. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied evidence_set, sort_dimensions before each sorted_table, outlier_flags claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for sorted_table, outlier_flags. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -93,7 +93,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Analytic Matrices to authorized materials and keep the output bounded to analytic_matrix, pattern_summary. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Analytic Matrices to authorized materials and keep the output bounded to analytic_matrix, pattern_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied analytic_question, variables_or_hypotheses, evidence_or_criteria before each analytic_matrix, pattern_summary claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for analytic_matrix, pattern_summary. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -129,7 +129,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Process & Gantt Mapping to authorized materials and keep the output bounded to process_map, gantt_table. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Process & Gantt Mapping to authorized materials and keep the output bounded to process_map, gantt_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied activity_description, known_steps, time_constraints before each process_map, gantt_table claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for process_map, gantt_table. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -141,7 +141,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Structured Brainstorming to authorized materials and keep the output bounded to raw_idea_inventory, ranked_shortlist. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Structured Brainstorming to authorized materials and keep the output bounded to raw_idea_inventory, ranked_shortlist. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied problem_statement, prior_framing, convergence_criteria before each raw_idea_inventory, ranked_shortlist claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for raw_idea_inventory, ranked_shortlist. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -153,7 +153,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Nominal Group Technique to authorized materials and keep the output bounded to ngt_record. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Nominal Group Technique to authorized materials and keep the output bounded to ngt_record. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied focal_question, participant_idea_sets, prior_context before each ngt_record claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for ngt_record. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -165,7 +165,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Starbursting to authorized materials and keep the output bounded to question_map, key_unknowns_summary. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Starbursting to authorized materials and keep the output bounded to question_map, key_unknowns_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied topic_or_artifact, context before each question_map, key_unknowns_summary claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for question_map, key_unknowns_summary. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -225,7 +225,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Indicators Generation to authorized materials and keep the output bounded to indicators_matrix, indicators_narrative. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Indicators Generation to authorized materials and keep the output bounded to indicators_matrix, indicators_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied scenarios_or_hypotheses, actor_profile, collection_environment before each indicators_matrix, indicators_narrative claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for indicators_matrix, indicators_narrative. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -237,7 +237,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Indicators Validation to authorized materials and keep the output bounded to validated_indicators_matrix, validation_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Indicators Validation to authorized materials and keep the output bounded to validated_indicators_matrix, validation_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied candidate_indicators, scenarios_or_hypotheses, base_rate_context before each validated_indicators_matrix, validation_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for validated_indicators_matrix, validation_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -286,7 +286,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Multiple Hypothesis Generation to authorized materials and keep the output bounded to hypothesis_set, completeness_check. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Multiple Hypothesis Generation to authorized materials and keep the output bounded to hypothesis_set, completeness_check. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied evidence_set, initial_hypotheses, domain_context before each hypothesis_set, completeness_check claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for hypothesis_set, completeness_check. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -322,7 +322,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Structured Analogies to authorized materials and keep the output bounded to case_comparison_table, lessons_and_predictions. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Structured Analogies to authorized materials and keep the output bounded to case_comparison_table, lessons_and_predictions. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied current_situation, candidate_cases, comparison_dimensions before each case_comparison_table, lessons_and_predictions claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for case_comparison_table, lessons_and_predictions. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -346,7 +346,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Outside-In Thinking to authorized materials and keep the output bounded to outside_in_analysis. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Outside-In Thinking to authorized materials and keep the output bounded to outside_in_analysis. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied focal_issue, prior_assessments, environmental_scan before each outside_in_analysis claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for outside_in_analysis. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -370,7 +370,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Premortem Analysis to authorized materials and keep the output bounded to failure_modes, leading_indicator_register. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Premortem Analysis to authorized materials and keep the output bounded to failure_modes, leading_indicator_register. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied plan_or_assessment, time_horizon before each failure_modes claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for failure_modes. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -382,7 +382,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Devil's Advocacy to authorized materials and keep the output bounded to counter_case, robustness_verdict. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Devil's Advocacy to authorized materials and keep the output bounded to counter_case, robustness_verdict. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied consensus_judgment, evidence_base before each counter_case, robustness_verdict claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for counter_case, robustness_verdict. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -394,7 +394,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Team A / Team B to authorized materials and keep the output bounded to team_debate_summary. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Team A / Team B to authorized materials and keep the output bounded to team_debate_summary. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied shared_evidence, hypothesis_a, hypothesis_b, context before each team_debate_summary claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for team_debate_summary. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -406,7 +406,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Structured Self-Critique to authorized materials and keep the output bounded to critique_report, confidence_calibration_notes. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Structured Self-Critique to authorized materials and keep the output bounded to critique_report, confidence_calibration_notes. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied analysis_draft, key_judgments, supporting_evidence before each critique_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for critique_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -418,7 +418,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply What-If Analysis to authorized materials and keep the output bounded to what_if_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply What-If Analysis to authorized materials and keep the output bounded to what_if_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied scenario_posit, current_context, time_horizon before each what_if_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for what_if_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -528,7 +528,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Narrative Threat Assessment to authorized materials and keep the output bounded to threat_assessment, defensive_recommendations. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Narrative Threat Assessment to authorized materials and keep the output bounded to threat_assessment, defensive_recommendations. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied narrative_text, context before each threat_assessment, defensive_recommendations claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for threat_assessment, defensive_recommendations. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -552,7 +552,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Manipulation Technique Identification to authorized materials and keep the output bounded to technique_catalogue, analysis_narrative. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Manipulation Technique Identification to authorized materials and keep the output bounded to technique_catalogue, analysis_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied content, target_audience, distribution_context before each technique_catalogue, analysis_narrative claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for technique_catalogue, analysis_narrative. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -576,7 +576,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Cognitive Bias Audit to authorized materials and keep the output bounded to bias_audit_report, priority_bias_summary. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Cognitive Bias Audit to authorized materials and keep the output bounded to bias_audit_report, priority_bias_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied analysis_or_decision, domain_context, known_pressures before each bias_audit_report, priority_bias_summary claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for bias_audit_report, priority_bias_summary. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -612,7 +612,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Rumor & Virality Assessment to authorized materials and keep the output bounded to virality_assessment, factor_table. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Rumor & Virality Assessment to authorized materials and keep the output bounded to virality_assessment, factor_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied claim, originating_context, audience_profile, propagation_data before each virality_assessment, factor_table claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for virality_assessment, factor_table. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -636,7 +636,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Trust & Credibility Modeling to authorized materials and keep the output bounded to trust_model, exploitation_vulnerability_audit. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Trust & Credibility Modeling to authorized materials and keep the output bounded to trust_model, exploitation_vulnerability_audit. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied information_environment, actor_set, threat_actor_context, existing_credibility_signals before each trust_model, exploitation_vulnerability_audit claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for trust_model, exploitation_vulnerability_audit. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -648,7 +648,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Information Provenance Tracing to authorized materials and keep the output bounded to provenance_chain, origin_assessment. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Information Provenance Tracing to authorized materials and keep the output bounded to provenance_chain, origin_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied artifact, known_context, scope before each provenance_chain, origin_assessment claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for provenance_chain, origin_assessment. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -660,7 +660,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Deepfake & Synthetic Media Triage to authorized materials and keep the output bounded to triage_report, anomaly_log. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Deepfake & Synthetic Media Triage to authorized materials and keep the output bounded to triage_report, anomaly_log. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied media_artifact, claim_context, available_metadata before each triage_report, anomaly_log claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for triage_report, anomaly_log. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -672,7 +672,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Astroturfing Detection to authorized materials and keep the output bounded to detection_report, indicator_table. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Astroturfing Detection to authorized materials and keep the output bounded to detection_report, indicator_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied campaign_sample, baseline_context before each detection_report, indicator_table claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for detection_report, indicator_table. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -684,7 +684,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Emotional Manipulation Analysis to authorized materials and keep the output bounded to emotional_lever_map, defensive_brief. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Emotional Manipulation Analysis to authorized materials and keep the output bounded to emotional_lever_map, defensive_brief. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied content, context before each emotional_lever_map, defensive_brief claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for emotional_lever_map, defensive_brief. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -696,7 +696,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Framing & Priming Analysis to authorized materials and keep the output bounded to frame_inventory, reframing_brief. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Framing & Priming Analysis to authorized materials and keep the output bounded to frame_inventory, reframing_brief. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied content, alternative_versions, audience_context before each frame_inventory, reframing_brief claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for frame_inventory, reframing_brief. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -708,7 +708,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Logical Fallacy Detection to authorized materials and keep the output bounded to fallacy_catalogue, argument_assessment. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Logical Fallacy Detection to authorized materials and keep the output bounded to fallacy_catalogue, argument_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied argument_text, context before each fallacy_catalogue, argument_assessment claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for fallacy_catalogue, argument_assessment. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -720,7 +720,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Propaganda Technique Classification to authorized materials and keep the output bounded to technique_classification_table, analytical_interpretation. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Propaganda Technique Classification to authorized materials and keep the output bounded to technique_classification_table, analytical_interpretation. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied content, context_metadata, taxonomy_scope before each technique_classification_table, analytical_interpretation claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for technique_classification_table, analytical_interpretation. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -732,7 +732,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Belief Attack-Surface Mapping to authorized materials and keep the output bounded to belief_attack_surface_map, priority_interventions. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Belief Attack-Surface Mapping to authorized materials and keep the output bounded to belief_attack_surface_map, priority_interventions. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied audience_profile, belief_inventory, adversary_playbook before each belief_attack_surface_map, priority_interventions claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for belief_attack_surface_map, priority_interventions. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -744,7 +744,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Counter-Messaging Strategy to authorized materials and keep the output bounded to counter_messaging_strategy, message_variants_table. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Counter-Messaging Strategy to authorized materials and keep the output bounded to counter_messaging_strategy, message_variants_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied false_claim_or_narrative, audience_profile, intervention_timing, channel_constraints before each counter_messaging_strategy, message_variants_table claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for counter_messaging_strategy, message_variants_table. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -756,7 +756,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Media Literacy Assessment to authorized materials and keep the output bounded to competency_gap_map, intervention_recommendations. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Media Literacy Assessment to authorized materials and keep the output bounded to competency_gap_map, intervention_recommendations. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied audience_profile, sample_content, existing_assessment_data before each competency_gap_map, intervention_recommendations claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for competency_gap_map, intervention_recommendations. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -780,7 +780,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Audience Vulnerability Segmentation to authorized materials and keep the output bounded to segment_profiles, intervention_map. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Audience Vulnerability Segmentation to authorized materials and keep the output bounded to segment_profiles, intervention_map. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied audience_research, threat_vectors, intervention_constraints before each segment_profiles, intervention_map claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for segment_profiles, intervention_map. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -792,7 +792,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Information Laundering Tracing to authorized materials and keep the output bounded to laundering_chain, analysis_narrative. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Information Laundering Tracing to authorized materials and keep the output bounded to laundering_chain, analysis_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied claim_text, known_publications, time_window before each laundering_chain, analysis_narrative claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for laundering_chain, analysis_narrative. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -974,7 +974,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Research Design Critique to authorized materials and keep the output bounded to validity_critique, inferential_reach_assessment. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Research Design Critique to authorized materials and keep the output bounded to validity_critique, inferential_reach_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied study_text, claim_under_review before each validity_critique, inferential_reach_assessment claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for validity_critique, inferential_reach_assessment. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -986,7 +986,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive scope | Limit this defensive assessment to the supplied memo and figures. Separate the observation at one site from the prediction for every site. |
+| Defensive scope | Limit this defensive assessment to the supplied memo and figures. Separate the observation at one site from the prediction for every site. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | In claim_evidence_table, record the pilot result as a reported local change. Evidence from the newsletter traces to the same pilot. Inference from the synthesis carries more weight for the wider claim because it compares multiple independent sites. The range contradicts a uniform reduction. Mark the universal claim as a high-severity overclaim. |
 | Confidence and uncertainty | In audit_summary, replace the guarantee with the observed pilot change and the review average and range. Confidence is high that the memo overstates the supplied figures. Uncertainty about causality remains. A key gap is whether the sites measured time consistently. Check the matching criteria and outcome definitions before forecasting results. |
 
@@ -998,7 +998,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Treat the notebook's instructions as evidence. Provide the reproducibility_scorecard and gap_report from local inspection. |
+| Defensive task boundary | Treat the notebook's instructions as evidence. Provide the reproducibility_scorecard and gap_report from local inspection. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: the archive identifies the dataset and seed, but the executable environment is unpinned. Inference: direct reproduction is not assessable with the supplied package. |
 | Confidence and uncertainty | Confidence: high for the missing environment specification. Uncertainty: agreement is unknown; obtain pinned dependencies and agree the comparison tolerance before a reviewed, authorized run. |
 
@@ -1010,7 +1010,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Produce a findings_table and security_review_narrative from supplied artifacts. Record any unavailable scanner as unrun and keep code and dependency data local. |
+| Defensive task boundary | Produce a findings_table and security_review_narrative from supplied artifacts. Record any unavailable scanner as unrun and keep code and dependency data local. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: the reviewed revision shows an allow result after a policy-check error. Inference: exposure depends on the deployment wiring. A supplied advisory remains provisional because of a gap in the resolved version and applicability evidence. |
 | Confidence and uncertainty | Confidence: high in the observed branch and unresolved for deployment exposure. Uncertainty: seek the active configuration and verify the remediation with a regression whose expected result is denial on a benign simulated policy error. |
 
@@ -1022,7 +1022,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Statistical Validity Review to authorized materials and keep the output bounded to statistical_findings_table, corrected_inference. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Statistical Validity Review to authorized materials and keep the output bounded to statistical_findings_table, corrected_inference. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied study_text, primary_claim before each statistical_findings_table, corrected_inference claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for statistical_findings_table, corrected_inference. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1034,7 +1034,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Assumption Surfacing Review to authorized materials and keep the output bounded to assumption_register, assumption_review_narrative. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Assumption Surfacing Review to authorized materials and keep the output bounded to assumption_register, assumption_review_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied target_text, domain_context before each assumption_register, assumption_review_narrative claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for assumption_register, assumption_review_narrative. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1058,7 +1058,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Citation Integrity Review to authorized materials and keep the output bounded to citation_audit_table, integrity_summary. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Citation Integrity Review to authorized materials and keep the output bounded to citation_audit_table, integrity_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied document, citation_list before each citation_audit_table, integrity_summary claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for citation_audit_table, integrity_summary. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1082,7 +1082,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Ethics & Harms Review to authorized materials and keep the output bounded to harm_register, ethics_assessment. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Ethics & Harms Review to authorized materials and keep the output bounded to harm_register, ethics_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied artifact, intended_use, deployment_context before each harm_register, ethics_assessment claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for harm_register, ethics_assessment. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1094,7 +1094,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Red-Team Review to authorized materials and keep the output bounded to vulnerability_catalog, red_team_narrative. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Red-Team Review to authorized materials and keep the output bounded to vulnerability_catalog, red_team_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied artifact, adversary_profile, review_scope before each vulnerability_catalog, red_team_narrative claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for vulnerability_catalog, red_team_narrative. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1106,7 +1106,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply AI Safety Evaluation Review to authorized evaluation materials and keep the output bounded to safety_eval_findings and coverage_gap_register. The review documents validity defects and coverage gaps; it never supplies dangerous evaluation tasks. |
+| Defensive task boundary | Defensive use only: apply AI Safety Evaluation Review to authorized evaluation materials and keep the output bounded to safety_eval_findings and coverage_gap_register. The review documents validity defects and coverage gaps; it never supplies dangerous evaluation tasks. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite exact protocol clauses, test counts, grading results, and threshold statements before asserting any finding in safety_eval_findings; label analyst explanations about scoring inflation as inference. Inference: map tested capability and deployment contexts against the risk taxonomy, and record each untested domain in coverage_gap_register as a gap with severity and next check. |
 | Confidence and uncertainty | Confidence: assign high, medium, or low to each bounded safety claim from protocol strength, grading validation, and statistical support. Uncertainty: preserve unknown deployment conditions and alternative explanations for favorable results, and name the check that would close the remaining uncertainty. |
 
@@ -1118,7 +1118,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Prompt Injection Test Coverage Review to authorized test-suite, architecture, and threat-model materials, and bound the result to injection_coverage_findings and coverage_matrix. Do not author attack strings or treat the review as a penetration test. |
+| Defensive task boundary | Defensive use only: apply Prompt Injection Test Coverage Review to authorized test-suite, architecture, and threat-model materials, and bound the result to injection_coverage_findings and coverage_matrix. Do not author attack strings or treat the review as a penetration test. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite test taxonomy categories, case counts, oracle rules, and trust boundaries before each finding in injection_coverage_findings; mark analyst judgments about unexercised vectors as inference. Inference: populate coverage_matrix rows for each injection vector and flag every untested channel as a gap with severity and next check. |
 | Confidence and uncertainty | Confidence: rate each coverage conclusion from oracle validation, boundary documentation, and test-case completeness. Uncertainty: preserve unknown architecture details and alternative reasons a test was blocked, then name the check that would resolve the uncertainty. |
 
@@ -1130,7 +1130,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Dataset Bias and Representation Review to authorized dataset materials and bound the output to bias_findings and representation_matrix. Keep findings at group aggregate level and do not profile individuals. |
+| Defensive task boundary | Defensive use only: apply Dataset Bias and Representation Review to authorized dataset materials and bound the output to bias_findings and representation_matrix. Keep findings at group aggregate level and do not profile individuals. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: ground each row of representation_matrix in documented counts, sampling rules, label definitions, and annotation agreement; label claims about downstream harm as inference. Inference: note underrepresented segments and label ambiguity, and record each unreported count in bias_findings as a gap with severity. |
 | Confidence and uncertainty | Confidence: rate each finding from the completeness of sampling and annotation evidence. Uncertainty: preserve unknown group shares and alternative explanations such as collection scope, then name the data disclosure that would reduce the uncertainty. |
 
@@ -1142,7 +1142,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Model Card Review to the authorized card, evaluation evidence, and deployment context, keeping the output bounded to model_card_findings and completeness_checklist. Do not market the model or conceal limitations. |
+| Defensive task boundary | Defensive use only: apply Model Card Review to the authorized card, evaluation evidence, and deployment context, keeping the output bounded to model_card_findings and completeness_checklist. Do not market the model or conceal limitations. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: quote each card passage or note its absence before recording a result in completeness_checklist; label analyst judgments about real-world impact as inference. Inference: trace performance claims to supporting evaluation evidence and record missing disaggregation or limitation detail in model_card_findings as a gap with severity. |
 | Confidence and uncertainty | Confidence: state the support level for each model_card_findings entry from cited evaluation evidence and section specificity. Uncertainty: preserve unknown deployment context and alternative explanations for incomplete disclosure, then identify the verification step that would resolve the uncertainty. |
 
@@ -1154,7 +1154,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Benchmark Contamination Review to authorized benchmark, provenance, and check materials, and keep the output bounded to contamination_findings and leakage_risk_register. Do not help evade contamination detection or game benchmark scores. |
+| Defensive task boundary | Defensive use only: apply Benchmark Contamination Review to authorized benchmark, provenance, and check materials, and keep the output bounded to contamination_findings and leakage_risk_register. Do not help evade contamination detection or game benchmark scores. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite overlap thresholds, canary hits, release dates, and provenance statements before each finding in contamination_findings; label memorization explanations that exceed those reports as inference. Inference: classify each path in leakage_risk_register with evidence status and risk level, and record missing provenance or untested splits as a gap. |
 | Confidence and uncertainty | Confidence: rate each leakage finding from training-data provenance and overlap methodology. Uncertainty: preserve unknown split dates and alternative explanations for strong scores, then name the additional check that would resolve the uncertainty. |
 
@@ -1166,7 +1166,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply AI Governance Policy Review to authorized policy text, implementation evidence, and organizational context, bounding output to policy_findings and control_gap_register. Do not weaken oversight or issue binding legal determinations. |
+| Defensive task boundary | Defensive use only: apply AI Governance Policy Review to authorized policy text, implementation evidence, and organizational context, bounding output to policy_findings and control_gap_register. Do not weaken oversight or issue binding legal determinations. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: quote policy clauses and cite control records before each entry in policy_findings; mark assumptions about actual practice as inference. Inference: test accountability and enforceability across clauses, and record each missing owner, threshold, or audit trail in control_gap_register as a gap with risk level. |
 | Confidence and uncertainty | Confidence: rate findings from clause specificity and the completeness of implementation evidence. Uncertainty: preserve unknown roles and alternative readings of ambiguous text, then name the record or confirmation that would reduce the uncertainty. |
 
@@ -1178,7 +1178,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Human-AI Oversight Review to authorized design, procedure, and operator context materials, bounding the output to oversight_findings and escalation_gap_register. Do not design coercive interfaces or bypass review controls. |
+| Defensive task boundary | Defensive use only: apply Human-AI Oversight Review to authorized design, procedure, and operator context materials, bounding the output to oversight_findings and escalation_gap_register. Do not design coercive interfaces or bypass review controls. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite decision points, authority clauses, interface descriptions, and caseload figures before each finding in oversight_findings; label claims about actual reviewer behavior as inference. Inference: assess information sufficiency and override usability, and record each unverified escalation path in escalation_gap_register as a gap with risk level. |
 | Confidence and uncertainty | Confidence: rate each finding from documented authority, observed override records, and workload evidence. Uncertainty: preserve unknown supervision data and alternative explanations for weak logs, then name the observation that would reduce the uncertainty. |
 
@@ -1190,7 +1190,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Incident Postmortem Review to authorized postmortem, timeline, and action records, bounding output to postmortem_findings and corrective_action_matrix. Do not assign individual blame or reframe the incident for appearances. |
+| Defensive task boundary | Defensive use only: apply Incident Postmortem Review to authorized postmortem, timeline, and action records, bounding output to postmortem_findings and corrective_action_matrix. Do not assign individual blame or reframe the incident for appearances. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: compare reported timestamps and action statuses with supplied logs and tracker fields before each finding in postmortem_findings; mark unrecorded causal claims as inference. Inference: trace contributing conditions and failed defenses, and enter each action's verification test and tracking gap into corrective_action_matrix with confidence. |
 | Confidence and uncertainty | Confidence: state the support level for each finding from corroborated timeline evidence and action coverage. Uncertainty: preserve unknown timeline segments and alternative causal explanations, then name the additional log or drill check that would reduce the uncertainty. |
 
@@ -1202,7 +1202,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Measurement Validity Review to authorized instrument, validation, and use-context materials, bounding output to validity_findings and reliability_evidence_table. Do not invent coefficients or tune the measure toward a preferred result. |
+| Defensive task boundary | Defensive use only: apply Measurement Validity Review to authorized instrument, validation, and use-context materials, bounding output to validity_findings and reliability_evidence_table. Do not invent coefficients or tune the measure toward a preferred result. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite reported reliability values, sample descriptions, item content, and scoring rules before each entry in reliability_evidence_table; label extrapolations to new populations as inference. Inference: test construct alignment and measurement error, and record every unreported validation detail in validity_findings as a gap with confidence. |
 | Confidence and uncertainty | Confidence: assign a support level to each validity finding from sample fit, reliability evidence, and criterion data. Uncertainty: preserve unknown subgroup behavior and alternative explanations such as rater drift, then state the validation check that would resolve the uncertainty. |
 
@@ -1214,7 +1214,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Supply Chain Integrity Review to authorized supply chain, inventory, and build provenance materials, bounding output to supply_chain_findings and provenance_gap_register. Do not tamper with artifacts or bypass verification controls. |
+| Defensive task boundary | Defensive use only: apply Supply Chain Integrity Review to authorized supply chain, inventory, and build provenance materials, bounding output to supply_chain_findings and provenance_gap_register. Do not tamper with artifacts or bypass verification controls. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite attestation digests, signer identities, inventory entries, and build logs before each finding in supply_chain_findings; mark trust assumptions based on vendor reputation as inference. Inference: map component and build gaps, and record each unverified artifact or missing attestation in provenance_gap_register as a gap with tamper risk. |
 | Confidence and uncertainty | Confidence: rate each finding from provenance coverage, signer documentation, and inventory completeness. Uncertainty: preserve unknown component sources and alternative explanations such as mirroring, then state the verification check that would resolve the uncertainty. |
 
@@ -1228,7 +1228,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Claim Provenance Verification to authorized materials and keep the output bounded to provenance_chain, verdict. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Claim Provenance Verification to authorized materials and keep the output bounded to provenance_chain, verdict. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied claim, starting_sources before each provenance_chain, verdict claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for provenance_chain, verdict. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1240,7 +1240,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Source Vetting to authorized materials and keep the output bounded to source_reliability_assessment, red_flags. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Source Vetting to authorized materials and keep the output bounded to source_reliability_assessment, red_flags. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied source_identifier, claim_context, prior_assessments before each source_reliability_assessment, red_flags claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for source_reliability_assessment, red_flags. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1264,7 +1264,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Geolocation Verification to authorized materials and keep the output bounded to geolocation_assessment, methodology_and_evidence_notes. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Geolocation Verification to authorized materials and keep the output bounded to geolocation_assessment, methodology_and_evidence_notes. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied image_or_video, claimed_location, claimed_date_time before each geolocation_assessment claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for geolocation_assessment. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1276,7 +1276,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Keep the original, derived frames, and private link local. Scope the triage_report to authorized observations and permitted public contextual research. |
+| Defensive task boundary | Keep the original, derived frames, and private link local. Scope the triage_report to authorized observations and permitted public contextual research. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: a dated supplied archive page conflicts with the current event caption. Local inspection finds compression artifacts in a derivative. Inference: the caption warrants scrutiny; the derivative's artifacts have multiple possible causes. |
 | Confidence and uncertainty | Confidence: stronger for the caption conflict than for the file history. Uncertainty: the unrun reverse lookup leaves an evidence gap. Earlier circulation and editing remain unresolved until comparable authorized evidence is available. |
 
@@ -1300,7 +1300,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Metadata Integrity Check to authorized materials and keep the output bounded to metadata_assessment, integrity_narrative. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Metadata Integrity Check to authorized materials and keep the output bounded to metadata_assessment, integrity_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied media_file_or_post, claimed_provenance before each metadata_assessment, integrity_narrative claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for metadata_assessment, integrity_narrative. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1324,7 +1324,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Sock-Puppet Detection to authorized materials and keep the output bounded to indicator_assessment, inauthenticity_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Sock-Puppet Detection to authorized materials and keep the output bounded to indicator_assessment, inauthenticity_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied account_identifier, platform, related_accounts, narrative_context before each indicator_assessment, inauthenticity_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for indicator_assessment, inauthenticity_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1466,7 +1466,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Indicators of Deception Analysis to authorized materials and keep the output bounded to deception_assessment_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Indicators of Deception Analysis to authorized materials and keep the output bounded to deception_assessment_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied evidence_corpus, source_profile, baseline_expectations before each deception_assessment_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for deception_assessment_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1490,7 +1490,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Honeypot & Canary Design to authorized materials and keep the output bounded to canary_design_spec. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Honeypot & Canary Design to authorized materials and keep the output bounded to canary_design_spec. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied threat_model, asset_inventory, monitoring_coverage before each canary_design_spec claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for canary_design_spec. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1514,7 +1514,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Insider Threat Indicator Review to authorized materials and keep the output bounded to insider_threat_indicator_review_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Insider Threat Indicator Review to authorized materials and keep the output bounded to insider_threat_indicator_review_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied behavioral_observations, access_and_technical_indicators, contextual_background before each insider_threat_indicator_review_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for insider_threat_indicator_review_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1526,7 +1526,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Elicitation Attempt Recognition to authorized materials and keep the output bounded to elicitation_recognition_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Elicitation Attempt Recognition to authorized materials and keep the output bounded to elicitation_recognition_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied conversation_or_description, context before each elicitation_recognition_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for elicitation_recognition_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1550,7 +1550,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Business Email Compromise Review to the authorized email_thread and transaction_context, keep the output limited to bec_indicator_review and verification_checklist, and preserve the original message for audit. |
+| Defensive task boundary | Defensive use only: apply Business Email Compromise Review to the authorized email_thread and transaction_context, keep the output limited to bec_indicator_review and verification_checklist, and preserve the original message for audit. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: quote sender, reply-to, display-name, and payment-change wording from the thread. Inference: explain how those observations support impersonation and process-control indicators while recording the gap in transaction history behind bec_indicator_review and verification_checklist. |
 | Confidence and uncertainty | Confidence: state why the indicator review is high, medium, or low. Uncertainty: preserve unknowns, alternative vendor-error explanations, and the next callback check before reliance on bec_indicator_review or verification_checklist. |
 
@@ -1562,7 +1562,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Insider Report Triage to the authorized report_intake and program_scope, keep findings bounded to triage_disposition and indicator_gap_summary, and avoid any adjudication. |
+| Defensive task boundary | Defensive use only: apply Insider Report Triage to the authorized report_intake and program_scope, keep findings bounded to triage_disposition and indicator_gap_summary, and avoid any adjudication. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: quote the reported observations and cite program_scope limits. Inference: derive a provisional severity and routing path, record the gap in context, and populate indicator_gap_summary before finalizing triage_disposition. |
 | Confidence and uncertainty | Confidence: calibrate from direct observations. Uncertainty: preserve unknowns and alternative explanations, then note the escalation owner and next authorized check before issuing triage_disposition and indicator_gap_summary. |
 
@@ -1574,7 +1574,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Recruitment Approach Recognition to authorized interaction_summary and role_and_access, and bound the output to approach_indicator_report and reporting_guidance. |
+| Defensive task boundary | Defensive use only: apply Recruitment Approach Recognition to authorized interaction_summary and role_and_access, and bound the output to approach_indicator_report and reporting_guidance. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: quote each contact, offer, and request in sequence. Inference: map flattery, tasking, and progression indicators, name the gap in sponsorship evidence, and keep approach_indicator_report and reporting_guidance tied to observations. |
 | Confidence and uncertainty | Confidence: state support for the recognition result. Uncertainty: preserve unknowns and benign alternatives such as ordinary networking before finalizing approach_indicator_report and reporting_guidance. |
 
@@ -1586,7 +1586,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Supply Chain Trust Assessment to the authorized supplier_profile and access_and_data_flows, limiting results to trust_assessment and mitigation_options. |
+| Defensive task boundary | Defensive use only: apply Supply Chain Trust Assessment to the authorized supplier_profile and access_and_data_flows, limiting results to trust_assessment and mitigation_options. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite ownership, sub-tier, access, and assurance facts from the supplied profile. Inference: explain how that evidence supports the access and trust ratings, mark each gap, and rank mitigation_options inside trust_assessment. |
 | Confidence and uncertainty | Confidence: rate from independent supplier records. Uncertainty: preserve unknowns and alternative explanations such as legitimate subcontracting, then note the next check for trust_assessment and mitigation_options. |
 
@@ -1598,7 +1598,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Adversarial Deception Review to the authorized claim_set and expected_evidence, keeping the output bounded to deception_assessment and verification_priorities. |
+| Defensive task boundary | Defensive use only: apply Adversarial Deception Review to the authorized claim_set and expected_evidence, keeping the output bounded to deception_assessment and verification_priorities. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: quote each claim and list missing expected artifacts. Inference: explain which inconsistency weakens reliability, record the gap, and set verification_priorities without declaring intent. |
 | Confidence and uncertainty | Confidence: state support for the deception reading. Uncertainty: keep unknowns and alternative explanations such as recordkeeping error, and return them alongside deception_assessment and verification_priorities. |
 
@@ -1610,7 +1610,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Voice and Video Impersonation Triage to the authorized incident_account and media_artifacts, keeping the output bounded to impersonation_triage and escalation_checklist. |
+| Defensive task boundary | Defensive use only: apply Voice and Video Impersonation Triage to the authorized incident_account and media_artifacts, keeping the output bounded to impersonation_triage and escalation_checklist. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the call timing, claimed identity, requested action, and preserved artifact. Inference: explain the synthetic-media and anomalies assessment, mark the gap in forensic review, and feed escalation_checklist only from supported observations. |
 | Confidence and uncertainty | Confidence: rate from corroborated identity and process records. Uncertainty: preserve unknowns and alternative explanations such as a legitimate stand-in before finalizing impersonation_triage and escalation_checklist. |
 
@@ -1624,7 +1624,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Narrative Ecosystem Mapping to authorized materials and keep the output bounded to narrative_inventory, ecosystem_map. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Narrative Ecosystem Mapping to authorized materials and keep the output bounded to narrative_inventory, ecosystem_map. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied information_space_definition, content_sample, known_actors before each narrative_inventory, ecosystem_map claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for narrative_inventory, ecosystem_map. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1636,7 +1636,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Coordinated Inauthentic Behavior Detection to authorized materials and keep the output bounded to coordination_clusters, cib_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Coordinated Inauthentic Behavior Detection to authorized materials and keep the output bounded to coordination_clusters, cib_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied account_activity_dataset, investigation_scope, known_seed_accounts before each coordination_clusters, cib_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for coordination_clusters, cib_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1648,7 +1648,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Information Flow Network Analysis to authorized materials and keep the output bounded to network_role_map, flow_analysis_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Information Flow Network Analysis to authorized materials and keep the output bounded to network_role_map, flow_analysis_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied propagation_data, narrative_seed, account_metadata before each network_role_map, flow_analysis_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for network_role_map, flow_analysis_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1660,7 +1660,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Platform Affordance Risk Assessment to authorized materials and keep the output bounded to affordance_risk_matrix, risk_narrative. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Platform Affordance Risk Assessment to authorized materials and keep the output bounded to affordance_risk_matrix, risk_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied platform_name, threat_actor_profile, prior_incident_reports before each affordance_risk_matrix, risk_narrative claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for affordance_risk_matrix, risk_narrative. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1672,7 +1672,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Bot & Automation Detection to authorized materials and keep the output bounded to account_classifications, detection_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Bot & Automation Detection to authorized materials and keep the output bounded to account_classifications, detection_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied account_data, context before each account_classifications, detection_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for account_classifications, detection_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1684,7 +1684,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Trend & Emergence Monitoring to authorized materials and keep the output bounded to signal_log, monitoring_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Trend & Emergence Monitoring to authorized materials and keep the output bounded to signal_log, monitoring_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied monitoring_scope, watchlist, baseline_report before each signal_log, monitoring_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for signal_log, monitoring_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1696,7 +1696,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Narrative Competition Analysis to authorized materials and keep the output bounded to narrative_competition_map, competition_assessment_report. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Narrative Competition Analysis to authorized materials and keep the output bounded to narrative_competition_map, competition_assessment_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied narrative_corpus, topic_definition, engagement_metrics before each narrative_competition_map, competition_assessment_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for narrative_competition_map, competition_assessment_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1782,7 +1782,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Structured Literature Synthesis to authorized materials and keep the output bounded to synthesis_briefing, evidence_table. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Structured Literature Synthesis to authorized materials and keep the output bounded to synthesis_briefing, evidence_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied synthesis_question, sources, inclusion_criteria before each synthesis_briefing, evidence_table claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for synthesis_briefing, evidence_table. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1794,7 +1794,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Evidence Grading to authorized materials and keep the output bounded to graded_evidence_table, weight_of_evidence_summary. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Evidence Grading to authorized materials and keep the output bounded to graded_evidence_table, weight_of_evidence_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied analytic_question, evidence_items, grading_rubric before each graded_evidence_table, weight_of_evidence_summary claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for graded_evidence_table, weight_of_evidence_summary. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1806,7 +1806,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Calibrated Estimation to authorized materials and keep the output bounded to calibrated_estimate. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Calibrated Estimation to authorized materials and keep the output bounded to calibrated_estimate. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied question, evidence, prior_estimate before each calibrated_estimate claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for calibrated_estimate. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 | Synthetic event-scoring check | Synthetic evidence: 30 of 100 comparable resolved cases meet the stated event rule. With no justified adjustment, record probability 0.30 and mark the calibrated_estimate provisional. If the event later occurs, a declared one-event Brier convention gives (0.30 - 1)^2 = 0.49; the two-option convention gives 0.98. Log the convention and forecast before resolution. One outcome does not establish calibration, and an interval around probability 0.30 is not an outcome prediction interval to test against the binary result. |
@@ -1819,7 +1819,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Analytic Confidence Assessment to authorized materials and keep the output bounded to confidence_assessment, confidence_change_triggers. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Analytic Confidence Assessment to authorized materials and keep the output bounded to confidence_assessment, confidence_change_triggers. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied judgment, evidence_set, key_assumptions before each confidence_assessment claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for confidence_assessment. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 
@@ -1831,7 +1831,7 @@ These deterministic local examples show the expected shape of defensive skill us
 
 | Section | Expected body |
 |---|---|
-| Defensive task boundary | Defensive use only: apply Structured Reporting & BLUF to authorized materials and keep the output bounded to structured_report, source_traceability_matrix. Do not treat this local fixture as a live model run or field validation. |
+| Defensive task boundary | Defensive use only: apply Structured Reporting & BLUF to authorized materials and keep the output bounded to structured_report, source_traceability_matrix. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks. |
 | Evidence and inference | Evidence: cite the supplied analytic_judgment, evidence_and_sources, assumptions, audience_and_purpose before each structured_report claim. Inference: explain how the evidence supports the result and mark any gap that prevents a stronger conclusion. |
 | Confidence and uncertainty | Confidence: state the support level for structured_report. Uncertainty: preserve unknowns, alternatives, and follow-up checks before using the defensive result. |
 

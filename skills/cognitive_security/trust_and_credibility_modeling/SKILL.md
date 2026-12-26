@@ -41,6 +41,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `trust_model` | markdown | structured model of how trust is established and transferred in the environment, with credibility-dimension scores (competence, benevolence, integrity) for key actors |
 | `exploitation_vulnerability_audit` | table | row-per-vulnerability table mapping each trust pathway to an exploitation technique, likelihood, impact, and hardening recommendation |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -57,6 +57,10 @@ outputs:
   type: markdown
   description: Narrative report covering methodology, detected coordination patterns,
     estimated reach, attribution confidence, and recommended response options
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Giglietto, F., Righetti, N., Rossi, L., & Marino, G. (2020). It takes a village
   to manipulate the media: Coordinated link sharing behavior during 2018 and 2019
@@ -125,6 +129,13 @@ workflow_steps:
     for each cluster and overall. Document methodology, evidence, confidence, false-positive
     risk factors, and alternative explanations considered. Enumerate recommended actions:
     investigation expansion, counter-narrative options, or platform reporting.'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - Do not equate shared political viewpoint or hashtag use with coordination — organic
   movements also amplify common narratives

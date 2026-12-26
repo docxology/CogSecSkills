@@ -14,6 +14,9 @@ For an event forecast, report a probability and any justified uncertainty about 
 ## Step 4 — Document and communicate the estimate (write)
 Write the calibrated estimate report: the numeric probability, the reference class and base rate, adjustment narrative, forecast type and uncertainty method, resolution criteria, scoring plan, and the evidence that would trigger an update. Save a timestamped forecast before the outcome is known.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Calibrated Estimation, tie the point estimate, the base rate, and every adjustment to concrete evidence — the historical frequencies defining the reference class and the case-specific factors that warrant departing from it — and treat any move from the base rate without supporting evidence as an unjustified inside-view bias.
 - For Calibrated Estimation, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the calibrated estimate.

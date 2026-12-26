@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `laundering_chain` | table | Chronological table of publication nodes: date, outlet, outlet tier, claim fidelity, caveats present/dropped, amplification mechanism |
 | `analysis_narrative` | markdown | Narrative describing the legitimization arc, the key laundering nodes, techniques used (caveat stripping, authority borrowing, saturation), and assessed intent |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

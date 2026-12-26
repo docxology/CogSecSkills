@@ -61,6 +61,10 @@ outputs:
   type: table
   description: A register of each leakage path with evidence status, risk level, overlap
     indicators, mitigation status, and confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Sainz, O., Campos, J. A., Garcia-Ferrero, I., Etxaniz, J., de Lacalle, O. L., &
   Agirre, E. (2023). NLP Evaluation in Trouble: On the Need to Measure LLM Data Contamination

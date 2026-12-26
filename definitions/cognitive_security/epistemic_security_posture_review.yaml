@@ -139,6 +139,13 @@ workflow_steps:
     each vulnerability, specify the structural fix, expected posture gain, implementation
     complexity (low/medium/high), and recommended owner. Sequence recommendations
     by urgency and dependency.'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - Do not reduce epistemic security to media literacy training for individuals — the
   review must assess structural and organizational factors

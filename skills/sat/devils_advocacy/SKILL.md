@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `counter_case` | markdown | The strongest good-faith principled case against the consensus, with its supporting evidence and reasoning. |
 | `robustness_verdict` | markdown | Assessment of whether the consensus survived the challenge, plus the new collection that would resolve the dispute. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -62,6 +62,10 @@ outputs:
   type: table
   description: A register of each policy control gap with requirement reference, owner
     role, evidence status, risk level, remediation suggestion, and confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'National Institute of Standards and Technology (2023). AI Risk Management Framework
   (AI RMF 1.0), NIST AI 100-1. Gaithersburg, MD: NIST. https://www.nist.gov/itl/ai-risk-management-framework'
@@ -69,6 +73,8 @@ references:
   technology — Artificial intelligence — Management system. ISO.
 - OECD (2019, amended 2024). Recommendation of the Council on Artificial Intelligence.
   OECD/LEGAL/0449. https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 when_to_use:
 - An organization adopts or revises an AI governance policy and needs an independent
   check of its enforceability.

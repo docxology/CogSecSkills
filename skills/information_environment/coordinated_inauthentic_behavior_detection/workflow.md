@@ -14,6 +14,9 @@ Apply graph community detection or hierarchical clustering to the co-activity ma
 ## Step 4 — Estimate reach, assess confidence, and write report (reason, write)
 Estimate the cumulative reach of coordinated content (impressions, shares) and the amplification multiplier relative to organic baseline. Assess confidence for each cluster and overall. Document methodology, evidence, confidence, false-positive risk factors, and alternative explanations considered. Enumerate recommended actions: investigation expansion, counter-narrative options, or platform reporting.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Coordinated Inauthentic Behavior Detection, tie each coordination cluster and each reach estimate to concrete evidence from the supplied multi-account activity dataset and investigation scope, and keep any actor attribution on a separate evidence chain, since a coordination finding without corroborating cross-dimensional evidence is an unproven inference.
 - For Coordinated Inauthentic Behavior Detection, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the coordination clusters.

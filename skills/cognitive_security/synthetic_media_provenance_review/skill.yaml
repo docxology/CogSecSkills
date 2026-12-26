@@ -85,6 +85,8 @@ references:
   Social Media + Society, 6(1).'
 - 'Brundage, M., Avin, S., Clark, J., et al. (2018). The Malicious Use of Artificial
   Intelligence: Forecasting, Prevention, and Mitigation. arXiv:1802.07228.'
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe.'
 defensive_boundary: Use Synthetic Media Provenance Review only for authorized defensive
   verification of media origin, manifests, and chain of custody. Never use it to falsify
   provenance, disguise synthetic content, or evade platform integrity checks.

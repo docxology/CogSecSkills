@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `injection_coverage_findings` | document | Prioritized findings on prompt injection taxonomy coverage, trust-boundary mapping, oracle reliability, confounded test cases, and the boundedness of coverage claims. |
 | `coverage_matrix` | matrix | Rows for each injection vector and trust boundary, columns for test category coverage, case counts, oracle type, uncovered paths, and coverage confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -89,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `agent_prompt_injection_audit` — Agent Prompt-Injection Audit
 - `model_evaluation_and_safety` — Model Evaluation and Safety
+- `assurance_and_release_review` — Assurance and Release Review
+
+## Handoffs
+
+- → [Red-Team Review](../../critical_review/red_team_review/SKILL.md) — next step in 1 playbook

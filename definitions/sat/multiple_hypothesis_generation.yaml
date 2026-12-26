@@ -54,6 +54,10 @@ outputs:
   description: 'A structured audit documenting: (a) the MECE test result for each
     pair of hypotheses, (b) any logical remainder (the space not covered by any hypothesis),
     and (c) hypotheses that overlap and were merged or split'
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J. (1999). Psychology of Intelligence Analysis. Center for the Study of
   Intelligence, CIA. Chapter 8.
@@ -119,6 +123,13 @@ workflow_steps:
     claim, a brief statement of what evidence pattern would most support or refute
     it, and any diagnostic collection requirement implied. Append the completeness
     audit documenting the MECE test results and any residual space.
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not allow the perceived likelihood of a hypothesis to determine whether it is
   included — low-probability hypotheses belong in the set if they are logically possible

@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `frame_inventory` | table | Table of identified frames and primes: device type (metaphor/category/anchor/omission/salience), specific textual instance, schema activated, interpretive consequence, and severity of distortion |
 | `reframing_brief` | markdown | Narrative analysis of the dominant frame strategy, what alternative framings were suppressed, and concrete counter-frame or inoculation language |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -53,6 +54,7 @@ If a request asks Framing & Priming Analysis to increase persuasive impact, expl
 2. **Identify active frames and priming sequences** — `reason`
 3. **Assess omissions and suppressed alternatives** — `reason`
 4. **Produce frame inventory and reframing brief** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

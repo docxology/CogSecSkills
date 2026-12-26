@@ -19,4 +19,4 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 
 ## Output contract
 
-Return the `skill.yaml` outputs (injection_coverage_findings, coverage_matrix) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.
+Return the `skill.yaml` outputs (injection_coverage_findings, coverage_matrix, uncertainty_and_next_checks) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.

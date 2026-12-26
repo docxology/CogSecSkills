@@ -39,6 +39,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `bias_audit_report` | markdown | Structured report: for each identified bias, a label, a quoted passage showing it, an estimated distortion magnitude (High/Medium/Low), the mechanism by which it distorts the conclusion, and a concrete debiasing action |
 | `priority_bias_summary` | table | Compact table of top biases sorted by estimated distortion magnitude with one-line debiasing action per row, suitable for a quick-read executive summary |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

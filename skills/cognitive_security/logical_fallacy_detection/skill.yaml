@@ -59,6 +59,10 @@ outputs:
   description: Overall assessment of the argument's logical validity and soundness,
     distinguishing persuasive force from epistemic warrant, and noting which conclusions
     survive removal of the fallacious moves
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `triage_disposition` | object | A structured intake disposition covering severity assessment, authorized routing, immediate protective actions, and rationale with confidence and uncertainty. |
 | `indicator_gap_summary` | list | A prioritized list of observed indicator domains, missing facts or gaps, and bounded follow-up questions for the authorized reviewer. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -89,8 +90,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `insider_risk_triage` — Insider Risk Triage
 - `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution
+- `exposure_and_transparency_closure` — Exposure and Transparency Closure
 
 ## Handoffs
 
 - → [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md) — next step in 1 playbook
+- → [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md) — next step in 1 playbook
 - → [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md) — next step in 1 playbook

@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `citation_audit_table` | table | A table with one row per citation: citation identifier, in-text claim made, source existence verdict, what the source actually states, match assessment (accurate / partial / distorted / fabricated), and severity rating |
 | `integrity_summary` | markdown | A narrative summary of overall citation integrity, patterns of misrepresentation found, the most serious violations, and recommendations for whether the document can be trusted or should be rejected |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

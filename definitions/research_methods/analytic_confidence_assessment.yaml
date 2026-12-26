@@ -52,6 +52,10 @@ outputs:
   type: markdown
   description: Explicit evidence conditions that would raise or lower the confidence
     tier
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Office of the Director of National Intelligence (2015). ICD 203: Analytic Standards.
   ODNI.'

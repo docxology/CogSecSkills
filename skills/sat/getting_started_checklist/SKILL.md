@@ -36,6 +36,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `getting_started_baseline` | markdown | a structured document recording: restated primary question, subordinate questions, key drivers, explicit assumptions and their confidence levels, prior analytic judgments, and gaps identified before analysis begins |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

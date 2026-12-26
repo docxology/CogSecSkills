@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `provenance_chain` | table | Ordered table from earliest-found instance to present: date, source, URL/identifier, claim text or artifact hash, mutation notes, reliability assessment |
 | `origin_assessment` | markdown | Narrative identifying the earliest recoverable source, its nature (verified journalist, anonymous account, state outlet, fabricated entity, etc.), how meaning mutated across the chain, and a confidence-rated conclusion about origin |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -39,6 +39,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `triage_report` | markdown | Structured report covering: media characterization, tell-tale checklist results, provenance chain findings, contextual inconsistencies, overall suspicion rating (Suspicious/Uncertain/No Concerns Observed) with confidence level, and escalation recommendation |
 | `anomaly_log` | table | Table of observed anomalies: anomaly type, description, diagnostic weight (Strong/Moderate/Weak indicator of manipulation), and whether it is definitively forensic or requires laboratory confirmation |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

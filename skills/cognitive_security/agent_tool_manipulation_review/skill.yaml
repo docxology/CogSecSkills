@@ -86,6 +86,8 @@ references:
   Datasets and Benchmarks Track.'
 - 'OWASP Foundation. (2025). OWASP Top 10 for LLM Applications 2025 - LLM06: Excessive
   Agency.'
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe.'
 defensive_boundary: 'Use Agent Tool Manipulation Review only for defensive assurance
   of an authorized agent deployment: inventory authority, rate manipulation risk,
   and strengthen tool safeguards. Never use it to exploit, hijack, or extend an agent''s

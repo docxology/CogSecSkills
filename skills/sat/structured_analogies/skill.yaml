@@ -61,6 +61,10 @@ outputs:
   type: markdown
   description: confidence-weighted lessons drawn from the case set, predicted trajectories,
     and noted limitations of the analogy
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -73,6 +77,8 @@ references:
   Analysis (3rd ed.). SAGE/CQ Press.
 - 'Neustadt, R. E., & May, E. R. (1986). Thinking in Time: The Uses of History for
   Decision-Makers. Free Press.'
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 defensive_boundary: 'Use Structured Analogies only for structured analytic technique
   support: recognize, assess, document, or defend analytic rigor, alternative hypotheses,
   and calibrated judgment. Do not use this skill to force a preferred conclusion,

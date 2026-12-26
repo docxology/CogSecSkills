@@ -66,6 +66,10 @@ outputs:
   type: list
   description: Ordered out-of-band verification, artifact preservation, and internal
     escalation steps with residual uncertainty.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -78,6 +82,8 @@ references:
   and Authenticity. https://c2pa.org/specifications/
 - NIST. (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0) (NIST
   AI 100-1). National Institute of Standards and Technology.
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 defensive_boundary: 'Use Voice and Video Impersonation Triage only for defensive incident
   response: triage, document, and escalate suspected voice or video impersonation
   so staff and assets can be protected. Do not use it to create synthetic media, impersonate

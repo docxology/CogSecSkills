@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `safety_eval_findings` | document | Prioritized defensive findings on construct validity, elicitation coverage, grading reliability, statistical support, and the boundedness of the safety evaluation conclusions. |
 | `coverage_gap_register` | table | A register of uncovered risk domains, unelicited capability or deployment contexts, missing controls, and reporting gaps, each with severity and next verification step. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

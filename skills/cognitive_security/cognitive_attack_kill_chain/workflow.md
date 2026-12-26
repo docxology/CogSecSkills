@@ -14,6 +14,9 @@ For each stage assessed as not yet completed or in-progress, identify the availa
 ## Step 4 — Produce kill-chain map, action plan, and uncertainty log (write)
 Write the stage-by-stage kill-chain map with completion assessments, confidence levels, and supporting evidence citations. Produce the defender action plan as a prioritized table with intervention, responsible actor, timing window, and expected disruption effect. Append the residual uncertainty log, specifying which stage assessments are low-confidence, what information would resolve them, and what the analytical implications are if those uncertainties resolve in the adversary's favor.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Cognitive Attack Kill Chain, tie every stage assignment and every recommended intervention to concrete evidence — an observed account pattern, a content artifact, a distribution signal, or a prior threat report — record the confidence behind each assignment, and label any stage assessed on inference as a hypothesis rather than an established fact.
 - For Cognitive Attack Kill Chain, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the kill chain map.

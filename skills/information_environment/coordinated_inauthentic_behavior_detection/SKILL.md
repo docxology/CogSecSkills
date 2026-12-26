@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `coordination_clusters` | table | Clusters of accounts exhibiting coordination signatures, with per-cluster evidence summary, size, dominant behavioral pattern, and confidence level |
 | `cib_report` | markdown | Narrative report covering methodology, detected coordination patterns, estimated reach, attribution confidence, and recommended response options |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -53,6 +54,7 @@ If a request asks Coordinated Inauthentic Behavior Detection to amplify coordina
 2. **Cross-reference prior CIB reports and known networks** — `search`
 3. **Cluster and characterize coordination** — `reason`
 4. **Estimate reach, assess confidence, and write report** — `reason`, `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

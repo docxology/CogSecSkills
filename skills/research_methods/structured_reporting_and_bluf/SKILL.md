@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `structured_report` | markdown | a complete structured analytic report with labeled sections: BLUF (key judgment + confidence), Key Evidence, Assumptions, Argument, Caveats and Countervailing Evidence, and Implications |
 | `source_traceability_matrix` | table | Claim-to-source or assumption ledger for every factual assertion in the report body |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -93,3 +94,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - `survey_poll_interpretation` — Survey and Poll Interpretation
 - `incident_postmortem` — Incident Postmortem
 - `health_claim_review` — Public Health Claim Review
+- `assurance_and_release_review` — Assurance and Release Review
+- `forecast_and_capability_closure` — Forecast and Capability Closure
+- `exposure_and_transparency_closure` — Exposure and Transparency Closure
+
+## Handoffs
+
+- → [Structured Self-Critique](../../sat/structured_self_critique/SKILL.md) — next step in 1 playbook

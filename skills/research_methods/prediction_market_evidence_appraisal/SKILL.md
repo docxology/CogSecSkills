@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `quantitative_evidence_review` — Quantitative Evidence Review
 - `research_synthesis_and_causal_review` — Research Synthesis and Causal Review
+- `forecast_and_capability_closure` — Forecast and Capability Closure
+
+## Handoffs
+
+- → [Capability and Intent Assessment](../../sat/capability_and_intent_assessment/SKILL.md) — next step in 1 playbook

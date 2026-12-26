@@ -61,6 +61,10 @@ outputs:
   type: markdown
   description: Analyst narrative summarizing highest-risk affordances, cross-feature
     interaction effects, and prioritized mitigation recommendations
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

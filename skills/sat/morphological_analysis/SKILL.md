@@ -51,6 +51,7 @@ If a request asks Morphological Analysis to force a preferred conclusion, hide u
 2. **Prune impossible combinations** — `reason`
 3. **Assess surviving scenarios** — `reason`
 4. **Report findings** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

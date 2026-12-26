@@ -51,6 +51,10 @@ outputs:
   type: markdown
   description: Reproducible reference-source list, anchor match table, shadow-angle
     calculation, and alternative-location notes
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Bellingcat Geolocation Investigation Handbook (2021). bellingcat.com.
 - 'Toler, A. (2023). How to Geolocate Images: A Bellingcat Guide. Bellingcat.'

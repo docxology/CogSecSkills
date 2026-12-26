@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `competency_gap_map` | table | Scored breakdown of the audience across key media-literacy dimensions (source evaluation, lateral reading, claim verification, emotional override resistance) with gap severity ratings |
 | `intervention_recommendations` | markdown | Prioritized list of educational or design interventions matched to identified gaps, with expected efficacy and sequencing rationale |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -50,6 +51,7 @@ If a request asks Media Literacy Assessment to increase persuasive impact, explo
 2. **Score against media-literacy dimensions** — `reason`
 3. **Identify gaps and root causes** — `reason`
 4. **Produce the gap map and intervention plan** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `decision_quality_suite` — Decision Quality Suite
 - `timeline_network_and_process_mapping` — Timeline, Network, and Process Mapping
+- `forecast_and_capability_closure` — Forecast and Capability Closure
+
+## Handoffs
+
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook

@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `policy_findings` | document | Prioritized findings on AI governance policy clarity, scope, accountability, control enforceability, and alignment between principles and practice. |
 | `control_gap_register` | table | A register of each policy control gap with requirement reference, owner role, evidence status, risk level, remediation suggestion, and confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

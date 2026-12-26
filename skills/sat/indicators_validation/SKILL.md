@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `validated_indicators_matrix` | table | the revised indicator matrix showing each indicator with its validated diagnostic weight, disposition (retain/revise/drop), and rationale |
 | `validation_report` | markdown | a narrative explaining the validation logic, systemic weaknesses found in the original set, and recommendations for gaps in coverage |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -62,6 +62,10 @@ outputs:
   type: table
   description: A checklist of model card sections with status, cited evidence, missing
     items, and confidence for each completeness judgment.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Mitchell, M., Wu, S., Zaldivar, A., et al. (2019). Model Cards for Model Reporting.
   Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT*
@@ -70,6 +74,8 @@ references:
   Communications of the ACM 64(12), 86–92.
 - NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). National
   Institute of Standards and Technology. https://www.nist.gov/itl/ai-risk-management-framework
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 when_to_use:
 - A model vendor publishes a model card and a team needs to verify whether its claims
   are supported before adoption.

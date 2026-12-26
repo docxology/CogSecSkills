@@ -43,6 +43,10 @@ outputs:
   type: markdown
   description: items that do not fit dominant clusters, with analytic significance
     noted
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). SAGE/CQ Press. Chapter 5 (Sorting).

@@ -53,6 +53,10 @@ outputs:
   type: markdown
   description: narrative covering ethical-framework analysis, dual-use findings, consent/transparency
     gaps, and go/no-go recommendation with conditions
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Menlo Report: Ethical Principles Guiding Information and Communication Technology
   Research (DHS, 2012).'

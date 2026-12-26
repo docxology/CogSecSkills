@@ -14,6 +14,9 @@ Write the inoculation message in this sequence: (1) Explicit warning — name th
 ## Step 4 — Produce efficacy-check items and design rationale (write)
 Write 3–5 test items that probe resistance: recognition prompts (can the audience spot the technique in a novel example?), attitudinal probes (has their confidence in the technique's persuasiveness decreased?), and behavioral probes (will they share content using this technique?). Document design choices and their evidence base in the design rationale output.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Prebunking & Inoculation Design, bind the warning, weakened-dose example, refutation, and call-to-action to concrete evidence about the named technique and the target audience — the lever it exploits, the audience's prior exposure, and the deployment constraints — and treat any inoculation claim without such evidence as an untested assumption to be flagged.
 - For Prebunking & Inoculation Design, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the inoculation content.

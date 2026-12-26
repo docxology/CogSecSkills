@@ -71,6 +71,8 @@ references:
 - 'National Institute of Standards and Technology. (2023). Adversarial Machine Learning:
   A Taxonomy and Terminology of Attacks and Mitigations (NIST AI 100-2 E2023). U.S.
   Department of Commerce.'
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe.'
 when_to_use:
 - A retrieved document, email, web page, or tool result appears to contain text addressed
   to an AI assistant.

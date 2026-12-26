@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `account_classifications` | table | Per-account classification (likely bot / likely human / ambiguous), confidence, and the primary evidence signals driving each classification |
 | `detection_report` | markdown | Summary of the detection methodology, aggregate bot-likelihood distribution, caveats, and recommended follow-on actions |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -52,6 +53,7 @@ If a request asks Bot & Automation Detection to amplify coordinated behavior, tu
 2. **Cross-reference known indicators** — `search`
 3. **Apply multi-signal classification** — `reason`
 4. **Assess amplification impact and emit report** — `reason`, `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

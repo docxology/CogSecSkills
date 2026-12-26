@@ -60,6 +60,10 @@ outputs:
   type: table
   description: Tabular Gantt representation showing steps as rows, time as columns,
     critical-path steps flagged, and choke points identified
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -71,6 +75,8 @@ references:
 - Gantt, H. L. (1910). Work, Wages, and Profits. Engineering Magazine Co.
 - 'Clark, R. M. (2013). Intelligence Analysis: A Target-Centric Approach (4th ed.).
   CQ Press. Chapter on Target System Analysis.'
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 defensive_boundary: 'Use Process & Gantt Mapping only for structured analytic technique
   support: recognize, assess, document, or defend analytic rigor, alternative hypotheses,
   and calibrated judgment. Do not use this skill to force a preferred conclusion,

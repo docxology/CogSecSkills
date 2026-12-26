@@ -67,6 +67,10 @@ outputs:
   type: markdown
   description: Analyst narrative covering the top emerging signals, evidence for each,
     assessment of organic vs. coordinated origin, and escalation/follow-on recommendations
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

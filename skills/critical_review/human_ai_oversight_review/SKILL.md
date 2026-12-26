@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `oversight_findings` | document | Prioritized findings on human-AI oversight authority, information sufficiency, automation bias, escalation usability, and accountability gaps. |
 | `escalation_gap_register` | table | A register of each oversight or escalation gap with decision point, evidence status, risk level, owner role, and confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

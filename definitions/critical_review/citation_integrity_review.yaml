@@ -54,6 +54,10 @@ outputs:
   description: A narrative summary of overall citation integrity, patterns of misrepresentation
     found, the most serious violations, and recommendations for whether the document
     can be trusted or should be rejected
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Roozenbeek, J., & van der Linden, S. (2019). Fake news game confers psychological
   resistance against online misinformation. Palgrave Communications, 5(1), 65.

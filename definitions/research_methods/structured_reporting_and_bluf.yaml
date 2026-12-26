@@ -62,6 +62,10 @@ outputs:
   type: table
   description: Claim-to-source or assumption ledger for every factual assertion in
     the report body
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Office of the Director of National Intelligence (2015). ICD 203: Analytic Standards.
   ODNI.'

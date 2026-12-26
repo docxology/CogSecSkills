@@ -51,6 +51,10 @@ outputs:
   description: Narrative summary explaining the overall manipulation strategy, which
     deliberative faculties are bypassed, and recommended inoculation or counter-framing
     approaches
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux.
 - 'Wardle, C. & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary

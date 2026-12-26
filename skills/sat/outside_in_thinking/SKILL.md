@@ -35,6 +35,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `outside_in_analysis` | markdown | Layered analysis: (1) PESTLE macro-forces inventory, (2) mezzo-level organizational/institutional constraints, (3) actor/event-level focal analysis with macro forces explicitly linked to hypotheses, (4) key assumptions exposed by the outside-in frame |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

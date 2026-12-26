@@ -57,6 +57,10 @@ outputs:
   description: Narrative describing the legitimization arc, the key laundering nodes,
     techniques used (caveat stripping, authority borrowing, saturation), and assessed
     intent
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an interdisciplinary
   framework for research and policy making. Council of Europe Report DGI(2017)09.'

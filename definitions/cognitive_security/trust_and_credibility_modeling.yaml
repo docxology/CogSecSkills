@@ -66,6 +66,10 @@ outputs:
   type: table
   description: row-per-vulnerability table mapping each trust pathway to an exploitation
     technique, likelihood, impact, and hardening recommendation
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Metzger, M. J., & Flanagin, A. J. (2013). Credibility and trust of information in
   online environments. Journal of Pragmatics, 59, 210–220.

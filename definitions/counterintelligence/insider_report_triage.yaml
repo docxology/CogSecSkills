@@ -60,6 +60,10 @@ outputs:
   type: list
   description: A prioritized list of observed indicator domains, missing facts or
     gaps, and bounded follow-up questions for the authorized reviewer.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - National Insider Threat Task Force. (2017). Insider Threat Program Maturity Framework.
   Office of the Director of National Intelligence.
@@ -67,6 +71,8 @@ references:
   How to Prevent, Detect, and Respond to Information Technology Crimes. Addison-Wesley.'
 - 'U.S. Department of Defense. (2016). DoD Directive 5240.06: Counterintelligence
   Awareness and Reporting for DoD Employees. U.S. Department of Defense.'
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 when_to_use:
 - A manager or colleague submits a new concern about an employee with authorized access.
 - An intake queue needs consistent severity, routing, and documentation for insider-risk

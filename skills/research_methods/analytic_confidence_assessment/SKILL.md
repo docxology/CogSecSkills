@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `confidence_assessment` | markdown | structured report stating the confidence level (high/moderate/low) with separate sub-scores for source quality, corroboration, and assumption load, plus a plain-language justification |
 | `confidence_change_triggers` | markdown | Explicit evidence conditions that would raise or lower the confidence tier |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

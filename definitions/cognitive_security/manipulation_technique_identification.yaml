@@ -59,6 +59,10 @@ outputs:
   description: Narrative describing the overall manipulation strategy, how techniques
     combine or reinforce each other, which audiences are most vulnerable, and defensive
     awareness recommendations — written for a non-specialist reader
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Cialdini, R. B. (2001). Influence: Science and Practice (4th ed.). Allyn & Bacon.'
 - CogSec Collaborative. (2020). AMITT Disinformation Tactics, Techniques & Procedures

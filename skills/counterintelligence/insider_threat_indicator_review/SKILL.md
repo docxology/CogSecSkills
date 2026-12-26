@@ -36,6 +36,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `insider_threat_indicator_review_report` | markdown | A structured report mapping observed indicators to established framework categories, an aggregate risk rating with rationale, scope and methodology caveats, and recommended next steps for the insider threat program or security officer |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -51,6 +53,7 @@ If a request asks Insider Threat Indicator Review to evade detection, improve el
 2. **Map indicators to framework categories** — `reason`
 3. **Assess aggregate risk and competing explanations** — `reason`
 4. **Produce indicator review report with next-step guidance** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

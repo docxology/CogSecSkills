@@ -14,6 +14,9 @@ Select a tractable set of indicators (recommend 8–15 for an ongoing monitoring
 ## Step 4 — Author the indicator schema, measurement protocol, and implementation guidance (write)
 Compose the indicator schema as a structured table. Write the measurement protocol, covering: data collection schedule, normalization procedures (especially across platforms with different base rates), missing data handling, and inter-rater calibration for qualitative indicators. Write implementation guidance covering dashboard design (which indicators to surface at a glance vs. drill-down), alert thresholds and escalation procedures, reporting cadence and stakeholder communication, and a review cycle for revisiting and updating the metric set as the threat landscape evolves.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Resilience Metrics Design, bind every indicator, threshold, and benchmark to concrete evidence about the specific ecosystem, its available data sources, and the decisions the metrics inform, and treat any metric whose validity or manipulation-resistance lacks such evidence as a liability to be flagged rather than a measure.
 - For Resilience Metrics Design, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the indicator schema.

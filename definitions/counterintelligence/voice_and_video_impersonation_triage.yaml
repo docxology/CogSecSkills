@@ -61,6 +61,10 @@ outputs:
   type: list
   description: Ordered out-of-band verification, artifact preservation, and internal
     escalation steps with residual uncertainty.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Citron, D. K., & Chesney, R. (2019). Deep Fakes: A Looming Challenge for Privacy,
   Democracy, and National Security. California Law Review, 107(6), 1753-1819.'
@@ -68,6 +72,8 @@ references:
   and Authenticity. https://c2pa.org/specifications/
 - NIST. (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0) (NIST
   AI 100-1). National Institute of Standards and Technology.
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 when_to_use:
 - An employee reports a call or video meeting where a senior leader made an unusual
   request.

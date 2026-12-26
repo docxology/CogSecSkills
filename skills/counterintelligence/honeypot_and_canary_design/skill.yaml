@@ -56,6 +56,14 @@ outputs:
   description: A design document specifying each decoy type, its placement rationale,
     the triggering event, the alert mechanism, response playbook, and a legal/ethical
     review checklist
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

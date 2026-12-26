@@ -54,6 +54,14 @@ outputs:
   description: 'Full NGT session record: focal question, consolidated idea list with
     author tags removed, clarification notes, weighted vote tallies, and final ranked
     list of ideas'
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

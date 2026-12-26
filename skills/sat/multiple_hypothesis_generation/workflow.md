@@ -14,6 +14,9 @@ Test each pair for mutual exclusivity: if both can simultaneously be true, eithe
 ## Step 4 — Emit labeled hypothesis set and completeness audit (write)
 Output each hypothesis with a label (H1–Hn), a description of its key distinguishing claim, a brief statement of what evidence pattern would most support or refute it, and any diagnostic collection requirement implied. Append the completeness audit documenting the MECE test results and any residual space.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Multiple Hypothesis Generation, ground each hypothesis and the completeness audit in concrete evidence from the evidence set, initial hypotheses, and domain context, recording every merge, split, and identified gap; a hypothesis admitted or excluded without evidence tied to its distinguishing claim weakens the MECE guarantee and must be documented as such.
 - For Multiple Hypothesis Generation, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the hypothesis set.

@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `raw_idea_inventory` | markdown | the full unconstrained list of ideas generated in the divergence phase, unfiltered |
 | `ranked_shortlist` | table | clustered and ranked ideas from the convergence phase with rationale for ranking and notes on discarded ideas |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

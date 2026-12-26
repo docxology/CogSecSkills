@@ -74,6 +74,8 @@ references:
   Datasets and Benchmarks Track.'
 - 'OWASP Foundation. (2025). OWASP Top 10 for LLM Applications 2025 - LLM06: Excessive
   Agency.'
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe.'
 when_to_use:
 - A tool-using agent is about to receive broader permissions or connect to a new system.
 - You are reviewing an agent's action policy after unexpected tool calls or unauthorized

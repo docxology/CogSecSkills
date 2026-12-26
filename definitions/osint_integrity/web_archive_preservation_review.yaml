@@ -70,6 +70,8 @@ references:
 - RFC 7089 (2013). HTTP Framework for Time-Based Access to Resource States — Memento.
   IETF. https://www.rfc-editor.org/rfc/rfc7089
 - Internet Archive. Wayback Machine and Memento API documentation. https://archive.org/help/wayback_api.php
+- 'Golder, S. A., & Macy, M. W. (2014). Digital Footprints: Opportunities and Challenges
+  for Online Social Research. Annual Review of Sociology, 40, 129-152.'
 when_to_use:
 - A live page may be edited or deleted and the analyst needs a defensible preserved
   copy.

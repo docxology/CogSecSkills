@@ -79,6 +79,8 @@ references:
 - European Union (2016). Regulation (EU) 2016/679 (General Data Protection Regulation),
   Articles 33–34 on breach notification. https://eur-lex.europa.eu/eli/reg/2016/679/oj
 - 'Federal Trade Commission (2023). Data Breach Response: A Guide for Business. https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business'
+- 'Golder, S. A., & Macy, M. W. (2014). Digital Footprints: Opportunities and Challenges
+  for Online Social Research. Annual Review of Sociology, 40, 129-152.'
 defensive_boundary: 'Use Exposure Incident Triage only for defensive OSINT harm reduction:
   recognize, assess, contain, or defend against harm from publicly exposed sensitive
   material. Do not use this skill to access leaked systems, exploit exposed secrets,

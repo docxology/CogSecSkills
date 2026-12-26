@@ -65,6 +65,10 @@ outputs:
   description: A prioritized defensive checklist for out-of-band verification of the
     payment-change request, internal escalation, and containment steps that avoid
     interacting with the suspected sender.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - FBI Internet Crime Complaint Center (IC3). (2024). Business Email Compromise. Federal
   Bureau of Investigation. https://www.ic3.gov/
@@ -72,6 +76,8 @@ references:
   Standards and Technology.
 - CISA. (2023). Business Email Compromise. Cybersecurity and Infrastructure Security
   Agency. https://www.cisa.gov/
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 when_to_use:
 - A colleague or finance team asks whether a payment-change or invoice email is trustworthy.
 - A suspicious thread shows a reply-to mismatch, unusual urgency, or an unexpected

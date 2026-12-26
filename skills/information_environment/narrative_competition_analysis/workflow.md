@@ -14,6 +14,9 @@ Estimate relative salience using engagement metrics, search trend data, or media
 ## Step 4 — Produce the competition map and assessment report (write)
 Write the narrative competition map table and the full assessment report. The report should cover: narrative characterizations, salience comparison, resilience analysis, competition dynamics, identified rhetorical vulnerabilities in false narratives, and recommendations for monitoring cadence or protective communication strategy. Clearly separate analytical findings from any recommended communications actions.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Narrative Competition Analysis, tie each narrative characterization, salience estimate, and identified rhetorical vulnerability to concrete evidence from the supplied narrative corpus and engagement metrics, citing the specific text excerpt or metric that supports it, and keep analytical findings separate from any recommended communications response.
 - For Narrative Competition Analysis, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the narrative competition map.

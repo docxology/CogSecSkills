@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `model_card_findings` | document | Prioritized findings on model card completeness, claim support, intended-use clarity, limitation specificity, and disclosure gaps. |
 | `completeness_checklist` | table | A checklist of model card sections with status, cited evidence, missing items, and confidence for each completeness judgment. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

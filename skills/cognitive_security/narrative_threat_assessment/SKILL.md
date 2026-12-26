@@ -34,6 +34,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `threat_assessment` | document | A defensive assessment characterizing claims, target audience, manipulation mechanics, provenance/intent, reach, and rated harm potential and urgency. |
 | `defensive_recommendations` | list | Prioritized defensive responses (prebunking, lateral reading prompts, counter-framing) for protecting the target audience. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

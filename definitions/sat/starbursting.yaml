@@ -45,6 +45,10 @@ outputs:
 - name: key_unknowns_summary
   type: markdown
   description: the highest-priority unanswered questions and their analytic significance
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Pherson, K. H., & Pherson, R. H. (2020). Critical Thinking for Strategic Intelligence
   (3rd ed.). SAGE/CQ Press.

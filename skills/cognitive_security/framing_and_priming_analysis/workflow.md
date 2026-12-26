@@ -14,6 +14,9 @@ For each active frame, specify what competing framings are crowded out. What fac
 ## Step 4 — Produce frame inventory and reframing brief (write)
 Compile the frame inventory table. Write the reframing brief: describe the dominant frame strategy and its overall effect; for each high-severity device, provide a specific alternative framing with example language that activates a competing schema without repeating the hostile frame. Include inoculation language if appropriate: language that pre-exposes the audience to the framing device so it loses automatic interpretive force.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Framing & Priming Analysis, anchor every named frame, prime, and severity rating to concrete evidence in the supplied content — a specific lexical choice, metaphor, omission, or anchor — and to the audience whose pre-loaded schema that evidence would activate, rather than asserting interpretive effects in the abstract.
 - For Framing & Priming Analysis, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the frame inventory.

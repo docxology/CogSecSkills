@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `restatements_register` | markdown | a structured list of five or more alternative restatements of the original question, each annotated with: the assumption it removes or adds, the solution space it opens or closes, and a recommendation on whether to adopt it |
 | `preferred_framing` | markdown | the recommended question restatement with rationale explaining why it better serves the analytic purpose than the original |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

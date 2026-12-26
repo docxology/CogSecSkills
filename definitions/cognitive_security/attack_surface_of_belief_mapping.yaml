@@ -54,6 +54,10 @@ outputs:
   type: markdown
   description: Narrative summary of the top vulnerable belief areas, the specific
     manipulation vectors most likely to target them, and prioritized defensive recommendations
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Lewandowsky, S., Ecker, U. K. H., & Cook, J. (2017). Beyond Misinformation: Understanding
   and Coping with the Post-Truth Era. Journal of Applied Research in Memory and Cognition.'
@@ -126,6 +130,13 @@ workflow_steps:
     campaign, source-diversification initiative, norm-based reframing, or alliance
     with trusted in-group messengers). Flag any beliefs where intervention may itself
     carry backfire risk.'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not treat this map as a targeting document — it is a defensive tool and must
   not be used to design manipulation campaigns

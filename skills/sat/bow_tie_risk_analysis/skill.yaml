@@ -86,6 +86,8 @@ references:
 - International Organization for Standardization. (2016). ISO 17776:2016 Petroleum
   and natural gas industries - Offshore production installations - Major accident
   hazard management. ISO.
+- Heuer, R. J., & Pherson, R. H. (2010). Structured Analytic Techniques for Intelligence
+  Analysis. CQ Press.
 defensive_boundary: 'Use Bow Tie Risk Analysis only for defensive safety and resilience:
   expose high-consequence pathways, test layered barriers, and prioritize protective
   improvement. Never use it to identify attack paths or weaken safety systems.'

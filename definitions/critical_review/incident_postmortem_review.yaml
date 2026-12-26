@@ -62,6 +62,10 @@ outputs:
   type: matrix
   description: A matrix of each corrective action with claimed cause addressed, owner,
     deadline, verification test, tracking status, and confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Reason, J. (1997). Managing the Risks of Organizational Accidents. Ashgate Publishing.
 - 'Dekker, S. (2011). Drift into Failure: From Hunting Broken Components to Understanding

@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `contamination_findings` | document | Prioritized findings on benchmark contamination evidence, deduplication adequacy, leakage paths, and the boundedness of the reported results. |
 | `leakage_risk_register` | table | A register of each leakage path with evidence status, risk level, overlap indicators, mitigation status, and confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

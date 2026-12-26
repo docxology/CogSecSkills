@@ -53,6 +53,10 @@ outputs:
   type: markdown
   description: Plain-language summary of what the metadata does and does not establish,
     and what additional corroboration is needed
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

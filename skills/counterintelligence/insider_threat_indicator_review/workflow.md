@@ -14,6 +14,9 @@ Evaluate the number, specificity, and convergence of indicators across categorie
 ## Step 4 — Produce indicator review report with next-step guidance (write)
 Write the structured indicator review report with: per-category findings with evidence citations; aggregate risk rating and rationale; explicit caveats on what this review does and does not establish; and recommended next steps within program authorities (no action, enhanced authorized monitoring, referral to security officer, initiation of security interview). Note any information gaps that limit the assessment.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Insider Threat Indicator Review, map each categorized indicator and the aggregate risk rating to concrete evidence from the supplied behavioral observations, authorized access logs, or contextual background, weigh a competing benign explanation for every cluster, and use only evidence obtainable within the program's legal monitoring authorities.
 - For Insider Threat Indicator Review, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the insider threat indicator review report.

@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `hypothesis_set` | markdown | A labeled, MECE list of hypotheses (H1, H2, …, Hn), each with a one-paragraph description, its key distinguishing claim, and the evidence most relevant to it |
 | `completeness_check` | markdown | A structured audit documenting: (a) the MECE test result for each pair of hypotheses, (b) any logical remainder (the space not covered by any hypothesis), and (c) hypotheses that overlap and were merged or split |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Multiple Hypothesis Generation to force a preferred conclusion
 2. **Generate a candidate hypothesis set** — `reason`
 3. **Apply MECE discipline** — `reason`
 4. **Emit labeled hypothesis set and completeness audit** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

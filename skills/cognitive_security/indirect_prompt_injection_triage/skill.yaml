@@ -83,6 +83,8 @@ references:
 - 'National Institute of Standards and Technology. (2023). Adversarial Machine Learning:
   A Taxonomy and Terminology of Attacks and Mitigations (NIST AI 100-2 E2023). U.S.
   Department of Commerce.'
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe.'
 defensive_boundary: Use Indirect Prompt Injection Triage only for defensive recognition,
   containment, and documentation of suspected indirect instructions in authorized
   AI pipelines. Never use it to craft injection content, test attacks on systems you

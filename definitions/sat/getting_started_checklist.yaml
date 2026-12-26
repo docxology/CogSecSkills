@@ -45,6 +45,14 @@ outputs:
   description: 'a structured document recording: restated primary question, subordinate
     questions, key drivers, explicit assumptions and their confidence levels, prior
     analytic judgments, and gaps identified before analysis begins'
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., Jr., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis (2nd ed.). CQ Press/SAGE. Chapter 2, 'Getting Started Checklist'.
@@ -53,6 +61,8 @@ references:
 - Chang, W., Berdini, E., Mandel, D. R., & Tetlock, P. E. (2018). Restructuring structured
   analytic techniques in intelligence. Intelligence and National Security, 33(3),
   337-356.
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 when_to_use:
 - at the very start of any analytic task before research or drafting begins
 - when the question feels confused or the consumer's actual need is unclear

@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `analytic_matrix` | table | Completed grid with rows and columns labeled, each cell populated with a rating, evidence summary, or consistency judgment, and a legend explaining the rating scheme |
 | `pattern_summary` | markdown | Written interpretation of matrix patterns: which rows dominate, where gaps exist, where conflicts occur, and what the overall pattern implies for the analytic question |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

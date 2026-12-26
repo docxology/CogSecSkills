@@ -14,6 +14,9 @@ For each account, score it on temporal regularity (inter-tweet interval entropy)
 ## Step 4 — Assess amplification impact and emit report (reason, write)
 Aggregate the per-account classifications to estimate inauthentic amplification share. Write the classification table and a detection report that documents methodology, confidence, specific signal evidence per account, false-positive risk factors, and recommended investigative or defensive actions.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Bot & Automation Detection, bind every account classification and every amplification estimate to concrete evidence drawn from the supplied account metadata and post histories, naming the specific temporal, content, or network signal that supports it; a label without converging evidence is provisional and must carry its confidence level.
 - For Bot & Automation Detection, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the account classifications.

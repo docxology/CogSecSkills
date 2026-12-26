@@ -52,6 +52,14 @@ outputs:
   description: 'a structured document recording: restated primary question, subordinate
     questions, key drivers, explicit assumptions and their confidence levels, prior
     analytic judgments, and gaps identified before analysis begins'
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -65,6 +73,8 @@ references:
 - Chang, W., Berdini, E., Mandel, D. R., & Tetlock, P. E. (2018). Restructuring structured
   analytic techniques in intelligence. Intelligence and National Security, 33(3),
   337-356.
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 defensive_boundary: 'Use Getting Started Checklist only for structured analytic technique
   support: recognize, assess, document, or defend analytic rigor, alternative hypotheses,
   and calibrated judgment. Do not use this skill to force a preferred conclusion,

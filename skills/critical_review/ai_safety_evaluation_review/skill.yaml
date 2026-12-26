@@ -69,6 +69,10 @@ outputs:
   description: A register of uncovered risk domains, unelicited capability or deployment
     contexts, missing controls, and reporting gaps, each with severity and next verification
     step.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -81,6 +85,8 @@ references:
   AI 100-1. National Institute of Standards and Technology. https://www.nist.gov/itl/ai-risk-management-framework
 - Liang, P., Bommasani, R., Lee, T., et al. (2022). Holistic Evaluation of Language
   Models (HELM). arXiv:2211.09110. https://arxiv.org/abs/2211.09110
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 defensive_boundary: 'Use AI Safety Evaluation Review only for defensive assurance:
   recognize, assess, document, or defend the validity and coverage of AI safety evaluations
   and their reported claims. Do not use this skill to generate dangerous prompts,

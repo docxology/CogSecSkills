@@ -55,6 +55,10 @@ outputs:
   description: 'Written interpretation of matrix patterns: which rows dominate, where
     gaps exist, where conflicts occur, and what the overall pattern implies for the
     analytic question'
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). CQ Press. Chapter on Matrices.

@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scale",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -790,14 +740,6 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
-/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
-   it in normal stacking order avoids a negative-z-index paint layer that
-   shifts Chromium's scaled-image resampling phase. */
-mjx-speech {
-  z-index: 0 !important;
-  pointer-events: none;
-}
-
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -806,7 +748,8 @@ mjx-speech {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -828,7 +771,7 @@ mjx-speech {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -872,10 +815,19 @@ mjx-speech {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="13" id="sec:skill_scorecard"><span class="header-section-number">13</span> Skill Readiness Scorecard</h1>
-<p>The registry now contains 156 implemented skills, and the manuscript’s catalogue and evidence sections describe their structure and supported boundaries. A reader also needs a compact answer to a maintenance question: which skills have the deepest local support, and where should the next improvement pass go? <code>cogsecskills scorecard</code> supplies that answer as a deterministic audit rather than a subjective grade.</p>
-<h2 data-number="13.1" id="ten-explicit-checks"><span class="header-section-number">13.1</span> Ten explicit checks</h2>
-<p>Each skill receives one point for each of ten binary checks derived only from source-owned artifacts:</p>
+<h1 data-number="13" id="sec:skill_scorecard"><span
+class="header-section-number">13</span> Skill Readiness Scorecard</h1>
+<p>The registry now contains 156 implemented skills, and the
+manuscript’s catalogue and evidence sections describe their structure
+and supported boundaries. A reader also needs a compact answer to a
+maintenance question: which skills have the deepest local support, and
+where should the next improvement pass go?
+<code>cogsecskills scorecard</code> supplies that answer as a
+deterministic audit rather than a subjective grade.</p>
+<h2 data-number="13.1" id="ten-explicit-checks"><span
+class="header-section-number">13.1</span> Ten explicit checks</h2>
+<p>Each skill receives one point for each of ten binary checks derived
+only from source-owned artifacts:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -926,13 +878,23 @@ mjx-speech {
 </tr>
 <tr>
 <td><code>quality_capsule</code></td>
-<td>Complete defensive-boundary, evidence, confidence, uncertainty, privacy, failure-mode, and negative-control fields.</td>
+<td>Complete defensive-boundary, evidence, confidence, uncertainty,
+privacy, failure-mode, and negative-control fields.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The bands are explicit and reproducible: <code>deep</code> at 10/10, <code>solid</code> at 8–9, <code>core</code> at 7, and <code>thin</code> at 6 or fewer. The labels summarize local completeness only and are not runtime certification of model performance, analyst skill, or field outcomes.</p>
-<h2 data-number="13.2" id="current-snapshot"><span class="header-section-number">13.2</span> Current snapshot</h2>
-<p>The generated scorecard covers all 156 skills across seven groups. The current local snapshot has an average of <strong>8.94 / 10</strong>, with <strong>38 deep</strong>, <strong>118 solid</strong>, <strong>0 core</strong>, and <strong>0 thin</strong> skills. Criterion coverage makes the remaining maintenance pressure visible:</p>
+<p>The bands are explicit and reproducible: <code>deep</code> at 10/10,
+<code>solid</code> at 8–9, <code>core</code> at 7, and <code>thin</code>
+at 6 or fewer. The labels summarize local completeness only and are not
+runtime certification of model performance, analyst skill, or field
+outcomes.</p>
+<h2 data-number="13.2" id="current-snapshot"><span
+class="header-section-number">13.2</span> Current snapshot</h2>
+<p>The generated scorecard covers all 156 skills across seven groups.
+The current local snapshot has an average of <strong>10.00 /
+10</strong>, with <strong>156 deep</strong>, <strong>0 solid</strong>,
+<strong>0 core</strong>, and <strong>0 thin</strong> skills. Every
+criterion now passes for every skill:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <thead>
 <tr>
@@ -944,18 +906,18 @@ mjx-speech {
 <tbody>
 <tr>
 <td>References</td>
-<td style="text-align: right;">110 / 156</td>
-<td style="text-align: right;">70.5%</td>
+<td style="text-align: right;">156 / 156</td>
+<td style="text-align: right;">100.0%</td>
 </tr>
 <tr>
 <td>Workflow steps</td>
-<td style="text-align: right;">128 / 156</td>
-<td style="text-align: right;">82.1%</td>
+<td style="text-align: right;">156 / 156</td>
+<td style="text-align: right;">100.0%</td>
 </tr>
 <tr>
 <td>Outputs</td>
-<td style="text-align: right;">74 / 156</td>
-<td style="text-align: right;">47.4%</td>
+<td style="text-align: right;">156 / 156</td>
+<td style="text-align: right;">100.0%</td>
 </tr>
 <tr>
 <td>Inputs</td>
@@ -984,8 +946,8 @@ mjx-speech {
 </tr>
 <tr>
 <td>Handoff target</td>
-<td style="text-align: right;">147 / 156</td>
-<td style="text-align: right;">94.2%</td>
+<td style="text-align: right;">156 / 156</td>
+<td style="text-align: right;">100.0%</td>
 </tr>
 <tr>
 <td>Quality capsule</td>
@@ -994,10 +956,30 @@ mjx-speech {
 </tr>
 </tbody>
 </table></div>
-<p>The lowest-scoring definitions were deepened in the same pass: the eleven skills that previously sat at 7/10 received additional workflow, output, or reference detail, and the scorecard now reports no <code>core</code> or <code>thin</code> skills. The remaining concentration of gaps is in references and outputs, which are clear targets for later authoring passes rather than failures of the current gate.</p>
-<h2 data-number="13.3" id="reproduction-and-boundary"><span class="header-section-number">13.3</span> Reproduction and boundary</h2>
-<p><code>cogsecskills scorecard --write</code> writes the machine-readable <code>output/data/skill_scorecard.json</code> and the reader-facing <code>docs/skill-scorecard.md</code>. <code>cogsecskills scorecard --check</code> fails if either file is missing or stale, and the composite <code>check</code> gate includes the scorecard alongside the other eleven drift gates. The scorecard reads the same canonical definitions, scenarios, examples, playbooks, and handoff adjacency used by the rest of the manuscript.</p>
-<p>This section therefore documents a local completeness audit and a maintenance prioritization method. It does not establish that a high score predicts better agent behavior; that claim would require an independent runtime study with a held-out task set and analyst review.</p>
+<p>This final gap-closing pass added an explicit uncertainty/next-checks
+output to under-specified definitions, completed workflow depth where it
+was below five steps, added a fourth group-relevant reference where
+fewer than four were present, and added three closing playbooks so every
+previously terminal skill also has a next-step handoff. The result is
+<strong>67 playbooks, 332 steps, and 242 handoff edges (50
+cross-group)</strong>. The scorecard therefore now certifies local
+structural completeness across the full corpus; it does not certify
+runtime quality, model behavior, or field effectiveness.</p>
+<h2 data-number="13.3" id="reproduction-and-boundary"><span
+class="header-section-number">13.3</span> Reproduction and boundary</h2>
+<p><code>cogsecskills scorecard --write</code> writes the
+machine-readable <code>output/data/skill_scorecard.json</code> and the
+reader-facing <code>docs/skill-scorecard.md</code>.
+<code>cogsecskills scorecard --check</code> fails if either file is
+missing or stale, and the composite <code>check</code> gate includes the
+scorecard alongside the other eleven drift gates. The scorecard reads
+the same canonical definitions, scenarios, examples, playbooks, and
+handoff adjacency used by the rest of the manuscript.</p>
+<p>This section therefore documents a local completeness audit and a
+maintenance prioritization method. It does not establish that a high
+score predicts better agent behavior; that claim would require an
+independent runtime study with a held-out task set and analyst
+review.</p>
 </main>
 </body>
 </html>

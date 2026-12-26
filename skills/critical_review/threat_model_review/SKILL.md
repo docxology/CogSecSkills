@@ -54,6 +54,7 @@ If a request asks Threat Model Review to launder weak claims, fabricate review f
 2. **Independently derive expected elements** — `reason`
 3. **Compute gaps and audit assumptions** — `reason`
 4. **Produce gap report and recommendations** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

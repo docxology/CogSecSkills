@@ -60,6 +60,10 @@ outputs:
   type: markdown
   description: narrative summary of where the body of evidence points, which grades
     dominate, and what gaps or contradictions exist
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
