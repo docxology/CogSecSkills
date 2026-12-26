@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `human_source_risk_program` — Human Source Risk Program
+- `insider_threat_and_deception` — Insider Threat and Deception

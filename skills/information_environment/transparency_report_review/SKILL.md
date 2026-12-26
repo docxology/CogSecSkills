@@ -90,3 +90,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `platform_amplification_audit` — Platform Amplification Audit
+- `narrative_and_platform_analysis` — Narrative and Platform Analysis

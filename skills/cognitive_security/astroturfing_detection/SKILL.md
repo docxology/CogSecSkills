@@ -86,3 +86,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `coordinated_influence_review` — Coordinated Influence Review
+- `malicious_amplification_detection` — Malicious Amplification Detection

@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `ai_model_release_review` — AI Model Release Review
+- `model_evaluation_and_safety` — Model Evaluation and Safety

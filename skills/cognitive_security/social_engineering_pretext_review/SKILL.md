@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `social_engineering_agent_review` — Social Engineering and Agent Review
+- `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering

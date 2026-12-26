@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `structured_deliberation` — Structured Deliberation
+- `option_and_decision_analysis` — Option and Decision Analysis

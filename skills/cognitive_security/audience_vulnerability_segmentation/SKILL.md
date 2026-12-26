@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `influence_campaign_anatomy` — Influence Campaign Anatomy
+- `narrative_attack_surface_and_response` — Narrative Attack Surface and Response

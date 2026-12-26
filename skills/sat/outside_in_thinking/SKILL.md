@@ -84,3 +84,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `scenario_planning_suite` — Scenario Planning Suite
+- `option_and_decision_analysis` — Option and Decision Analysis

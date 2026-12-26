@@ -437,11 +437,14 @@ def _cmd_playbooks(args: argparse.Namespace) -> int:
                 print(f"FAIL  {finding}")
             return 1
         summary = playbook_summary(args.root)
+        coverage = playbook_coverage(args.root)
         print(
             "playbook registry is current: "
             f"{summary['count']} playbooks across {summary['groups']} groups; "
             f"{summary['steps']} steps; "
-            f"{summary['skills']}/{summary['skills_total']} skills covered"
+            f"{summary['skills']}/{summary['skills_total']} skills covered; "
+            f"minimum {coverage['min_memberships']} memberships; "
+            f"{coverage['cross_group_playbooks']} cross-group playbooks"
         )
         return 0
     if getattr(args, "coverage", False):
@@ -453,6 +456,10 @@ def _cmd_playbooks(args: argparse.Namespace) -> int:
             f"playbook coverage: {coverage['covered']}/{coverage['total']} "
             "implemented skills"
         )
+        print(
+            f"minimum memberships: {coverage['min_memberships']}; "
+            f"cross-group playbooks: {coverage['cross_group_playbooks']}"
+        )
         for group, stats in sorted(coverage["by_group"].items()):
             print(
                 f"  {group:24} {stats['covered']:3}/{stats['total']:3}  "
@@ -460,6 +467,8 @@ def _cmd_playbooks(args: argparse.Namespace) -> int:
             )
         if coverage["missing"]:
             print("missing: " + ", ".join(coverage["missing"]))
+        if coverage["below_minimum"]:
+            print(f"below minimum memberships: {', '.join(coverage['below_minimum'])}")
         return 0
     skill_id = getattr(args, "skill", None)
     if skill_id:

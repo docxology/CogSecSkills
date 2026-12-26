@@ -84,3 +84,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `executive_decision_brief` — Executive Decision Brief
+- `analytic_setup_and_framing` — Analytic Setup and Framing

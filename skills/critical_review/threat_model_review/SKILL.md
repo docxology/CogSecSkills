@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `vendor_supply_chain_review` — Vendor and Supply-Chain Review
+- `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering

@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `vendor_supply_chain_review` — Vendor and Supply-Chain Review
+- `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity

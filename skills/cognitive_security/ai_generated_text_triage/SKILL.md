@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `coordinated_influence_review` — Coordinated Influence Review
+- `synthetic_media_verification` — Synthetic Media Verification

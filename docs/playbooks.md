@@ -34,11 +34,12 @@ Text search exits `1` when a query has no match; JSON returns `count: 0`.
 Playbook matching uses lexical overlap over id, title, triggers, summary, tags,
 and step text. The `playbooks` repository gate checks that every step names a
 registered implemented skill and every group is valid, and requires every
-implemented skill to appear in at least one playbook. `--coverage` reports the
-per-group coverage and any missing skill ids. `--skill` returns the playbooks
-that include one skill together with its 1-based step positions. Each rendered
-`SKILL.md` also has a `## Playbooks` section listing those memberships, so a
-skill loaded alone still points back to the workflows that use it.
+implemented skill to appear in at least two playbooks. `--coverage` reports
+per-group coverage, membership depth, below-minimum skills, and cross-group
+playbook counts. `--skill` returns the playbooks that include one skill together
+with its 1-based step positions. Each rendered `SKILL.md` also has a
+`## Playbooks` section listing those memberships, so a skill loaded alone still
+points back to the workflows that use it.
 
 ## Catalogue
 
@@ -84,6 +85,30 @@ skill loaded alone still points back to the workflows that use it.
 | `decision_quality_suite` | `sat` | 5 | decision matrix → ranking/prioritization → analysis of alternatives → diagnostic reasoning → capability and intent |
 | `analytic_triage_suite` | `sat` | 5 | getting started → quality of information → indicators validation → sorting → analytic matrices |
 | `morphological_stakeholder_review` | `sat` | 4 | quadrant crunching → morphological analysis → stakeholder analysis → structured self-critique |
+| `analytic_setup_and_framing` | `sat` | 6 | getting started → customer AIMS → issue redefinition → key assumptions check → assumption surfacing review → multiple hypothesis generation |
+| `evidence_organization_and_ranking` | `sat` | 6 | sorting → ranking and prioritization → analytic matrices → mind maps and concept maps → argument mapping → causal flow diagramming |
+| `timeline_network_and_process_mapping` | `sat` | 6 | chronologies and timelines → network analysis → process and Gantt mapping → information flow network analysis → stakeholder analysis → capability and intent assessment |
+| `ideation_and_group_deliberation` | `sat` | 6 | structured brainstorming → nominal group technique → starbursting → devil's advocacy → Team A/Team B → structured self-critique |
+| `scenario_and_risk_planning` | `sat` | 6 | alternative futures → cross-impact matrix → quadrant crunching → morphological analysis → risk assessment matrix → bow-tie risk analysis |
+| `indicators_and_assumption_planning` | `sat` | 6 | indicators generation → indicators validation → signposts of change → assumption-based planning → what-if analysis → premortem analysis |
+| `option_and_decision_analysis` | `sat` | 6 | analysis of alternatives → structured decision matrix → diagnostic reasoning → structured analogies → red-hat analysis → outside-in thinking |
+| `analytic_challenge_and_review` | `critical_review` | 6 | project critical review → research design critique → logical coherence review → claim-evidence audit → citation integrity review → quality of information check |
+| `model_evaluation_and_safety` | `critical_review` | 6 | AI safety evaluation review → model card review → dataset bias and representation review → benchmark contamination review → human-AI oversight review → prompt-injection test coverage review |
+| `agent_and_tool_security` | `cognitive_security` | 6 | prompt-injection risk assessment → indirect prompt-injection triage → agentic memory poisoning review → agent tool manipulation review → code security review → red-team review |
+| `synthetic_media_verification` | `cognitive_security` | 6 | deepfake triage → voice-clone triage → synthetic media provenance review → AI-generated text triage → image and media forensics triage → synthetic media chain of custody |
+| `identity_impersonation_and_social_engineering` | `counterintelligence` | 6 | business email compromise review → voice and video impersonation triage → elicitation attempt recognition → recruitment approach recognition → social engineering pretext review → threat model review |
+| `insider_threat_and_deception` | `counterintelligence` | 6 | insider threat indicator review → denial and deception detection → adversarial deception review → analytic process hardening → honeypot and canary design → adversary tradecraft profiling |
+| `supply_chain_and_dataset_integrity` | `counterintelligence` | 6 | supply chain trust assessment → supply chain integrity review → dataset provenance audit → model output provenance review → ethics and harms review → incident postmortem review |
+| `narrative_and_platform_analysis` | `information_environment` | 6 | narrative ecosystem mapping → narrative competition analysis → trend and emergence monitoring → platform affordance risk assessment → algorithmic amplification review → transparency report review |
+| `audience_and_trust_resilience` | `information_environment` | 6 | information ecosystem health assessment → censorship and overreach risk review → epistemic security posture review → prebunking inoculation design → media literacy assessment → epistemic trust repair plan |
+| `malicious_amplification_detection` | `information_environment` | 6 | coordinated inauthentic behavior detection → bot and automation detection → synthetic persona detection → astroturfing detection → sock-puppet detection → algorithmic feed manipulation review |
+| `narrative_attack_surface_and_response` | `cognitive_security` | 6 | narrative threat assessment → influence operation mapping → disinformation campaign analysis → cognitive attack kill chain → attack surface of belief mapping → audience vulnerability segmentation |
+| `persuasion_and_laundering_analysis` | `cognitive_security` | 6 | manipulation technique identification → propaganda technique classification → logical fallacy detection → framing and priming analysis → emotional manipulation analysis → information laundering tracing |
+| `provenance_and_metadata_review` | `osint_integrity` | 6 | information provenance tracing → metadata integrity check → platform metadata forensics → timestamp and timezone verification → provenance graph validation → web archive preservation review |
+| `collection_and_field_verification` | `osint_integrity` | 6 | collection plan design → geolocation verification → cross-source corroboration → source credibility evaluation → crowdsourced evidence verification → exposure incident triage |
+| `research_synthesis_and_causal_review` | `research_methods` | 6 | structured literature synthesis → meta-analysis appraisal → causal inference review → replication and multiverse review → survey and poll interpretation → prediction market evidence appraisal |
+| `crisis_and_health_communication` | `information_environment` | 6 | crisis rumor monitoring → rumor and virality assessment → health misinformation assessment → election narrative threat assessment → counter-messaging strategy → resilience metrics design |
+| `calibrated_judgment_and_attribution` | `research_methods` | 6 | cognitive bias audit → trust and credibility modeling → disinformation attribution → insider report triage → calibrated estimation → probabilistic forecasting evaluation |
 
 ## Boundaries
 

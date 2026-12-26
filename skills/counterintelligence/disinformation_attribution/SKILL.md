@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `deception_detection_review` — Deception Detection Review
+- `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution

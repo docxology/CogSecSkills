@@ -85,3 +85,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `structured_analysis_sprint` — Structured Analysis Sprint
+- `analytic_setup_and_framing` — Analytic Setup and Framing

@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
+- `malicious_amplification_detection` — Malicious Amplification Detection

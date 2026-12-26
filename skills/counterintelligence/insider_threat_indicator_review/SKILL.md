@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `insider_risk_triage` — Insider Risk Triage
+- `insider_threat_and_deception` — Insider Threat and Deception

@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `benchmark_claim_review` — Benchmark Claim Review
+- `model_evaluation_and_safety` — Model Evaluation and Safety

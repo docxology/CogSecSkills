@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `analytic_triage_suite` — Analytic Triage Suite
+- `analytic_challenge_and_review` — Analytic Challenge and Review

@@ -90,3 +90,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `scenario_planning_suite` — Scenario Planning Suite
+- `scenario_and_risk_planning` — Scenario and Risk Planning

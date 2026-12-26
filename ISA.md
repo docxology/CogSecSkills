@@ -3,7 +3,7 @@ project: CogSecSkills
 task: Build and verify the CogSecSkills multiharness skill library — framework, 156-area taxonomy, 156 implemented skills, AGEINT upstream
 effort: E4
 phase: complete
-progress: 156/156 implemented skills; 2026-12-25 local source candidate — 1705 local tests, 99.32% total coverage with branch measurement enabled, all eleven repository gates passing via `check`, 40 operational playbooks (175 steps, 156/156 skills covered) with bidirectional `## Playbooks` navigation and `playbooks --skill`, native install for Claude Code/Codex/Hermes, `plan` discovery with bounded handoffs, and a validated 96-page PDF/17-fragment HTML manuscript render; historical v1.8.0 record: 1248 tests, 99.65%, 71-page PDF/100-row HTML, all five hosted CI jobs and six GitHub assets verified; Zenodo 23090954 published with 941/941 source files equal to immutable tag
+progress: 156/156 implemented skills; 2026-12-25 local source candidate — 1705 local tests, 99.29% total coverage with branch measurement enabled, all eleven repository gates passing via `check`, 64 operational playbooks (319 steps, 156/156 skills covered at least twice across 25 cross-group playbooks) with bidirectional `## Playbooks` navigation, membership-depth validation, and `playbooks --skill`, native install for Claude Code/Codex/Hermes, `plan` discovery with bounded handoffs, and a validated 94-page PDF/17-fragment HTML manuscript render; historical v1.8.0 record: 1248 tests, 99.65%, 71-page PDF/100-row HTML, all five hosted CI jobs and six GitHub assets verified; Zenodo 23090954 published with 941/941 source files equal to immutable tag
 mode: algorithm
 started: 2026-06-18
 updated: 2026-12-25

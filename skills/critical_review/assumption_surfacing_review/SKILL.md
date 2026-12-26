@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `incident_postmortem` — Incident Postmortem
+- `analytic_setup_and_framing` — Analytic Setup and Framing

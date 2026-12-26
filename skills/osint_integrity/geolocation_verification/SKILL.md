@@ -86,3 +86,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `election_observation_osint` — Election Observation OSINT
+- `collection_and_field_verification` — Collection and Field Verification

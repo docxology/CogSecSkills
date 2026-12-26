@@ -93,3 +93,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `coordinated_influence_review` — Coordinated Influence Review
+- `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution

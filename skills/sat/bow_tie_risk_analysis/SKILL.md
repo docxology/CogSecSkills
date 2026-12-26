@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `risk_resilience_workshop` — Risk and Resilience Workshop
+- `scenario_and_risk_planning` — Scenario and Risk Planning

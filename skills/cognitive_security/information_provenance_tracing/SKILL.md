@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
+- `provenance_and_metadata_review` — Provenance and Metadata Review

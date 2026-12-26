@@ -798,8 +798,8 @@ cogsecskills playbooks [query] [--group G] [--id ID] [--skill SKILL_ID] [--limit
 | `--group G` | Restrict results to one taxonomy group. |
 | `--id ID` | Show the full ordered step sequence for one playbook. Unknown ids exit `1` on stderr. |
 | `--skill SKILL_ID` | Show every playbook that includes one implemented skill, with 1-based step numbers. Unknown skill ids exit `1` on stderr. |
-| `--check` | Validate the playbook registry against registered groups and implemented skills, including full implemented-skill coverage; `--format json` emits `ok` and `findings`. |
-| `--coverage` | Report how many implemented skills appear in at least one playbook, with per-group totals and missing ids. `--format json` emits the structured coverage payload. |
+| `--check` | Validate the playbook registry against registered groups and implemented skills, including full implemented-skill coverage and at least two playbook memberships per skill; `--format json` emits `ok` and `findings`. |
+| `--coverage` | Report implemented-skill coverage, minimum membership depth, below-minimum skills, cross-group playbook count, per-group totals, and missing ids. `--format json` emits the structured coverage payload. |
 | `--limit N` | Maximum results to list. Default `10`; `0` returns no results. |
 | `--format text` | (default) Summary rows, or a numbered step sequence with `--id`. |
 | `--format json` | With `--id`, the full playbook and ordered `steps`; with `--skill`, `skill_id`, `count`, and playbook memberships with `step_numbers`; otherwise `query`, `count`, and summary playbooks with scores. |
@@ -809,7 +809,8 @@ and step text. Text mode exits `1` when a query has no match; JSON mode returns
 `count: 0`. Playbooks are navigation aids over canonical skills; they do not add
 new skill substance or authorize actions beyond each skill's defensive boundary.
 The validation gate requires every implemented skill to be referenced by at
-least one playbook, and `--coverage` exposes any missing skill ids directly.
+least two playbooks and reports any uncovered or below-minimum skill ids.
+`--coverage` exposes membership depth and cross-group playbook counts directly.
 Each rendered skill's `SKILL.md` also includes a `## Playbooks` section listing
 the playbooks that contain that skill.
 

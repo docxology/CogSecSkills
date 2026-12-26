@@ -21,6 +21,7 @@ PLAYBOOKS_PATH = Path("registry/playbooks.yaml")
 DEFAULT_PLAYBOOK_LIMIT = 10
 MAX_PLAYBOOK_STEPS = 6
 MIN_PLAYBOOK_STEPS = 3
+MIN_PLAYBOOK_MEMBERSHIPS = 2
 _PLAYBOOK_ID = re.compile(r"^[a-z][a-z0-9_]+$")
 _TOKEN = re.compile(r"[a-z0-9_]+")
 
@@ -39,6 +40,9 @@ class PlaybookCoverage(TypedDict):
     total: int
     covered: int
     missing: list[str]
+    min_memberships: int
+    below_minimum: list[str]
+    cross_group_playbooks: int
     by_group: dict[str, GroupCoverage]
 
 
@@ -235,6 +239,14 @@ def load_playbooks(root: Path | None = None) -> tuple[Playbook, ...]:
     return playbooks
 
 
+def _membership_counts(playbooks: tuple[Playbook, ...]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for playbook in playbooks:
+        for skill in {step["skill"] for step in playbook.steps}:
+            counts[skill] = counts.get(skill, 0) + 1
+    return counts
+
+
 def check_playbooks(root: Path | None = None) -> list[str]:
     """Return findings for invalid playbook metadata or unknown skill ids."""
     playbooks, findings = _collect_playbooks(root)
@@ -254,6 +266,17 @@ def check_playbooks(root: Path | None = None) -> list[str]:
         missing = sorted(skills - used)
         if missing:
             issues.append("uncovered implemented skills: " + ", ".join(missing))
+        memberships = _membership_counts(playbooks)
+        shallow = sorted(
+            skill
+            for skill in skills
+            if 0 < memberships.get(skill, 0) < MIN_PLAYBOOK_MEMBERSHIPS
+        )
+        if shallow:
+            issues.append(
+                f"skills with fewer than {MIN_PLAYBOOK_MEMBERSHIPS} "
+                "playbook memberships: " + ", ".join(shallow)
+            )
     return sorted(set(issues))
 
 
@@ -264,6 +287,17 @@ def playbook_coverage(root: Path | None = None) -> PlaybookCoverage:
     used = {step["skill"] for playbook in playbooks for step in playbook.steps}
     covered = len(used & skills)
     missing = sorted(skills - used)
+    memberships = _membership_counts(playbooks)
+    below_minimum = sorted(
+        skill
+        for skill in skills
+        if memberships.get(skill, 0) < MIN_PLAYBOOK_MEMBERSHIPS
+    )
+    cross_group_playbooks = sum(
+        1
+        for playbook in playbooks
+        if len({step["skill"].split(".", 1)[0] for step in playbook.steps}) > 1
+    )
     by_group: dict[str, GroupCoverage] = {}
     for group in sorted({skill.split(".", 1)[0] for skill in skills}):
         group_skills = sorted(
@@ -279,6 +313,11 @@ def playbook_coverage(root: Path | None = None) -> PlaybookCoverage:
         "total": len(skills),
         "covered": covered,
         "missing": missing,
+        "min_memberships": min(
+            (memberships.get(skill, 0) for skill in skills), default=0
+        ),
+        "below_minimum": below_minimum,
+        "cross_group_playbooks": cross_group_playbooks,
         "by_group": by_group,
     }
 

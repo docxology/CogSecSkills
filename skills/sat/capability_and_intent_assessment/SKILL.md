@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `decision_quality_suite` — Decision Quality Suite
+- `timeline_network_and_process_mapping` — Timeline, Network, and Process Mapping

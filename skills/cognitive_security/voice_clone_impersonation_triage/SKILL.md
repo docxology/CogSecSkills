@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `social_engineering_agent_review` — Social Engineering and Agent Review
+- `synthetic_media_verification` — Synthetic Media Verification

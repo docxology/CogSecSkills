@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `persuasion_fallacy_audit` — Persuasion and Fallacy Audit
+- `persuasion_and_laundering_analysis` — Persuasion and Information Laundering

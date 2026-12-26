@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `source_provenance_investigation` — Source Provenance Investigation
+- `provenance_and_metadata_review` — Provenance and Metadata Review

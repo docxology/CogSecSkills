@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `public_ai_trust_audit` — Public AI Trust Audit
+- `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity

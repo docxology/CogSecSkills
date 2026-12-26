@@ -85,3 +85,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `verify_viral_claim` — Verify a Viral Claim
+- `collection_and_field_verification` — Collection and Field Verification

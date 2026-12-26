@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `insider_risk_triage` — Insider Risk Triage
+- `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution

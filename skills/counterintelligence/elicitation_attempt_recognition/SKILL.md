@@ -85,3 +85,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `human_source_risk_program` — Human Source Risk Program
+- `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering

@@ -85,3 +85,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `structured_analysis_sprint` — Structured Analysis Sprint
+- `ideation_and_group_deliberation` — Ideation and Group Deliberation

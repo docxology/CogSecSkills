@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage
+- `collection_and_field_verification` — Collection and Field Verification

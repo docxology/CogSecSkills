@@ -90,3 +90,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
+- `audience_and_trust_resilience` — Audience and Trust Resilience
