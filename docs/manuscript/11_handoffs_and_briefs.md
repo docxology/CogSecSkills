@@ -15,10 +15,9 @@ most one count per ordered pair, so a repeated A→B transition inside one
 sequence is not double-counted. Targets are ordered by descending playbook
 count, then by target skill identifier.
 
-The current registry has **232** directed handoff edges. **147** of the 156
-implemented skills have at least one outgoing handoff target; **42** edges cross
-taxonomy groups. The remaining skills appear only as terminal steps or have
-same-skill adjacent steps, which are intentionally ignored.
+The current registry has **242** directed handoff edges. All **156** implemented
+skills have at least one outgoing handoff target; **50** edges cross taxonomy
+groups. Same-skill adjacent steps are intentionally ignored.
 
 Every rendered `SKILL.md` embeds its derived handoff targets in a generated
 `## Handoffs` section, for example:

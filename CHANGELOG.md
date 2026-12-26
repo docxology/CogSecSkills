@@ -1,16 +1,12 @@
 # Changelog
 
-
-## [1.9.0] - 2026-12-25
-
-### Changed
-
-- Align version metadata and repository standard files.
 All notable changes to CogSecSkills are documented here. The format is loosely
 based on [Keep a Changelog](https://keepachangelog.com/), and the project aims to
 follow semantic versioning.
 
 ## [Unreleased]
+
+## [1.10.0] - 2026-12-26
 
 ### Added
 

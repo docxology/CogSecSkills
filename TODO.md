@@ -4,15 +4,15 @@ Forward-only tracker for source-owned work. Keep history in completed changelog
 or commit messages; keep this file focused on the current state and next useful
 work.
 
-## Verified State (all-deep readiness round, 2026-12-26)
+## Verified State (v1.10.0 release preparation, 2026-12-26)
 
-The current v1.9.0 source candidate has local checks recorded below. The v1.8.0
+The current v1.10.0 source candidate has local checks recorded below. The v1.8.0
 rendered artifacts, hosted CI, GitHub assets and archive remain historical
-release evidence; no new release or archive is asserted. The prior v1.7.0
+release evidence; no new archive is asserted until publication. The prior v1.7.0
 review remains historical; publication identity is recorded in
 [`docs/release-1.8.0-publication.md`](docs/release-1.8.0-publication.md).
 The current candidate's local source and render acceptance is recorded in
-[`docs/release-1.9.0-acceptance.md`](docs/release-1.9.0-acceptance.md).
+[`docs/release-1.10.0-acceptance.md`](docs/release-1.10.0-acceptance.md).
 
 - Library gate: `validate` -> `0 error(s), 0 warning(s)`.
 - Quality gate: `doctor` -> `validation: 0 error(s); quality: 0 finding(s)`.

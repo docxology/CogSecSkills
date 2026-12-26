@@ -79,8 +79,9 @@ For discoverable Codex access to all 156 techniques, install the optional
 - **Manuscript:** [`CogSecSkills.pdf`](CogSecSkills.pdf) and
   [HTML](output/web/index.html). The manuscript's
   [release manifest](docs/manuscript/S02_release_manifest.md) records the current
-  local source candidate **v1.9.0** dated 2026-12-24, which is not yet published
-  or archived. Its local render and gate receipt is
+  release candidate **v1.10.0** dated 2026-12-26. Its local render and gate
+  receipt is [`docs/release-1.10.0-acceptance.md`](docs/release-1.10.0-acceptance.md).
+  The earlier **v1.9.0** local candidate remains historical in
   [`docs/release-1.9.0-acceptance.md`](docs/release-1.9.0-acceptance.md).
   The historical published **v1.8.0** manuscript (2026-10-01) is
   recorded by its [local acceptance](docs/release-1.8.0-acceptance.md) and
@@ -94,8 +95,8 @@ For discoverable Codex access to all 156 techniques, install the optional
   [10.5281/zenodo.23090954](https://doi.org/10.5281/zenodo.23090954) and a
   [GitHub release](https://github.com/docxology/CogSecSkills/releases/tag/v1.8.0)
   with the verified manuscript, web bundle, source archive, and distributions.
-  The current v1.9.0 local source candidate has no version DOI, GitHub release,
-  or archive receipt. The separate historical v1.0.0 manuscript archive has concept
+  The v1.10.0 release candidate has no version DOI or archive receipt until
+  publication. The separate historical v1.0.0 manuscript archive has concept
   [10.5281/zenodo.20804585](https://doi.org/10.5281/zenodo.20804585), version
   [10.5281/zenodo.20804586](https://doi.org/10.5281/zenodo.20804586).
   Citation metadata is in [`CITATION.cff`](CITATION.cff). The tag and retained
