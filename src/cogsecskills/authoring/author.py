@@ -537,6 +537,7 @@ def _skill_md(
     entry: RegistryEntry,
     definition: dict,
     related: Sequence[tuple[str, str]] = (),
+    playbooks: Sequence[tuple[str, str]] = (),
 ) -> str:
     quality = quality_fields(entry, definition)
     text = (
@@ -570,7 +571,10 @@ def _skill_md(
     )
     related_section = _related_skills_section(related)
     if related_section:
-        return text + "\n" + related_section
+        text += "\n" + related_section
+    playbooks_section = _playbooks_section(playbooks)
+    if playbooks_section:
+        text += "\n" + playbooks_section
     return text
 
 
@@ -698,6 +702,7 @@ def render_definition(
     root: Path | None = None,
     harnesses: tuple[str, ...] | None = None,
     related: Mapping[str, Sequence[tuple[str, str]]] | None = None,
+    playbooks: Mapping[str, Sequence[tuple[str, str]]] | None = None,
 ) -> list[Path]:
     """Render a structured definition into the conforming skill files.
 
@@ -708,7 +713,7 @@ def render_definition(
     definitions on disk plus this in-flight definition.
     """
     files = rendered_definition_files(
-        definition, root=root, harnesses=harnesses, related=related
+        definition, root=root, harnesses=harnesses, related=related, playbooks=playbooks
     )
     write_text_files(files)
     return list(files)
@@ -719,6 +724,7 @@ def rendered_definition_files(
     root: Path | None = None,
     harnesses: tuple[str, ...] | None = None,
     related: Mapping[str, Sequence[tuple[str, str]]] | None = None,
+    playbooks: Mapping[str, Sequence[tuple[str, str]]] | None = None,
 ) -> dict[Path, str]:
     """Return the files ``render_definition`` would write, without mutating disk."""
     if not isinstance(definition, dict):
@@ -750,12 +756,16 @@ def rendered_definition_files(
         if related is not None
         else _related_map_for_definition(skill_id, definition, root, registry.entries)
     )
+    playbook_map = playbooks if playbooks is not None else _playbook_map_for_root(root)
     base = registry_path(root).parents[1]
     target = base / "skills" / group / slug
     files = {
         target / "skill.yaml": _skill_yaml(entry, definition, verbs, targets),
         target / "SKILL.md": _skill_md(
-            entry, definition, related_map.get(skill_id, ())
+            entry,
+            definition,
+            related_map.get(skill_id, ()),
+            playbook_map.get(skill_id, ()),
         ),
         target / "workflow.md": _workflow_md(entry, definition, verbs),
     }
@@ -851,6 +861,7 @@ def author_batch(
     failed: dict[str, str] = {}
     staged: dict[Path, str] = {}
     sources: dict[Path, str] = {}
+    playbook_map = _playbook_map_for_root(root)
     for def_path in sorted(skills_tree.rglob("_def.json")):
         skill_id = f"{def_path.parent.parent.name}.{def_path.parent.name}"
         try:
@@ -867,7 +878,9 @@ def author_batch(
             definition = _definition_mapping(def_path, parse_json(source))
             if definition.setdefault("id", skill_id) != skill_id:
                 raise AuthorError(f"definition id must match folder {skill_id}")
-            files = rendered_definition_files(definition, root, harnesses=harnesses)
+            files = rendered_definition_files(
+                definition, root, harnesses=harnesses, playbooks=playbook_map
+            )
             staged.update(files)
             sources[def_path] = source
             rendered.append(skill_id)

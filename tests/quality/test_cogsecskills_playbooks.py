@@ -12,6 +12,8 @@ from cogsecskills.quality.playbooks import (
     match_playbooks,
     playbook_by_id,
     playbook_coverage,
+    playbooks_for_skill,
+    playbooks_for_skill_map,
     playbook_summary,
     playbooks_for_query,
     render_playbook_text,
@@ -110,6 +112,24 @@ def test_match_playbooks_empty_query_and_zero_limit(tmp_path):
     assert match_playbooks("", root=tmp_path) == []
     assert match_playbooks("claim", root=tmp_path, limit=0) == []
     assert match_playbooks("zzzz-no-match", root=tmp_path) == []
+
+
+def test_playbooks_for_skill_and_map(tmp_path):
+    _write_library(tmp_path)
+    rows = playbooks_for_skill("sat.ach", root=tmp_path)
+    assert len(rows) == 1
+    playbook, positions = rows[0]
+    assert playbook.id == "analysis_sprint"
+    assert positions == (1, 2, 3)
+    assert playbooks_for_skill("sat.missing", root=tmp_path) == []
+
+    mapping = playbooks_for_skill_map(tmp_path)
+    assert mapping["sat.ach"] == (("analysis_sprint", "Analysis Sprint"),)
+    assert mapping["osint_integrity.source_vetting"] == (
+        ("verify_claim", "Verify a Claim"),
+    )
+    assert "sat.missing" not in mapping
+    assert playbooks_for_skill_map(tmp_path / "missing") == {}
 
 
 def test_check_playbooks_reports_invalid_structure(tmp_path):
@@ -230,6 +250,71 @@ def test_cli_playbooks_list_show_query_json_and_errors(tmp_path, capsys):
     payload = json.loads(capsys.readouterr().out)
     assert payload["count"] == 1
     assert payload["playbooks"][0]["score"] > 0
+
+
+def test_cli_playbooks_skill_text_json_and_unknown(tmp_path, capsys):
+    import json
+
+    from cogsecskills import cli
+
+    _write_library(tmp_path)
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--skill", "sat.ach"]) == 0
+    out = capsys.readouterr().out
+    assert "analysis_sprint" in out
+    assert "steps 1, 2, 3" in out
+    assert "Analysis Sprint" in out
+
+    assert (
+        cli.main(
+            [
+                "--root",
+                str(tmp_path),
+                "playbooks",
+                "--skill",
+                "sat.ach",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["skill_id"] == "sat.ach"
+    assert payload["count"] == 1
+    assert payload["playbooks"][0]["id"] == "analysis_sprint"
+    assert payload["playbooks"][0]["step_numbers"] == [1, 2, 3]
+
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--skill", "nope"]) == 1
+    assert "unknown skill id" in capsys.readouterr().err
+
+    skills_path = tmp_path / "registry" / "skills.yaml"
+    skills_path.write_text(
+        skills_path.read_text(encoding="utf-8")
+        + "  - {id: sat.uncovered, name: Uncovered, group: sat, status: implemented, summary: Test.}\n",
+        encoding="utf-8",
+    )
+    assert (
+        cli.main(["--root", str(tmp_path), "playbooks", "--skill", "sat.uncovered"])
+        == 1
+    )
+    assert "no playbooks include skill sat.uncovered" in capsys.readouterr().out
+    assert (
+        cli.main(
+            [
+                "--root",
+                str(tmp_path),
+                "playbooks",
+                "--skill",
+                "sat.uncovered",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["count"] == 0
+    assert payload["playbooks"] == []
 
 
 def test_load_playbooks_raises_on_invalid_document(tmp_path):

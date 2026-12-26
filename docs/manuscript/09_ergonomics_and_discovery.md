@@ -36,6 +36,7 @@ Every implemented skill has a rendered `SKILL.md` entry point generated from its
 | Anti-criteria (must NOT happen) | Prohibited outcomes that invalidate the answer even when the procedure otherwise looks complete. |
 | Key discipline | The technique-specific habits and judgment checks that distinguish competent use. |
 | Related skills | Deterministic links to neighboring skill entry points for handoff. |
+| Playbooks | Authored operational sequences that include this skill, generated from the playbook registry. |
 
 The numbered procedure outline in the entry point is an orientation layer. The full step instructions, evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls live in the linked `workflow.md`, while the harness adapter under `harness/` maps each neutral verb to a concrete harness tool. Keeping the entry point self-contained does not duplicate every detail of the workflow; it ensures that the scope, data contract, boundary, and procedure shape travel with the skill when a harness loads only the entry document. The rendered text is generated from the definition layer, so `definitions --check` and the composite gate detect drift rather than relying on reviewers to compare copies by eye. Local rendering and check success do not prove that a model will honor the entry point; they establish the structure and content the model is given.
 

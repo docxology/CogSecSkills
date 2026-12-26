@@ -304,6 +304,38 @@ def playbook_by_id(playbook_id: str, root: Path | None = None) -> Playbook:
     raise ValueError(f"unknown playbook id: {playbook_id}")
 
 
+def playbooks_for_skill(
+    skill_id: str, root: Path | None = None
+) -> list[tuple[Playbook, tuple[int, ...]]]:
+    """Return playbooks that include ``skill_id`` with 1-based step numbers."""
+    rows: list[tuple[Playbook, tuple[int, ...]]] = []
+    for playbook in load_playbooks(root):
+        positions = tuple(
+            index
+            for index, step in enumerate(playbook.steps, start=1)
+            if step["skill"] == skill_id
+        )
+        if positions:
+            rows.append((playbook, positions))
+    return rows
+
+
+def playbooks_for_skill_map(
+    root: Path | None = None,
+) -> dict[str, tuple[tuple[str, str], ...]]:
+    """Map each skill id to its playbook ``(id, title)`` memberships."""
+    mapping: dict[str, list[tuple[str, str]]] = {}
+    if not playbooks_path(root).is_file():
+        return {}
+    for playbook in load_playbooks(root):
+        membership = (playbook.id, playbook.title)
+        for step in playbook.steps:
+            rows = mapping.setdefault(step["skill"], [])
+            if membership not in rows:
+                rows.append(membership)
+    return {skill_id: tuple(rows) for skill_id, rows in mapping.items()}
+
+
 def _tokens(text: str) -> list[str]:
     return _TOKEN.findall(text.lower())
 

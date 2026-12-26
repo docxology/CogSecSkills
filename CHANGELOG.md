@@ -26,6 +26,11 @@ follow semantic versioning.
 
 ### Added
 
+- Added bidirectional playbook navigation: every rendered `SKILL.md` now includes
+  a `## Playbooks` section listing the operational sequences that include it;
+  added `cogsecskills playbooks --skill <skill-id>` text/JSON reverse lookup;
+  and added playbook coverage metrics, per-skill playbook memberships, and
+  evidence-ladder context to the generated quality dashboard.
 - Expanded operational playbooks to 40 sequences and 175 ordered handoffs
   covering all 156 implemented skills across all 7 taxonomy groups. Added
   `cogsecskills playbooks --coverage` text/JSON reporting, enforced full

@@ -5,9 +5,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import yaml
+
 from cogsecskills.authoring.author import (
     _io_contract,
     _minimum_quality_gate,
+    _playbooks_section,
     _related_skills_section,
     render_definition,
     rendered_definition_files,
@@ -432,6 +435,49 @@ def test_skill_md_related_section_uses_relative_links(tmp_path):
         in skill_md
     )
     assert "## Key discipline" in skill_md
+
+
+def test_playbooks_section_and_definitions_write(tmp_path):
+    _seed_registry(tmp_path, [("sat.alpha", "Alpha Technique")])
+    (tmp_path / "registry" / "playbooks.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "playbooks": [
+                    {
+                        "id": "alpha_loop",
+                        "title": "Alpha Loop",
+                        "group": "sat",
+                        "summary": "Apply alpha technique.",
+                        "triggers": ["alpha loop"],
+                        "tags": ["alpha"],
+                        "steps": [
+                            {"skill": "sat.alpha", "action": "Apply alpha."},
+                            {"skill": "sat.alpha", "action": "Check alpha."},
+                            {"skill": "sat.alpha", "action": "Report alpha."},
+                        ],
+                    }
+                ]
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    render_definition(_definition("sat.alpha"), root=tmp_path)
+    write_definitions(tmp_path)
+    assert check_definitions(tmp_path) == []
+    skill_md = (tmp_path / "skills" / "sat" / "alpha" / "SKILL.md").read_text(
+        encoding="utf-8"
+    )
+    assert "## Playbooks\n\n- `alpha_loop` — Alpha Loop" in skill_md
+
+
+def test_playbooks_section_skips_empty_ids():
+    assert _playbooks_section([]) == ""
+    assert _playbooks_section([("", "No Id")]) == ""
+    assert (
+        _playbooks_section([("alpha_loop", "Alpha Loop")])
+        == "## Playbooks\n\n- `alpha_loop` — Alpha Loop\n"
+    )
 
 
 def test_skill_md_omits_related_section_for_single_skill_fixture(tmp_path):

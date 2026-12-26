@@ -65,10 +65,11 @@ uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
  `SKILL.md` is a self-contained entry point carrying source authority, when to
  use, what it produces, inputs/outputs tables, the defensive boundary, misuse
  redirect, a numbered procedure outline, the minimum quality gate,
- anti-criteria, key discipline, and a deterministic `## Related skills` section
+ anti-criteria, key discipline, a deterministic `## Related skills` section
  with up to four relative links derived from valid skill-id mentions, shared
- non-generic tags, shared trigger/name tokens, and same-group fallback. Print it
- with `show <skill-id> --markdown`. Use
+ non-generic tags, shared trigger/name tokens, and same-group fallback, and a
+ `## Playbooks` section listing authored operational sequences that include the
+ skill. Print it with `show <skill-id> --markdown`. Use
  `search "<keyword>" [--group G]` to browse metadata when a task description is
  not yet clear, `related <skill-id>` to follow the deterministic handoff graph,
  and `check` to run every repository gate in one pass.

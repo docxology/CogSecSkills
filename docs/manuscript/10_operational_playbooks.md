@@ -46,6 +46,14 @@ The CLI exposes the authored sequences through one deterministic surface:
 - `cogsecskills playbooks --coverage` reports implemented-skill coverage by
   group and lists any missing skill ids; `--format json` emits the structured
   coverage payload.
+- `cogsecskills playbooks --skill <skill-id>` returns the playbooks that include
+  one implemented skill with their 1-based step positions; `--format json`
+  returns the same memberships for agent workflows.
+
+Each rendered skill entry point also carries a `## Playbooks` section listing
+its playbook memberships. This keeps the navigation bidirectional: the
+playbook points into the skills, and a skill loaded in isolation still points
+back to the authored sequences that place it in context.
 
 Playbook matching is a lexical navigation heuristic, not a learned recommender
 or an empirical workflow-performance claim. The ranking is reproducible

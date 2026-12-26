@@ -57,9 +57,8 @@ authored answers. The current counts can be reproduced from
 `scenarios --routing` and `output/data/evaluation_readiness.json`. Local gate
 results and any render acceptance for this candidate are recorded separately
 in the repository; its local-render and gate receipt is
-[`../release-1.9.0-acceptance.md`](../release-1.9.0-acceptance.md). This
-manifest does not claim a v1.9.0 archive, version DOI, or public package
-publication.
+`../release-1.9.0-acceptance.md`. This manifest does not claim a v1.9.0 archive,
+version DOI, or public package publication.
 
 The table below is a historical record of the post-v1.8.0 source checks from
 2026-10-18, not a v1.9.0 result.
