@@ -1,4 +1,1862 @@
 {
+  "handoffs": [
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.agent_tool_manipulation_review",
+      "source_name": "Agent Tool Manipulation Review",
+      "target_id": "cognitive_security.agentic_memory_poisoning_review",
+      "target_name": "Agentic Memory Poisoning Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.agent_tool_manipulation_review",
+      "source_name": "Agent Tool Manipulation Review",
+      "target_id": "critical_review.code_security_review",
+      "target_name": "Code Security Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.agentic_memory_poisoning_review",
+      "source_name": "Agentic Memory Poisoning Review",
+      "target_id": "cognitive_security.agent_tool_manipulation_review",
+      "target_name": "Agent Tool Manipulation Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.agentic_memory_poisoning_review",
+      "source_name": "Agentic Memory Poisoning Review",
+      "target_id": "critical_review.prompt_injection_test_coverage_review",
+      "target_name": "Prompt Injection Test Coverage Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.ai_generated_text_triage",
+      "source_name": "AI-Generated Text Triage",
+      "target_id": "cognitive_security.cognitive_bias_audit",
+      "target_name": "Cognitive Bias Audit"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.ai_generated_text_triage",
+      "source_name": "AI-Generated Text Triage",
+      "target_id": "osint_integrity.image_and_media_forensics_triage",
+      "target_name": "Image & Media Forensics Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.algorithmic_feed_manipulation_review",
+      "source_name": "Algorithmic Feed Manipulation Review",
+      "target_id": "cognitive_security.rumor_and_virality_assessment",
+      "target_name": "Rumor & Virality Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.astroturfing_detection",
+      "source_name": "Astroturfing Detection",
+      "target_id": "cognitive_security.algorithmic_feed_manipulation_review",
+      "target_name": "Algorithmic Feed Manipulation Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.astroturfing_detection",
+      "source_name": "Astroturfing Detection",
+      "target_id": "osint_integrity.sock_puppet_detection",
+      "target_name": "Sock-Puppet Detection"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "cognitive_security.attack_surface_of_belief_mapping",
+      "source_name": "Belief Attack-Surface Mapping",
+      "target_id": "cognitive_security.audience_vulnerability_segmentation",
+      "target_name": "Audience Vulnerability Segmentation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.audience_vulnerability_segmentation",
+      "source_name": "Audience Vulnerability Segmentation",
+      "target_id": "cognitive_security.narrative_threat_assessment",
+      "target_name": "Narrative Threat Assessment"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "cognitive_security.cognitive_attack_kill_chain",
+      "source_name": "Cognitive Attack Kill Chain",
+      "target_id": "cognitive_security.attack_surface_of_belief_mapping",
+      "target_name": "Belief Attack-Surface Mapping"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.cognitive_bias_audit",
+      "source_name": "Cognitive Bias Audit",
+      "target_id": "cognitive_security.trust_and_credibility_modeling",
+      "target_name": "Trust & Credibility Modeling"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.counter_messaging_strategy",
+      "source_name": "Counter-Messaging Strategy",
+      "target_id": "cognitive_security.resilience_metrics_design",
+      "target_name": "Resilience Metrics Design"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.deepfake_synthetic_media_triage",
+      "source_name": "Deepfake & Synthetic Media Triage",
+      "target_id": "cognitive_security.voice_clone_impersonation_triage",
+      "target_name": "Voice Clone Impersonation Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.deepfake_synthetic_media_triage",
+      "source_name": "Deepfake & Synthetic Media Triage",
+      "target_id": "osint_integrity.image_and_media_forensics_triage",
+      "target_name": "Image & Media Forensics Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.disinformation_campaign_analysis",
+      "source_name": "Disinformation Campaign Analysis",
+      "target_id": "cognitive_security.cognitive_attack_kill_chain",
+      "target_name": "Cognitive Attack Kill Chain"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.election_narrative_threat_assessment",
+      "source_name": "Election Narrative Threat Assessment",
+      "target_id": "cognitive_security.counter_messaging_strategy",
+      "target_name": "Counter-Messaging Strategy"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.election_narrative_threat_assessment",
+      "source_name": "Election Narrative Threat Assessment",
+      "target_id": "information_environment.crisis_rumor_monitoring",
+      "target_name": "Crisis Rumor Monitoring"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.emotional_manipulation_analysis",
+      "source_name": "Emotional Manipulation Analysis",
+      "target_id": "cognitive_security.information_laundering_tracing",
+      "target_name": "Information Laundering Tracing"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.epistemic_security_posture_review",
+      "source_name": "Epistemic Security Posture Review",
+      "target_id": "cognitive_security.media_literacy_assessment",
+      "target_name": "Media Literacy Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.epistemic_security_posture_review",
+      "source_name": "Epistemic Security Posture Review",
+      "target_id": "cognitive_security.prebunking_inoculation_design",
+      "target_name": "Prebunking & Inoculation Design"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.epistemic_trust_repair_plan",
+      "source_name": "Epistemic Trust Repair Plan",
+      "target_id": "cognitive_security.epistemic_security_posture_review",
+      "target_name": "Epistemic Security Posture Review"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "cognitive_security.framing_and_priming_analysis",
+      "source_name": "Framing & Priming Analysis",
+      "target_id": "cognitive_security.emotional_manipulation_analysis",
+      "target_name": "Emotional Manipulation Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.health_misinformation_assessment",
+      "source_name": "Health Misinformation Assessment",
+      "target_id": "cognitive_security.election_narrative_threat_assessment",
+      "target_name": "Election Narrative Threat Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.health_misinformation_assessment",
+      "source_name": "Health Misinformation Assessment",
+      "target_id": "osint_integrity.source_vetting",
+      "target_name": "Source Vetting"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.indirect_prompt_injection_triage",
+      "source_name": "Indirect Prompt Injection Triage",
+      "target_id": "cognitive_security.agent_tool_manipulation_review",
+      "target_name": "Agent Tool Manipulation Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.indirect_prompt_injection_triage",
+      "source_name": "Indirect Prompt Injection Triage",
+      "target_id": "cognitive_security.agentic_memory_poisoning_review",
+      "target_name": "Agentic Memory Poisoning Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.influence_operation_mapping",
+      "source_name": "Influence Operation Mapping",
+      "target_id": "cognitive_security.disinformation_campaign_analysis",
+      "target_name": "Disinformation Campaign Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.influence_operation_mapping",
+      "source_name": "Influence Operation Mapping",
+      "target_id": "information_environment.trend_and_emergence_monitoring",
+      "target_name": "Trend & Emergence Monitoring"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.information_laundering_tracing",
+      "source_name": "Information Laundering Tracing",
+      "target_id": "cognitive_security.trust_and_credibility_modeling",
+      "target_name": "Trust & Credibility Modeling"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.information_provenance_tracing",
+      "source_name": "Information Provenance Tracing",
+      "target_id": "cognitive_security.information_laundering_tracing",
+      "target_name": "Information Laundering Tracing"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.information_provenance_tracing",
+      "source_name": "Information Provenance Tracing",
+      "target_id": "osint_integrity.metadata_integrity_check",
+      "target_name": "Metadata Integrity Check"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "cognitive_security.logical_fallacy_detection",
+      "source_name": "Logical Fallacy Detection",
+      "target_id": "cognitive_security.framing_and_priming_analysis",
+      "target_name": "Framing & Priming Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.manipulation_technique_identification",
+      "source_name": "Manipulation Technique Identification",
+      "target_id": "cognitive_security.logical_fallacy_detection",
+      "target_name": "Logical Fallacy Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.manipulation_technique_identification",
+      "source_name": "Manipulation Technique Identification",
+      "target_id": "cognitive_security.propaganda_technique_classification",
+      "target_name": "Propaganda Technique Classification"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.media_literacy_assessment",
+      "source_name": "Media Literacy Assessment",
+      "target_id": "cognitive_security.epistemic_trust_repair_plan",
+      "target_name": "Epistemic Trust Repair Plan"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.media_literacy_assessment",
+      "source_name": "Media Literacy Assessment",
+      "target_id": "cognitive_security.resilience_metrics_design",
+      "target_name": "Resilience Metrics Design"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.narrative_threat_assessment",
+      "source_name": "Narrative Threat Assessment",
+      "target_id": "cognitive_security.disinformation_campaign_analysis",
+      "target_name": "Disinformation Campaign Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.narrative_threat_assessment",
+      "source_name": "Narrative Threat Assessment",
+      "target_id": "cognitive_security.influence_operation_mapping",
+      "target_name": "Influence Operation Mapping"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.prebunking_inoculation_design",
+      "source_name": "Prebunking & Inoculation Design",
+      "target_id": "cognitive_security.media_literacy_assessment",
+      "target_name": "Media Literacy Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.prompt_injection_risk_assessment",
+      "source_name": "Prompt Injection Risk Assessment",
+      "target_id": "cognitive_security.indirect_prompt_injection_triage",
+      "target_name": "Indirect Prompt Injection Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.prompt_injection_risk_assessment",
+      "source_name": "Prompt Injection Risk Assessment",
+      "target_id": "cognitive_security.social_engineering_pretext_review",
+      "target_name": "Social Engineering Pretext Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.propaganda_technique_classification",
+      "source_name": "Propaganda Technique Classification",
+      "target_id": "cognitive_security.logical_fallacy_detection",
+      "target_name": "Logical Fallacy Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.propaganda_technique_classification",
+      "source_name": "Propaganda Technique Classification",
+      "target_id": "cognitive_security.manipulation_technique_identification",
+      "target_name": "Manipulation Technique Identification"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.resilience_metrics_design",
+      "source_name": "Resilience Metrics Design",
+      "target_id": "cognitive_security.prebunking_inoculation_design",
+      "target_name": "Prebunking & Inoculation Design"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.rumor_and_virality_assessment",
+      "source_name": "Rumor & Virality Assessment",
+      "target_id": "cognitive_security.ai_generated_text_triage",
+      "target_name": "AI-Generated Text Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.rumor_and_virality_assessment",
+      "source_name": "Rumor & Virality Assessment",
+      "target_id": "cognitive_security.health_misinformation_assessment",
+      "target_name": "Health Misinformation Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.social_engineering_pretext_review",
+      "source_name": "Social Engineering Pretext Review",
+      "target_id": "cognitive_security.voice_clone_impersonation_triage",
+      "target_name": "Voice Clone Impersonation Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.social_engineering_pretext_review",
+      "source_name": "Social Engineering Pretext Review",
+      "target_id": "critical_review.threat_model_review",
+      "target_name": "Threat Model Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.source_credibility_evaluation",
+      "source_name": "Source Credibility Evaluation",
+      "target_id": "cognitive_security.information_provenance_tracing",
+      "target_name": "Information Provenance Tracing"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.source_credibility_evaluation",
+      "source_name": "Source Credibility Evaluation",
+      "target_id": "osint_integrity.crowdsourced_evidence_verification",
+      "target_name": "Crowdsourced Evidence Verification"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.synthetic_media_provenance_review",
+      "source_name": "Synthetic Media Provenance Review",
+      "target_id": "cognitive_security.ai_generated_text_triage",
+      "target_name": "AI-Generated Text Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.trust_and_credibility_modeling",
+      "source_name": "Trust & Credibility Modeling",
+      "target_id": "cognitive_security.synthetic_media_provenance_review",
+      "target_name": "Synthetic Media Provenance Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "cognitive_security.trust_and_credibility_modeling",
+      "source_name": "Trust & Credibility Modeling",
+      "target_id": "counterintelligence.disinformation_attribution",
+      "target_name": "Disinformation Attribution"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "cognitive_security.voice_clone_impersonation_triage",
+      "source_name": "Voice Clone Impersonation Triage",
+      "target_id": "cognitive_security.synthetic_media_provenance_review",
+      "target_name": "Synthetic Media Provenance Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.adversarial_deception_review",
+      "source_name": "Adversarial Deception Review",
+      "target_id": "counterintelligence.analytic_process_hardening",
+      "target_name": "Analytic Process Hardening"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.adversarial_deception_review",
+      "source_name": "Adversarial Deception Review",
+      "target_id": "counterintelligence.denial_and_deception_detection",
+      "target_name": "Denial & Deception Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.adversary_tradecraft_profiling",
+      "source_name": "Adversary Tradecraft Profiling",
+      "target_id": "counterintelligence.recruitment_approach_recognition",
+      "target_name": "Recruitment Approach Recognition"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.analytic_process_hardening",
+      "source_name": "Analytic Process Hardening",
+      "target_id": "counterintelligence.honeypot_and_canary_design",
+      "target_name": "Honeypot & Canary Design"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "counterintelligence.business_email_compromise_review",
+      "source_name": "Business Email Compromise Review",
+      "target_id": "counterintelligence.voice_and_video_impersonation_triage",
+      "target_name": "Voice and Video Impersonation Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.denial_and_deception_detection",
+      "source_name": "Denial & Deception Detection",
+      "target_id": "counterintelligence.adversarial_deception_review",
+      "target_name": "Adversarial Deception Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.denial_and_deception_detection",
+      "source_name": "Denial & Deception Detection",
+      "target_id": "counterintelligence.disinformation_attribution",
+      "target_name": "Disinformation Attribution"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.disinformation_attribution",
+      "source_name": "Disinformation Attribution",
+      "target_id": "counterintelligence.analytic_process_hardening",
+      "target_name": "Analytic Process Hardening"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.disinformation_attribution",
+      "source_name": "Disinformation Attribution",
+      "target_id": "counterintelligence.insider_report_triage",
+      "target_name": "Insider Report Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.elicitation_attempt_recognition",
+      "source_name": "Elicitation Attempt Recognition",
+      "target_id": "counterintelligence.honeypot_and_canary_design",
+      "target_name": "Honeypot & Canary Design"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.elicitation_attempt_recognition",
+      "source_name": "Elicitation Attempt Recognition",
+      "target_id": "counterintelligence.recruitment_approach_recognition",
+      "target_name": "Recruitment Approach Recognition"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.honeypot_and_canary_design",
+      "source_name": "Honeypot & Canary Design",
+      "target_id": "counterintelligence.adversary_tradecraft_profiling",
+      "target_name": "Adversary Tradecraft Profiling"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "counterintelligence.indicators_of_deception_analysis",
+      "source_name": "Indicators of Deception Analysis",
+      "target_id": "osint_integrity.chain_of_custody_documentation",
+      "target_name": "Chain-of-Custody Documentation"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "counterintelligence.indicators_of_deception_analysis",
+      "source_name": "Indicators of Deception Analysis",
+      "target_id": "research_methods.analytic_confidence_assessment",
+      "target_name": "Analytic Confidence Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.insider_report_triage",
+      "source_name": "Insider Report Triage",
+      "target_id": "counterintelligence.insider_threat_indicator_review",
+      "target_name": "Insider Threat Indicator Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "counterintelligence.insider_report_triage",
+      "source_name": "Insider Report Triage",
+      "target_id": "research_methods.calibrated_estimation",
+      "target_name": "Calibrated Estimation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.insider_threat_indicator_review",
+      "source_name": "Insider Threat Indicator Review",
+      "target_id": "counterintelligence.denial_and_deception_detection",
+      "target_name": "Denial & Deception Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.insider_threat_indicator_review",
+      "source_name": "Insider Threat Indicator Review",
+      "target_id": "counterintelligence.indicators_of_deception_analysis",
+      "target_name": "Indicators of Deception Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "counterintelligence.recruitment_approach_recognition",
+      "source_name": "Recruitment Approach Recognition",
+      "target_id": "cognitive_security.social_engineering_pretext_review",
+      "target_name": "Social Engineering Pretext Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.recruitment_approach_recognition",
+      "source_name": "Recruitment Approach Recognition",
+      "target_id": "counterintelligence.elicitation_attempt_recognition",
+      "target_name": "Elicitation Attempt Recognition"
+    },
+    {
+      "count": 2,
+      "cross_group": true,
+      "source_id": "counterintelligence.supply_chain_trust_assessment",
+      "source_name": "Supply Chain Trust Assessment",
+      "target_id": "critical_review.supply_chain_integrity_review",
+      "target_name": "Supply Chain Integrity Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.voice_and_video_impersonation_triage",
+      "source_name": "Voice and Video Impersonation Triage",
+      "target_id": "counterintelligence.elicitation_attempt_recognition",
+      "target_name": "Elicitation Attempt Recognition"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "counterintelligence.voice_and_video_impersonation_triage",
+      "source_name": "Voice and Video Impersonation Triage",
+      "target_id": "counterintelligence.indicators_of_deception_analysis",
+      "target_name": "Indicators of Deception Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.ai_governance_policy_review",
+      "source_name": "AI Governance Policy Review",
+      "target_id": "critical_review.project_critical_review",
+      "target_name": "Project Critical Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.ai_governance_policy_review",
+      "source_name": "AI Governance Policy Review",
+      "target_id": "critical_review.reproducibility_assessment",
+      "target_name": "Reproducibility Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.ai_safety_evaluation_review",
+      "source_name": "AI Safety Evaluation Review",
+      "target_id": "critical_review.ai_governance_policy_review",
+      "target_name": "AI Governance Policy Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.ai_safety_evaluation_review",
+      "source_name": "AI Safety Evaluation Review",
+      "target_id": "critical_review.model_card_review",
+      "target_name": "Model Card Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.assumption_surfacing_review",
+      "source_name": "Assumption Surfacing Review",
+      "target_id": "research_methods.structured_reporting_and_bluf",
+      "target_name": "Structured Reporting & BLUF"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.assumption_surfacing_review",
+      "source_name": "Assumption Surfacing Review",
+      "target_id": "sat.multiple_hypothesis_generation",
+      "target_name": "Multiple Hypothesis Generation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.benchmark_contamination_review",
+      "source_name": "Benchmark Contamination Review",
+      "target_id": "critical_review.human_ai_oversight_review",
+      "target_name": "Human-AI Oversight Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.benchmark_contamination_review",
+      "source_name": "Benchmark Contamination Review",
+      "target_id": "critical_review.measurement_validity_review",
+      "target_name": "Measurement Validity Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.citation_integrity_review",
+      "source_name": "Citation Integrity Review",
+      "target_id": "critical_review.logical_coherence_review",
+      "target_name": "Logical Coherence Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.citation_integrity_review",
+      "source_name": "Citation Integrity Review",
+      "target_id": "sat.quality_of_information_check",
+      "target_name": "Quality of Information Check"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.claim_evidence_audit",
+      "source_name": "Claim-Evidence Audit",
+      "target_id": "critical_review.citation_integrity_review",
+      "target_name": "Citation Integrity Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.claim_evidence_audit",
+      "source_name": "Claim-Evidence Audit",
+      "target_id": "research_methods.structured_reporting_and_bluf",
+      "target_name": "Structured Reporting & BLUF"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "critical_review.code_security_review",
+      "source_name": "Code Security Review",
+      "target_id": "critical_review.red_team_review",
+      "target_name": "Red-Team Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.dataset_bias_and_representation_review",
+      "source_name": "Dataset Bias and Representation Review",
+      "target_id": "critical_review.ai_safety_evaluation_review",
+      "target_name": "AI Safety Evaluation Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.dataset_bias_and_representation_review",
+      "source_name": "Dataset Bias and Representation Review",
+      "target_id": "critical_review.benchmark_contamination_review",
+      "target_name": "Benchmark Contamination Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.ethics_and_harms_review",
+      "source_name": "Ethics & Harms Review",
+      "target_id": "critical_review.ai_governance_policy_review",
+      "target_name": "AI Governance Policy Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.ethics_and_harms_review",
+      "source_name": "Ethics & Harms Review",
+      "target_id": "critical_review.incident_postmortem_review",
+      "target_name": "Incident Postmortem Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.human_ai_oversight_review",
+      "source_name": "Human-AI Oversight Review",
+      "target_id": "critical_review.ethics_and_harms_review",
+      "target_name": "Ethics & Harms Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.human_ai_oversight_review",
+      "source_name": "Human-AI Oversight Review",
+      "target_id": "critical_review.prompt_injection_test_coverage_review",
+      "target_name": "Prompt Injection Test Coverage Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.incident_postmortem_review",
+      "source_name": "Incident Postmortem Review",
+      "target_id": "sat.chronologies_and_timelines",
+      "target_name": "Chronologies & Timelines"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.logical_coherence_review",
+      "source_name": "Logical Coherence Review",
+      "target_id": "critical_review.claim_evidence_audit",
+      "target_name": "Claim-Evidence Audit"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.logical_coherence_review",
+      "source_name": "Logical Coherence Review",
+      "target_id": "critical_review.research_design_critique",
+      "target_name": "Research Design Critique"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "critical_review.measurement_validity_review",
+      "source_name": "Measurement Validity Review",
+      "target_id": "critical_review.statistical_validity_review",
+      "target_name": "Statistical Validity Review"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "critical_review.model_card_review",
+      "source_name": "Model Card Review",
+      "target_id": "critical_review.dataset_bias_and_representation_review",
+      "target_name": "Dataset Bias and Representation Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.project_critical_review",
+      "source_name": "Project Critical Review",
+      "target_id": "critical_review.research_design_critique",
+      "target_name": "Research Design Critique"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.research_design_critique",
+      "source_name": "Research Design Critique",
+      "target_id": "critical_review.code_security_review",
+      "target_name": "Code Security Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.research_design_critique",
+      "source_name": "Research Design Critique",
+      "target_id": "critical_review.logical_coherence_review",
+      "target_name": "Logical Coherence Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.statistical_validity_review",
+      "source_name": "Statistical Validity Review",
+      "target_id": "critical_review.reproducibility_assessment",
+      "target_name": "Reproducibility Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.statistical_validity_review",
+      "source_name": "Statistical Validity Review",
+      "target_id": "research_methods.structured_reporting_and_bluf",
+      "target_name": "Structured Reporting & BLUF"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "critical_review.supply_chain_integrity_review",
+      "source_name": "Supply Chain Integrity Review",
+      "target_id": "critical_review.threat_model_review",
+      "target_name": "Threat Model Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.supply_chain_integrity_review",
+      "source_name": "Supply Chain Integrity Review",
+      "target_id": "osint_integrity.dataset_provenance_audit",
+      "target_name": "Dataset Provenance Audit"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "critical_review.threat_model_review",
+      "source_name": "Threat Model Review",
+      "target_id": "research_methods.evidence_grading",
+      "target_name": "Evidence Grading"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.algorithmic_amplification_review",
+      "source_name": "Algorithmic Amplification Review",
+      "target_id": "information_environment.coordinated_inauthentic_behavior_detection",
+      "target_name": "Coordinated Inauthentic Behavior Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.algorithmic_amplification_review",
+      "source_name": "Algorithmic Amplification Review",
+      "target_id": "information_environment.transparency_report_review",
+      "target_name": "Transparency Report Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.bot_and_automation_detection",
+      "source_name": "Bot & Automation Detection",
+      "target_id": "information_environment.synthetic_persona_detection",
+      "target_name": "Synthetic Persona Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.bot_and_automation_detection",
+      "source_name": "Bot & Automation Detection",
+      "target_id": "information_environment.transparency_report_review",
+      "target_name": "Transparency Report Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "information_environment.censorship_and_overreach_risk_review",
+      "source_name": "Censorship & Overreach Risk Review",
+      "target_id": "cognitive_security.epistemic_security_posture_review",
+      "target_name": "Epistemic Security Posture Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.censorship_and_overreach_risk_review",
+      "source_name": "Censorship & Overreach Risk Review",
+      "target_id": "information_environment.synthetic_persona_detection",
+      "target_name": "Synthetic Persona Detection"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "information_environment.coordinated_inauthentic_behavior_detection",
+      "source_name": "Coordinated Inauthentic Behavior Detection",
+      "target_id": "information_environment.bot_and_automation_detection",
+      "target_name": "Bot & Automation Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "information_environment.crisis_rumor_monitoring",
+      "source_name": "Crisis Rumor Monitoring",
+      "target_id": "cognitive_security.rumor_and_virality_assessment",
+      "target_name": "Rumor & Virality Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "information_environment.crisis_rumor_monitoring",
+      "source_name": "Crisis Rumor Monitoring",
+      "target_id": "osint_integrity.claim_provenance_verification",
+      "target_name": "Claim Provenance Verification"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.information_ecosystem_health_assessment",
+      "source_name": "Information Ecosystem Health Assessment",
+      "target_id": "information_environment.censorship_and_overreach_risk_review",
+      "target_name": "Censorship & Overreach Risk Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.information_ecosystem_health_assessment",
+      "source_name": "Information Ecosystem Health Assessment",
+      "target_id": "information_environment.information_flow_network_analysis",
+      "target_name": "Information Flow Network Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.information_flow_network_analysis",
+      "source_name": "Information Flow Network Analysis",
+      "target_id": "information_environment.platform_affordance_risk_assessment",
+      "target_name": "Platform Affordance Risk Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "information_environment.information_flow_network_analysis",
+      "source_name": "Information Flow Network Analysis",
+      "target_id": "sat.stakeholder_analysis",
+      "target_name": "Stakeholder Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "information_environment.narrative_competition_analysis",
+      "source_name": "Narrative Competition Analysis",
+      "target_id": "cognitive_security.influence_operation_mapping",
+      "target_name": "Influence Operation Mapping"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.narrative_competition_analysis",
+      "source_name": "Narrative Competition Analysis",
+      "target_id": "information_environment.trend_and_emergence_monitoring",
+      "target_name": "Trend & Emergence Monitoring"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "information_environment.narrative_ecosystem_mapping",
+      "source_name": "Narrative Ecosystem Mapping",
+      "target_id": "information_environment.narrative_competition_analysis",
+      "target_name": "Narrative Competition Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.platform_affordance_risk_assessment",
+      "source_name": "Platform Affordance Risk Assessment",
+      "target_id": "information_environment.algorithmic_amplification_review",
+      "target_name": "Algorithmic Amplification Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.platform_affordance_risk_assessment",
+      "source_name": "Platform Affordance Risk Assessment",
+      "target_id": "information_environment.censorship_and_overreach_risk_review",
+      "target_name": "Censorship & Overreach Risk Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "information_environment.synthetic_persona_detection",
+      "source_name": "Synthetic Persona Detection",
+      "target_id": "cognitive_security.astroturfing_detection",
+      "target_name": "Astroturfing Detection"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "information_environment.trend_and_emergence_monitoring",
+      "source_name": "Trend & Emergence Monitoring",
+      "target_id": "information_environment.platform_affordance_risk_assessment",
+      "target_name": "Platform Affordance Risk Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.chain_of_custody_documentation",
+      "source_name": "Chain-of-Custody Documentation",
+      "target_id": "osint_integrity.provenance_graph_validation",
+      "target_name": "Provenance Graph Validation"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "osint_integrity.claim_provenance_verification",
+      "source_name": "Claim Provenance Verification",
+      "target_id": "cognitive_security.counter_messaging_strategy",
+      "target_name": "Counter-Messaging Strategy"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.claim_provenance_verification",
+      "source_name": "Claim Provenance Verification",
+      "target_id": "osint_integrity.source_vetting",
+      "target_name": "Source Vetting"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.claim_provenance_verification",
+      "source_name": "Claim Provenance Verification",
+      "target_id": "osint_integrity.web_archive_preservation_review",
+      "target_name": "Web Archive Preservation Review"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "osint_integrity.collection_plan_design",
+      "source_name": "Collection Plan Design",
+      "target_id": "osint_integrity.geolocation_verification",
+      "target_name": "Geolocation Verification"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "osint_integrity.cross_source_corroboration",
+      "source_name": "Cross-Source Corroboration",
+      "target_id": "cognitive_security.source_credibility_evaluation",
+      "target_name": "Source Credibility Evaluation"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "osint_integrity.cross_source_corroboration",
+      "source_name": "Cross-Source Corroboration",
+      "target_id": "research_methods.analytic_confidence_assessment",
+      "target_name": "Analytic Confidence Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.crowdsourced_evidence_verification",
+      "source_name": "Crowdsourced Evidence Verification",
+      "target_id": "osint_integrity.exposure_incident_triage",
+      "target_name": "Exposure Incident Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.crowdsourced_evidence_verification",
+      "source_name": "Crowdsourced Evidence Verification",
+      "target_id": "osint_integrity.sock_puppet_detection",
+      "target_name": "Sock-Puppet Detection"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "osint_integrity.dataset_provenance_audit",
+      "source_name": "Dataset Provenance Audit",
+      "target_id": "osint_integrity.model_output_provenance_review",
+      "target_name": "Model Output Provenance Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.geolocation_verification",
+      "source_name": "Geolocation Verification",
+      "target_id": "osint_integrity.cross_source_corroboration",
+      "target_name": "Cross-Source Corroboration"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.geolocation_verification",
+      "source_name": "Geolocation Verification",
+      "target_id": "osint_integrity.timestamp_timezone_verification",
+      "target_name": "Timestamp & Timezone Verification"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "osint_integrity.image_and_media_forensics_triage",
+      "source_name": "Image & Media Forensics Triage",
+      "target_id": "osint_integrity.synthetic_media_chain_of_custody",
+      "target_name": "Synthetic Media Chain of Custody"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "osint_integrity.metadata_integrity_check",
+      "source_name": "Metadata Integrity Check",
+      "target_id": "osint_integrity.platform_metadata_forensics",
+      "target_name": "Platform Metadata Forensics"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "osint_integrity.model_output_provenance_review",
+      "source_name": "Model Output Provenance Review",
+      "target_id": "critical_review.ethics_and_harms_review",
+      "target_name": "Ethics & Harms Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.model_output_provenance_review",
+      "source_name": "Model Output Provenance Review",
+      "target_id": "osint_integrity.metadata_integrity_check",
+      "target_name": "Metadata Integrity Check"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.platform_metadata_forensics",
+      "source_name": "Platform Metadata Forensics",
+      "target_id": "osint_integrity.timestamp_timezone_verification",
+      "target_name": "Timestamp & Timezone Verification"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.provenance_graph_validation",
+      "source_name": "Provenance Graph Validation",
+      "target_id": "osint_integrity.web_archive_preservation_review",
+      "target_name": "Web Archive Preservation Review"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "osint_integrity.sock_puppet_detection",
+      "source_name": "Sock-Puppet Detection",
+      "target_id": "cognitive_security.algorithmic_feed_manipulation_review",
+      "target_name": "Algorithmic Feed Manipulation Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.sock_puppet_detection",
+      "source_name": "Sock-Puppet Detection",
+      "target_id": "osint_integrity.exposure_incident_triage",
+      "target_name": "Exposure Incident Triage"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "osint_integrity.source_vetting",
+      "source_name": "Source Vetting",
+      "target_id": "critical_review.claim_evidence_audit",
+      "target_name": "Claim-Evidence Audit"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.source_vetting",
+      "source_name": "Source Vetting",
+      "target_id": "osint_integrity.cross_source_corroboration",
+      "target_name": "Cross-Source Corroboration"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.synthetic_media_chain_of_custody",
+      "source_name": "Synthetic Media Chain of Custody",
+      "target_id": "osint_integrity.claim_provenance_verification",
+      "target_name": "Claim Provenance Verification"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.timestamp_timezone_verification",
+      "source_name": "Timestamp & Timezone Verification",
+      "target_id": "osint_integrity.provenance_graph_validation",
+      "target_name": "Provenance Graph Validation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.timestamp_timezone_verification",
+      "source_name": "Timestamp & Timezone Verification",
+      "target_id": "osint_integrity.source_vetting",
+      "target_name": "Source Vetting"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "osint_integrity.web_archive_preservation_review",
+      "source_name": "Web Archive Preservation Review",
+      "target_id": "osint_integrity.chain_of_custody_documentation",
+      "target_name": "Chain-of-Custody Documentation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.analytic_confidence_assessment",
+      "source_name": "Analytic Confidence Assessment",
+      "target_id": "research_methods.structured_reporting_and_bluf",
+      "target_name": "Structured Reporting & BLUF"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "research_methods.calibrated_estimation",
+      "source_name": "Calibrated Estimation",
+      "target_id": "research_methods.probabilistic_forecasting_evaluation",
+      "target_name": "Probabilistic Forecasting Evaluation"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "research_methods.causal_inference_review",
+      "source_name": "Causal Inference Review",
+      "target_id": "research_methods.replication_and_multiverse_review",
+      "target_name": "Replication and Multiverse Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.evidence_grading",
+      "source_name": "Evidence Grading",
+      "target_id": "research_methods.meta_analysis_appraisal",
+      "target_name": "Meta-Analysis Appraisal"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.meta_analysis_appraisal",
+      "source_name": "Meta-Analysis Appraisal",
+      "target_id": "research_methods.analytic_confidence_assessment",
+      "target_name": "Analytic Confidence Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.meta_analysis_appraisal",
+      "source_name": "Meta-Analysis Appraisal",
+      "target_id": "research_methods.causal_inference_review",
+      "target_name": "Causal Inference Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.probabilistic_forecasting_evaluation",
+      "source_name": "Probabilistic Forecasting Evaluation",
+      "target_id": "research_methods.prediction_market_evidence_appraisal",
+      "target_name": "Prediction Market Evidence Appraisal"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.replication_and_multiverse_review",
+      "source_name": "Replication and Multiverse Review",
+      "target_id": "research_methods.calibrated_estimation",
+      "target_name": "Calibrated Estimation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.replication_and_multiverse_review",
+      "source_name": "Replication and Multiverse Review",
+      "target_id": "research_methods.survey_and_poll_interpretation",
+      "target_name": "Survey and Poll Interpretation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.structured_literature_synthesis",
+      "source_name": "Structured Literature Synthesis",
+      "target_id": "research_methods.evidence_grading",
+      "target_name": "Evidence Grading"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.structured_literature_synthesis",
+      "source_name": "Structured Literature Synthesis",
+      "target_id": "research_methods.meta_analysis_appraisal",
+      "target_name": "Meta-Analysis Appraisal"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "research_methods.survey_and_poll_interpretation",
+      "source_name": "Survey and Poll Interpretation",
+      "target_id": "critical_review.measurement_validity_review",
+      "target_name": "Measurement Validity Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "research_methods.survey_and_poll_interpretation",
+      "source_name": "Survey and Poll Interpretation",
+      "target_id": "research_methods.prediction_market_evidence_appraisal",
+      "target_name": "Prediction Market Evidence Appraisal"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.alternative_futures_scenarios",
+      "source_name": "Alternative Futures (Scenarios)",
+      "target_id": "sat.assumption_based_planning",
+      "target_name": "Assumption-Based Planning"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.alternative_futures_scenarios",
+      "source_name": "Alternative Futures (Scenarios)",
+      "target_id": "sat.cross_impact_matrix",
+      "target_name": "Cross-Impact Matrix"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.analysis_of_alternatives",
+      "source_name": "Analysis of Alternatives",
+      "target_id": "sat.diagnostic_reasoning",
+      "target_name": "Diagnostic Reasoning"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.analysis_of_alternatives",
+      "source_name": "Analysis of Alternatives",
+      "target_id": "sat.structured_decision_matrix",
+      "target_name": "Structured Decision Matrix"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "sat.analysis_of_competing_hypotheses",
+      "source_name": "Analysis of Competing Hypotheses (ACH)",
+      "target_id": "research_methods.structured_reporting_and_bluf",
+      "target_name": "Structured Reporting & BLUF"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.analysis_of_competing_hypotheses",
+      "source_name": "Analysis of Competing Hypotheses (ACH)",
+      "target_id": "sat.indicators_generation",
+      "target_name": "Indicators Generation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.analytic_matrices",
+      "source_name": "Analytic Matrices",
+      "target_id": "sat.mind_maps_and_concept_maps",
+      "target_name": "Mind Maps & Concept Maps"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "sat.argument_mapping",
+      "source_name": "Argument Mapping",
+      "target_id": "sat.causal_flow_diagramming",
+      "target_name": "Causal Flow Diagramming"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "sat.assumption_based_planning",
+      "source_name": "Assumption-Based Planning",
+      "target_id": "sat.what_if_analysis",
+      "target_name": "What-If Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.bow_tie_risk_analysis",
+      "source_name": "Bow Tie Risk Analysis",
+      "target_id": "sat.risk_assessment_matrix",
+      "target_name": "Risk Assessment Matrix"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.causal_flow_diagramming",
+      "source_name": "Causal Flow Diagramming",
+      "target_id": "sat.network_analysis",
+      "target_name": "Network Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "sat.chronologies_and_timelines",
+      "source_name": "Chronologies & Timelines",
+      "target_id": "critical_review.assumption_surfacing_review",
+      "target_name": "Assumption Surfacing Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.chronologies_and_timelines",
+      "source_name": "Chronologies & Timelines",
+      "target_id": "sat.network_analysis",
+      "target_name": "Network Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.cross_impact_matrix",
+      "source_name": "Cross-Impact Matrix",
+      "target_id": "sat.quadrant_crunching",
+      "target_name": "Quadrant Crunching"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.cross_impact_matrix",
+      "source_name": "Cross-Impact Matrix",
+      "target_id": "sat.signposts_of_change",
+      "target_name": "Signposts of Change"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.customer_aims_checklist",
+      "source_name": "Customer (AIMS) Checklist",
+      "target_id": "sat.issue_redefinition",
+      "target_name": "Issue Redefinition"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.customer_aims_checklist",
+      "source_name": "Customer (AIMS) Checklist",
+      "target_id": "sat.key_assumptions_check",
+      "target_name": "Key Assumptions Check"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.devils_advocacy",
+      "source_name": "Devil's Advocacy",
+      "target_id": "sat.team_a_team_b",
+      "target_name": "Team A / Team B"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.diagnostic_reasoning",
+      "source_name": "Diagnostic Reasoning",
+      "target_id": "sat.capability_and_intent_assessment",
+      "target_name": "Capability and Intent Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.diagnostic_reasoning",
+      "source_name": "Diagnostic Reasoning",
+      "target_id": "sat.structured_analogies",
+      "target_name": "Structured Analogies"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.getting_started_checklist",
+      "source_name": "Getting Started Checklist",
+      "target_id": "sat.customer_aims_checklist",
+      "target_name": "Customer (AIMS) Checklist"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.getting_started_checklist",
+      "source_name": "Getting Started Checklist",
+      "target_id": "sat.quality_of_information_check",
+      "target_name": "Quality of Information Check"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.indicators_generation",
+      "source_name": "Indicators Generation",
+      "target_id": "sat.indicators_validation",
+      "target_name": "Indicators Validation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.indicators_validation",
+      "source_name": "Indicators Validation",
+      "target_id": "sat.signposts_of_change",
+      "target_name": "Signposts of Change"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.indicators_validation",
+      "source_name": "Indicators Validation",
+      "target_id": "sat.sorting",
+      "target_name": "Sorting"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.issue_redefinition",
+      "source_name": "Issue Redefinition",
+      "target_id": "sat.key_assumptions_check",
+      "target_name": "Key Assumptions Check"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.issue_redefinition",
+      "source_name": "Issue Redefinition",
+      "target_id": "sat.starbursting",
+      "target_name": "Starbursting"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "sat.key_assumptions_check",
+      "source_name": "Key Assumptions Check",
+      "target_id": "critical_review.assumption_surfacing_review",
+      "target_name": "Assumption Surfacing Review"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.key_assumptions_check",
+      "source_name": "Key Assumptions Check",
+      "target_id": "sat.analysis_of_competing_hypotheses",
+      "target_name": "Analysis of Competing Hypotheses (ACH)"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "sat.mind_maps_and_concept_maps",
+      "source_name": "Mind Maps & Concept Maps",
+      "target_id": "sat.argument_mapping",
+      "target_name": "Argument Mapping"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.morphological_analysis",
+      "source_name": "Morphological Analysis",
+      "target_id": "sat.risk_assessment_matrix",
+      "target_name": "Risk Assessment Matrix"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.morphological_analysis",
+      "source_name": "Morphological Analysis",
+      "target_id": "sat.stakeholder_analysis",
+      "target_name": "Stakeholder Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.multiple_hypothesis_generation",
+      "source_name": "Multiple Hypothesis Generation",
+      "target_id": "sat.analysis_of_competing_hypotheses",
+      "target_name": "Analysis of Competing Hypotheses (ACH)"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "sat.network_analysis",
+      "source_name": "Network Analysis",
+      "target_id": "sat.process_and_gantt_mapping",
+      "target_name": "Process & Gantt Mapping"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.nominal_group_technique",
+      "source_name": "Nominal Group Technique",
+      "target_id": "sat.red_hat_analysis",
+      "target_name": "Red Hat Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.nominal_group_technique",
+      "source_name": "Nominal Group Technique",
+      "target_id": "sat.starbursting",
+      "target_name": "Starbursting"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.outside_in_thinking",
+      "source_name": "Outside-In Thinking",
+      "target_id": "sat.structured_analogies",
+      "target_name": "Structured Analogies"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.premortem_analysis",
+      "source_name": "Premortem Analysis",
+      "target_id": "sat.cross_impact_matrix",
+      "target_name": "Cross-Impact Matrix"
+    },
+    {
+      "count": 1,
+      "cross_group": true,
+      "source_id": "sat.process_and_gantt_mapping",
+      "source_name": "Process & Gantt Mapping",
+      "target_id": "information_environment.information_flow_network_analysis",
+      "target_name": "Information Flow Network Analysis"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "sat.quadrant_crunching",
+      "source_name": "Quadrant Crunching",
+      "target_id": "sat.morphological_analysis",
+      "target_name": "Morphological Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.quality_of_information_check",
+      "source_name": "Quality of Information Check",
+      "target_id": "sat.indicators_validation",
+      "target_name": "Indicators Validation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.ranking_and_prioritization",
+      "source_name": "Ranking & Prioritization",
+      "target_id": "sat.analysis_of_alternatives",
+      "target_name": "Analysis of Alternatives"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.ranking_and_prioritization",
+      "source_name": "Ranking & Prioritization",
+      "target_id": "sat.analytic_matrices",
+      "target_name": "Analytic Matrices"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.red_hat_analysis",
+      "source_name": "Red Hat Analysis",
+      "target_id": "sat.outside_in_thinking",
+      "target_name": "Outside-In Thinking"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.red_hat_analysis",
+      "source_name": "Red Hat Analysis",
+      "target_id": "sat.team_a_team_b",
+      "target_name": "Team A / Team B"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.risk_assessment_matrix",
+      "source_name": "Risk Assessment Matrix",
+      "target_id": "sat.bow_tie_risk_analysis",
+      "target_name": "Bow Tie Risk Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.risk_assessment_matrix",
+      "source_name": "Risk Assessment Matrix",
+      "target_id": "sat.premortem_analysis",
+      "target_name": "Premortem Analysis"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.signposts_of_change",
+      "source_name": "Signposts of Change",
+      "target_id": "sat.assumption_based_planning",
+      "target_name": "Assumption-Based Planning"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.sorting",
+      "source_name": "Sorting",
+      "target_id": "sat.analytic_matrices",
+      "target_name": "Analytic Matrices"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.sorting",
+      "source_name": "Sorting",
+      "target_id": "sat.ranking_and_prioritization",
+      "target_name": "Ranking & Prioritization"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.stakeholder_analysis",
+      "source_name": "Stakeholder Analysis",
+      "target_id": "sat.capability_and_intent_assessment",
+      "target_name": "Capability and Intent Assessment"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.stakeholder_analysis",
+      "source_name": "Stakeholder Analysis",
+      "target_id": "sat.structured_self_critique",
+      "target_name": "Structured Self-Critique"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.starbursting",
+      "source_name": "Starbursting",
+      "target_id": "sat.devils_advocacy",
+      "target_name": "Devil's Advocacy"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.starbursting",
+      "source_name": "Starbursting",
+      "target_id": "sat.multiple_hypothesis_generation",
+      "target_name": "Multiple Hypothesis Generation"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.structured_analogies",
+      "source_name": "Structured Analogies",
+      "target_id": "sat.red_hat_analysis",
+      "target_name": "Red Hat Analysis"
+    },
+    {
+      "count": 2,
+      "cross_group": false,
+      "source_id": "sat.structured_brainstorming",
+      "source_name": "Structured Brainstorming",
+      "target_id": "sat.nominal_group_technique",
+      "target_name": "Nominal Group Technique"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.structured_decision_matrix",
+      "source_name": "Structured Decision Matrix",
+      "target_id": "sat.diagnostic_reasoning",
+      "target_name": "Diagnostic Reasoning"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.structured_decision_matrix",
+      "source_name": "Structured Decision Matrix",
+      "target_id": "sat.ranking_and_prioritization",
+      "target_name": "Ranking & Prioritization"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.team_a_team_b",
+      "source_name": "Team A / Team B",
+      "target_id": "sat.devils_advocacy",
+      "target_name": "Devil's Advocacy"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.team_a_team_b",
+      "source_name": "Team A / Team B",
+      "target_id": "sat.structured_self_critique",
+      "target_name": "Structured Self-Critique"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.what_if_analysis",
+      "source_name": "What-If Analysis",
+      "target_id": "sat.outside_in_thinking",
+      "target_name": "Outside-In Thinking"
+    },
+    {
+      "count": 1,
+      "cross_group": false,
+      "source_id": "sat.what_if_analysis",
+      "source_name": "What-If Analysis",
+      "target_id": "sat.premortem_analysis",
+      "target_name": "Premortem Analysis"
+    }
+  ],
   "offline_evaluations": [
     {
       "answer_kind": "defensive_output",
@@ -3997,6 +5855,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.customer_aims_checklist",
+        "sat.quality_of_information_check"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4057,6 +5919,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.issue_redefinition",
+        "sat.key_assumptions_check"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4117,6 +5983,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.key_assumptions_check",
+        "sat.starbursting"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4176,6 +6046,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "critical_review.assumption_surfacing_review",
+        "sat.network_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4235,6 +6109,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.analytic_matrices",
+        "sat.ranking_and_prioritization"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4295,6 +6173,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.analysis_of_alternatives",
+        "sat.analytic_matrices"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4355,6 +6237,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.mind_maps_and_concept_maps"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4414,6 +6299,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.process_and_gantt_mapping"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4473,6 +6361,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.argument_mapping"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4532,6 +6423,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "information_environment.information_flow_network_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4591,6 +6485,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.nominal_group_technique"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4651,6 +6548,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.red_hat_analysis",
+        "sat.starbursting"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4710,6 +6611,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.devils_advocacy",
+        "sat.multiple_hypothesis_generation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4770,6 +6675,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.quadrant_crunching",
+        "sat.signposts_of_change"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4829,6 +6738,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.risk_assessment_matrix",
+        "sat.stakeholder_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4888,6 +6801,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.morphological_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -4947,6 +6863,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.assumption_based_planning",
+        "sat.cross_impact_matrix"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5006,6 +6926,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.indicators_validation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5065,6 +6988,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.signposts_of_change",
+        "sat.sorting"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5124,6 +7051,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.assumption_based_planning"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5194,6 +7124,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "research_methods.structured_reporting_and_bluf",
+        "sat.indicators_generation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5259,6 +7193,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "critical_review.assumption_surfacing_review",
+        "sat.analysis_of_competing_hypotheses"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5318,6 +7256,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.analysis_of_competing_hypotheses"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5377,6 +7318,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.capability_and_intent_assessment",
+        "sat.structured_analogies"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5436,6 +7381,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.causal_flow_diagramming"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5495,6 +7443,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.red_hat_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5555,6 +7506,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.outside_in_thinking",
+        "sat.team_a_team_b"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5614,6 +7569,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.structured_analogies"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5673,6 +7631,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.network_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5732,6 +7693,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.cross_impact_matrix"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5791,6 +7755,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.team_a_team_b"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5850,6 +7817,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.devils_advocacy",
+        "sat.structured_self_critique"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -5910,6 +7881,7 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -5969,6 +7941,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.outside_in_thinking",
+        "sat.premortem_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6029,6 +8005,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.indicators_validation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6091,6 +8070,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.diagnostic_reasoning",
+        "sat.structured_decision_matrix"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6153,6 +8136,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.diagnostic_reasoning",
+        "sat.ranking_and_prioritization"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6215,6 +8202,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.bow_tie_risk_analysis",
+        "sat.premortem_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6277,6 +8268,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.risk_assessment_matrix"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6339,6 +8333,7 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -6401,6 +8396,10 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.capability_and_intent_assessment",
+        "sat.structured_self_critique"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6463,6 +8462,9 @@
         ]
       },
       "group": "sat",
+      "handoff_targets": [
+        "sat.what_if_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6526,6 +8528,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.disinformation_campaign_analysis",
+        "cognitive_security.influence_operation_mapping"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6587,6 +8593,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.information_provenance_tracing",
+        "osint_integrity.crowdsourced_evidence_verification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6649,6 +8659,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.logical_fallacy_detection",
+        "cognitive_security.propaganda_technique_classification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6710,6 +8724,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.media_literacy_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6769,6 +8786,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.trust_and_credibility_modeling"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6828,6 +8848,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.disinformation_campaign_analysis",
+        "information_environment.trend_and_emergence_monitoring"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6888,6 +8912,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.cognitive_attack_kill_chain"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -6949,6 +8976,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.ai_generated_text_triage",
+        "cognitive_security.health_misinformation_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7009,6 +9040,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.media_literacy_assessment",
+        "cognitive_security.prebunking_inoculation_design"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7069,6 +9104,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.synthetic_media_provenance_review",
+        "counterintelligence.disinformation_attribution"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7129,6 +9168,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.information_laundering_tracing",
+        "osint_integrity.metadata_integrity_check"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7190,6 +9233,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.voice_clone_impersonation_triage",
+        "osint_integrity.image_and_media_forensics_triage"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7250,6 +9297,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.algorithmic_feed_manipulation_review",
+        "osint_integrity.sock_puppet_detection"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7310,6 +9361,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.information_laundering_tracing"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7369,6 +9423,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.emotional_manipulation_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7428,6 +9485,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.framing_and_priming_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7487,6 +9547,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.logical_fallacy_detection",
+        "cognitive_security.manipulation_technique_identification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7546,6 +9610,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.audience_vulnerability_segmentation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7605,6 +9672,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.resilience_metrics_design"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7664,6 +9734,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.epistemic_trust_repair_plan",
+        "cognitive_security.resilience_metrics_design"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7723,6 +9797,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.attack_surface_of_belief_mapping"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7783,6 +9860,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.narrative_threat_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7842,6 +9922,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.trust_and_credibility_modeling"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7903,6 +9986,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.prebunking_inoculation_design"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -7963,6 +10049,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.indirect_prompt_injection_triage",
+        "cognitive_security.social_engineering_pretext_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8024,6 +10114,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.agent_tool_manipulation_review",
+        "cognitive_security.agentic_memory_poisoning_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8084,6 +10178,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.agent_tool_manipulation_review",
+        "critical_review.prompt_injection_test_coverage_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8144,6 +10242,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.agentic_memory_poisoning_review",
+        "critical_review.code_security_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8205,6 +10307,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.ai_generated_text_triage"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8266,6 +10371,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.cognitive_bias_audit",
+        "osint_integrity.image_and_media_forensics_triage"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8327,6 +10436,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.synthetic_media_provenance_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8388,6 +10500,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.election_narrative_threat_assessment",
+        "osint_integrity.source_vetting"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8450,6 +10566,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.counter_messaging_strategy",
+        "information_environment.crisis_rumor_monitoring"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8511,6 +10631,10 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.voice_clone_impersonation_triage",
+        "critical_review.threat_model_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8572,6 +10696,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.epistemic_security_posture_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8633,6 +10760,9 @@
         ]
       },
       "group": "cognitive_security",
+      "handoff_targets": [
+        "cognitive_security.rumor_and_virality_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8694,6 +10824,9 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.research_design_critique"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8755,6 +10888,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.code_security_review",
+        "critical_review.logical_coherence_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8815,6 +10952,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.citation_integrity_review",
+        "research_methods.structured_reporting_and_bluf"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8874,6 +11015,7 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -8934,6 +11076,9 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.red_team_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -8994,6 +11139,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.reproducibility_assessment",
+        "research_methods.structured_reporting_and_bluf"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9053,6 +11202,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "research_methods.structured_reporting_and_bluf",
+        "sat.multiple_hypothesis_generation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9112,6 +11265,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.claim_evidence_audit",
+        "critical_review.research_design_critique"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9173,6 +11330,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.logical_coherence_review",
+        "sat.quality_of_information_check"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9233,6 +11394,9 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "research_methods.evidence_grading"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9294,6 +11458,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.ai_governance_policy_review",
+        "critical_review.incident_postmortem_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9353,6 +11521,7 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -9413,6 +11582,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.ai_governance_policy_review",
+        "critical_review.model_card_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9474,6 +11647,7 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -9535,6 +11709,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.ai_safety_evaluation_review",
+        "critical_review.benchmark_contamination_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9596,6 +11774,9 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.dataset_bias_and_representation_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9657,6 +11838,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.human_ai_oversight_review",
+        "critical_review.measurement_validity_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9718,6 +11903,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.project_critical_review",
+        "critical_review.reproducibility_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9779,6 +11968,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.ethics_and_harms_review",
+        "critical_review.prompt_injection_test_coverage_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9840,6 +12033,9 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "sat.chronologies_and_timelines"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9901,6 +12097,9 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.statistical_validity_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -9962,6 +12161,10 @@
         ]
       },
       "group": "critical_review",
+      "handoff_targets": [
+        "critical_review.threat_model_review",
+        "osint_integrity.dataset_provenance_audit"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10023,6 +12226,11 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "cognitive_security.counter_messaging_strategy",
+        "osint_integrity.source_vetting",
+        "osint_integrity.web_archive_preservation_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10087,6 +12295,10 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "critical_review.claim_evidence_audit",
+        "osint_integrity.cross_source_corroboration"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10149,6 +12361,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.provenance_graph_validation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10210,6 +12425,10 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.cross_source_corroboration",
+        "osint_integrity.timestamp_timezone_verification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10272,6 +12491,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.synthetic_media_chain_of_custody"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10332,6 +12554,10 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "cognitive_security.source_credibility_evaluation",
+        "research_methods.analytic_confidence_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10392,6 +12618,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.platform_metadata_forensics"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10451,6 +12680,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.geolocation_verification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10511,6 +12743,10 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "cognitive_security.algorithmic_feed_manipulation_review",
+        "osint_integrity.exposure_incident_triage"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10571,6 +12807,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.model_output_provenance_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10633,6 +12872,10 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "critical_review.ethics_and_harms_review",
+        "osint_integrity.metadata_integrity_check"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10695,6 +12938,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.claim_provenance_verification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10758,6 +13004,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.chain_of_custody_documentation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10821,6 +13070,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.web_archive_preservation_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10883,6 +13135,10 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.exposure_incident_triage",
+        "osint_integrity.sock_puppet_detection"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -10946,6 +13202,10 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.provenance_graph_validation",
+        "osint_integrity.source_vetting"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11009,6 +13269,9 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [
+        "osint_integrity.timestamp_timezone_verification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11072,6 +13335,7 @@
         ]
       },
       "group": "osint_integrity",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -11135,6 +13399,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.adversarial_deception_review",
+        "counterintelligence.disinformation_attribution"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11194,6 +13462,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "osint_integrity.chain_of_custody_documentation",
+        "research_methods.analytic_confidence_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11254,6 +13526,9 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.recruitment_approach_recognition"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11313,6 +13588,9 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.adversary_tradecraft_profiling"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11372,6 +13650,9 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.honeypot_and_canary_design"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11433,6 +13714,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.denial_and_deception_detection",
+        "counterintelligence.indicators_of_deception_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11494,6 +13779,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.honeypot_and_canary_design",
+        "counterintelligence.recruitment_approach_recognition"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11553,6 +13842,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.analytic_process_hardening",
+        "counterintelligence.insider_report_triage"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11613,6 +13906,9 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.voice_and_video_impersonation_triage"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11674,6 +13970,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.insider_threat_indicator_review",
+        "research_methods.calibrated_estimation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11735,6 +14035,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "cognitive_security.social_engineering_pretext_review",
+        "counterintelligence.elicitation_attempt_recognition"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11796,6 +14100,9 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "critical_review.supply_chain_integrity_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11857,6 +14164,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.analytic_process_hardening",
+        "counterintelligence.denial_and_deception_detection"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11918,6 +14229,10 @@
         ]
       },
       "group": "counterintelligence",
+      "handoff_targets": [
+        "counterintelligence.elicitation_attempt_recognition",
+        "counterintelligence.indicators_of_deception_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -11979,6 +14294,9 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.narrative_competition_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12041,6 +14359,9 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.bot_and_automation_detection"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12101,6 +14422,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.platform_affordance_risk_assessment",
+        "sat.stakeholder_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12162,6 +14487,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.algorithmic_amplification_review",
+        "information_environment.censorship_and_overreach_risk_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12223,6 +14552,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.synthetic_persona_detection",
+        "information_environment.transparency_report_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12283,6 +14616,9 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.platform_affordance_risk_assessment"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12344,6 +14680,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "cognitive_security.influence_operation_mapping",
+        "information_environment.trend_and_emergence_monitoring"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12405,6 +14745,9 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "cognitive_security.astroturfing_detection"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12466,6 +14809,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.coordinated_inauthentic_behavior_detection",
+        "information_environment.transparency_report_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12527,6 +14874,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "information_environment.censorship_and_overreach_risk_review",
+        "information_environment.information_flow_network_analysis"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12588,6 +14939,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "cognitive_security.rumor_and_virality_assessment",
+        "osint_integrity.claim_provenance_verification"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12649,6 +15004,7 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -12710,6 +15066,10 @@
         ]
       },
       "group": "information_environment",
+      "handoff_targets": [
+        "cognitive_security.epistemic_security_posture_review",
+        "information_environment.synthetic_persona_detection"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12771,6 +15131,10 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.evidence_grading",
+        "research_methods.meta_analysis_appraisal"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12834,6 +15198,9 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.meta_analysis_appraisal"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12895,6 +15262,9 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.probabilistic_forecasting_evaluation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -12958,6 +15328,9 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.structured_reporting_and_bluf"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -13022,6 +15395,7 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -13085,6 +15459,9 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.prediction_market_evidence_appraisal"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -13146,6 +15523,10 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.analytic_confidence_assessment",
+        "research_methods.causal_inference_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -13207,6 +15588,10 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "critical_review.measurement_validity_review",
+        "research_methods.prediction_market_evidence_appraisal"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -13268,6 +15653,9 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.replication_and_multiverse_review"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -13329,6 +15717,10 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [
+        "research_methods.calibrated_estimation",
+        "research_methods.survey_and_poll_interpretation"
+      ],
       "harnesses": [
         "claude",
         "codex",
@@ -13390,6 +15782,7 @@
         ]
       },
       "group": "research_methods",
+      "handoff_targets": [],
       "harnesses": [
         "claude",
         "codex",
@@ -13435,8 +15828,10 @@
     }
   ],
   "summary": {
+    "cross_group_handoffs": 42,
     "expected_answers": 157,
     "groups": 7,
+    "handoff_edges": 232,
     "offline_evaluations": 157,
     "playbook_steps": 319,
     "playbooks": 64,
@@ -13447,6 +15842,7 @@
     "scenario_summary_consistent": true,
     "scenarios": 157,
     "skills": 156,
+    "skills_with_handoff_targets": 147,
     "skills_with_playbooks": 156,
     "skills_with_scenarios": 156,
     "worked_examples": 156
@@ -13465,11 +15861,12 @@
     "Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.",
     "Composite gate: `check` -> `11/11 gates passed`.",
     "Operational playbooks: `registry/playbooks.yaml` defines 64 authored multi-skill sequences (319 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.",
+    "Handoffs and briefs: playbook adjacency yields 232 directed handoff edges across 147 skills with outgoing targets (42 cross-group); `## Handoffs` sections render all targets; `playbooks --skill` reverse-lookup and `brief` compose routes, playbook steps, and handoffs; dashboard reports handoff totals and top edges.",
     "Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.",
     "Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.",
-    "Manuscript render: 94-page PDF and 17-fragment HTML rendered from 17 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.",
-    "Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1705 passed`, `99.29% total coverage` with branch measurement enabled.",
-    "Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 57 source files`."
+    "Manuscript render: 95-page PDF and 18-fragment HTML rendered from 18 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.",
+    "Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1713 passed`, `99.29% total coverage` with branch measurement enabled.",
+    "Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 58 source files`."
   ],
   "worked_examples": [
     {

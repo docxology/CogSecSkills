@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage
 - `collection_and_field_verification` — Collection and Field Verification
+
+## Handoffs
+
+- → [Exposure Incident Triage](../../osint_integrity/exposure_incident_triage/SKILL.md) — next step in 1 playbook
+- → [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md) — next step in 1 playbook

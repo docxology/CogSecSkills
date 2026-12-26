@@ -96,3 +96,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
 - `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution
+
+## Handoffs
+
+- → [Synthetic Media Provenance Review](../../cognitive_security/synthetic_media_provenance_review/SKILL.md) — next step in 1 playbook
+- → [Disinformation Attribution](../../counterintelligence/disinformation_attribution/SKILL.md) — next step in 1 playbook

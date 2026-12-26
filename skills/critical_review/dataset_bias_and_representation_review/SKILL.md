@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `ai_model_release_review` — AI Model Release Review
 - `model_evaluation_and_safety` — Model Evaluation and Safety
+
+## Handoffs
+
+- → [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md) — next step in 1 playbook
+- → [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md) — next step in 1 playbook

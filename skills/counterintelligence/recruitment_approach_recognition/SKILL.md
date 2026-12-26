@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `human_source_risk_program` — Human Source Risk Program
 - `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering
+
+## Handoffs
+
+- → [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md) — next step in 1 playbook
+- → [Elicitation Attempt Recognition](../../counterintelligence/elicitation_attempt_recognition/SKILL.md) — next step in 1 playbook

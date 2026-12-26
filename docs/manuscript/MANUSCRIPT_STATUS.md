@@ -4,7 +4,7 @@
 - **Manuscript title:** CogSecSkills: Multiharness Cognitive Security Skill Library
 - **Location:** `docs/manuscript/` (canonical default; legacy top-level `manuscript/` fallback for older template render pipelines)
 - **Type:** Active manuscript source with authored and generated supplements
-- **Current source candidate:** v1.9.0, dated 2026-12-24; local source/test gates and a 92-page PDF / 156-skill-row HTML render are recorded in [`../release-1.9.0-acceptance.md`](../release-1.9.0-acceptance.md). This is a local candidate, not a published or archived release.
+- **Current source candidate:** v1.9.0, dated 2026-12-24; local source/test gates and a 95-page PDF / 156-skill-row HTML render are recorded in [`../release-1.9.0-acceptance.md`](../release-1.9.0-acceptance.md). This is a local candidate, not a published or archived release.
 - **Published release:** v1.8.0, dated 2026-10-01; local gates and 71-page PDF/100-row HTML verified. GitHub assets and the Zenodo software source archive are verified in [`../release-1.8.0-publication.md`](../release-1.8.0-publication.md).
 - **Status file purpose:** Tracks publication-readiness of the manuscript content in this directory. Migrated from the legacy top-level `manuscript/` location.
 

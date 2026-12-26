@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `decision_quality_suite` — Decision Quality Suite
 - `option_and_decision_analysis` — Option and Decision Analysis
+
+## Handoffs
+
+- → [Diagnostic Reasoning](../../sat/diagnostic_reasoning/SKILL.md) — next step in 1 playbook
+- → [Structured Decision Matrix](../../sat/structured_decision_matrix/SKILL.md) — next step in 1 playbook

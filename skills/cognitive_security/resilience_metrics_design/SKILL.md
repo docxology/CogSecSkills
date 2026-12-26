@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `trust_resilience_program` — Trust Resilience Program
 - `crisis_and_health_communication` — Crisis and Health Communication
+
+## Handoffs
+
+- → [Prebunking & Inoculation Design](../../cognitive_security/prebunking_inoculation_design/SKILL.md) — next step in 1 playbook

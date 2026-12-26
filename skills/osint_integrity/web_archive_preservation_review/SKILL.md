@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `source_provenance_investigation` — Source Provenance Investigation
 - `provenance_and_metadata_review` — Provenance and Metadata Review
+
+## Handoffs
+
+- → [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md) — next step in 1 playbook

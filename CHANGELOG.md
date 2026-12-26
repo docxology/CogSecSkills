@@ -12,6 +12,21 @@ follow semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Added a deterministic playbook handoff graph: 232 directed next-step edges
+  across 147 skills (42 cross-group), `## Handoffs` sections in rendered
+  `SKILL.md` files, and a `handoffs_for_skill_map` helper shared by authoring,
+  the dashboard, and brief assembly.
+- Added `cogsecskills brief <query>` to compose route candidates, matching
+  playbooks with ordered steps, and next-step handoffs in text or JSON, with
+  `--limit`, `--playbook-limit`, and `--group` controls. Exposed `brief` through
+  the Codex gateway.
+- Added dashboard handoff metrics and top-edge table, plus standard installer
+  documentation for playbook skill lookups and the brief command.
+- Added manuscript section 11, "Handoffs and Operational Briefs", plus updates to
+  ergonomics and playbook sections and the generated acceptance receipts.
+
 ## [1.9.0] - 2026-12-24
 
 ### Security

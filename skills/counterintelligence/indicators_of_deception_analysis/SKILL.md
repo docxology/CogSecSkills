@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `insider_risk_triage` — Insider Risk Triage
 - `business_email_compromise_review` — Business Email Compromise Review
+
+## Handoffs
+
+- → [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md) — next step in 1 playbook
+- → [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md) — next step in 1 playbook

@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `platform_amplification_audit` — Platform Amplification Audit
 - `malicious_amplification_detection` — Malicious Amplification Detection
+
+## Handoffs
+
+- → [Synthetic Persona Detection](../../information_environment/synthetic_persona_detection/SKILL.md) — next step in 1 playbook
+- → [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md) — next step in 1 playbook

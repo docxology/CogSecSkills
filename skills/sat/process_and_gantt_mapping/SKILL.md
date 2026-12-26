@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `mapping_workshop` — Mapping Workshop
 - `timeline_network_and_process_mapping` — Timeline, Network, and Process Mapping
+
+## Handoffs
+
+- → [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md) — next step in 1 playbook

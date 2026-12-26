@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `social_engineering_agent_review` — Social Engineering and Agent Review
 - `agent_and_tool_security` — Agent and Tool Security
+
+## Handoffs
+
+- → [Indirect Prompt Injection Triage](../../cognitive_security/indirect_prompt_injection_triage/SKILL.md) — next step in 1 playbook
+- → [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md) — next step in 1 playbook

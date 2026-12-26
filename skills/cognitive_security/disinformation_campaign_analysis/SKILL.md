@@ -99,3 +99,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `influence_campaign_anatomy` — Influence Campaign Anatomy
 - `narrative_attack_surface_and_response` — Narrative Attack Surface and Response
+
+## Handoffs
+
+- → [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md) — next step in 1 playbook

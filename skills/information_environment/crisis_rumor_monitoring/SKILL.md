@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `election_rumor_response` — Election Rumor Response
 - `crisis_and_health_communication` — Crisis and Health Communication
+
+## Handoffs
+
+- → [Rumor & Virality Assessment](../../cognitive_security/rumor_and_virality_assessment/SKILL.md) — next step in 1 playbook
+- → [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md) — next step in 1 playbook

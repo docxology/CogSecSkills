@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `ai_model_release_review` — AI Model Release Review
 - `model_evaluation_and_safety` — Model Evaluation and Safety
+
+## Handoffs
+
+- → [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md) — next step in 1 playbook
+- → [Model Card Review](../../critical_review/model_card_review/SKILL.md) — next step in 1 playbook

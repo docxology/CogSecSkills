@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_deliberation` — Structured Deliberation
 - `ideation_and_group_deliberation` — Ideation and Group Deliberation
+
+## Handoffs
+
+- → [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md) — next step in 1 playbook
+- → [Structured Self-Critique](../../sat/structured_self_critique/SKILL.md) — next step in 1 playbook

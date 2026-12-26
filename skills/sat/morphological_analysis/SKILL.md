@@ -86,3 +86,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `morphological_stakeholder_review` — Morphological and Stakeholder Review
 - `scenario_and_risk_planning` — Scenario and Risk Planning
+
+## Handoffs
+
+- → [Risk Assessment Matrix](../../sat/risk_assessment_matrix/SKILL.md) — next step in 1 playbook
+- → [Stakeholder Analysis](../../sat/stakeholder_analysis/SKILL.md) — next step in 1 playbook

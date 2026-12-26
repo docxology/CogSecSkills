@@ -86,3 +86,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `verify_viral_claim` — Verify a Viral Claim
 - `collection_and_field_verification` — Collection and Field Verification
+
+## Handoffs
+
+- → [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md) — next step in 1 playbook
+- → [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md) — next step in 1 playbook

@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `deception_detection_review` — Deception Detection Review
 - `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution
+
+## Handoffs
+
+- → [Analytic Process Hardening](../../counterintelligence/analytic_process_hardening/SKILL.md) — next step in 1 playbook
+- → [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md) — next step in 1 playbook

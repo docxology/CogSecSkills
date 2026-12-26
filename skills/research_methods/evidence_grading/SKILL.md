@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `research_evidence_synthesis` — Research Evidence Synthesis
 - `vendor_supply_chain_review` — Vendor and Supply-Chain Review
+
+## Handoffs
+
+- → [Meta-Analysis Appraisal](../../research_methods/meta_analysis_appraisal/SKILL.md) — next step in 1 playbook

@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_deliberation` — Structured Deliberation
 - `option_and_decision_analysis` — Option and Decision Analysis
+
+## Handoffs
+
+- → [Outside-In Thinking](../../sat/outside_in_thinking/SKILL.md) — next step in 1 playbook
+- → [Team A / Team B](../../sat/team_a_team_b/SKILL.md) — next step in 1 playbook

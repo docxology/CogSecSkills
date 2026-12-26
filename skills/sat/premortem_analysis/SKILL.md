@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `risk_resilience_workshop` — Risk and Resilience Workshop
 - `indicators_and_assumption_planning` — Indicators and Assumption Planning
+
+## Handoffs
+
+- → [Cross-Impact Matrix](../../sat/cross_impact_matrix/SKILL.md) — next step in 1 playbook

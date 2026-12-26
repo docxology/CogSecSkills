@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `election_rumor_response` — Election Rumor Response
 - `crisis_and_health_communication` — Crisis and Health Communication
+
+## Handoffs
+
+- → [Counter-Messaging Strategy](../../cognitive_security/counter_messaging_strategy/SKILL.md) — next step in 1 playbook
+- → [Crisis Rumor Monitoring](../../information_environment/crisis_rumor_monitoring/SKILL.md) — next step in 1 playbook

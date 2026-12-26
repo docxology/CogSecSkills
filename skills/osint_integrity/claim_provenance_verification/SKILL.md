@@ -93,3 +93,9 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - `election_rumor_response` — Election Rumor Response
 - `synthetic_media_triage` — Synthetic Media Triage
 - `source_provenance_investigation` — Source Provenance Investigation
+
+## Handoffs
+
+- → [Counter-Messaging Strategy](../../cognitive_security/counter_messaging_strategy/SKILL.md) — next step in 1 playbook
+- → [Source Vetting](../../osint_integrity/source_vetting/SKILL.md) — next step in 1 playbook
+- → [Web Archive Preservation Review](../../osint_integrity/web_archive_preservation_review/SKILL.md) — next step in 1 playbook

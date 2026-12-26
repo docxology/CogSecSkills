@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `health_claim_review` — Public Health Claim Review
 - `crisis_and_health_communication` — Crisis and Health Communication
+
+## Handoffs
+
+- → [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md) — next step in 1 playbook
+- → [Source Vetting](../../osint_integrity/source_vetting/SKILL.md) — next step in 1 playbook

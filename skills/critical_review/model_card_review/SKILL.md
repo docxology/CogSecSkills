@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `ai_model_release_review` — AI Model Release Review
 - `model_evaluation_and_safety` — Model Evaluation and Safety
+
+## Handoffs
+
+- → [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md) — next step in 2 playbooks

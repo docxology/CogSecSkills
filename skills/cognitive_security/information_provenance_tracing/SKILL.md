@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
 - `provenance_and_metadata_review` — Provenance and Metadata Review
+
+## Handoffs
+
+- → [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md) — next step in 1 playbook
+- → [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md) — next step in 1 playbook

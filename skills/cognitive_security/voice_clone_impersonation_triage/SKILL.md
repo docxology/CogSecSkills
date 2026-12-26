@@ -92,3 +92,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `social_engineering_agent_review` — Social Engineering and Agent Review
 - `synthetic_media_verification` — Synthetic Media Verification
+
+## Handoffs
+
+- → [Synthetic Media Provenance Review](../../cognitive_security/synthetic_media_provenance_review/SKILL.md) — next step in 1 playbook

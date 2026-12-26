@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
 - `audience_and_trust_resilience` — Audience and Trust Resilience
+
+## Handoffs
+
+- → [Censorship & Overreach Risk Review](../../information_environment/censorship_and_overreach_risk_review/SKILL.md) — next step in 1 playbook
+- → [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md) — next step in 1 playbook

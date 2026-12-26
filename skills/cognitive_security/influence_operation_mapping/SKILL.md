@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `narrative_ecosystem_review` — Narrative Ecosystem Review
 - `narrative_attack_surface_and_response` — Narrative Attack Surface and Response
+
+## Handoffs
+
+- → [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md) — next step in 1 playbook
+- → [Trend & Emergence Monitoring](../../information_environment/trend_and_emergence_monitoring/SKILL.md) — next step in 1 playbook

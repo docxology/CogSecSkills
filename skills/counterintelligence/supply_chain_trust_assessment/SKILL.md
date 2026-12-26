@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `vendor_supply_chain_review` — Vendor and Supply-Chain Review
 - `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity
+
+## Handoffs
+
+- → [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md) — next step in 2 playbooks

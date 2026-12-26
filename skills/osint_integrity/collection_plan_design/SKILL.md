@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `election_observation_osint` — Election Observation OSINT
 - `collection_and_field_verification` — Collection and Field Verification
+
+## Handoffs
+
+- → [Geolocation Verification](../../osint_integrity/geolocation_verification/SKILL.md) — next step in 2 playbooks

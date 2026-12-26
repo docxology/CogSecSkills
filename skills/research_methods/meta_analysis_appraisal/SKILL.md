@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `research_evidence_synthesis` — Research Evidence Synthesis
 - `research_synthesis_and_causal_review` — Research Synthesis and Causal Review
+
+## Handoffs
+
+- → [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md) — next step in 1 playbook
+- → [Causal Inference Review](../../research_methods/causal_inference_review/SKILL.md) — next step in 1 playbook

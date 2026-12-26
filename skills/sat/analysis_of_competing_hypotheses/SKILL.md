@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `executive_decision_brief` — Executive Decision Brief
 - `structured_analysis_sprint` — Structured Analysis Sprint
+
+## Handoffs
+
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook
+- → [Indicators Generation](../../sat/indicators_generation/SKILL.md) — next step in 1 playbook

@@ -95,3 +95,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `synthetic_media_triage` — Synthetic Media Triage
 - `synthetic_media_verification` — Synthetic Media Verification
+
+## Handoffs
+
+- → [Voice Clone Impersonation Triage](../../cognitive_security/voice_clone_impersonation_triage/SKILL.md) — next step in 1 playbook
+- → [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md) — next step in 1 playbook

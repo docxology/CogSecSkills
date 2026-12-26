@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `incident_postmortem` — Incident Postmortem
 - `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity
+
+## Handoffs
+
+- → [Chronologies & Timelines](../../sat/chronologies_and_timelines/SKILL.md) — next step in 1 playbook

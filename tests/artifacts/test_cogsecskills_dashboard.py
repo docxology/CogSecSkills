@@ -76,6 +76,9 @@ def test_dashboard_write_and_check_on_repo_shaped_fixture(tmp_path):
     assert payload["summary"]["playbooks"] == PLAYBOOK_COUNT
     assert payload["summary"]["playbook_steps"] == PLAYBOOK_STEP_COUNT
     assert payload["summary"]["skills_with_playbooks"] == SKILL_COUNT
+    assert payload["summary"]["handoff_edges"] > 0
+    assert payload["summary"]["skills_with_handoff_targets"] > 0
+    assert payload["summary"]["cross_group_handoffs"] > 0
     assert len(payload["skills"]) == SKILL_COUNT
     assert len(payload["worked_examples"]) == SKILL_COUNT
     assert len(payload["offline_evaluations"]) == SCENARIO_COUNT
@@ -85,6 +88,7 @@ def test_dashboard_write_and_check_on_repo_shaped_fixture(tmp_path):
     assert all("expected_answer_kinds" in row for row in payload["skills"])
     assert all("evaluation_scenario_ids" in row for row in payload["skills"])
     assert all("playbook_ids" in row for row in payload["skills"])
+    assert all("handoff_targets" in row for row in payload["skills"])
     assert all("quality_capsule" in row for row in payload["skills"])
     assert all("source_path" in row for row in payload["skills"])
     assert "Boundary" in html
@@ -117,6 +121,8 @@ def test_dashboard_json_and_markdown_cover_all_scenarios(tmp_path):
     assert "Offline output review" in html
     assert "Operational playbooks" in markdown
     assert "Operational playbooks" in html
+    assert "Top Handoffs" in markdown
+    assert "Top Handoffs" in html
     assert "local deterministic fixture only" in html
     assert html.count("data-skill-id=") == SKILL_COUNT
 

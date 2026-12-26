@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `morphological_stakeholder_review` — Morphological and Stakeholder Review
 - `timeline_network_and_process_mapping` — Timeline, Network, and Process Mapping
+
+## Handoffs
+
+- → [Capability and Intent Assessment](../../sat/capability_and_intent_assessment/SKILL.md) — next step in 1 playbook
+- → [Structured Self-Critique](../../sat/structured_self_critique/SKILL.md) — next step in 1 playbook

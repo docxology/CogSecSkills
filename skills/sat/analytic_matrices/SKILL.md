@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `analytic_triage_suite` — Analytic Triage Suite
 - `evidence_organization_and_ranking` — Evidence Organization and Ranking
+
+## Handoffs
+
+- → [Mind Maps & Concept Maps](../../sat/mind_maps_and_concept_maps/SKILL.md) — next step in 1 playbook

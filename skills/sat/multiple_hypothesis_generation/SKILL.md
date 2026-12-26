@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_analysis_sprint` — Structured Analysis Sprint
 - `analytic_setup_and_framing` — Analytic Setup and Framing
+
+## Handoffs
+
+- → [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md) — next step in 1 playbook

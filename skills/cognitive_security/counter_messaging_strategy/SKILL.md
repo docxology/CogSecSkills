@@ -96,3 +96,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `election_rumor_response` — Election Rumor Response
 - `crisis_and_health_communication` — Crisis and Health Communication
+
+## Handoffs
+
+- → [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md) — next step in 1 playbook

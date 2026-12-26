@@ -826,10 +826,12 @@ layer of operational playbooks: deterministic, inspectable sequences of
 existing skills for recurring defensive tasks. This layer adds
 navigation and sequencing, not new skill substance.</p>
 <p>The current registry contains 64 playbooks whose 319 ordered steps
-reference all 156 implemented skills at least twice. Coverage is
-distributed across every taxonomy group, so each implemented skill is
-reachable both through direct search and through at least two authored
-multi-step workflows.</p>
+reference all 156 implemented skills at least twice. Its adjacency
+yields 232 directed handoff edges across 147 skills with outgoing
+targets, including 42 cross-group edges. Coverage is distributed across
+every taxonomy group, so each implemented skill is reachable both
+through direct search and through at least two authored multi-step
+workflows.</p>
 <h2 data-number="11.1" id="playbook-records-and-validation"><span
 class="header-section-number">11.1</span> Playbook Records and
 Validation</h2>
@@ -875,10 +877,14 @@ positions; <code>--format json</code> returns the same memberships for
 agent workflows.</li>
 </ul>
 <p>Each rendered skill entry point also carries a
-<code>## Playbooks</code> section listing its playbook memberships. This
-keeps the navigation bidirectional: the playbook points into the skills,
-and a skill loaded in isolation still points back to the authored
-sequences that place it in context.</p>
+<code>## Playbooks</code> section listing its playbook memberships and a
+<code>## Handoffs</code> section listing deterministic next-step targets
+from adjacent playbook steps. This keeps the navigation bidirectional:
+the playbook points into the skills, a skill loaded in isolation still
+points back to the authored sequences that place it in context, and the
+reader can see which skills typically follow it. Section 11 covers the
+handoff graph and the composed <code>brief</code> command in more
+detail.</p>
 <p>Playbook matching is a lexical navigation heuristic, not a learned
 recommender or an empirical workflow-performance claim. The ranking is
 reproducible from the checked-in registry, and a no-match query is

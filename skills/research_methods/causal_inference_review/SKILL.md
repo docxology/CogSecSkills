@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `quantitative_evidence_review` — Quantitative Evidence Review
 - `research_synthesis_and_causal_review` — Research Synthesis and Causal Review
+
+## Handoffs
+
+- → [Replication and Multiverse Review](../../research_methods/replication_and_multiverse_review/SKILL.md) — next step in 2 playbooks

@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `trust_resilience_program` — Trust Resilience Program
 - `audience_and_trust_resilience` — Audience and Trust Resilience
+
+## Handoffs
+
+- → [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md) — next step in 1 playbook
+- → [Prebunking & Inoculation Design](../../cognitive_security/prebunking_inoculation_design/SKILL.md) — next step in 1 playbook

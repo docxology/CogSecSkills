@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `public_ai_trust_audit` — Public AI Trust Audit
 - `model_evaluation_and_safety` — Model Evaluation and Safety
+
+## Handoffs
+
+- → [Ethics & Harms Review](../../critical_review/ethics_and_harms_review/SKILL.md) — next step in 1 playbook
+- → [Prompt Injection Test Coverage Review](../../critical_review/prompt_injection_test_coverage_review/SKILL.md) — next step in 1 playbook

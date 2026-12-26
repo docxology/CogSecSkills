@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - `verify_viral_claim` — Verify a Viral Claim
 - `research_evidence_synthesis` — Research Evidence Synthesis
 - `business_email_compromise_review` — Business Email Compromise Review
+
+## Handoffs
+
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook

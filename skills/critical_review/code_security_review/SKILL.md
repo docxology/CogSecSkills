@@ -94,3 +94,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `research_and_security_review` — Research and Security Review
 - `agent_and_tool_security` — Agent and Tool Security
+
+## Handoffs
+
+- → [Red-Team Review](../../critical_review/red_team_review/SKILL.md) — next step in 2 playbooks

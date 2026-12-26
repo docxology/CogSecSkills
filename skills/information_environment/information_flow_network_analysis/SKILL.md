@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
 - `timeline_network_and_process_mapping` — Timeline, Network, and Process Mapping
+
+## Handoffs
+
+- → [Platform Affordance Risk Assessment](../../information_environment/platform_affordance_risk_assessment/SKILL.md) — next step in 1 playbook
+- → [Stakeholder Analysis](../../sat/stakeholder_analysis/SKILL.md) — next step in 1 playbook

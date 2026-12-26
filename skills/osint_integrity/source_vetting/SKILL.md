@@ -98,3 +98,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - `verify_viral_claim` — Verify a Viral Claim
 - `health_claim_review` — Public Health Claim Review
 - `election_observation_osint` — Election Observation OSINT
+
+## Handoffs
+
+- → [Claim-Evidence Audit](../../critical_review/claim_evidence_audit/SKILL.md) — next step in 1 playbook
+- → [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md) — next step in 1 playbook

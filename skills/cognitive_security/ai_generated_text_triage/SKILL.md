@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `coordinated_influence_review` — Coordinated Influence Review
 - `synthetic_media_verification` — Synthetic Media Verification
+
+## Handoffs
+
+- → [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md) — next step in 1 playbook
+- → [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md) — next step in 1 playbook

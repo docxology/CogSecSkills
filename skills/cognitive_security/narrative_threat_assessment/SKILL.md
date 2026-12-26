@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `influence_campaign_anatomy` — Influence Campaign Anatomy
 - `narrative_attack_surface_and_response` — Narrative Attack Surface and Response
+
+## Handoffs
+
+- → [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md) — next step in 1 playbook
+- → [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md) — next step in 1 playbook

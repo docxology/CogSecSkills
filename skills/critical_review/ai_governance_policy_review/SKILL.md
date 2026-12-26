@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `ai_model_release_review` — AI Model Release Review
 - `public_ai_trust_audit` — Public AI Trust Audit
+
+## Handoffs
+
+- → [Project Critical Review](../../critical_review/project_critical_review/SKILL.md) — next step in 1 playbook
+- → [Reproducibility Assessment](../../critical_review/reproducibility_assessment/SKILL.md) — next step in 1 playbook

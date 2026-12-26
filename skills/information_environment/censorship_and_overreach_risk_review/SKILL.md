@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
 - `audience_and_trust_resilience` — Audience and Trust Resilience
+
+## Handoffs
+
+- → [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md) — next step in 1 playbook
+- → [Synthetic Persona Detection](../../information_environment/synthetic_persona_detection/SKILL.md) — next step in 1 playbook

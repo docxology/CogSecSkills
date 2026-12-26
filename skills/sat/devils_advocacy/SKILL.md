@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_deliberation` — Structured Deliberation
 - `ideation_and_group_deliberation` — Ideation and Group Deliberation
+
+## Handoffs
+
+- → [Team A / Team B](../../sat/team_a_team_b/SKILL.md) — next step in 1 playbook

@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `narrative_ecosystem_review` — Narrative Ecosystem Review
 - `narrative_and_platform_analysis` — Narrative and Platform Analysis
+
+## Handoffs
+
+- → [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md) — next step in 1 playbook
+- → [Trend & Emergence Monitoring](../../information_environment/trend_and_emergence_monitoring/SKILL.md) — next step in 1 playbook

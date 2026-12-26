@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `quantitative_evidence_review` — Quantitative Evidence Review
 - `research_synthesis_and_causal_review` — Research Synthesis and Causal Review
+
+## Handoffs
+
+- → [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md) — next step in 1 playbook
+- → [Survey and Poll Interpretation](../../research_methods/survey_and_poll_interpretation/SKILL.md) — next step in 1 playbook

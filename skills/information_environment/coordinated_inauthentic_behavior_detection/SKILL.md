@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `platform_amplification_audit` — Platform Amplification Audit
 - `malicious_amplification_detection` — Malicious Amplification Detection
+
+## Handoffs
+
+- → [Bot & Automation Detection](../../information_environment/bot_and_automation_detection/SKILL.md) — next step in 2 playbooks

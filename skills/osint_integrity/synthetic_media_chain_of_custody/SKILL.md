@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `synthetic_media_triage` — Synthetic Media Triage
 - `synthetic_media_verification` — Synthetic Media Verification
+
+## Handoffs
+
+- → [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md) — next step in 1 playbook

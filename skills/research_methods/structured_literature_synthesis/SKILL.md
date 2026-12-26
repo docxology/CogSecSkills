@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `research_evidence_synthesis` — Research Evidence Synthesis
 - `research_synthesis_and_causal_review` — Research Synthesis and Causal Review
+
+## Handoffs
+
+- → [Evidence Grading](../../research_methods/evidence_grading/SKILL.md) — next step in 1 playbook
+- → [Meta-Analysis Appraisal](../../research_methods/meta_analysis_appraisal/SKILL.md) — next step in 1 playbook

@@ -8,6 +8,7 @@ import yaml
 
 from cogsecskills.quality.playbooks import (
     check_playbooks,
+    handoffs_for_skill_map,
     load_playbooks,
     match_playbooks,
     playbook_by_id,
@@ -160,6 +161,19 @@ def test_playbooks_for_skill_and_map(tmp_path):
     )
     assert "sat.missing" not in mapping
     assert playbooks_for_skill_map(tmp_path / "missing") == {}
+
+
+def test_handoffs_for_skill_map(tmp_path):
+    _write_library(tmp_path)
+    mapping = handoffs_for_skill_map(tmp_path)
+    assert mapping["osint_integrity.claim_provenance_verification"] == (
+        ("osint_integrity.source_vetting", 2),
+    )
+    assert mapping["osint_integrity.source_vetting"] == (
+        ("research_methods.evidence_grading", 2),
+    )
+    assert mapping["sat.ach"] == (("osint_integrity.claim_provenance_verification", 1),)
+    assert handoffs_for_skill_map(tmp_path / "missing") == {}
 
 
 def test_check_playbooks_reports_invalid_structure(tmp_path):

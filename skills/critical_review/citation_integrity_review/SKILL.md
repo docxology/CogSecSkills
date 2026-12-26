@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `research_and_security_review` — Research and Security Review
 - `analytic_challenge_and_review` — Analytic Challenge and Review
+
+## Handoffs
+
+- → [Logical Coherence Review](../../critical_review/logical_coherence_review/SKILL.md) — next step in 1 playbook
+- → [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md) — next step in 1 playbook

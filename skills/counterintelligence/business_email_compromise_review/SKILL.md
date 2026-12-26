@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `business_email_compromise_review` — Business Email Compromise Review
 - `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering
+
+## Handoffs
+
+- → [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md) — next step in 2 playbooks

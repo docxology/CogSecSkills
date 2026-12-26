@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `election_observation_osint` — Election Observation OSINT
 - `provenance_and_metadata_review` — Provenance and Metadata Review
+
+## Handoffs
+
+- → [Provenance Graph Validation](../../osint_integrity/provenance_graph_validation/SKILL.md) — next step in 1 playbook
+- → [Source Vetting](../../osint_integrity/source_vetting/SKILL.md) — next step in 1 playbook

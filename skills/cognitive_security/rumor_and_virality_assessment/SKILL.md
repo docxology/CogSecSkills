@@ -95,3 +95,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `coordinated_influence_review` — Coordinated Influence Review
 - `crisis_and_health_communication` — Crisis and Health Communication
+
+## Handoffs
+
+- → [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md) — next step in 1 playbook
+- → [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md) — next step in 1 playbook

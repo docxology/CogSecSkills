@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `narrative_ecosystem_review` — Narrative Ecosystem Review
 - `narrative_and_platform_analysis` — Narrative and Platform Analysis
+
+## Handoffs
+
+- → [Platform Affordance Risk Assessment](../../information_environment/platform_affordance_risk_assessment/SKILL.md) — next step in 1 playbook

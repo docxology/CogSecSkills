@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_analysis_sprint` — Structured Analysis Sprint
 - `indicators_and_assumption_planning` — Indicators and Assumption Planning
+
+## Handoffs
+
+- → [Indicators Validation](../../sat/indicators_validation/SKILL.md) — next step in 1 playbook

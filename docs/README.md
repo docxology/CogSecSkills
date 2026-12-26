@@ -13,6 +13,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Install as native skills for Claude Code, Codex, or Hermes** | [`claude-code-skills.md`](claude-code-skills.md), [`harness-installation.md`](harness-installation.md), and `cogsecskills install --harness {claude,codex,hermes} --dest DIR` — flatten rendered skills with preflight collision refusal and `SKILL.md` name rewriting; preview with `--dry-run` |
 | **Discover, inspect, or check from the CLI** | [`cli.md`](cli.md) — `search`, `route --group --details`, `plan`, `playbooks`, `show --markdown`, `related --limit`, `check`, and native `install` (`--all`, `--group`, `--skill`) |
 | **Run a multi-step defensive workflow** | [`playbooks.md`](playbooks.md) — 64 authored sequences over existing skills covering all 156 implemented skills in two or more playbooks, with step handoffs, membership depth, cross-group coverage, `playbooks --coverage`, `playbooks --skill`, and embedded `## Playbooks` sections |
+| **Compose one working brief** | [`briefs.md`](briefs.md) — `cogsecskills brief` combines route candidates, matching playbooks, and deterministic next-step handoffs; explains the 232-edge handoff graph and `## Handoffs` sections |
 | **Use harness-specific snippets** | [`harness-cookbook.md`](harness-cookbook.md) — Codex, Claude, Hermes, and custom-harness handoff patterns |
 | **See sample harness transcripts** | [`../examples/harness-smoke-transcripts.md`](../examples/harness-smoke-transcripts.md) — local non-secret transcript fixtures |
 | **See one worked example per group** | [`../examples/group-worked-examples.md`](../examples/group-worked-examples.md) — defensive output shapes across all seven groups |
@@ -65,7 +66,7 @@ CogSecSkills/
 ├── src/cogsecskills/        the runner, organized into cohesive subpackages:
 │   ├── core/                · spec, registry, loader, config, harness (the data model)
 │   ├── authoring/           · author, scaffold, definitions (create & render skills), related-skill map, install
-│   ├── quality/             · validate, insights, playbooks (conformance + quality lint)
+│   ├── quality/             · validate, insights, playbooks, briefs (conformance + quality lint)
 │   ├── artifacts/           · manuscript_assets/, scenarios, examples, evals, dashboard, release_metadata (generated views)
 │   └── cli.py               · the thin command-line interface over the above
 └── cogsecskills.yaml        optional config (see configuration.md)
@@ -77,6 +78,7 @@ CogSecSkills/
 python -m cogsecskills search "what should I use to rule out explanations?"  # find by keyword
 python -m cogsecskills route "what should I use to rule out explanations?"  # find a skill
 python -m cogsecskills playbooks "verify a viral claim"  # list or rank operational sequences
+python -m cogsecskills brief "verify a viral claim"  # compose routes, playbooks, and handoffs
 python -m cogsecskills check  # run every validation and generated-file gate together
 python -m cogsecskills definitions --check  # prove definitions and rendered skills agree
 python -m cogsecskills playbooks --check  # prove authored playbook sequences resolve to live skills

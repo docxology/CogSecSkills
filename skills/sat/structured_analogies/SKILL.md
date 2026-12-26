@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `scenario_planning_suite` — Scenario Planning Suite
 - `option_and_decision_analysis` — Option and Decision Analysis
+
+## Handoffs
+
+- → [Red Hat Analysis](../../sat/red_hat_analysis/SKILL.md) — next step in 1 playbook

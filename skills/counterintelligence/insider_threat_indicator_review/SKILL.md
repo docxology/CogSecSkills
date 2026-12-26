@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `insider_risk_triage` — Insider Risk Triage
 - `insider_threat_and_deception` — Insider Threat and Deception
+
+## Handoffs
+
+- → [Denial & Deception Detection](../../counterintelligence/denial_and_deception_detection/SKILL.md) — next step in 1 playbook
+- → [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md) — next step in 1 playbook

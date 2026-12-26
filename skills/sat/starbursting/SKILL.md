@@ -86,3 +86,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_analysis_sprint` — Structured Analysis Sprint
 - `ideation_and_group_deliberation` — Ideation and Group Deliberation
+
+## Handoffs
+
+- → [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md) — next step in 1 playbook
+- → [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md) — next step in 1 playbook

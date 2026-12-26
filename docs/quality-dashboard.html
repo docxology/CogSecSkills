@@ -202,6 +202,8 @@
 <article class="stat"><strong>157</strong><span>Expected answers</span></article>
 <article class="stat"><strong>64</strong><span>Playbooks</span></article>
 <article class="stat"><strong>319</strong><span>Playbook steps</span></article>
+<article class="stat"><strong>232</strong><span>Handoff edges</span></article>
+<article class="stat"><strong>42</strong><span>Cross-group handoffs</span></article>
     </div>
     <div class="grid">
       <section>
@@ -232,11 +234,12 @@
 <li>Routing gate: `scenarios --routing` -&gt; 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.</li>
 <li>Composite gate: `check` -&gt; `11/11 gates passed`.</li>
 <li>Operational playbooks: `registry/playbooks.yaml` defines 64 authored multi-skill sequences (319 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.</li>
+<li>Handoffs and briefs: playbook adjacency yields 232 directed handoff edges across 147 skills with outgoing targets (42 cross-group); `## Handoffs` sections render all targets; `playbooks --skill` reverse-lookup and `brief` compose routes, playbook steps, and handoffs; dashboard reports handoff totals and top edges.</li>
 <li>Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.</li>
 <li>Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.</li>
-<li>Manuscript render: 94-page PDF and 17-fragment HTML rendered from 17 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.</li>
-<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1705 passed`, `99.29% total coverage` with branch measurement enabled.</li>
-<li>Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -&gt; `Success: no issues found in 57 source files`.</li>
+<li>Manuscript render: 95-page PDF and 18-fragment HTML rendered from 18 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.</li>
+<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1713 passed`, `99.29% total coverage` with branch measurement enabled.</li>
+<li>Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -&gt; `Success: no issues found in 58 source files`.</li>
         </ul>
       </section>
     </div>
@@ -251,12 +254,35 @@
 <tr><td>Offline output review</td><td>Scenario-linked authored answer keys; no independent review or measured scores</td><td>Deterministic local fixture only, not benchmark or runtime certification</td></tr>
 <tr><td>Quality dashboard</td><td>Cross-checks quality capsule text, scenarios, worked examples, harnesses, references, and source paths</td><td>Drift and navigation surface only</td></tr>
 <tr><td>Operational playbooks</td><td>64 authored sequences with 319 steps; 156 of 156 skills covered</td><td>Authored navigation and sequencing only, not field-effectiveness validation</td></tr>
-          </tbody>
+<tr><td>Skill handoffs</td><td>232 directed next-step edges from playbook adjacency; 42 cross-group</td><td>Authored sequencing navigation only, not a dependency graph or effectiveness claim</td></tr>
+           </tbody>
         </table>
-      </div>
+       </div>
     </section>
     <section>
-      <h2>Scenario Readiness</h2>
+       <h2>Top Handoffs</h2>
+       <div class="table-wrap">
+        <table>
+           <thead><tr><th>From</th><th>To</th><th>Playbooks</th><th>Cross-group</th></tr></thead>
+           <tbody>
+<tr><td><code>cognitive_security.attack_surface_of_belief_mapping</code>Belief Attack-Surface Mapping</td><td><code>cognitive_security.audience_vulnerability_segmentation</code>Audience Vulnerability Segmentation</td><td>2</td><td>no</td></tr>
+<tr><td><code>cognitive_security.cognitive_attack_kill_chain</code>Cognitive Attack Kill Chain</td><td><code>cognitive_security.attack_surface_of_belief_mapping</code>Belief Attack-Surface Mapping</td><td>2</td><td>no</td></tr>
+<tr><td><code>cognitive_security.framing_and_priming_analysis</code>Framing &amp; Priming Analysis</td><td><code>cognitive_security.emotional_manipulation_analysis</code>Emotional Manipulation Analysis</td><td>2</td><td>no</td></tr>
+<tr><td><code>cognitive_security.logical_fallacy_detection</code>Logical Fallacy Detection</td><td><code>cognitive_security.framing_and_priming_analysis</code>Framing &amp; Priming Analysis</td><td>2</td><td>no</td></tr>
+<tr><td><code>counterintelligence.business_email_compromise_review</code>Business Email Compromise Review</td><td><code>counterintelligence.voice_and_video_impersonation_triage</code>Voice and Video Impersonation Triage</td><td>2</td><td>no</td></tr>
+<tr><td><code>counterintelligence.supply_chain_trust_assessment</code>Supply Chain Trust Assessment</td><td><code>critical_review.supply_chain_integrity_review</code>Supply Chain Integrity Review</td><td>2</td><td>yes</td></tr>
+<tr><td><code>critical_review.code_security_review</code>Code Security Review</td><td><code>critical_review.red_team_review</code>Red-Team Review</td><td>2</td><td>no</td></tr>
+<tr><td><code>critical_review.measurement_validity_review</code>Measurement Validity Review</td><td><code>critical_review.statistical_validity_review</code>Statistical Validity Review</td><td>2</td><td>no</td></tr>
+<tr><td><code>critical_review.model_card_review</code>Model Card Review</td><td><code>critical_review.dataset_bias_and_representation_review</code>Dataset Bias and Representation Review</td><td>2</td><td>no</td></tr>
+<tr><td><code>information_environment.coordinated_inauthentic_behavior_detection</code>Coordinated Inauthentic Behavior Detection</td><td><code>information_environment.bot_and_automation_detection</code>Bot &amp; Automation Detection</td><td>2</td><td>no</td></tr>
+<tr><td><code>information_environment.narrative_ecosystem_mapping</code>Narrative Ecosystem Mapping</td><td><code>information_environment.narrative_competition_analysis</code>Narrative Competition Analysis</td><td>2</td><td>no</td></tr>
+<tr><td><code>osint_integrity.collection_plan_design</code>Collection Plan Design</td><td><code>osint_integrity.geolocation_verification</code>Geolocation Verification</td><td>2</td><td>no</td></tr>
+           </tbody>
+        </table>
+       </div>
+    </section>
+    <section>
+       <h2>Scenario Readiness</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Scenario</th><th>Kind</th><th>Expected skill</th><th>Answer kind</th><th>Sections</th></tr></thead>

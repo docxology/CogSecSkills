@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `persuasion_fallacy_audit` — Persuasion and Fallacy Audit
 - `persuasion_and_laundering_analysis` — Persuasion and Information Laundering
+
+## Handoffs
+
+- → [Framing & Priming Analysis](../../cognitive_security/framing_and_priming_analysis/SKILL.md) — next step in 2 playbooks

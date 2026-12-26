@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `vendor_supply_chain_review` — Vendor and Supply-Chain Review
 - `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity
+
+## Handoffs
+
+- → [Threat Model Review](../../critical_review/threat_model_review/SKILL.md) — next step in 1 playbook
+- → [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md) — next step in 1 playbook

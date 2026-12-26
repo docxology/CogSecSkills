@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `survey_poll_interpretation` — Survey and Poll Interpretation
 - `research_synthesis_and_causal_review` — Research Synthesis and Causal Review
+
+## Handoffs
+
+- → [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md) — next step in 1 playbook
+- → [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md) — next step in 1 playbook

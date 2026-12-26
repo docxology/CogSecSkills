@@ -11,6 +11,7 @@ Usage::
     python -m cogsecskills report
     python -m cogsecskills route "free text need" [--group G] [--limit N] [--details]
     python -m cogsecskills plan "free text need" [--group G] [--limit N] [--related-limit N] [--format F]
+    python -m cogsecskills brief "free text need" [--group G] [--limit N] [--playbook-limit N] [--format F]
     python -m cogsecskills playbooks [query] [--group G] [--id ID] [--skill SKILL_ID] [--limit N] [--check|--coverage] [--format F]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
     python -m cogsecskills related <skill-id> [--limit N] [--format F]
@@ -78,6 +79,12 @@ from cogsecskills.core.locate import resolve_root
 from cogsecskills.core.paths import contained_path, skill_components
 from cogsecskills.core.registry import load_registry
 from cogsecskills.core.spec import SkillSpec
+from cogsecskills.quality.briefs import (
+    DEFAULT_BRIEF_LIMIT,
+    DEFAULT_BRIEF_PLAYBOOK_LIMIT,
+    build_brief,
+    render_brief_text,
+)
 from cogsecskills.quality.checks import run_library_checks
 from cogsecskills.quality.insights import (
     DEFAULT_ROUTE_LIMIT,
@@ -418,6 +425,23 @@ def _cmd_plan(args: argparse.Namespace) -> int:
             print("     next:")
             for item in seed["related"]:
                 print(f"       - {item['skill_id']} — {item['name']}  ({item['path']})")
+    return 0
+
+
+def _cmd_brief(args: argparse.Namespace) -> int:
+    brief = build_brief(
+        args.query,
+        root=args.root,
+        limit=args.limit,
+        playbook_limit=args.playbook_limit,
+        group=getattr(args, "group", None),
+    )
+    if args.format == "json":
+        print(json.dumps(brief, indent=2))
+        return 0
+    print(render_brief_text(brief))
+    if not brief["seeds"] and not brief["playbooks"]:
+        return 1
     return 0
 
 
@@ -1115,6 +1139,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="output format (default: text)",
     )
     p_plan.set_defaults(func=_cmd_plan)
+
+    p_brief = sub.add_parser(
+        "brief",
+        help="compose route candidates, playbooks, and handoffs for one need",
+    )
+    p_brief.add_argument("query")
+    p_brief.add_argument(
+        "--limit", type=_nonnegative_integer, default=DEFAULT_BRIEF_LIMIT
+    )
+    p_brief.add_argument(
+        "--playbook-limit",
+        type=_nonnegative_integer,
+        default=DEFAULT_BRIEF_PLAYBOOK_LIMIT,
+    )
+    p_brief.add_argument("--group", help="restrict results to one group")
+    p_brief.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_brief.set_defaults(func=_cmd_brief)
 
     p_playbooks = sub.add_parser(
         "playbooks",

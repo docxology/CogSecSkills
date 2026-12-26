@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `social_engineering_agent_review` — Social Engineering and Agent Review
 - `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering
+
+## Handoffs
+
+- → [Voice Clone Impersonation Triage](../../cognitive_security/voice_clone_impersonation_triage/SKILL.md) — next step in 1 playbook
+- → [Threat Model Review](../../critical_review/threat_model_review/SKILL.md) — next step in 1 playbook

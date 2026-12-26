@@ -92,3 +92,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `coordinated_influence_review` — Coordinated Influence Review
 - `malicious_amplification_detection` — Malicious Amplification Detection
+
+## Handoffs
+
+- → [Rumor & Virality Assessment](../../cognitive_security/rumor_and_virality_assessment/SKILL.md) — next step in 1 playbook

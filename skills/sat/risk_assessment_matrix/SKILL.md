@@ -93,3 +93,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `risk_resilience_workshop` — Risk and Resilience Workshop
 - `scenario_and_risk_planning` — Scenario and Risk Planning
+
+## Handoffs
+
+- → [Bow Tie Risk Analysis](../../sat/bow_tie_risk_analysis/SKILL.md) — next step in 1 playbook
+- → [Premortem Analysis](../../sat/premortem_analysis/SKILL.md) — next step in 1 playbook

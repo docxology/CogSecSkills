@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `narrative_ecosystem_review` — Narrative Ecosystem Review
 - `narrative_and_platform_analysis` — Narrative and Platform Analysis
+
+## Handoffs
+
+- → [Narrative Competition Analysis](../../information_environment/narrative_competition_analysis/SKILL.md) — next step in 2 playbooks

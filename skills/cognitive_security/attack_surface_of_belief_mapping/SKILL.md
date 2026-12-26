@@ -88,3 +88,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `influence_campaign_anatomy` — Influence Campaign Anatomy
 - `narrative_attack_surface_and_response` — Narrative Attack Surface and Response
+
+## Handoffs
+
+- → [Audience Vulnerability Segmentation](../../cognitive_security/audience_vulnerability_segmentation/SKILL.md) — next step in 2 playbooks

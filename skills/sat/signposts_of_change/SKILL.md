@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `risk_resilience_workshop` — Risk and Resilience Workshop
 - `indicators_and_assumption_planning` — Indicators and Assumption Planning
+
+## Handoffs
+
+- → [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md) — next step in 1 playbook

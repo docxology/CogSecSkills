@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `human_source_risk_program` — Human Source Risk Program
 - `insider_threat_and_deception` — Insider Threat and Deception
+
+## Handoffs
+
+- → [Adversary Tradecraft Profiling](../../counterintelligence/adversary_tradecraft_profiling/SKILL.md) — next step in 1 playbook

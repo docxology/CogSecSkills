@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `analytic_triage_suite` — Analytic Triage Suite
 - `analytic_setup_and_framing` — Analytic Setup and Framing
+
+## Handoffs
+
+- → [Customer (AIMS) Checklist](../../sat/customer_aims_checklist/SKILL.md) — next step in 1 playbook
+- → [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md) — next step in 1 playbook

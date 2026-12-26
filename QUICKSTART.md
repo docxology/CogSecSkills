@@ -70,6 +70,7 @@ or read the Markdown mirror at `docs/quality-dashboard.md`.
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --limit 5 --details
 uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
+uv run python -m cogsecskills brief "verify a viral claim before sharing it" --limit 2 --playbook-limit 1
 uv run python -m cogsecskills playbooks "verify a viral claim"
 uv run python -m cogsecskills playbooks --id verify_viral_claim
 uv run python -m cogsecskills playbooks --coverage
@@ -88,7 +89,8 @@ and cross-group playbook counts. By default `show` prints the harness-neutral
 JSON
 contract; `show --markdown` prints the rendered `SKILL.md` entry point instead,
 including its inputs/outputs tables, procedure outline, quality gate,
-anti-criteria, `Related skills` links, and `Playbooks` memberships.
+anti-criteria, `Related skills` links, `Playbooks` memberships, and
+`Handoffs` next-step targets.
 
 ## Install Native Skills (Claude Code, Codex, Hermes)
 

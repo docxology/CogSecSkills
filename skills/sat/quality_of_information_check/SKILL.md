@@ -92,3 +92,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `analytic_triage_suite` — Analytic Triage Suite
 - `analytic_challenge_and_review` — Analytic Challenge and Review
+
+## Handoffs
+
+- → [Indicators Validation](../../sat/indicators_validation/SKILL.md) — next step in 1 playbook

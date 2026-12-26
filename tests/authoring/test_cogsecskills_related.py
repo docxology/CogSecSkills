@@ -471,6 +471,49 @@ def test_playbooks_section_and_definitions_write(tmp_path):
     assert "## Playbooks\n\n- `alpha_loop` — Alpha Loop" in skill_md
 
 
+def test_handoffs_section_and_definitions_write(tmp_path):
+    _seed_registry(
+        tmp_path,
+        [("sat.alpha", "Alpha Technique"), ("sat.beta", "Beta Technique")],
+    )
+    (tmp_path / "registry" / "playbooks.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "playbooks": [
+                    {
+                        "id": "alpha_beta",
+                        "title": "Alpha to Beta",
+                        "group": "sat",
+                        "summary": "Move from alpha to beta.",
+                        "triggers": ["alpha beta"],
+                        "tags": ["alpha"],
+                        "steps": [
+                            {"skill": "sat.alpha", "action": "Apply alpha."},
+                            {"skill": "sat.beta", "action": "Apply beta."},
+                            {"skill": "sat.alpha", "action": "Recheck alpha."},
+                        ],
+                    }
+                ]
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    render_definition(_definition("sat.alpha"), root=tmp_path)
+    render_definition(_definition("sat.beta"), root=tmp_path)
+    write_definitions(tmp_path)
+    assert check_definitions(tmp_path) == []
+
+    alpha_md = (tmp_path / "skills" / "sat" / "alpha" / "SKILL.md").read_text(
+        encoding="utf-8"
+    )
+    assert "## Handoffs" in alpha_md
+    assert (
+        "- → [Beta Technique](../../sat/beta/SKILL.md) — next step in 1 playbook"
+        in alpha_md
+    )
+
+
 def test_playbooks_section_skips_empty_ids():
     assert _playbooks_section([]) == ""
     assert _playbooks_section([("", "No Id")]) == ""

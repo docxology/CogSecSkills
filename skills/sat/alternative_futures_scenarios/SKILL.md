@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `scenario_planning_suite` — Scenario Planning Suite
 - `scenario_and_risk_planning` — Scenario and Risk Planning
+
+## Handoffs
+
+- → [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md) — next step in 1 playbook
+- → [Cross-Impact Matrix](../../sat/cross_impact_matrix/SKILL.md) — next step in 1 playbook

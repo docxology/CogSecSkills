@@ -94,3 +94,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `coordinated_influence_review` — Coordinated Influence Review
 - `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution
+
+## Handoffs
+
+- → [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md) — next step in 1 playbook

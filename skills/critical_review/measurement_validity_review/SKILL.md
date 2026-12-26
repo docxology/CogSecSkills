@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `benchmark_claim_review` — Benchmark Claim Review
 - `survey_poll_interpretation` — Survey and Poll Interpretation
+
+## Handoffs
+
+- → [Statistical Validity Review](../../critical_review/statistical_validity_review/SKILL.md) — next step in 2 playbooks

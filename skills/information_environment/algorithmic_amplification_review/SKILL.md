@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `platform_amplification_audit` — Platform Amplification Audit
 - `narrative_and_platform_analysis` — Narrative and Platform Analysis
+
+## Handoffs
+
+- → [Coordinated Inauthentic Behavior Detection](../../information_environment/coordinated_inauthentic_behavior_detection/SKILL.md) — next step in 1 playbook
+- → [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md) — next step in 1 playbook

@@ -38,7 +38,10 @@ from cogsecskills.core.quality_constants import (
 from cogsecskills.core.registry import RegistryEntry, load_registry
 from cogsecskills.core.outputs import write_text_files
 from cogsecskills.core.spec import SkillSpec, SpecError, ToolVerb
-from cogsecskills.quality.playbooks import playbooks_for_skill_map
+from cogsecskills.quality.playbooks import (
+    handoffs_for_skill_map,
+    playbooks_for_skill_map,
+)
 
 DEFINITIONS_DIRNAME = "definitions"
 DEFINITION_SUFFIX = ".yaml"
@@ -264,6 +267,21 @@ def _definitions_for_write(root: Path | None = None) -> dict[str, dict]:
     return definitions
 
 
+def _handoff_map_for_root(
+    root: Path | None,
+) -> dict[str, tuple[tuple[str, str, int], ...]]:
+    raw = handoffs_for_skill_map(root)
+    if not raw:
+        return {}
+    names = {entry.id: entry.name for entry in load_registry(root).entries}
+    return {
+        source: tuple(
+            (target, names.get(target, target), count) for target, count in edges
+        )
+        for source, edges in raw.items()
+    }
+
+
 def write_definitions(
     root: Path | None = None, harnesses: tuple[str, ...] | None = None
 ) -> DefinitionWriteResult:
@@ -271,6 +289,7 @@ def write_definitions(
     definitions = _definitions_for_write(root)
     related_map = related_skill_map(definitions, load_registry(root).entries)
     playbook_map = playbooks_for_skill_map(root)
+    handoff_map = _handoff_map_for_root(root)
     # Stage once, so the bytes we publish are exactly the ones preflighted.
     files: dict[Path, str] = {}
     written_defs: list[Path] = []
@@ -283,6 +302,7 @@ def write_definitions(
             harnesses=harnesses,
             related=related_map,
             playbooks=playbook_map,
+            handoffs=handoff_map,
         )
         unknown = set(definition).difference(ALLOWED_DEFINITION_FIELDS)
         if unknown:
@@ -515,6 +535,7 @@ def check_definitions(
     findings.extend(_reused_quality_field_findings(valid_fields))
     related_map = related_skill_map(definitions, registry.entries)
     playbook_map = playbooks_for_skill_map(root)
+    handoff_map = _handoff_map_for_root(root)
 
     for skill_id, definition in sorted(definitions.items()):
         expected_path = definition_path(skill_id, root)
@@ -543,6 +564,7 @@ def check_definitions(
                 harnesses=harnesses,
                 related=related_map,
                 playbooks=playbook_map,
+                handoffs=handoff_map,
             )
         except (AuthorError, SpecError, ValueError) as exc:
             findings.append(f"{skill_id}: cannot render definition: {exc}")
