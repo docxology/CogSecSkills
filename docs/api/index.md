@@ -320,7 +320,7 @@ Functions: `search_library`, `route_query`, `rank_skills`, `library_stats`, `ren
 Operational playbooks that compose skills into bounded workflows.
 
 Classes: `GroupCoverage`, `PlaybookCoverage`, `Playbook`
-Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
+Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
 
 ## `src/cogsecskills/quality/validate.py`
 Validation gates for the skill library.
@@ -553,7 +553,7 @@ Functions: `search_library`, `route_query`, `rank_skills`, `library_stats`, `ren
 Operational playbooks that compose skills into bounded workflows.
 
 Classes: `GroupCoverage`, `PlaybookCoverage`, `Playbook`
-Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
+Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
 
 ## `src/cogsecskills/quality/validate.py`
 Validation gates for the skill library.
