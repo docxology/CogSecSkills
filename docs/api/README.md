@@ -39,3 +39,5 @@ The [runner architecture](../architecture.md) maps the CLI to the core parser,
 authoring layer, quality checks, artifact generators, and optional runtime
 facade. Use that map and the [runner maintenance guide](../../src/cogsecskills/AGENTS.md)
 when changing connections between those modules.
+
+- [Generated API index](index.md)
