@@ -92,3 +92,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
 - `synthetic_media_verification` — Synthetic Media Verification
+
+## Handoffs
+
+- → [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md) — next step in 1 playbook

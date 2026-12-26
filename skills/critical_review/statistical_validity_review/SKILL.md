@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `benchmark_claim_review` — Benchmark Claim Review
 - `survey_poll_interpretation` — Survey and Poll Interpretation
+
+## Handoffs
+
+- → [Reproducibility Assessment](../../critical_review/reproducibility_assessment/SKILL.md) — next step in 1 playbook
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook

@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `research_and_security_review` — Research and Security Review
 - `analytic_challenge_and_review` — Analytic Challenge and Review
+
+## Handoffs
+
+- → [Claim-Evidence Audit](../../critical_review/claim_evidence_audit/SKILL.md) — next step in 1 playbook
+- → [Research Design Critique](../../critical_review/research_design_critique/SKILL.md) — next step in 1 playbook

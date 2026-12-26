@@ -88,3 +88,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `mapping_workshop` — Mapping Workshop
 - `timeline_network_and_process_mapping` — Timeline, Network, and Process Mapping
+
+## Handoffs
+
+- → [Process & Gantt Mapping](../../sat/process_and_gantt_mapping/SKILL.md) — next step in 2 playbooks

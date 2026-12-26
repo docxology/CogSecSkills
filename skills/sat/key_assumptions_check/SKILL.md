@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `executive_decision_brief` — Executive Decision Brief
 - `analytic_setup_and_framing` — Analytic Setup and Framing
+
+## Handoffs
+
+- → [Assumption Surfacing Review](../../critical_review/assumption_surfacing_review/SKILL.md) — next step in 1 playbook
+- → [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md) — next step in 1 playbook

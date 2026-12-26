@@ -88,3 +88,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `deception_detection_review` — Deception Detection Review
 - `insider_threat_and_deception` — Insider Threat and Deception
+
+## Handoffs
+
+- → [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md) — next step in 1 playbook

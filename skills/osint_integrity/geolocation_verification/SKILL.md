@@ -87,3 +87,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `election_observation_osint` — Election Observation OSINT
 - `collection_and_field_verification` — Collection and Field Verification
+
+## Handoffs
+
+- → [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md) — next step in 1 playbook
+- → [Timestamp & Timezone Verification](../../osint_integrity/timestamp_timezone_verification/SKILL.md) — next step in 1 playbook

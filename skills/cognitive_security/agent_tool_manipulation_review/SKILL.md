@@ -92,3 +92,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `agent_prompt_injection_audit` — Agent Prompt-Injection Audit
 - `agent_and_tool_security` — Agent and Tool Security
+
+## Handoffs
+
+- → [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md) — next step in 1 playbook
+- → [Code Security Review](../../critical_review/code_security_review/SKILL.md) — next step in 1 playbook

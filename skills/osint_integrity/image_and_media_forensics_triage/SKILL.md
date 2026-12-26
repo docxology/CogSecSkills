@@ -88,3 +88,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `synthetic_media_triage` — Synthetic Media Triage
 - `synthetic_media_verification` — Synthetic Media Verification
+
+## Handoffs
+
+- → [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md) — next step in 2 playbooks

@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `benchmark_claim_review` — Benchmark Claim Review
 - `model_evaluation_and_safety` — Model Evaluation and Safety
+
+## Handoffs
+
+- → [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md) — next step in 1 playbook
+- → [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md) — next step in 1 playbook

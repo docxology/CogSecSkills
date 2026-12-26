@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage
 - `malicious_amplification_detection` — Malicious Amplification Detection
+
+## Handoffs
+
+- → [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md) — next step in 1 playbook
+- → [Exposure Incident Triage](../../osint_integrity/exposure_incident_triage/SKILL.md) — next step in 1 playbook

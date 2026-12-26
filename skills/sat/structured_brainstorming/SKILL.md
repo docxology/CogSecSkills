@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_deliberation` — Structured Deliberation
 - `ideation_and_group_deliberation` — Ideation and Group Deliberation
+
+## Handoffs
+
+- → [Nominal Group Technique](../../sat/nominal_group_technique/SKILL.md) — next step in 2 playbooks

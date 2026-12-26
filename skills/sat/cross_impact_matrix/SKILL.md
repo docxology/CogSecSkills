@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `risk_resilience_workshop` — Risk and Resilience Workshop
 - `scenario_and_risk_planning` — Scenario and Risk Planning
+
+## Handoffs
+
+- → [Quadrant Crunching](../../sat/quadrant_crunching/SKILL.md) — next step in 1 playbook
+- → [Signposts of Change](../../sat/signposts_of_change/SKILL.md) — next step in 1 playbook

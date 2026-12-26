@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `incident_postmortem` — Incident Postmortem
 - `timeline_network_and_process_mapping` — Timeline, Network, and Process Mapping
+
+## Handoffs
+
+- → [Assumption Surfacing Review](../../critical_review/assumption_surfacing_review/SKILL.md) — next step in 1 playbook
+- → [Network Analysis](../../sat/network_analysis/SKILL.md) — next step in 1 playbook

@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `dataset_and_model_provenance` — Dataset and Model Provenance
 - `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity
+
+## Handoffs
+
+- → [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md) — next step in 2 playbooks

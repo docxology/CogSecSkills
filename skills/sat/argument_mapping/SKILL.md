@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `mapping_workshop` — Mapping Workshop
 - `evidence_organization_and_ranking` — Evidence Organization and Ranking
+
+## Handoffs
+
+- → [Causal Flow Diagramming](../../sat/causal_flow_diagramming/SKILL.md) — next step in 2 playbooks

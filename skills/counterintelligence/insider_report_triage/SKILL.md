@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `insider_risk_triage` — Insider Risk Triage
 - `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution
+
+## Handoffs
+
+- → [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md) — next step in 1 playbook
+- → [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md) — next step in 1 playbook

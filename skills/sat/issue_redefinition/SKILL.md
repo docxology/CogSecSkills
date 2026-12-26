@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_analysis_sprint` — Structured Analysis Sprint
 - `analytic_setup_and_framing` — Analytic Setup and Framing
+
+## Handoffs
+
+- → [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md) — next step in 1 playbook
+- → [Starbursting](../../sat/starbursting/SKILL.md) — next step in 1 playbook

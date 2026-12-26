@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `source_provenance_investigation` — Source Provenance Investigation
 - `insider_risk_triage` — Insider Risk Triage
+
+## Handoffs
+
+- → [Provenance Graph Validation](../../osint_integrity/provenance_graph_validation/SKILL.md) — next step in 1 playbook

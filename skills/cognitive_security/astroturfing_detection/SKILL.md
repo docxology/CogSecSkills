@@ -87,3 +87,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `coordinated_influence_review` — Coordinated Influence Review
 - `malicious_amplification_detection` — Malicious Amplification Detection
+
+## Handoffs
+
+- → [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md) — next step in 1 playbook
+- → [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md) — next step in 1 playbook

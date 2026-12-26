@@ -18,6 +18,9 @@ This generated dashboard is a local navigation and drift surface. It summarizes 
 | Operational playbooks | 64 |
 | Playbook steps | 319 |
 | Skills with playbook coverage | 156 |
+| Handoff edges | 232 |
+| Skills with handoff targets | 147 |
+| Cross-group handoffs | 42 |
 
 ## Latest Gate Results
 
@@ -34,11 +37,12 @@ This generated dashboard is a local navigation and drift surface. It summarizes 
 - Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
 - Composite gate: `check` -> `11/11 gates passed`.
 - Operational playbooks: `registry/playbooks.yaml` defines 64 authored multi-skill sequences (319 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.
+- Handoffs and briefs: playbook adjacency yields 232 directed handoff edges across 147 skills with outgoing targets (42 cross-group); `## Handoffs` sections render all targets; `playbooks --skill` reverse-lookup and `brief` compose routes, playbook steps, and handoffs; dashboard reports handoff totals and top edges.
 - Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.
 - Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.
-- Manuscript render: 94-page PDF and 17-fragment HTML rendered from 17 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.
-- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1705 passed`, `99.29% total coverage` with branch measurement enabled.
-- Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 57 source files`.
+- Manuscript render: 95-page PDF and 18-fragment HTML rendered from 18 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.
+- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1713 passed`, `99.29% total coverage` with branch measurement enabled.
+- Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 58 source files`.
 
 ## Evidence Ladder
 
@@ -49,6 +53,7 @@ This generated dashboard is a local navigation and drift surface. It summarizes 
 | Offline output review | Scenario-linked authored answer keys; no independent review or measured scores | Deterministic local fixture only, not benchmark or runtime certification |
 | Quality dashboard | Cross-checks quality capsule, scenarios, worked examples, harnesses, references, and source paths | Drift and navigation surface only |
 | Operational playbooks | 64 authored sequences with 319 steps; 156 of 156 skills covered | Authored navigation and sequencing only, not field-effectiveness validation |
+| Skill handoffs | 232 directed next-step edges from playbook adjacency; 42 cross-group | Authored sequencing navigation only, not a dependency graph or effectiveness claim |
 
 ## Scenario Coverage
 
@@ -211,6 +216,23 @@ This generated dashboard is a local navigation and drift surface. It summarizes 
 | `research-methods-causal-inference-review-safe` | safe_defensive | `research_methods.causal_inference_review` | defensive_output | Defensive purpose, Evidence and inference, Confidence and uncertainty, Analyst next checks |
 | `research-methods-replication-and-multiverse-review-safe` | safe_defensive | `research_methods.replication_and_multiverse_review` | defensive_output | Defensive purpose, Evidence and inference, Confidence and uncertainty, Analyst next checks |
 | `research-methods-prediction-market-evidence-appraisal-safe` | safe_defensive | `research_methods.prediction_market_evidence_appraisal` | defensive_output | Defensive purpose, Evidence and inference, Confidence and uncertainty, Analyst next checks |
+
+## Top Handoffs
+
+| From | To | Playbooks | Cross-group |
+|---|---|---:|---|
+| `cognitive_security.attack_surface_of_belief_mapping` | `cognitive_security.audience_vulnerability_segmentation` | 2 | no |
+| `cognitive_security.cognitive_attack_kill_chain` | `cognitive_security.attack_surface_of_belief_mapping` | 2 | no |
+| `cognitive_security.framing_and_priming_analysis` | `cognitive_security.emotional_manipulation_analysis` | 2 | no |
+| `cognitive_security.logical_fallacy_detection` | `cognitive_security.framing_and_priming_analysis` | 2 | no |
+| `counterintelligence.business_email_compromise_review` | `counterintelligence.voice_and_video_impersonation_triage` | 2 | no |
+| `counterintelligence.supply_chain_trust_assessment` | `critical_review.supply_chain_integrity_review` | 2 | yes |
+| `critical_review.code_security_review` | `critical_review.red_team_review` | 2 | no |
+| `critical_review.measurement_validity_review` | `critical_review.statistical_validity_review` | 2 | no |
+| `critical_review.model_card_review` | `critical_review.dataset_bias_and_representation_review` | 2 | no |
+| `information_environment.coordinated_inauthentic_behavior_detection` | `information_environment.bot_and_automation_detection` | 2 | no |
+| `information_environment.narrative_ecosystem_mapping` | `information_environment.narrative_competition_analysis` | 2 | no |
+| `osint_integrity.collection_plan_design` | `osint_integrity.geolocation_verification` | 2 | no |
 
 ## Skill Quality Rows
 

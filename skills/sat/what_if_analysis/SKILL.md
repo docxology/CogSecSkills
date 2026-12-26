@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `scenario_planning_suite` — Scenario Planning Suite
 - `indicators_and_assumption_planning` — Indicators and Assumption Planning
+
+## Handoffs
+
+- → [Outside-In Thinking](../../sat/outside_in_thinking/SKILL.md) — next step in 1 playbook
+- → [Premortem Analysis](../../sat/premortem_analysis/SKILL.md) — next step in 1 playbook

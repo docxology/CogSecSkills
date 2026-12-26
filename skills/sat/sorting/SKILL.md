@@ -86,3 +86,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `analytic_triage_suite` — Analytic Triage Suite
 - `evidence_organization_and_ranking` — Evidence Organization and Ranking
+
+## Handoffs
+
+- → [Analytic Matrices](../../sat/analytic_matrices/SKILL.md) — next step in 1 playbook
+- → [Ranking & Prioritization](../../sat/ranking_and_prioritization/SKILL.md) — next step in 1 playbook

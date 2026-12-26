@@ -91,3 +91,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `mapping_workshop` — Mapping Workshop
 - `evidence_organization_and_ranking` — Evidence Organization and Ranking
+
+## Handoffs
+
+- → [Network Analysis](../../sat/network_analysis/SKILL.md) — next step in 1 playbook

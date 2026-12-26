@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
 - `collection_and_field_verification` — Collection and Field Verification
+
+## Handoffs
+
+- → [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md) — next step in 1 playbook
+- → [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md) — next step in 1 playbook

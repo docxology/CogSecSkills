@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
 - `malicious_amplification_detection` — Malicious Amplification Detection
+
+## Handoffs
+
+- → [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md) — next step in 1 playbook

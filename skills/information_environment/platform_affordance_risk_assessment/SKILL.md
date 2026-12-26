@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
 - `narrative_and_platform_analysis` — Narrative and Platform Analysis
+
+## Handoffs
+
+- → [Algorithmic Amplification Review](../../information_environment/algorithmic_amplification_review/SKILL.md) — next step in 1 playbook
+- → [Censorship & Overreach Risk Review](../../information_environment/censorship_and_overreach_risk_review/SKILL.md) — next step in 1 playbook

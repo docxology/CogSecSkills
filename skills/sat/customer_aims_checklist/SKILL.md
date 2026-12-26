@@ -85,3 +85,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `executive_decision_brief` — Executive Decision Brief
 - `analytic_setup_and_framing` — Analytic Setup and Framing
+
+## Handoffs
+
+- → [Issue Redefinition](../../sat/issue_redefinition/SKILL.md) — next step in 1 playbook
+- → [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md) — next step in 1 playbook

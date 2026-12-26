@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `incident_postmortem` — Incident Postmortem
 - `analytic_setup_and_framing` — Analytic Setup and Framing
+
+## Handoffs
+
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook
+- → [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md) — next step in 1 playbook

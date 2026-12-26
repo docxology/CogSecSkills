@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `dataset_and_model_provenance` — Dataset and Model Provenance
 - `provenance_and_metadata_review` — Provenance and Metadata Review
+
+## Handoffs
+
+- → [Timestamp & Timezone Verification](../../osint_integrity/timestamp_timezone_verification/SKILL.md) — next step in 1 playbook

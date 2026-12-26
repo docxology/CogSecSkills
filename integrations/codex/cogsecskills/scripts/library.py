@@ -6,8 +6,8 @@ import subprocess
 import sys
 
 
-_COMMANDS = ("route", "list", "show", "search", "related", "plan")
-_USAGE = "usage: library.py {route,list,show,search,related,plan} [arguments]"
+_COMMANDS = ("route", "list", "show", "search", "related", "plan", "brief")
+_USAGE = "usage: library.py {route,list,show,search,related,plan,brief} [arguments]"
 _TIMEOUT_SECONDS = 30
 
 # Use the runner from this checkout and dependencies from its prepared environment.
@@ -39,7 +39,7 @@ def main() -> int:
         return 0
     if not args or args[0] not in _COMMANDS:
         return _error(
-            f"expected route, list, show, search, related, or plan. {_USAGE}",
+            f"expected route, list, show, search, related, plan, or brief. {_USAGE}",
             status=2,
         )
 

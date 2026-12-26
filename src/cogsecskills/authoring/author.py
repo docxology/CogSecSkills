@@ -530,12 +530,45 @@ def _playbooks_section(playbooks: Sequence[tuple[str, str]]) -> str:
     return "## Playbooks\n\n" + "\n".join(lines) + "\n"
 
 
+def _handoffs_section(handoffs: Sequence[tuple[str, str, int]]) -> str:
+    lines: list[str] = []
+    for target_id, display_name, count in handoffs:
+        group, separator, slug = target_id.partition(".")
+        if not separator or not group or not slug:
+            continue
+        playbooks = "playbook" if count == 1 else "playbooks"
+        lines.append(
+            f"- → [{display_name}](../../{group}/{slug}/SKILL.md) — "
+            f"next step in {count} {playbooks}"
+        )
+    if not lines:
+        return ""
+    return "## Handoffs\n\n" + "\n".join(lines) + "\n"
+
+
 def _playbook_map_for_root(
     root: Path | None,
 ) -> Mapping[str, Sequence[tuple[str, str]]]:
     from cogsecskills.quality.playbooks import playbooks_for_skill_map
 
     return playbooks_for_skill_map(root)
+
+
+def _handoff_map_for_root(
+    root: Path | None,
+) -> Mapping[str, Sequence[tuple[str, str, int]]]:
+    from cogsecskills.quality.playbooks import handoffs_for_skill_map
+
+    raw = handoffs_for_skill_map(root)
+    if not raw:
+        return {}
+    names = {entry.id: entry.name for entry in load_registry(root).entries}
+    return {
+        source: tuple(
+            (target, names.get(target, target), count) for target, count in edges
+        )
+        for source, edges in raw.items()
+    }
 
 
 def _related_map_for_definition(
@@ -557,6 +590,7 @@ def _skill_md(
     definition: dict,
     related: Sequence[tuple[str, str]] = (),
     playbooks: Sequence[tuple[str, str]] = (),
+    handoffs: Sequence[tuple[str, str, int]] = (),
 ) -> str:
     quality = quality_fields(entry, definition)
     text = (
@@ -594,6 +628,9 @@ def _skill_md(
     playbooks_section = _playbooks_section(playbooks)
     if playbooks_section:
         text += "\n" + playbooks_section
+    handoffs_section = _handoffs_section(handoffs)
+    if handoffs_section:
+        text += "\n" + handoffs_section
     return text
 
 
@@ -722,6 +759,7 @@ def render_definition(
     harnesses: tuple[str, ...] | None = None,
     related: Mapping[str, Sequence[tuple[str, str]]] | None = None,
     playbooks: Mapping[str, Sequence[tuple[str, str]]] | None = None,
+    handoffs: Mapping[str, Sequence[tuple[str, str, int]]] | None = None,
 ) -> list[Path]:
     """Render a structured definition into the conforming skill files.
 
@@ -732,7 +770,12 @@ def render_definition(
     definitions on disk plus this in-flight definition.
     """
     files = rendered_definition_files(
-        definition, root=root, harnesses=harnesses, related=related, playbooks=playbooks
+        definition,
+        root=root,
+        harnesses=harnesses,
+        related=related,
+        playbooks=playbooks,
+        handoffs=handoffs,
     )
     write_text_files(files)
     return list(files)
@@ -744,6 +787,7 @@ def rendered_definition_files(
     harnesses: tuple[str, ...] | None = None,
     related: Mapping[str, Sequence[tuple[str, str]]] | None = None,
     playbooks: Mapping[str, Sequence[tuple[str, str]]] | None = None,
+    handoffs: Mapping[str, Sequence[tuple[str, str, int]]] | None = None,
 ) -> dict[Path, str]:
     """Return the files ``render_definition`` would write, without mutating disk."""
     if not isinstance(definition, dict):
@@ -776,6 +820,7 @@ def rendered_definition_files(
         else _related_map_for_definition(skill_id, definition, root, registry.entries)
     )
     playbook_map = playbooks if playbooks is not None else _playbook_map_for_root(root)
+    handoff_map = handoffs if handoffs is not None else _handoff_map_for_root(root)
     base = registry_path(root).parents[1]
     target = base / "skills" / group / slug
     files = {
@@ -785,6 +830,7 @@ def rendered_definition_files(
             definition,
             related_map.get(skill_id, ()),
             playbook_map.get(skill_id, ()),
+            handoff_map.get(skill_id, ()),
         ),
         target / "workflow.md": _workflow_md(entry, definition, verbs),
     }
@@ -881,6 +927,7 @@ def author_batch(
     staged: dict[Path, str] = {}
     sources: dict[Path, str] = {}
     playbook_map = _playbook_map_for_root(root)
+    handoff_map = _handoff_map_for_root(root)
     for def_path in sorted(skills_tree.rglob("_def.json")):
         skill_id = f"{def_path.parent.parent.name}.{def_path.parent.name}"
         try:
@@ -898,7 +945,11 @@ def author_batch(
             if definition.setdefault("id", skill_id) != skill_id:
                 raise AuthorError(f"definition id must match folder {skill_id}")
             files = rendered_definition_files(
-                definition, root, harnesses=harnesses, playbooks=playbook_map
+                definition,
+                root,
+                harnesses=harnesses,
+                playbooks=playbook_map,
+                handoffs=handoff_map,
             )
             staged.update(files)
             sources[def_path] = source

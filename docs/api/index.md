@@ -51,6 +51,7 @@
 - `src/cogsecskills/core/text_utils.py` — Shared text utilities for artifact generators.
 - `src/cogsecskills/core/yaml_io.py` — Read source YAML without silently discarding duplicate mapping keys.
 - `src/cogsecskills/quality/__init__.py` — cogsecskills.quality subpackage.
+- `src/cogsecskills/quality/briefs.py` — Assemble deterministic operational briefs from routes, playbooks, and handoffs.
 - `src/cogsecskills/quality/checks.py` — Composite repository gates for one-command verification.
 - `src/cogsecskills/quality/insights.py` — Intelligent affordances over the skill library.
 - `src/cogsecskills/quality/playbooks.py` — Operational playbooks that compose skills into bounded workflows.
@@ -109,6 +110,7 @@
 - `src/cogsecskills/core/text_utils.py` — Shared text utilities for artifact generators.
 - `src/cogsecskills/core/yaml_io.py` — Read source YAML without silently discarding duplicate mapping keys.
 - `src/cogsecskills/quality/__init__.py` — cogsecskills.quality subpackage.
+- `src/cogsecskills/quality/briefs.py` — Assemble deterministic operational briefs from routes, playbooks, and handoffs.
 - `src/cogsecskills/quality/checks.py` — Composite repository gates for one-command verification.
 - `src/cogsecskills/quality/insights.py` — Intelligent affordances over the skill library.
 - `src/cogsecskills/quality/playbooks.py` — Operational playbooks that compose skills into bounded workflows.
@@ -304,6 +306,11 @@ Read source YAML without silently discarding duplicate mapping keys.
 
 Functions: `read_yaml`, `parse_yaml`
 
+## `src/cogsecskills/quality/briefs.py`
+Assemble deterministic operational briefs from routes, playbooks, and handoffs.
+
+Functions: `build_brief`, `render_brief_text`
+
 ## `src/cogsecskills/quality/checks.py`
 Composite repository gates for one-command verification.
 
@@ -320,7 +327,7 @@ Functions: `search_library`, `route_query`, `rank_skills`, `library_stats`, `ren
 Operational playbooks that compose skills into bounded workflows.
 
 Classes: `GroupCoverage`, `PlaybookCoverage`, `Playbook`
-Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
+Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `handoffs_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
 
 ## `src/cogsecskills/quality/validate.py`
 Validation gates for the skill library.
@@ -537,6 +544,11 @@ Read source YAML without silently discarding duplicate mapping keys.
 
 Functions: `read_yaml`, `parse_yaml`
 
+## `src/cogsecskills/quality/briefs.py`
+Assemble deterministic operational briefs from routes, playbooks, and handoffs.
+
+Functions: `build_brief`, `render_brief_text`
+
 ## `src/cogsecskills/quality/checks.py`
 Composite repository gates for one-command verification.
 
@@ -553,7 +565,7 @@ Functions: `search_library`, `route_query`, `rank_skills`, `library_stats`, `ren
 Operational playbooks that compose skills into bounded workflows.
 
 Classes: `GroupCoverage`, `PlaybookCoverage`, `Playbook`
-Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
+Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `handoffs_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
 
 ## `src/cogsecskills/quality/validate.py`
 Validation gates for the skill library.

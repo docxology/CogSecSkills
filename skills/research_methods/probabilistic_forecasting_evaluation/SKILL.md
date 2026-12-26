@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `quantitative_evidence_review` — Quantitative Evidence Review
 - `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution
+
+## Handoffs
+
+- → [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md) — next step in 1 playbook

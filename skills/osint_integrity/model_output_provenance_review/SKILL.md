@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `dataset_and_model_provenance` — Dataset and Model Provenance
 - `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity
+
+## Handoffs
+
+- → [Ethics & Harms Review](../../critical_review/ethics_and_harms_review/SKILL.md) — next step in 1 playbook
+- → [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md) — next step in 1 playbook

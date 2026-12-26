@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `analytic_triage_suite` — Analytic Triage Suite
 - `indicators_and_assumption_planning` — Indicators and Assumption Planning
+
+## Handoffs
+
+- → [Signposts of Change](../../sat/signposts_of_change/SKILL.md) — next step in 1 playbook
+- → [Sorting](../../sat/sorting/SKILL.md) — next step in 1 playbook

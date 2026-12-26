@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `quantitative_evidence_review` — Quantitative Evidence Review
 - `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution
+
+## Handoffs
+
+- → [Probabilistic Forecasting Evaluation](../../research_methods/probabilistic_forecasting_evaluation/SKILL.md) — next step in 2 playbooks

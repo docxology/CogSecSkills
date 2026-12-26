@@ -94,3 +94,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `public_ai_trust_audit` — Public AI Trust Audit
 - `analytic_challenge_and_review` — Analytic Challenge and Review
+
+## Handoffs
+
+- → [Research Design Critique](../../critical_review/research_design_critique/SKILL.md) — next step in 1 playbook

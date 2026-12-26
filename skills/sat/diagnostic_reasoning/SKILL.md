@@ -88,3 +88,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `decision_quality_suite` — Decision Quality Suite
 - `option_and_decision_analysis` — Option and Decision Analysis
+
+## Handoffs
+
+- → [Capability and Intent Assessment](../../sat/capability_and_intent_assessment/SKILL.md) — next step in 1 playbook
+- → [Structured Analogies](../../sat/structured_analogies/SKILL.md) — next step in 1 playbook

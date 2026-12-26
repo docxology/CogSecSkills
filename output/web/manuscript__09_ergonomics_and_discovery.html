@@ -826,9 +826,10 @@ neighboring skills exist for handoff, verify that the repository and its
 generated views agree, and install the skill text into an agent harness
 without silently overwriting local work. This section describes those
 ergonomics surfaces: keyword <code>search</code>, task
-<code>route</code>, <code>show --markdown</code>, the self-contained
-rendered <code>SKILL.md</code> entry point, the deterministic
-related-skill section and <code>related</code> lookup, the composite
+<code>route</code>, the composed <code>brief</code> command,
+<code>show --markdown</code>, the self-contained rendered
+<code>SKILL.md</code> entry point, the deterministic related-skill and
+handoff sections plus <code>related</code> lookup, the composite
 <code>check</code> command, and native <code>install</code> for Claude
 Code, Codex, and Hermes with dry-run and preflight. Each surface is
 locally inspectable and deterministic, and none is a substitute for
@@ -877,6 +878,13 @@ an analytic need.</p>
 <td>Explicit ids, shared non-generic tags/triggers, then same-group
 fallback</td>
 </tr>
+<tr>
+<td><code>python -m cogsecskills brief &lt;query&gt;</code></td>
+<td>Compose route candidates, matching playbooks, and next-step handoffs
+for one need</td>
+<td>Route ranking plus playbook matching and playbook-adjacency
+handoffs</td>
+</tr>
 </tbody>
 </table></div>
 <p><code>search</code> scores matches across the skill id, name,
@@ -900,7 +908,12 @@ composes <code>route</code> with the deterministic related-skill graph
 so each seed carries its declared entry-point path, summary, and bounded
 handoff links; <code>--limit</code>, <code>--related-limit</code>,
 <code>--group</code>, and <code>--format json</code> make the result
-inspectable without loading the full catalogue.</p>
+inspectable without loading the full catalogue. <code>brief</code>
+extends this composition with matching operational playbooks and
+next-step handoff edges derived from playbook adjacency; its
+<code>--limit</code>, <code>--playbook-limit</code>,
+<code>--group</code>, and <code>--format json</code> options make the
+combined working brief inspectable.</p>
 <p>These commands are lexical retrieval over local metadata. Their
 scores measure token overlap under explicit weights, not semantic
 similarity, analytic confidence, or likely defensive value. A
@@ -998,6 +1011,11 @@ handoff.</td>
 <td>Authored operational sequences that include this skill, generated
 from the playbook registry.</td>
 </tr>
+<tr>
+<td>Handoffs</td>
+<td>Deterministic next-step skill targets derived from adjacent playbook
+steps.</td>
+</tr>
 </tbody>
 </table></div>
 <p>The numbered procedure outline in the entry point is an orientation
@@ -1087,8 +1105,8 @@ current.</td>
 <tr>
 <td><code>playbooks</code></td>
 <td>Authored operational sequences resolve to registered groups and
-implemented skill ids, and cover every implemented skill at least
-once.</td>
+implemented skill ids, cover every implemented skill at least twice, and
+render their handoff adjacency into skills.</td>
 </tr>
 <tr>
 <td><code>scenarios</code></td>

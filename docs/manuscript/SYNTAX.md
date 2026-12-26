@@ -17,6 +17,7 @@ This manuscript uses the shared template conventions from `docs/guides/manuscrip
 | `08_static_evidence_verification.md` | Static Source-Record Verification | `{#sec:static_evidence_verification}` |
 | `09_ergonomics_and_discovery.md` | Ergonomics, Discovery, and Installation | `{#sec:ergonomics_discovery}` |
 | `10_operational_playbooks.md` | Operational Playbooks | `{#sec:operational_playbooks}` |
+| `11_handoffs_and_briefs.md` | Handoffs and Operational Briefs | `{#sec:handoffs_briefs}` |
 | `S01_source_surface.md` | Supplemental Claim-Provenance Source Map | `{#sec:source_surface}` |
 | `S02_release_manifest.md` | Supplemental Local Release and Render Manifest | `{#sec:release_manifest}` |
 | `S10_skill_catalogue.md` | Supplemental 156-Skill Catalogue | `{#sec:supplemental_skill_catalogue}` |

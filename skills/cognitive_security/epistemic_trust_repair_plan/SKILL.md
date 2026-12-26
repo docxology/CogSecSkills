@@ -92,3 +92,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `trust_resilience_program` — Trust Resilience Program
 - `audience_and_trust_resilience` — Audience and Trust Resilience
+
+## Handoffs
+
+- → [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md) — next step in 1 playbook

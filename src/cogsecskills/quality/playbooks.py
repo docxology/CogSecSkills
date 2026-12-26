@@ -375,6 +375,34 @@ def playbooks_for_skill_map(
     return {skill_id: tuple(rows) for skill_id, rows in mapping.items()}
 
 
+def handoffs_for_skill_map(
+    root: Path | None = None,
+) -> dict[str, tuple[tuple[str, int], ...]]:
+    """Map each skill id to its deterministic next-step handoffs.
+
+    An edge is an adjacent pair of different skills within one playbook. Each
+    playbook contributes at most one count per directed edge. Targets are
+    ordered by descending playbook count, then by target skill id.
+    """
+    if not playbooks_path(root).is_file():
+        return {}
+    counts: dict[str, dict[str, int]] = {}
+    for playbook in load_playbooks(root):
+        seen: set[tuple[str, str]] = set()
+        for current, following in zip(playbook.steps, playbook.steps[1:], strict=False):
+            source = current["skill"]
+            target = following["skill"]
+            if source == target or (source, target) in seen:
+                continue
+            seen.add((source, target))
+            targets = counts.setdefault(source, {})
+            targets[target] = targets.get(target, 0) + 1
+    return {
+        source: tuple(sorted(targets.items(), key=lambda item: (-item[1], item[0])))
+        for source, targets in counts.items()
+    }
+
+
 def _tokens(text: str) -> list[str]:
     return _TOKEN.findall(text.lower())
 

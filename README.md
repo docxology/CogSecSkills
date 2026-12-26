@@ -33,6 +33,7 @@ uv run python -m cogsecskills validate     # 0 errors over all 156 skills
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
 uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
+uv run python -m cogsecskills brief "verify a viral claim before sharing it" --limit 2 --playbook-limit 1
 uv run python -m cogsecskills playbooks "verify a viral claim"
 uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdown
 uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
@@ -47,13 +48,17 @@ To connect an agent harness, point it at `skills/<group>/<slug>/SKILL.md`, run
 `workflow.md`, and bind tools through the adapter path in the `skill.yaml` harness map.
 Each rendered `SKILL.md` is self-contained: it carries inputs/outputs tables, a
 numbered procedure outline, minimum quality gate, anti-criteria, a deterministic
-`Related skills` section linking up to four related entries, and a `Playbooks`
-section listing the authored operational sequences that include the skill.
+`Related skills` section linking up to four related entries, a `Playbooks`
+section listing the authored operational sequences that include the skill, and
+a `Handoffs` section giving deterministic next-step handoff targets derived from
+playbook adjacency.
 For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 64
 operational sequences over those skills, covering the full 156-skill library
 with at least two playbook memberships per skill; see
 [`docs/playbooks.md`](docs/playbooks.md). Use `playbooks --coverage` to see
-per-group coverage, membership depth, and cross-group sequencing.
+per-group coverage, membership depth, cross-group sequencing, and the `Handoff`
+graph; `cogsecskills brief` composes route candidates, matching playbooks, and
+next-step handoffs for one request. See [`docs/briefs.md`](docs/briefs.md).
 The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).
@@ -205,6 +210,7 @@ uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdo
 uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
 uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
+uv run python -m cogsecskills brief "verify a viral claim before sharing it" --limit 2 --playbook-limit 1
 uv run python -m cogsecskills playbooks "verify a viral claim"
 uv run python -m cogsecskills playbooks --coverage
 uv run python -m cogsecskills playbooks --skill osint_integrity.claim_provenance_verification

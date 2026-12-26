@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `influence_campaign_anatomy` — Influence Campaign Anatomy
 - `narrative_attack_surface_and_response` — Narrative Attack Surface and Response
+
+## Handoffs
+
+- → [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md) — next step in 2 playbooks

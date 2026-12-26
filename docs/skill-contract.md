@@ -92,6 +92,7 @@ The rendered entry point requires these sections:
 - **`## Key discipline`** — the definition's key-discipline bullets.
 - **`## Related skills`** — up to four deterministic links to related skills.
 - **`## Playbooks`** — authored operational playbooks that include this skill.
+- **`## Handoffs`** — deterministic next-step skill targets derived from adjacent playbook steps (present when the skill has outgoing handoff edges).
 
 ### `Related skills` derivation and scope
 
@@ -117,6 +118,14 @@ titles. It is rendered from the same registry as `cogsecskills playbooks --skill
 <skill-id>` and the reverse lookup used by the dashboard. Playbook memberships
 are navigation and sequencing aids, not skill authority, dependency claims, or
 evidence of field effectiveness.
+
+### `Handoffs` derived edges
+
+The `## Handoffs` section lists adjacent different-skill next steps inside the
+playbooks that contain this skill. Each target shows how many playbooks contain
+that directed edge. The same data powers `cogsecskills brief` and the quality
+dashboard handoff summary; it is a navigation graph, not a dependency graph or
+an empirical workflow claim.
 
 ## Part 1 — `skill.yaml` parsing (`spec.py`)
 

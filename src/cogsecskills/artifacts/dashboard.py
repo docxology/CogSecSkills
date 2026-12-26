@@ -23,7 +23,11 @@ from cogsecskills.artifacts.scenarios import (
 from cogsecskills.artifacts.text_outputs import check_text_outputs, write_text_outputs
 from cogsecskills.core.locate import resolve_root
 from cogsecskills.core.registry import load_registry
-from cogsecskills.quality.playbooks import load_playbooks, playbooks_for_skill_map
+from cogsecskills.quality.playbooks import (
+    handoffs_for_skill_map,
+    load_playbooks,
+    playbooks_for_skill_map,
+)
 
 DASHBOARD_MD_PATH = Path("docs/quality-dashboard.md")
 DASHBOARD_HTML_PATH = Path("docs/quality-dashboard.html")
@@ -86,6 +90,8 @@ def _dashboard_payload(root: Path | None = None) -> dict:
     scenario_counts = summarize_scenarios(scenarios)
     playbooks = load_playbooks(base)
     playbook_map = playbooks_for_skill_map(base)
+    handoff_map = handoffs_for_skill_map(base)
+    skill_names = {entry.id: entry.name for entry in registry.entries}
 
     scenario_ids_by_skill: dict[str, list[str]] = {}
     scenarios_by_skill: dict[str, list[dict]] = {}
@@ -122,6 +128,7 @@ def _dashboard_payload(root: Path | None = None) -> dict:
         ]
         worked_example = examples_by_skill.get(row.id)
         playbook_ids = [playbook_id for playbook_id, _ in playbook_map.get(row.id, ())]
+        handoff_targets = [target for target, _ in handoff_map.get(row.id, ())]
         skill_rows.append(
             {
                 "id": row.id,
@@ -164,6 +171,7 @@ def _dashboard_payload(root: Path | None = None) -> dict:
                 else [],
                 "evaluation_scenario_ids": evaluation_ids,
                 "playbook_ids": playbook_ids,
+                "handoff_targets": handoff_targets,
                 "scenario_summary_consistent": (
                     len(scenarios) == scenario_counts["count"]
                     and scenario_counts["expected_answers"] == len(scenarios)
@@ -177,6 +185,20 @@ def _dashboard_payload(root: Path | None = None) -> dict:
                 "source_path": row.source_path,
             }
         )
+
+    handoff_rows: list[dict[str, object]] = []
+    for source in sorted(handoff_map):
+        for target, count in handoff_map[source]:
+            handoff_rows.append(
+                {
+                    "source_id": source,
+                    "source_name": skill_names.get(source, source),
+                    "target_id": target,
+                    "target_name": skill_names.get(target, target),
+                    "count": count,
+                    "cross_group": source.split(".", 1)[0] != target.split(".", 1)[0],
+                }
+            )
 
     scenario_rows = [
         {
@@ -211,6 +233,13 @@ def _dashboard_payload(root: Path | None = None) -> dict:
             "skills_with_playbooks": sum(
                 bool(row["playbook_ids"]) for row in skill_rows
             ),
+            "handoff_edges": len(handoff_rows),
+            "skills_with_handoff_targets": sum(
+                bool(row["handoff_targets"]) for row in skill_rows
+            ),
+            "cross_group_handoffs": sum(
+                1 for row in handoff_rows if row["cross_group"]
+            ),
             "scenario_kinds": list(SCENARIO_KINDS),
             "scenario_summary_consistent": (
                 scenario_counts["count"] == len(scenarios)
@@ -220,6 +249,7 @@ def _dashboard_payload(root: Path | None = None) -> dict:
         "verified_state": _verified_state(base),
         "skills": skill_rows,
         "scenarios": scenario_rows,
+        "handoffs": handoff_rows,
         "worked_examples": [
             {
                 "skill_id": example.skill_id,
@@ -268,6 +298,9 @@ def _render_markdown(payload: dict) -> str:
         f"| Operational playbooks | {summary['playbooks']} |",
         f"| Playbook steps | {summary['playbook_steps']} |",
         f"| Skills with playbook coverage | {summary['skills_with_playbooks']} |",
+        f"| Handoff edges | {summary['handoff_edges']} |",
+        f"| Skills with handoff targets | {summary['skills_with_handoff_targets']} |",
+        f"| Cross-group handoffs | {summary['cross_group_handoffs']} |",
         "",
         "## Latest Gate Results",
         "",
@@ -287,6 +320,7 @@ def _render_markdown(payload: dict) -> str:
             "| Offline output review | Scenario-linked authored answer keys; no independent review or measured scores | Deterministic local fixture only, not benchmark or runtime certification |",
             "| Quality dashboard | Cross-checks quality capsule, scenarios, worked examples, harnesses, references, and source paths | Drift and navigation surface only |",
             f"| Operational playbooks | {summary['playbooks']} authored sequences with {summary['playbook_steps']} steps; {summary['skills_with_playbooks']} of {summary['skills']} skills covered | Authored navigation and sequencing only, not field-effectiveness validation |",
+            f"| Skill handoffs | {summary['handoff_edges']} directed next-step edges from playbook adjacency; {summary['cross_group_handoffs']} cross-group | Authored sequencing navigation only, not a dependency graph or effectiveness claim |",
             "",
             "## Scenario Coverage",
             "",
@@ -307,6 +341,26 @@ def _render_markdown(payload: dict) -> str:
                 ]
             )
             + " |"
+        )
+
+    top_handoffs = sorted(
+        payload.get("handoffs", []),
+        key=lambda item: (-item["count"], item["source_id"], item["target_id"]),
+    )[:12]
+    lines.extend(
+        [
+            "",
+            "## Top Handoffs",
+            "",
+            "| From | To | Playbooks | Cross-group |",
+            "|---|---|---:|---|",
+        ]
+    )
+    for row in top_handoffs:
+        lines.append(
+            f"| `{_clean_cell(row['source_id'])}` | "
+            f"`{_clean_cell(row['target_id'])}` | {row['count']} | "
+            f"{'yes' if row['cross_group'] else 'no'} |"
         )
 
     lines.extend(
@@ -387,6 +441,8 @@ def _render_html(payload: dict) -> str:
         ("Expected answers", summary["expected_answers"]),
         ("Playbooks", summary["playbooks"]),
         ("Playbook steps", summary["playbook_steps"]),
+        ("Handoff edges", summary["handoff_edges"]),
+        ("Cross-group handoffs", summary["cross_group_handoffs"]),
     ]
     card_html = "\n".join(
         f'<article class="stat"><strong>{value}</strong><span>{escape(label)}</span></article>'
@@ -438,7 +494,25 @@ def _render_html(payload: dict) -> str:
                 f"{summary['playbooks']} authored sequences with {summary['playbook_steps']} steps; {summary['skills_with_playbooks']} of {summary['skills']} skills covered",
                 "Authored navigation and sequencing only, not field-effectiveness validation",
             ),
+            (
+                "Skill handoffs",
+                f"{summary['handoff_edges']} directed next-step edges from playbook adjacency; {summary['cross_group_handoffs']} cross-group",
+                "Authored sequencing navigation only, not a dependency graph or effectiveness claim",
+            ),
         )
+    )
+    top_handoffs = sorted(
+        payload.get("handoffs", []),
+        key=lambda item: (-item["count"], item["source_id"], item["target_id"]),
+    )[:12]
+    handoff_html = "\n".join(
+        "<tr>"
+        f"<td><code>{escape(row['source_id'])}</code>{escape(row['source_name'])}</td>"
+        f"<td><code>{escape(row['target_id'])}</code>{escape(row['target_name'])}</td>"
+        f"<td>{row['count']}</td>"
+        f"<td>{'yes' if row['cross_group'] else 'no'}</td>"
+        "</tr>"
+        for row in top_handoffs
     )
     skill_html = "\n".join(
         '<tr data-skill-id="{skill_id}" data-group="{group}">'
@@ -707,12 +781,25 @@ def _render_html(payload: dict) -> str:
 """
         + evidence_ladder_html
         + """
-          </tbody>
+           </tbody>
         </table>
-      </div>
+       </div>
     </section>
     <section>
-      <h2>Scenario Readiness</h2>
+       <h2>Top Handoffs</h2>
+       <div class="table-wrap">
+        <table>
+           <thead><tr><th>From</th><th>To</th><th>Playbooks</th><th>Cross-group</th></tr></thead>
+           <tbody>
+"""
+        + handoff_html
+        + """
+           </tbody>
+        </table>
+       </div>
+    </section>
+    <section>
+       <h2>Scenario Readiness</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Scenario</th><th>Kind</th><th>Expected skill</th><th>Answer kind</th><th>Sections</th></tr></thead>

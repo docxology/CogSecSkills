@@ -472,3 +472,27 @@ def test_manuscript_describes_operational_playbooks():
     assert "defensive boundary" in text
     assert "10_operational_playbooks.md" in _read(MANUSCRIPT / "README.md")
     assert "sec:operational_playbooks" in _read(MANUSCRIPT / "SYNTAX.md")
+
+
+def test_manuscript_describes_handoffs_and_briefs():
+    section = MANUSCRIPT / "11_handoffs_and_briefs.md"
+    assert section.is_file()
+    text = _read(section)
+    assert _section_headings([section]) == {
+        "11_handoffs_and_briefs.md": (
+            "Handoffs and Operational Briefs",
+            "sec:handoffs_briefs",
+        )
+    }
+    assert "232" in text
+    assert "147" in text
+    assert "42" in text
+    assert "## Handoffs" in text
+    assert "cogsecskills playbooks --skill" in text
+    assert "cogsecskills brief" in text
+    assert "--playbook-limit" in text
+    assert "deterministic" in text
+    assert "not a dependency graph" in text
+    assert "not evidence of field effectiveness" in text
+    assert "11_handoffs_and_briefs.md" in _read(MANUSCRIPT / "README.md")
+    assert "sec:handoffs_briefs" in _read(MANUSCRIPT / "SYNTAX.md")

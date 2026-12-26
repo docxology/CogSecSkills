@@ -85,3 +85,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `structured_deliberation` — Structured Deliberation
 - `ideation_and_group_deliberation` — Ideation and Group Deliberation
+
+## Handoffs
+
+- → [Red Hat Analysis](../../sat/red_hat_analysis/SKILL.md) — next step in 1 playbook
+- → [Starbursting](../../sat/starbursting/SKILL.md) — next step in 1 playbook

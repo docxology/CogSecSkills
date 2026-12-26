@@ -86,3 +86,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `human_source_risk_program` — Human Source Risk Program
 - `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering
+
+## Handoffs
+
+- → [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md) — next step in 1 playbook
+- → [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md) — next step in 1 playbook

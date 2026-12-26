@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `vendor_supply_chain_review` — Vendor and Supply-Chain Review
 - `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering
+
+## Handoffs
+
+- → [Evidence Grading](../../research_methods/evidence_grading/SKILL.md) — next step in 1 playbook

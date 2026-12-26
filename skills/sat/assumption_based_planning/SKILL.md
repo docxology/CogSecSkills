@@ -92,3 +92,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `scenario_planning_suite` — Scenario Planning Suite
 - `indicators_and_assumption_planning` — Indicators and Assumption Planning
+
+## Handoffs
+
+- → [What-If Analysis](../../sat/what_if_analysis/SKILL.md) — next step in 2 playbooks

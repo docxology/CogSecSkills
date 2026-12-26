@@ -88,3 +88,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
 - `persuasion_and_laundering_analysis` — Persuasion and Information Laundering
+
+## Handoffs
+
+- → [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md) — next step in 1 playbook

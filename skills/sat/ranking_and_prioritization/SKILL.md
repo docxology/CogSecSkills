@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `decision_quality_suite` — Decision Quality Suite
 - `evidence_organization_and_ranking` — Evidence Organization and Ranking
+
+## Handoffs
+
+- → [Analysis of Alternatives](../../sat/analysis_of_alternatives/SKILL.md) — next step in 1 playbook
+- → [Analytic Matrices](../../sat/analytic_matrices/SKILL.md) — next step in 1 playbook

@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `business_email_compromise_review` — Business Email Compromise Review
 - `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering
+
+## Handoffs
+
+- → [Elicitation Attempt Recognition](../../counterintelligence/elicitation_attempt_recognition/SKILL.md) — next step in 1 playbook
+- → [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md) — next step in 1 playbook

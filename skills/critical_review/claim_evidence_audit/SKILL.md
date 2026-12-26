@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `health_claim_review` — Public Health Claim Review
 - `analytic_challenge_and_review` — Analytic Challenge and Review
+
+## Handoffs
+
+- → [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md) — next step in 1 playbook
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook

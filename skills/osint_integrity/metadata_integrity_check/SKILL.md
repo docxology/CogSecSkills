@@ -92,3 +92,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `dataset_and_model_provenance` — Dataset and Model Provenance
 - `provenance_and_metadata_review` — Provenance and Metadata Review
+
+## Handoffs
+
+- → [Platform Metadata Forensics](../../osint_integrity/platform_metadata_forensics/SKILL.md) — next step in 2 playbooks

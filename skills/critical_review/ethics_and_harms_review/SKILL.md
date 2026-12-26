@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `public_ai_trust_audit` — Public AI Trust Audit
 - `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity
+
+## Handoffs
+
+- → [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md) — next step in 1 playbook
+- → [Incident Postmortem Review](../../critical_review/incident_postmortem_review/SKILL.md) — next step in 1 playbook

@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `persuasion_fallacy_audit` — Persuasion and Fallacy Audit
 - `persuasion_and_laundering_analysis` — Persuasion and Information Laundering
+
+## Handoffs
+
+- → [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md) — next step in 1 playbook

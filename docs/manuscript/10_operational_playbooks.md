@@ -9,7 +9,9 @@ inspectable sequences of existing skills for recurring defensive tasks. This
 layer adds navigation and sequencing, not new skill substance.
 
 The current registry contains 64 playbooks whose 319 ordered steps reference
-all 156 implemented skills at least twice. Coverage is distributed across every
+all 156 implemented skills at least twice. Its adjacency yields 232 directed
+handoff edges across 147 skills with outgoing targets, including 42 cross-group
+edges. Coverage is distributed across every
 taxonomy group, so each implemented skill is reachable both through direct
 search and through at least two authored multi-step workflows.
 
@@ -51,9 +53,12 @@ The CLI exposes the authored sequences through one deterministic surface:
   returns the same memberships for agent workflows.
 
 Each rendered skill entry point also carries a `## Playbooks` section listing
-its playbook memberships. This keeps the navigation bidirectional: the
-playbook points into the skills, and a skill loaded in isolation still points
-back to the authored sequences that place it in context.
+its playbook memberships and a `## Handoffs` section listing deterministic
+next-step targets from adjacent playbook steps. This keeps the navigation
+bidirectional: the playbook points into the skills, a skill loaded in
+isolation still points back to the authored sequences that place it in
+context, and the reader can see which skills typically follow it. Section 11
+covers the handoff graph and the composed `brief` command in more detail.
 
 Playbook matching is a lexical navigation heuristic, not a learned recommender
 or an empirical workflow-performance claim. The ranking is reproducible

@@ -89,3 +89,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `deception_detection_review` — Deception Detection Review
 - `insider_threat_and_deception` — Insider Threat and Deception
+
+## Handoffs
+
+- → [Analytic Process Hardening](../../counterintelligence/analytic_process_hardening/SKILL.md) — next step in 1 playbook
+- → [Denial & Deception Detection](../../counterintelligence/denial_and_deception_detection/SKILL.md) — next step in 1 playbook

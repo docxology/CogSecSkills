@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `playbooks --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks`/`brief` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `playbooks --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -686,6 +686,45 @@ plan for 'trace a claim to its earliest source':
      next:
        - cognitive_security.information_provenance_tracing — Information Provenance Tracing  (skills/cognitive_security/information_provenance_tracing/SKILL.md)
        - osint_integrity.cross_source_corroboration — Cross-Source Corroboration  (skills/osint_integrity/cross_source_corroboration/SKILL.md)
+```
+
+ ---
+
+### `brief` — compose route candidates, playbooks, and handoffs
+
+Build one deterministic operational brief for a free-text need. A brief combines
+the best route candidates, the best-matching operational playbooks with their
+ordered steps, and the next-step handoff edges derived from playbook adjacency.
+
+```
+cogsecskills brief <query> [--limit N] [--playbook-limit N] [--group G] [--format text|json]
+```
+
+| Argument / flag | Meaning |
+| --- | --- |
+| `query` | The free-text need (quote multi-word queries). |
+| `--limit N` | Maximum route candidates to include. Default `3`. |
+| `--playbook-limit N` | Maximum matching playbooks to include. Default `2`. |
+| `--group G` | Restrict route and playbook candidates to one taxonomy group. |
+| `--format text` | (default) Human-readable route, playbook, and handoff sections. |
+| `--format json` | JSON payload with `query`, `group`, `seeds`, `playbooks`, `handoffs`, and `counts`. |
+
+Text mode exits `1` when neither a skill nor a playbook matches. JSON mode
+returns empty lists and exits `0` for automation. A brief is deterministic local
+navigation only; it is not an empirical workflow recommendation.
+
+```bash
+cogsecskills brief "rule out competing explanations" --limit 2 --playbook-limit 1
+```
+
+```
+Operational brief: 'rule out competing explanations'
+
+Route candidates:
+  1. sat.analysis_of_competing_hypotheses — Analysis of Competing Hypotheses (score 2240)
+     path: skills/sat/analysis_of_competing_hypotheses/SKILL.md
+     Score rival explanations and hypotheses against every observation by diagnosticity.
+...
 ```
 
 ---
