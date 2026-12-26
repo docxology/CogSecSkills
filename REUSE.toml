@@ -1,0 +1,7 @@
+version = 1
+
+[[annotations]]
+path = ["src/**", "tests/**", "scripts/**", "docs/**", "spec/**", "examples/**", "data/**", "config/**", "configs/**", "*.md", "*.cff", "*.toml", "*.yaml", "*.yml", "*.json", "run.sh"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Active Inference Institute"
+SPDX-License-Identifier = "Apache-2.0"

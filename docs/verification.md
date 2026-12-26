@@ -35,7 +35,7 @@ python scripts/check_manuscript.py --root . --render
 python scripts/check_manuscript.py --root . --check-render
 ```
 
-- API reference freshness: `python scripts/build_api_docs.py --root . --check`
+- API reference freshness: `python scripts/build_api_docs.py --check`
 
 ## What each check proves
 

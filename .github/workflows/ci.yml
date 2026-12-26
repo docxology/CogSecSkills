@@ -120,4 +120,4 @@ jobs:
           python scripts/check_manuscript.py --root . --render
           python scripts/check_manuscript.py --root . --check-render
       - name: API documentation current
-        run: python scripts/build_api_docs.py --root . --check
+        run: python scripts/build_api_docs.py --check
