@@ -4,7 +4,7 @@ Forward-only tracker for source-owned work. Keep history in completed changelog
 or commit messages; keep this file focused on the current state and next useful
 work.
 
-## Verified State (skill scorecard round, 2026-12-26)
+## Verified State (all-deep readiness round, 2026-12-26)
 
 The current v1.9.0 source candidate has local checks recorded below. The v1.8.0
 rendered artifacts, hosted CI, GitHub assets and archive remain historical
@@ -17,7 +17,7 @@ The current candidate's local source and render acceptance is recorded in
 - Library gate: `validate` -> `0 error(s), 0 warning(s)`.
 - Quality gate: `doctor` -> `validation: 0 error(s); quality: 0 finding(s)`.
 - Definition gate: `definitions --check` -> `canonical definitions are current`.
-- Playbook gate: `playbooks --check` -> `playbook registry is current: 64 playbooks across 7 groups; 319 steps; 156/156 skills covered; minimum 2 memberships; 25 cross-group playbooks`.
+- Playbook gate: `playbooks --check` -> `playbook registry is current: 67 playbooks across 7 groups; 332 steps; 156/156 skills covered; minimum 2 memberships; 28 cross-group playbooks`.
 - Scenario gate: `scenarios --check` -> `157 scenarios across 7 groups; 157 expected answers checked`.
 - Example gate: `examples --check` -> `worked examples are current`.
 - Eval gate: `evals --check` -> `offline evaluation fixtures are current`.
@@ -27,13 +27,13 @@ The current candidate's local source and render acceptance is recorded in
 - Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.
 - Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.
 - Composite gate: `check` -> `12/12 gates passed`.
-- Operational playbooks: `registry/playbooks.yaml` defines 64 authored multi-skill sequences (319 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.
-- Handoffs and briefs: playbook adjacency yields 232 directed handoff edges across 147 skills with outgoing targets (42 cross-group); `## Handoffs` sections render all targets; `playbooks --skill` reverse-lookup and `brief` compose routes, playbook steps, and handoffs; dashboard reports handoff totals and top edges.
-- Skill readiness scorecard: `scorecard --write` generates Markdown and JSON summaries over 10 explicit checks; current snapshot is 156 skills at 8.94/10 with 38 deep, 118 solid, 0 core, and 0 thin skills; the 11 lowest-scoring definitions were deepened with references, workflow steps, or outputs.
+- Operational playbooks: `registry/playbooks.yaml` defines 67 authored multi-skill sequences (332 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.
+- Handoffs and briefs: playbook adjacency yields 242 directed handoff edges across all 156 skills (50 cross-group); `## Handoffs` sections render all targets; `playbooks --skill` reverse-lookup and `brief` compose routes, playbook steps, and handoffs; dashboard reports handoff totals and top edges.
+- Skill readiness scorecard: `scorecard --write` generates Markdown and JSON summaries over 10 explicit checks; all 156 skills now score 10/10 (156 deep, 0 solid, 0 core, 0 thin): every definition has at least 4 references, 5 workflow steps, 3 outputs, 2 inputs, and 5 triggers, and all six non-definition readiness checks pass for every skill.
 - Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.
 - Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.
 - Manuscript render: 97-page PDF and 19-fragment HTML rendered from 19 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.
-- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1719 passed`, `99.25% total coverage` with branch measurement enabled.
+- Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1719 passed`, `99.24% total coverage` with branch measurement enabled.
 - Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 59 source files`.
 
 ## Historical verification (2026-10-18 and earlier)

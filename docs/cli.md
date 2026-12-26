@@ -596,9 +596,9 @@ cogsecskills scorecard --format json
 ```
 
 ```
-wrote skill readiness scorecard: 156 skills, average 8.94/10, docs/skill-scorecard.md, output/data/skill_scorecard.json
+wrote skill readiness scorecard: 156 skills, average 10.00/10, docs/skill-scorecard.md, output/data/skill_scorecard.json
 skill readiness scorecard is current
-skill readiness scorecard: 156 skills, average 8.94/10; deep 38, solid 118, core 0, thin 0
+skill readiness scorecard: 156 skills, average 10.00/10; deep 156, solid 0, core 0, thin 0
 ```
 
 Scores use ten explicit checks: `>= 4 references`, `>= 5 workflow steps`,

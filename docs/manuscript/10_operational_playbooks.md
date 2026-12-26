@@ -8,9 +8,9 @@ therefore includes an authored layer of operational playbooks: deterministic,
 inspectable sequences of existing skills for recurring defensive tasks. This
 layer adds navigation and sequencing, not new skill substance.
 
-The current registry contains 64 playbooks whose 319 ordered steps reference
-all 156 implemented skills at least twice. Its adjacency yields 232 directed
-handoff edges across 147 skills with outgoing targets, including 42 cross-group
+The current registry contains 67 playbooks whose 332 ordered steps reference
+all 156 implemented skills at least twice. Its adjacency yields 242 directed
+handoff edges across all 156 skills, including 50 cross-group
 edges. Coverage is distributed across every
 taxonomy group, so each implemented skill is reachable both through direct
 search and through at least two authored multi-step workflows.

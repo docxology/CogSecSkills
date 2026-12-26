@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "d4edc75b757bea30d4106305e3f179a9b449ed45430fd5d39777fecc21bb979f",
+  "binding_sha256": "659fa15612da7b7ef4a3d69462aa7df898ebc784436b0d0602ce9de009b3938b",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "f4c5154d637d33e0b66c593206f0b3549e73a3fca6407697f8a7bb2d198f6ef8",
-  "combined_size_bytes": 878492,
+  "combined_sha256": "bbf4392848c68d215a84d014f6cbdf48ef2df76938cb464d3394d9c9d5e9045f",
+  "combined_size_bytes": 887433,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -69,8 +69,8 @@
     {
       "ordinal": 11,
       "path": "docs/manuscript/10_operational_playbooks.md",
-      "sha256": "5c0f7a80dd64eab167525b0a7f29ac664e08ee5f8e9abc3c3b2e149db5705eb8",
-      "size_bytes": 6373
+      "sha256": "f74949341d1d5d88db6e8dc393a89aa5c0eea0efa1f9dce805bd66d0f038f853",
+      "size_bytes": 6355
     },
     {
       "ordinal": 12,
@@ -81,8 +81,8 @@
     {
       "ordinal": 13,
       "path": "docs/manuscript/12_skill_readiness_scorecard.md",
-      "sha256": "92a7a6c1a4589214da104773e469ad583bcf88494a1ede010bc969734c314e4e",
-      "size_bytes": 3389
+      "sha256": "9f7bfe330987b8df895a7824d7715efa401277d54dd59e64a5a3292ba52da75e",
+      "size_bytes": 3576
     },
     {
       "ordinal": 14,
@@ -99,8 +99,8 @@
     {
       "ordinal": 16,
       "path": "docs/manuscript/S10_skill_catalogue.md",
-      "sha256": "591e0f9dfb5a724d1c09dcc3a58b9640924bf364e6ede7da5bb5ead40424405b",
-      "size_bytes": 753368
+      "sha256": "afc25546bbad41271f1e441a9d90fc0be5d810ac875a33a22729f90df0c8f21c",
+      "size_bytes": 762140
     },
     {
       "ordinal": 17,
@@ -121,7 +121,7 @@
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "c6b28159d35f50b3a177ca83e00911f6458965548129f203e31825f2a106294b",
+  "ordered_inputs_sha256": "d6acecaad3074f9bf406ffa7b2f94791f9674bb98a1e17b793255c2b974412bc",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }
