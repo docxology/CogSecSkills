@@ -104,4 +104,4 @@ assess, and defend against cognitive attack; they never operate one.
 - [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
 - [Verification](verification.md) — exact reproducible verification commands and what they prove.
 - Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
-- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v1.9.0](releases/v1.9.0.md)
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v1.10.0](releases/v1.10.0.md)

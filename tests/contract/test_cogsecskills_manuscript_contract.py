@@ -484,9 +484,9 @@ def test_manuscript_describes_handoffs_and_briefs():
             "sec:handoffs_briefs",
         )
     }
-    assert "232" in text
-    assert "147" in text
-    assert "42" in text
+    assert "242" in text
+    assert "156" in text
+    assert "50" in text
     assert "## Handoffs" in text
     assert "cogsecskills playbooks --skill" in text
     assert "cogsecskills brief" in text

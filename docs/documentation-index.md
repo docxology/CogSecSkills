@@ -122,9 +122,11 @@ This index lists every Markdown document tracked under `docs/` in this repositor
 | [release-1.8.0-acceptance.md](release-1.8.0-acceptance.md) | CogSecSkills v1.8.0 — local release acceptance |
 | [release-1.8.0-publication.md](release-1.8.0-publication.md) | CogSecSkills v1.8.0 — publication receipt |
 | [release-1.9.0-acceptance.md](release-1.9.0-acceptance.md) | CogSecSkills v1.9.0 — local source candidate acceptance |
+| [release-1.10.0-acceptance.md](release-1.10.0-acceptance.md) | CogSecSkills v1.10.0 — local release candidate acceptance |
 | [release-checklist.md](release-checklist.md) | Release Checklist |
 | [release-claim-matrix.md](release-claim-matrix.md) | CogSecSkills Release Claim Matrix |
 | [releases/v1.9.0.md](releases/v1.9.0.md) | v1.9.0 — 2026-12-26 |
+| [releases/v1.10.0.md](releases/v1.10.0.md) | v1.10.0 — 2026-12-26 |
 | [repository-standard.md](repository-standard.md) | docxology public-repository standard (v0.1.0) |
 | [review-2026-10-01.md](review-2026-10-01.md) | Repository review and local acceptance — 2026-10-01 |
 | [skill-contract.md](skill-contract.md) | The Skill Conformance Contract |

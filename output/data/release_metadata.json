@@ -72,8 +72,8 @@
     "pyproject": "https://github.com/docxology/CogSecSkills"
   },
   "version": {
-    "citation_cff": "1.9.0",
-    "codemeta": "1.9.0",
-    "pyproject": "1.9.0"
+    "citation_cff": "1.10.0",
+    "codemeta": "1.10.0",
+    "pyproject": "1.10.0"
   }
 }

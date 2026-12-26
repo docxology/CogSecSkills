@@ -1,6 +1,6 @@
 # Versioning and releases
 
-CogSecSkills uses Semantic Versioning (or calendar versioning where declared). The current version is `1.9.0`.
+CogSecSkills uses Semantic Versioning (or calendar versioning where declared). The current version is `1.10.0`.
 
 The version must agree in `pyproject.toml` (or the package manifest), the package `__version__` when present, `CITATION.cff`, and the newest released `CHANGELOG.md` heading:
 
