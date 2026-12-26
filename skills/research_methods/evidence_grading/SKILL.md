@@ -82,3 +82,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md)
 - [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)
 - [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+
+## Playbooks
+
+- `research_evidence_synthesis` — Research Evidence Synthesis
+- `vendor_supply_chain_review` — Vendor and Supply-Chain Review

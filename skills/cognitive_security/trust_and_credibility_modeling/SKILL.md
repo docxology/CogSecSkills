@@ -91,3 +91,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
 - [Source Vetting](../../osint_integrity/source_vetting/SKILL.md)
 - [Epistemic Trust Repair Plan](../../cognitive_security/epistemic_trust_repair_plan/SKILL.md)
+
+## Playbooks
+
+- `provenance_laundering_audit` — Provenance and Laundering Audit

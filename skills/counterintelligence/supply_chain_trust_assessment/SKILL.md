@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md)
 - [Business Email Compromise Review](../../counterintelligence/business_email_compromise_review/SKILL.md)
 - [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+
+## Playbooks
+
+- `vendor_supply_chain_review` — Vendor and Supply-Chain Review

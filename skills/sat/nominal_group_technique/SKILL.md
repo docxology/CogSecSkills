@@ -80,3 +80,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Causal Inference Review](../../research_methods/causal_inference_review/SKILL.md)
 - [Indicators Generation](../../sat/indicators_generation/SKILL.md)
 - [Mind Maps & Concept Maps](../../sat/mind_maps_and_concept_maps/SKILL.md)
+
+## Playbooks
+
+- `structured_deliberation` — Structured Deliberation

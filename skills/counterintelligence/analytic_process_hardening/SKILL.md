@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
 - [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+
+## Playbooks
+
+- `deception_detection_review` — Deception Detection Review

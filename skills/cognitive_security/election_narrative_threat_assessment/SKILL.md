@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
 - [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
 - [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+
+## Playbooks
+
+- `election_rumor_response` — Election Rumor Response

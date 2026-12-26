@@ -85,3 +85,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Indicators Generation](../../sat/indicators_generation/SKILL.md)
 - [Diagnostic Reasoning](../../sat/diagnostic_reasoning/SKILL.md)
 - [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
+
+## Playbooks
+
+- `executive_decision_brief` — Executive Decision Brief
+- `structured_analysis_sprint` — Structured Analysis Sprint

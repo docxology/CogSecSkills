@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Evidence Grading](../../research_methods/evidence_grading/SKILL.md)
 - [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
 - [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
+
+## Playbooks
+
+- `analytic_triage_suite` — Analytic Triage Suite

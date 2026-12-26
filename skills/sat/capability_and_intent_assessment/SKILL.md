@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)
 - [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
 - [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md)
+
+## Playbooks
+
+- `decision_quality_suite` — Decision Quality Suite

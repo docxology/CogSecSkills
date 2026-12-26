@@ -78,3 +78,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
 - [Team A / Team B](../../sat/team_a_team_b/SKILL.md)
 - [Alternative Futures (Scenarios)](../../sat/alternative_futures_scenarios/SKILL.md)
+
+## Playbooks
+
+- `risk_resilience_workshop` — Risk and Resilience Workshop

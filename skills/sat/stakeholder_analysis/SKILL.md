@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
 - [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
 - [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)
+
+## Playbooks
+
+- `morphological_stakeholder_review` — Morphological and Stakeholder Review

@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
 - [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
 - [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
+
+## Playbooks
+
+- `agent_prompt_injection_audit` — Agent Prompt-Injection Audit

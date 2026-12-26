@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Rumor & Virality Assessment](../../cognitive_security/rumor_and_virality_assessment/SKILL.md)
 - [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
 - [Trend & Emergence Monitoring](../../information_environment/trend_and_emergence_monitoring/SKILL.md)
+
+## Playbooks
+
+- `election_rumor_response` — Election Rumor Response

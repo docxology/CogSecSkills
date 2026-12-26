@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
 - [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
 - [Supply Chain Trust Assessment](../../counterintelligence/supply_chain_trust_assessment/SKILL.md)
+
+## Playbooks
+
+- `business_email_compromise_review` — Business Email Compromise Review

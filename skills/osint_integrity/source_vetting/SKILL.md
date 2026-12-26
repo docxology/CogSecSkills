@@ -92,3 +92,9 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md)
 - [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md)
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+
+## Playbooks
+
+- `verify_viral_claim` — Verify a Viral Claim
+- `health_claim_review` — Public Health Claim Review
+- `election_observation_osint` — Election Observation OSINT

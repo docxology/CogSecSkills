@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Code Security Review](../../critical_review/code_security_review/SKILL.md)
 - [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
 - [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)
+
+## Playbooks
+
+- `scenario_planning_suite` — Scenario Planning Suite

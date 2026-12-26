@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
 - [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
 - [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md)
+
+## Playbooks
+
+- `risk_resilience_workshop` — Risk and Resilience Workshop

@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
 - [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)
 - [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)
+
+## Playbooks
+
+- `dataset_and_model_provenance` — Dataset and Model Provenance

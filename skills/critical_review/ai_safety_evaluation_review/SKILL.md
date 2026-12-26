@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
 - [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
 - [Model Card Review](../../critical_review/model_card_review/SKILL.md)
+
+## Playbooks
+
+- `ai_model_release_review` — AI Model Release Review

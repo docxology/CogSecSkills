@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
 - [Platform Metadata Forensics](../../osint_integrity/platform_metadata_forensics/SKILL.md)
+
+## Playbooks
+
+- `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage

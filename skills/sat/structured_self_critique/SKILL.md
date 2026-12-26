@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
 - [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
 - [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)
+
+## Playbooks
+
+- `morphological_stakeholder_review` — Morphological and Stakeholder Review

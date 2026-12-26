@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Research Design Critique](../../critical_review/research_design_critique/SKILL.md)
 - [Statistical Validity Review](../../critical_review/statistical_validity_review/SKILL.md)
 - [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+
+## Playbooks
+
+- `vendor_supply_chain_review` — Vendor and Supply-Chain Review

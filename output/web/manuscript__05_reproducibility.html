@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "linebreak",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -798,7 +748,8 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -820,7 +771,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -864,10 +815,17 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="6" id="sec:reproducibility"><span class="header-section-number">6</span> Reproducibility, Local Verification, and Render Gates</h1>
-<h2 data-number="6.1" id="project-local-asset-and-validation-commands"><span class="header-section-number">6.1</span> Project-Local Asset and Validation Commands</h2>
-<p>Run project-local gates from a checked-out CogSecSkills project root:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PROJECT_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${PROJECT_ROOT</span><span class="op">:-</span>/path/to/CogSecSkills<span class="va">}</span><span class="st">&quot;</span></span>
+<h1 data-number="6" id="sec:reproducibility"><span
+class="header-section-number">6</span> Reproducibility, Local
+Verification, and Render Gates</h1>
+<h2 data-number="6.1"
+id="project-local-asset-and-validation-commands"><span
+class="header-section-number">6.1</span> Project-Local Asset and
+Validation Commands</h2>
+<p>Run project-local gates from a checked-out CogSecSkills project
+root:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PROJECT_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${PROJECT_ROOT</span><span class="op">:-</span>/path/to/CogSecSkills<span class="va">}</span><span class="st">&quot;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${PROJECT_ROOT}</span><span class="st">&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--locked</span> <span class="at">--extra</span> dev <span class="at">--extra</span> figures</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills definitions <span class="at">--write</span></span>
@@ -891,28 +849,105 @@ mjx-container[display="true"] {
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills doctor</span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> cogsecskills check</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest <span class="at">--cov</span><span class="op">=</span>cogsecskills <span class="at">--cov-report</span><span class="op">=</span>term-missing <span class="at">--cov-fail-under</span><span class="op">=</span>99</span></code></pre></div>
-<p><code>definitions --write</code> must run before rendering whenever skill substance or configured harnesses change. <code>definitions --check</code> should then pass before manuscript assets are regenerated. <code>scenarios --check</code> should pass before treating curated safe-use, unsafe-redirect, expected response-shape, and expected-answer fixtures as current. <code>examples --write</code> and <code>examples --check</code> keep the generated 156-skill worked-example views synchronized with their source YAML. <code>dashboard --write</code> should run after TODO, scenario, example, registry, or skill metadata changes, and <code>dashboard --check</code> should then pass before the Markdown, HTML, and JSON dashboard views are treated as current. <code>release-metadata --write</code> keeps committed release metadata deterministic by omitting exact git revision, branch, and dirty-state values from drift-checked files; those values are runtime observations used by stricter release modes. <code>manuscript-assets --write</code> must run before rendering whenever registry or rendered skill metadata changes. <code>manuscript-assets --check</code> should then pass with no findings; otherwise the committed manuscript sources and figures no longer match the live library. <code>check</code> is the composite local gate: it runs the ten individual gates (<code>validate</code>, <code>doctor</code>, <code>definitions</code>, <code>scenarios</code>, <code>examples</code>, <code>evals</code>, <code>dashboard</code>, <code>release-metadata</code>, <code>catalogue</code>, and <code>manuscript-assets</code>) in a fixed order, reports each result independently, and exits non-zero if any gate fails. The individual commands remain useful for focused repair, while <code>report</code> and the pinned template render stay separate steps.</p>
-<p>For inspection and local harness trials, <code>uv run python -m cogsecskills search &lt;query&gt;</code> ranks skills by keyword across skill metadata, and <code>uv run python -m cogsecskills show &lt;skill-id&gt; --markdown</code> prints the self-contained rendered <code>SKILL.md</code> entry point that a harness would load. To preview a native installation for Claude Code, Codex, or Hermes without writing files, run <code>uv run python -m cogsecskills install --harness {claude,codex,hermes} --dest DIR --all --dry-run</code>; select a subset with <code>--group</code> or <code>--skill</code>, and request machine-readable output with <code>--format json</code>. Dropping <code>--dry-run</code> performs the same preflight before writing any destination.</p>
-<h2 data-number="6.2" id="pinned-template-render-and-validation"><span class="header-section-number">6.2</span> Pinned Template Render and Validation</h2>
-<p>Use a clean disposable checkout registered as <code>projects/working/CogSecSkills</code> in the pinned docxology/template workspace. Keep <code>docs/manuscript/</code> and its checked-in figure and evidence inputs available. From the Template checkout, run the combined PDF and HTML render followed by validation.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">TEMPLATE_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${TEMPLATE_ROOT</span><span class="op">:-</span>/path/to/template<span class="va">}</span><span class="st">&quot;</span></span>
+<p><code>definitions --write</code> must run before rendering whenever
+skill substance or configured harnesses change.
+<code>definitions --check</code> should then pass before manuscript
+assets are regenerated. <code>scenarios --check</code> should pass
+before treating curated safe-use, unsafe-redirect, expected
+response-shape, and expected-answer fixtures as current.
+<code>examples --write</code> and <code>examples --check</code> keep the
+generated 156-skill worked-example views synchronized with their source
+YAML. <code>dashboard --write</code> should run after TODO, scenario,
+example, registry, or skill metadata changes, and
+<code>dashboard --check</code> should then pass before the Markdown,
+HTML, and JSON dashboard views are treated as current.
+<code>release-metadata --write</code> keeps committed release metadata
+deterministic by omitting exact git revision, branch, and dirty-state
+values from drift-checked files; those values are runtime observations
+used by stricter release modes. <code>manuscript-assets --write</code>
+must run before rendering whenever registry or rendered skill metadata
+changes. <code>manuscript-assets --check</code> should then pass with no
+findings; otherwise the committed manuscript sources and figures no
+longer match the live library. <code>check</code> is the composite local
+gate: it runs the ten individual gates (<code>validate</code>,
+<code>doctor</code>, <code>definitions</code>, <code>scenarios</code>,
+<code>examples</code>, <code>evals</code>, <code>dashboard</code>,
+<code>release-metadata</code>, <code>catalogue</code>, and
+<code>manuscript-assets</code>) in a fixed order, reports each result
+independently, and exits non-zero if any gate fails. The individual
+commands remain useful for focused repair, while <code>report</code> and
+the pinned template render stay separate steps.</p>
+<p>For inspection and local harness trials,
+<code>uv run python -m cogsecskills search &lt;query&gt;</code> ranks
+skills by keyword across skill metadata, and
+<code>uv run python -m cogsecskills show &lt;skill-id&gt; --markdown</code>
+prints the self-contained rendered <code>SKILL.md</code> entry point
+that a harness would load. To preview a native installation for Claude
+Code, Codex, or Hermes without writing files, run
+<code>uv run python -m cogsecskills install --harness {claude,codex,hermes} --dest DIR --all --dry-run</code>;
+select a subset with <code>--group</code> or <code>--skill</code>, and
+request machine-readable output with <code>--format json</code>.
+Dropping <code>--dry-run</code> performs the same preflight before
+writing any destination.</p>
+<h2 data-number="6.2" id="pinned-template-render-and-validation"><span
+class="header-section-number">6.2</span> Pinned Template Render and
+Validation</h2>
+<p>Use a clean disposable checkout registered as
+<code>projects/working/CogSecSkills</code> in the pinned
+docxology/template workspace. Keep <code>docs/manuscript/</code> and its
+checked-in figure and evidence inputs available. From the Template
+checkout, run the combined PDF and HTML render followed by
+validation.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">TEMPLATE_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${TEMPLATE_ROOT</span><span class="op">:-</span>/path/to/template<span class="va">}</span><span class="st">&quot;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${TEMPLATE_ROOT}</span><span class="st">&quot;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-sync</span> python scripts/pipeline/stage_03_render.py <span class="at">--project</span> working/CogSecSkills</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-sync</span> python scripts/pipeline/stage_04_validate.py <span class="at">--project</span> working/CogSecSkills</span></code></pre></div>
-<p>The render writes <code>output/pdf/CogSecSkills_combined.pdf</code> and <code>output/web/index.html</code> in the disposable project. Validation checks the figure registry and manuscript evidence against local files. The separately published artifacts retain their own release identity.</p>
-<h2 data-number="6.3" id="traceability-and-render-contract"><span class="header-section-number">6.3</span> Traceability and Render Contract</h2>
+<p>The render writes <code>output/pdf/CogSecSkills_combined.pdf</code>
+and <code>output/web/index.html</code> in the disposable project.
+Validation checks the figure registry and manuscript evidence against
+local files. The separately published artifacts retain their own release
+identity.</p>
+<h2 data-number="6.3" id="traceability-and-render-contract"><span
+class="header-section-number">6.3</span> Traceability and Render
+Contract</h2>
 <ul>
-<li>Do not cite results that cannot be regenerated or directly traced.</li>
-<li>Keep generated outputs under <code>output/</code> and manuscript source under <code>docs/manuscript/</code>.</li>
-<li>Keep private data, credentials, and unpublished sensitive details out of the manuscript.</li>
-<li>Treat <code>scenarios/defensive_readiness.yaml</code> as a curated local fixture set for route, quality-contract, and expected-answer readiness, not as empirical validation.</li>
-<li>Treat <code>examples/skill-worked-examples.yaml</code>, <code>docs/skill-worked-examples.md</code>, and <code>output/data/skill_worked_examples.json</code> as deterministic local worked-example fixtures, not live model transcripts.</li>
-<li>Treat <code>docs/quality-dashboard.md</code> and <code>output/data/quality_dashboard.json</code> as generated navigation and drift surfaces, not as field-effectiveness evidence.</li>
-<li>Treat <code>docs/manuscript/S10_skill_catalogue.md</code>, <code>docs/manuscript/S11_skill_metadata_matrix.md</code>, <code>output/data/skill_catalogue.*</code>, and the eight <code>output/figures/*.png</code> manuscript figures as generated from source-owned inputs.</li>
-<li>Record exact verification command results before making release or publication claims.</li>
-<li>Keep repository URL, version, license, source revision, environment versions, lockfile presence, figure inventory, and gate results current in sec. <a href="manuscript__S02_release_manifest.html#sec:release_manifest">13</a> before representing the manuscript as a release snapshot <span class="citation" data-cites="smith2016softwareCitation">(<a href="manuscript__99_references.html#ref-smith2016softwareCitation" role="doc-biblioref">Smith et al. 2016</a>)</span>.</li>
+<li>Do not cite results that cannot be regenerated or directly
+traced.</li>
+<li>Keep generated outputs under <code>output/</code> and manuscript
+source under <code>docs/manuscript/</code>.</li>
+<li>Keep private data, credentials, and unpublished sensitive details
+out of the manuscript.</li>
+<li>Treat <code>scenarios/defensive_readiness.yaml</code> as a curated
+local fixture set for route, quality-contract, and expected-answer
+readiness, not as empirical validation.</li>
+<li>Treat <code>examples/skill-worked-examples.yaml</code>,
+<code>docs/skill-worked-examples.md</code>, and
+<code>output/data/skill_worked_examples.json</code> as deterministic
+local worked-example fixtures, not live model transcripts.</li>
+<li>Treat <code>docs/quality-dashboard.md</code> and
+<code>output/data/quality_dashboard.json</code> as generated navigation
+and drift surfaces, not as field-effectiveness evidence.</li>
+<li>Treat <code>docs/manuscript/S10_skill_catalogue.md</code>,
+<code>docs/manuscript/S11_skill_metadata_matrix.md</code>,
+<code>output/data/skill_catalogue.*</code>, and the eight
+<code>output/figures/*.png</code> manuscript figures as generated from
+source-owned inputs.</li>
+<li>Record exact verification command results before making release or
+publication claims.</li>
+<li>Keep repository URL, version, license, source revision, environment
+versions, lockfile presence, figure inventory, and gate results current
+in sec. <a href="manuscript__S02_release_manifest.html#sec:release_manifest">13</a> before representing the
+manuscript as a release snapshot <span class="citation"
+data-cites="smith2016softwareCitation">(<a
+href="manuscript__99_references.html#ref-smith2016softwareCitation" role="doc-biblioref">Smith et al.
+2016</a>)</span>.</li>
 </ul>
-<p>The narrow PDF margin is part of the render contract because the generated catalogue and metadata matrix are table-heavy. Any future margin change should be checked in the rendered PDF, not only in Markdown, so long labels, figure captions, and long-table cells remain readable.</p>
+<p>The narrow PDF margin is part of the render contract because the
+generated catalogue and metadata matrix are table-heavy. Any future
+margin change should be checked in the rendered PDF, not only in
+Markdown, so long labels, figure captions, and long-table cells remain
+readable.</p>
 </main>
 </body>
 </html>

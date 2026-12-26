@@ -84,3 +84,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)
 - [Replication and Multiverse Review](../../research_methods/replication_and_multiverse_review/SKILL.md)
 - [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+
+## Playbooks
+
+- `benchmark_claim_review` — Benchmark Claim Review
+- `survey_poll_interpretation` — Survey and Poll Interpretation

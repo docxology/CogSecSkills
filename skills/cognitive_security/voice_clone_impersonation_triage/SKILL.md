@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
 - [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)
 - [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)
+
+## Playbooks
+
+- `social_engineering_agent_review` — Social Engineering and Agent Review

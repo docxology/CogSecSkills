@@ -85,3 +85,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Model Card Review](../../critical_review/model_card_review/SKILL.md)
 - [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)
 - [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)
+
+## Playbooks
+
+- `benchmark_claim_review` — Benchmark Claim Review
+- `survey_poll_interpretation` — Survey and Poll Interpretation

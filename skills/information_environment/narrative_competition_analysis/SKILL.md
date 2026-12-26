@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
 - [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)
+
+## Playbooks
+
+- `narrative_ecosystem_review` — Narrative Ecosystem Review

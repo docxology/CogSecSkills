@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
 - [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md)
 - [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
+
+## Playbooks
+
+- `election_observation_osint` — Election Observation OSINT

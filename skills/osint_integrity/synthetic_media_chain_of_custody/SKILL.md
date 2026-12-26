@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md)
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
 - [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
+
+## Playbooks
+
+- `synthetic_media_triage` — Synthetic Media Triage

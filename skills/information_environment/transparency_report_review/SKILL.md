@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Censorship & Overreach Risk Review](../../information_environment/censorship_and_overreach_risk_review/SKILL.md)
 - [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
 - [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md)
+
+## Playbooks
+
+- `platform_amplification_audit` — Platform Amplification Audit

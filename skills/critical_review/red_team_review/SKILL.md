@@ -96,3 +96,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Premortem Analysis](../../sat/premortem_analysis/SKILL.md)
 - [Team A / Team B](../../sat/team_a_team_b/SKILL.md)
 - [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)
+
+## Playbooks
+
+- `research_and_security_review` — Research and Security Review

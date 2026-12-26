@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
 - [Argument Mapping](../../sat/argument_mapping/SKILL.md)
 - [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)
+
+## Playbooks
+
+- `mapping_workshop` — Mapping Workshop

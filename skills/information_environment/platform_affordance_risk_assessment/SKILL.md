@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Censorship & Overreach Risk Review](../../information_environment/censorship_and_overreach_risk_review/SKILL.md)
 - [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)
 - [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
+
+## Playbooks
+
+- `information_ecosystem_risk_review` — Information Ecosystem Risk Review

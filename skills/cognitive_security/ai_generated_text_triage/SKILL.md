@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
 - [Synthetic Media Chain of Custody](../../osint_integrity/synthetic_media_chain_of_custody/SKILL.md)
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+
+## Playbooks
+
+- `coordinated_influence_review` — Coordinated Influence Review

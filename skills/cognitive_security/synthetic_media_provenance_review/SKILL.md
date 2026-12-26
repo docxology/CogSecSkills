@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
 - [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
+
+## Playbooks
+
+- `provenance_laundering_audit` — Provenance and Laundering Audit

@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Audience Vulnerability Segmentation](../../cognitive_security/audience_vulnerability_segmentation/SKILL.md)
 - [Analysis of Alternatives](../../sat/analysis_of_alternatives/SKILL.md)
 - [Risk Assessment Matrix](../../sat/risk_assessment_matrix/SKILL.md)
+
+## Playbooks
+
+- `decision_quality_suite` — Decision Quality Suite

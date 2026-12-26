@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
 - [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
 - [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+
+## Playbooks
+
+- `narrative_ecosystem_review` — Narrative Ecosystem Review

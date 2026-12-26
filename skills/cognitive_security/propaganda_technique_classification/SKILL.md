@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Logical Fallacy Detection](../../cognitive_security/logical_fallacy_detection/SKILL.md)
 - [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md)
 - [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
+
+## Playbooks
+
+- `persuasion_fallacy_audit` — Persuasion and Fallacy Audit

@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
 - [Coordinated Inauthentic Behavior Detection](../../information_environment/coordinated_inauthentic_behavior_detection/SKILL.md)
 - [Bot & Automation Detection](../../information_environment/bot_and_automation_detection/SKILL.md)
+
+## Playbooks
+
+- `information_ecosystem_risk_review` — Information Ecosystem Risk Review

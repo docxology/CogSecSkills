@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
 - [Disinformation Attribution](../../counterintelligence/disinformation_attribution/SKILL.md)
 - [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
+
+## Playbooks
+
+- `provenance_laundering_audit` — Provenance and Laundering Audit

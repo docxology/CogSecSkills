@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
 - [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
 - [Crisis Rumor Monitoring](../../information_environment/crisis_rumor_monitoring/SKILL.md)
+
+## Playbooks
+
+- `coordinated_influence_review` — Coordinated Influence Review

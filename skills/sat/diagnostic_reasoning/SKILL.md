@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
 - [Narrative Ecosystem Mapping](../../information_environment/narrative_ecosystem_mapping/SKILL.md)
 - [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md)
+
+## Playbooks
+
+- `decision_quality_suite` — Decision Quality Suite

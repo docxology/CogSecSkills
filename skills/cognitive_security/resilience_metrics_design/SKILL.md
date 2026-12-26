@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Epistemic Security Posture Review](../../cognitive_security/epistemic_security_posture_review/SKILL.md)
 - [Narrative Ecosystem Mapping](../../information_environment/narrative_ecosystem_mapping/SKILL.md)
 - [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)
+
+## Playbooks
+
+- `trust_resilience_program` — Trust Resilience Program

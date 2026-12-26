@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
 - [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
 - [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)
+
+## Playbooks
+
+- `insider_risk_triage` — Insider Risk Triage

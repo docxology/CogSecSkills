@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
 - [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
 - [Synthetic Media Provenance Review](../../cognitive_security/synthetic_media_provenance_review/SKILL.md)
+
+## Playbooks
+
+- `synthetic_media_triage` — Synthetic Media Triage

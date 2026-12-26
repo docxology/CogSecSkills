@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md)
 - [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
 - [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+
+## Playbooks
+
+- `research_evidence_synthesis` — Research Evidence Synthesis

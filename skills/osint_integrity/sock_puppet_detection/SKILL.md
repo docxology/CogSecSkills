@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
 - [Network Analysis](../../sat/network_analysis/SKILL.md)
 - [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)
+
+## Playbooks
+
+- `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage

@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Network Analysis](../../sat/network_analysis/SKILL.md)
 - [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
 - [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+
+## Playbooks
+
+- `narrative_ecosystem_review` — Narrative Ecosystem Review

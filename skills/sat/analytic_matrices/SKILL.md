@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Structured Decision Matrix](../../sat/structured_decision_matrix/SKILL.md)
 - [Narrative Competition Analysis](../../information_environment/narrative_competition_analysis/SKILL.md)
 - [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md)
+
+## Playbooks
+
+- `analytic_triage_suite` — Analytic Triage Suite

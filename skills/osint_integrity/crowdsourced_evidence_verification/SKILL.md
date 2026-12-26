@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Provenance Graph Validation](../../osint_integrity/provenance_graph_validation/SKILL.md)
 - [Timestamp & Timezone Verification](../../osint_integrity/timestamp_timezone_verification/SKILL.md)
 - [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
+
+## Playbooks
+
+- `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage

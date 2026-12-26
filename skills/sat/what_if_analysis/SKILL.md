@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Indicators Validation](../../sat/indicators_validation/SKILL.md)
 - [Signposts of Change](../../sat/signposts_of_change/SKILL.md)
 - [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+
+## Playbooks
+
+- `scenario_planning_suite` — Scenario Planning Suite

@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Causal Flow Diagramming](../../sat/causal_flow_diagramming/SKILL.md)
 - [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
 - [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)
+
+## Playbooks
+
+- `risk_resilience_workshop` — Risk and Resilience Workshop

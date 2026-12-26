@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Web Archive Preservation Review](../../osint_integrity/web_archive_preservation_review/SKILL.md)
 - [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md)
 - [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)
+
+## Playbooks
+
+- `dataset_and_model_provenance` — Dataset and Model Provenance

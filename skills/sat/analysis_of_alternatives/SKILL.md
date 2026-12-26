@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Ranking & Prioritization](../../sat/ranking_and_prioritization/SKILL.md)
 - [Structured Decision Matrix](../../sat/structured_decision_matrix/SKILL.md)
 - [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)
+
+## Playbooks
+
+- `decision_quality_suite` — Decision Quality Suite

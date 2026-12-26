@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
 - [Business Email Compromise Review](../../counterintelligence/business_email_compromise_review/SKILL.md)
 - [Voice Clone Impersonation Triage](../../cognitive_security/voice_clone_impersonation_triage/SKILL.md)
+
+## Playbooks
+
+- `social_engineering_agent_review` — Social Engineering and Agent Review

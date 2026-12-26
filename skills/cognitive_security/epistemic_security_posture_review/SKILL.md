@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+
+## Playbooks
+
+- `trust_resilience_program` — Trust Resilience Program

@@ -81,3 +81,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
 - [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+
+## Playbooks
+
+- `source_provenance_investigation` — Source Provenance Investigation
+- `insider_risk_triage` — Insider Risk Triage

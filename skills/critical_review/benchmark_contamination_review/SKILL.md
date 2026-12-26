@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)
 - [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
 - [Reproducibility Assessment](../../critical_review/reproducibility_assessment/SKILL.md)
+
+## Playbooks
+
+- `benchmark_claim_review` — Benchmark Claim Review

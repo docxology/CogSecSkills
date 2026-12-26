@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Argument Mapping](../../sat/argument_mapping/SKILL.md)
 - [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
 - [Propaganda Technique Classification](../../cognitive_security/propaganda_technique_classification/SKILL.md)
+
+## Playbooks
+
+- `persuasion_fallacy_audit` — Persuasion and Fallacy Audit

@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
 - [Argument Mapping](../../sat/argument_mapping/SKILL.md)
 - [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)
+
+## Playbooks
+
+- `scenario_planning_suite` — Scenario Planning Suite

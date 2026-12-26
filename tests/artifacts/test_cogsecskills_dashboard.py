@@ -26,6 +26,13 @@ def source_count(relative: str, key: str) -> int:
 SKILL_COUNT = source_count("registry/skills.yaml", "skills")
 GROUP_COUNT = source_count("registry/groups.yaml", "groups")
 SCENARIO_COUNT = source_count("scenarios/defensive_readiness.yaml", "scenarios")
+PLAYBOOK_DOC = yaml.safe_load(
+    (PROJECT_ROOT / "registry" / "playbooks.yaml").read_text()
+)
+PLAYBOOK_COUNT = len(PLAYBOOK_DOC["playbooks"])
+PLAYBOOK_STEP_COUNT = sum(
+    len(playbook["steps"]) for playbook in PLAYBOOK_DOC["playbooks"]
+)
 
 
 def _copy_dashboard_fixture(tmp_path: Path) -> Path:

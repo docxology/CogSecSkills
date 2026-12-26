@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Framing & Priming Analysis](../../cognitive_security/framing_and_priming_analysis/SKILL.md)
 - [Elicitation Attempt Recognition](../../counterintelligence/elicitation_attempt_recognition/SKILL.md)
 - [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
+
+## Playbooks
+
+- `structured_analysis_sprint` — Structured Analysis Sprint

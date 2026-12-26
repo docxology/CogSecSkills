@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
 - [Structured Self-Critique](../../sat/structured_self_critique/SKILL.md)
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+
+## Playbooks
+
+- `coordinated_influence_review` — Coordinated Influence Review

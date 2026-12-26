@@ -82,3 +82,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
 - [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
 - [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
+
+## Playbooks
+
+- `election_observation_osint` — Election Observation OSINT

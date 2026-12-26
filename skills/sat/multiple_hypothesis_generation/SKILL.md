@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Structured Brainstorming](../../sat/structured_brainstorming/SKILL.md)
 - [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)
 - [Diagnostic Reasoning](../../sat/diagnostic_reasoning/SKILL.md)
+
+## Playbooks
+
+- `structured_analysis_sprint` — Structured Analysis Sprint

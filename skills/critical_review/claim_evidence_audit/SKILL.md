@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
 - [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
 - [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
+
+## Playbooks
+
+- `health_claim_review` — Public Health Claim Review

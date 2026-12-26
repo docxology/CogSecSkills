@@ -121,6 +121,7 @@ def _dashboard_payload(root: Path | None = None) -> dict:
             if scenario_id in evaluations_by_scenario
         ]
         worked_example = examples_by_skill.get(row.id)
+        playbook_ids = [playbook_id for playbook_id, _ in playbook_map.get(row.id, ())]
         skill_rows.append(
             {
                 "id": row.id,

@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Logical Fallacy Detection](../../cognitive_security/logical_fallacy_detection/SKILL.md)
 - [Prebunking & Inoculation Design](../../cognitive_security/prebunking_inoculation_design/SKILL.md)
 - [AI Governance Policy Review](../../critical_review/ai_governance_policy_review/SKILL.md)
+
+## Playbooks
+
+- `incident_postmortem` — Incident Postmortem

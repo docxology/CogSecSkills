@@ -519,6 +519,25 @@ def _related_skills_section(related: Sequence[tuple[str, str]]) -> str:
     return "## Related skills\n\n" + "\n".join(lines) + "\n"
 
 
+def _playbooks_section(playbooks: Sequence[tuple[str, str]]) -> str:
+    lines: list[str] = []
+    for playbook_id, title in playbooks:
+        if not playbook_id.strip():
+            continue
+        lines.append(f"- `{playbook_id}` — {title}")
+    if not lines:
+        return ""
+    return "## Playbooks\n\n" + "\n".join(lines) + "\n"
+
+
+def _playbook_map_for_root(
+    root: Path | None,
+) -> Mapping[str, Sequence[tuple[str, str]]]:
+    from cogsecskills.quality.playbooks import playbooks_for_skill_map
+
+    return playbooks_for_skill_map(root)
+
+
 def _related_map_for_definition(
     skill_id: str,
     definition: dict,

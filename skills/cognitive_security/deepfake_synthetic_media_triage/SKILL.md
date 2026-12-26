@@ -90,3 +90,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Voice and Video Impersonation Triage](../../counterintelligence/voice_and_video_impersonation_triage/SKILL.md)
 - [Image & Media Forensics Triage](../../osint_integrity/image_and_media_forensics_triage/SKILL.md)
 - [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)
+
+## Playbooks
+
+- `synthetic_media_triage` — Synthetic Media Triage

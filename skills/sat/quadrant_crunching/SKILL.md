@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Argument Mapping](../../sat/argument_mapping/SKILL.md)
 - [Cross-Impact Matrix](../../sat/cross_impact_matrix/SKILL.md)
 - [Morphological Analysis](../../sat/morphological_analysis/SKILL.md)
+
+## Playbooks
+
+- `morphological_stakeholder_review` — Morphological and Stakeholder Review

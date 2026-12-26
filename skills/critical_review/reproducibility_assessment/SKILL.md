@@ -84,3 +84,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
 - [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
 - [Synthetic Media Provenance Review](../../cognitive_security/synthetic_media_provenance_review/SKILL.md)
+
+## Playbooks
+
+- `ai_model_release_review` — AI Model Release Review
+- `benchmark_claim_review` — Benchmark Claim Review

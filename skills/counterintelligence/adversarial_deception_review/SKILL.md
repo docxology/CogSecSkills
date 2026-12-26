@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
 - [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
 - [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
+
+## Playbooks
+
+- `deception_detection_review` — Deception Detection Review

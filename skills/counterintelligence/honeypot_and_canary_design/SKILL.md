@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Indicators of Deception Analysis](../../counterintelligence/indicators_of_deception_analysis/SKILL.md)
 - [Prebunking & Inoculation Design](../../cognitive_security/prebunking_inoculation_design/SKILL.md)
 - [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
+
+## Playbooks
+
+- `human_source_risk_program` — Human Source Risk Program

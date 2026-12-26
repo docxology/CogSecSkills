@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
 - [Coordinated Inauthentic Behavior Detection](../../information_environment/coordinated_inauthentic_behavior_detection/SKILL.md)
 - [Synthetic Persona Detection](../../information_environment/synthetic_persona_detection/SKILL.md)
+
+## Playbooks
+
+- `platform_amplification_audit` — Platform Amplification Audit

@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Counter-Messaging Strategy](../../cognitive_security/counter_messaging_strategy/SKILL.md)
 - [Epistemic Trust Repair Plan](../../cognitive_security/epistemic_trust_repair_plan/SKILL.md)
 - [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)
+
+## Playbooks
+
+- `election_observation_osint` — Election Observation OSINT

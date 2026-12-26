@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
 - [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+
+## Playbooks
+
+- `verify_viral_claim` — Verify a Viral Claim
