@@ -17,6 +17,8 @@ uv run python -m cogsecskills evals --write
 uv run python -m cogsecskills evals --check
 uv run python -m cogsecskills dashboard --write
 uv run python -m cogsecskills dashboard --check
+uv run python -m cogsecskills scorecard --write
+uv run python -m cogsecskills scorecard --check
 uv run python -m cogsecskills manuscript-assets --write
 uv run python -m cogsecskills manuscript-assets --check
 uv run python -m cogsecskills release-metadata --write

@@ -20,6 +20,7 @@ The complete documentation map. Start with whichever row matches what you need.
 | **See one worked example per skill** | [`skill-worked-examples.md`](skill-worked-examples.md) — generated deterministic local examples for all 156 skills (regenerate: `cogsecskills examples --write`) |
 | **Review offline output fixtures** | [`evaluation-readiness.md`](evaluation-readiness.md) — generated offline review matrix for every scenario (regenerate: `cogsecskills evals --write`) |
 | **Scan the evidence ladder** | [`quality-dashboard.md`](quality-dashboard.md) or [`quality-dashboard.html`](quality-dashboard.html) — generated 156-skill dashboard with quality, scenarios, offline evals, worked examples, harnesses, references, and claim-boundary status |
+| **Assess skill readiness depth** | [`skill-scorecard.md`](skill-scorecard.md) — generated 10-check readiness scorecard over definition depth, coverage, playbooks, and handoffs |
 | **Check release claims** | [`release-claim-matrix.md`](release-claim-matrix.md) — generated local release metadata and claim-boundary matrix |
 | **Review the visual contract** | [`DESIGN.md`](DESIGN.md) — print-first style rules for figures, cover, HTML dashboard, and manuscript tables |
 | **Know the exact rules a skill must satisfy** | [`skill-contract.md`](skill-contract.md) — the conformance contract `validate` enforces |
@@ -88,6 +89,7 @@ python -m cogsecskills scenarios --check  # prove curated defensive scenarios st
 python -m cogsecskills examples --check  # prove generated worked examples are current
 python -m cogsecskills evals --check  # prove offline output-review fixtures are current
 python -m cogsecskills dashboard --check  # prove the generated quality dashboard is current
+python -m cogsecskills scorecard --check  # prove the generated skill readiness scorecard is current
 python -m cogsecskills release-metadata --check  # prove local release metadata is current
 python -m cogsecskills catalogue --check  # prove the generated catalogue is current
 python -m cogsecskills manuscript-assets --check  # prove generated manuscript assets are current

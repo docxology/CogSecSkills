@@ -54,6 +54,10 @@ outputs:
   description: structured annotated report listing each challenge question, the analyst's
     answer, identified weaknesses, alternative explanations, confidence adjustments,
     and recommended revisions
+- name: confidence_calibration_notes
+  type: markdown
+  description: Claim-by-claim comparison of certainty language against the evidence
+    quality and explicit likelihood tiers
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -66,6 +70,8 @@ references:
   (3rd ed.). SAGE/CQ Press.
 - 'Tetlock, P.E., & Gardner, D. (2015). Superforecasting: The Art and Science of Prediction.
   Crown. (Calibration and self-correction disciplines.)'
+- 'National Research Council (2011). Intelligence Analysis for Tomorrow: Advances
+  from the Behavioral and Social Sciences. National Academies Press.'
 defensive_boundary: 'Use Structured Self-Critique only for structured analytic technique
   support: recognize, assess, document, or defend analytic rigor, alternative hypotheses,
   and calibrated judgment. Do not use this skill to force a preferred conclusion,

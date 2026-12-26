@@ -14,6 +14,9 @@ Score each cause on plausibility and impact (1–5 each; multiply for a priority
 ## Step 4 — Document and integrate (write)
 Produce the final failure-modes document. Flag any causes that require a plan revision versus a monitoring posture. Note which assumptions, if broken, would most change the assessment. Archive as a dissent record.
 
+## Step 5 — Build the leading-indicator register (reason, write)
+For each retained failure cause, define an early observable signal, the threshold that triggers action, an owner, and a review cadence. Separate plan revisions from monitoring posture so the record can be acted on later.
+
 ## Evidence requirements
 - For Premortem Analysis, bind each failure cause, plausibility-by-impact score, and proposed mitigation to concrete evidence from the plan or assessment under review and to the assumption it would break, and pair every retained cause with an observable leading indicator, treating any cause that lacks a detectable signal as un-actionable rather than confirmed.
 - For Premortem Analysis, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the failure modes.

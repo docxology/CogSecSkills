@@ -14,6 +14,9 @@ Compare the draft's actual structure, lead, and conclusions against the resolved
 ## Step 4 — Produce worksheet and revision recommendations (write)
 Fill the AIMS worksheet with the four resolved parameters. Write specific, actionable revision recommendations for every misalignment found, citing the paragraph or section that needs revision and explaining why it fails the relevant parameter.
 
+## Step 5 — Confirm alignment and unresolved questions (ask, write)
+Return the resolved worksheet to the requester when ownership of a parameter is in doubt. Record unresolved questions, the substitute assumption used for drafting, and the point at which the product should be revised if the answer changes.
+
 ## Evidence requirements
 - For Customer (AIMS) Checklist, ground each resolved Audience, Issue, Message, and Storyline value in evidence from the tasking directive, draft, or stated consumer context, label any inferred parameter with its basis, and raise targeted clarifying questions for parameters the available evidence cannot settle.
 - For Customer (AIMS) Checklist, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the aims worksheet.

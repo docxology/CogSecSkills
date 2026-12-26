@@ -61,6 +61,10 @@ outputs:
   type: table
   description: Ranked list of sources with rationale, expected yield, reliability
     tier, and access method
+- name: scope_and_approval_record
+  type: table
+  description: Approval trail and explicit in-scope and out-of-scope boundaries for
+    each collection method
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -71,6 +75,8 @@ references:
 - NATO (2016). Open Source Intelligence Handbook. NATO Open Source Intelligence Reader.
 - Heuer, R. J., & Pherson, R. H. (2021). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). CQ Press.
+- 'U.S. Department of Defense (2014). Joint Publication 2-0: Joint Intelligence. Department
+  of Defense.'
 defensive_boundary: 'Use Collection Plan Design only for OSINT integrity and source-verification
   defense: recognize, assess, document, or defend source provenance, privacy, chain
   of custody, and public-source accountability. Do not use this skill to dox, deanonymize,

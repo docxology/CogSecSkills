@@ -14,6 +14,9 @@ Review the chain for missing handling events, undocumented transfers, or time ga
 ## Step 4 — Produce custody log and integrity summary (write)
 Write the structured custody table and a narrative summary that acknowledges gaps, explains their cause, and recommends remediation steps (re-collection, additional archiving, or explicit uncertainty disclosure).
 
+## Step 5 — Document gap remediation decisions (reason, write)
+For each gap or anomaly, decide whether to re-collect, add an archival copy, or disclose the limitation. Record the decision, rationale, and owner in the custody log so later reviewers can distinguish intentional handling from missing records.
+
 ## Evidence requirements
 - For Chain-of-Custody Documentation, bind every custody-log row and integrity-summary statement to concrete evidence — the actual collection timestamp, source identifier, computed hash, or persistent-archive record for that specific artifact — and where a handling step is undocumented, label it an explicit gap rather than presenting an unsupported entry as verified custody.
 - For Chain-of-Custody Documentation, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the custody log.

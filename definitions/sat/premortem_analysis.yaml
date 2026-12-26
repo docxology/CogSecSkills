@@ -38,6 +38,10 @@ outputs:
   type: markdown
   description: Ranked failure causes, each with a plausibility x impact score, a leading
     indicator to watch for, and a mitigation or hedge
+- name: leading_indicator_register
+  type: table
+  description: Observable early-warning indicators, owners, thresholds, and monitoring
+    cadence for high-priority failure causes
 references:
 - Klein, G. (2007). Performing a Project Premortem. Harvard Business Review, 85(9),
   18–19.
@@ -45,6 +49,9 @@ references:
   Analysis (3rd ed.). SAGE/CQ Press. Chapter: Premortem Analysis.'
 - 'Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux. Chapter
   24: The Engine of Capitalism.'
+- 'Mitchell, D. J., Russo, J. E., & Pennington, N. (1989). Back to the future: Temporal
+  perspective in the explanation of events. Journal of Behavioral Decision Making,
+  2(1), 25-38.'
 when_to_use:
 - a plan or analytic conclusion is near commitment and overconfidence, groupthink,
   or authority bias is likely
@@ -93,6 +100,13 @@ workflow_steps:
   text: Produce the final failure-modes document. Flag any causes that require a plan
     revision versus a monitoring posture. Note which assumptions, if broken, would
     most change the assessment. Archive as a dissent record.
+- verbs:
+  - reason
+  - write
+  title: Build the leading-indicator register
+  text: For each retained failure cause, define an early observable signal, the threshold
+    that triggers action, an owner, and a review cadence. Separate plan revisions
+    from monitoring posture so the record can be acted on later.
 anti_criteria:
 - do not soften 'it has failed badly' into 'it might fail' or 'if it were to fail'
   — the subjunctive frame suppresses the dissent the technique is designed to surface

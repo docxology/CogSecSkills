@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "2f4ce2bd605b3ca0d26084f0c90f3af0755ec33cd48bee1aadf25072d5f5c4e7",
+  "binding_sha256": "d4edc75b757bea30d4106305e3f179a9b449ed45430fd5d39777fecc21bb979f",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "be6688a8d48363dd5e20c0a2e47a62b52b5578c25f8c4d95fff1c824be4e8535",
-  "combined_size_bytes": 873416,
+  "combined_sha256": "f4c5154d637d33e0b66c593206f0b3549e73a3fca6407697f8a7bb2d198f6ef8",
+  "combined_size_bytes": 878492,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -39,8 +39,8 @@
     {
       "ordinal": 6,
       "path": "docs/manuscript/05_reproducibility.md",
-      "sha256": "7d8e6e8b634e9033fb42379c2a531a6946b4da787df26923a5838a0aacbe7629",
-      "size_bytes": 6198
+      "sha256": "9f311559495d87c10512c52beb833c41c724e1ba45583566408ea983028bf12e",
+      "size_bytes": 6294
     },
     {
       "ordinal": 7,
@@ -80,42 +80,48 @@
     },
     {
       "ordinal": 13,
-      "path": "docs/manuscript/S01_source_surface.md",
-      "sha256": "d81acf369d42ef2f7103558c98a3de647ad4d5c7a4b3c38b0341fb5ccf577d0f",
-      "size_bytes": 4114
+      "path": "docs/manuscript/12_skill_readiness_scorecard.md",
+      "sha256": "92a7a6c1a4589214da104773e469ad583bcf88494a1ede010bc969734c314e4e",
+      "size_bytes": 3389
     },
     {
       "ordinal": 14,
-      "path": "docs/manuscript/S02_release_manifest.md",
-      "sha256": "b9394006d4ad8aafa3f52cc21db358b9c8500bdb1b610b2945d34ff1b9449ed3",
-      "size_bytes": 5974
+      "path": "docs/manuscript/S01_source_surface.md",
+      "sha256": "354037002eab2eb77bbfbefd10e2901a2a2f0bf0c09b29c2238ac1cb9e17c1d0",
+      "size_bytes": 4363
     },
     {
       "ordinal": 15,
-      "path": "docs/manuscript/S10_skill_catalogue.md",
-      "sha256": "a7b5a794da88264aa87c63c3281f1b9ebc166c35c2e151e1b8a202da2964c8e9",
-      "size_bytes": 752452
+      "path": "docs/manuscript/S02_release_manifest.md",
+      "sha256": "b996769c6595503fb394e10a8af4d2cf29756656b8829aedef9655a7eb45f8d3",
+      "size_bytes": 6158
     },
     {
       "ordinal": 16,
+      "path": "docs/manuscript/S10_skill_catalogue.md",
+      "sha256": "591e0f9dfb5a724d1c09dcc3a58b9640924bf364e6ede7da5bb5ead40424405b",
+      "size_bytes": 753368
+    },
+    {
+      "ordinal": 17,
       "path": "docs/manuscript/S11_skill_metadata_matrix.md",
       "sha256": "f9e29512208a0bf7f364360447cccb4043b0ed42c710441d8fe06f224d69a703",
       "size_bytes": 8445
     },
     {
-      "ordinal": 17,
+      "ordinal": 18,
       "path": "docs/manuscript/98_symbols_glossary.md",
       "sha256": "b76da283be6d4c409b94d32d8fb3a6f42290636fa3a6a685690a4deef5105305",
       "size_bytes": 2367
     },
     {
-      "ordinal": 18,
+      "ordinal": 19,
       "path": "docs/manuscript/99_references.md",
       "sha256": "97ca5cf33d03ce540add04391f9e6a58e0befe2cc0285f45c9346fddedef1907",
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "cd7cdecb1ac7f863c4eec8c6500e05a61bc8cb627366e8627cee4d1ac7c8b5b6",
+  "ordered_inputs_sha256": "c6b28159d35f50b3a177ca83e00911f6458965548129f203e31825f2a106294b",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }

@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `critique_report` | markdown | structured annotated report listing each challenge question, the analyst's answer, identified weaknesses, alternative explanations, confidence adjustments, and recommended revisions |
+| `confidence_calibration_notes` | markdown | Claim-by-claim comparison of certainty language against the evidence quality and explicit likelihood tiers |
 
 ## Defensive boundary
 

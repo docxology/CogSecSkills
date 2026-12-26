@@ -45,6 +45,10 @@ outputs:
   type: markdown
   description: Ranked failure causes, each with a plausibility x impact score, a leading
     indicator to watch for, and a mitigation or hedge
+- name: leading_indicator_register
+  type: table
+  description: Observable early-warning indicators, owners, thresholds, and monitoring
+    cadence for high-priority failure causes
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -57,6 +61,9 @@ references:
   Analysis (3rd ed.). SAGE/CQ Press. Chapter: Premortem Analysis.'
 - 'Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux. Chapter
   24: The Engine of Capitalism.'
+- 'Mitchell, D. J., Russo, J. E., & Pennington, N. (1989). Back to the future: Temporal
+  perspective in the explanation of events. Journal of Behavioral Decision Making,
+  2(1), 25-38.'
 defensive_boundary: 'Use Premortem Analysis only for structured analytic technique
   support: recognize, assess, document, or defend analytic rigor, alternative hypotheses,
   and calibrated judgment. Do not use this skill to force a preferred conclusion,

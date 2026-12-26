@@ -48,6 +48,10 @@ outputs:
   description: structured annotated report listing each challenge question, the analyst's
     answer, identified weaknesses, alternative explanations, confidence adjustments,
     and recommended revisions
+- name: confidence_calibration_notes
+  type: markdown
+  description: Claim-by-claim comparison of certainty language against the evidence
+    quality and explicit likelihood tiers
 references:
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis. 2nd ed. CQ Press. Chapter 8.
@@ -55,6 +59,8 @@ references:
   (3rd ed.). SAGE/CQ Press.
 - 'Tetlock, P.E., & Gardner, D. (2015). Superforecasting: The Art and Science of Prediction.
   Crown. (Calibration and self-correction disciplines.)'
+- 'National Research Council (2011). Intelligence Analysis for Tomorrow: Advances
+  from the Behavioral and Social Sciences. National Academies Press.'
 when_to_use:
 - an analytic product is near-final and is about to be disseminated to decision-makers
 - the analyst suspects she may have relied on a single dominant hypothesis without

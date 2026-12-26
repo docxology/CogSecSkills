@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `provenance_audit_report` | markdown | Structured audit report covering origin, collection methodology, licensing, sampling frame, transformation history, integrity checks, identified limitations, and use/no-use recommendation |
 | `integrity_check_results` | table | Row-level results of automated integrity checks: hash status, schema conformance, duplicate rates, and sampling coverage |
+| `limitation_disclosures` | markdown | Plain-language limitations that must accompany any analytic product using the dataset |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Dataset Provenance Audit to dox, deanonymize, harass, bypass a
 2. **Run integrity and sampling checks** — `exec`, `reason`
 3. **Assess transformation history and fitness for purpose** — `reason`
 4. **Produce the audit report and use recommendation** — `write`
+5. **Specify downstream disclosures and re-audit triggers** — `write`, `reason`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

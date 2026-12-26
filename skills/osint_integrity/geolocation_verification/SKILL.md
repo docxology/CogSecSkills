@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `geolocation_assessment` | markdown | Structured report: candidate location(s) with confidence level, corroborating features, contradictory signals, and methodology notes |
+| `methodology_and_evidence_notes` | markdown | Reproducible reference-source list, anchor match table, shadow-angle calculation, and alternative-location notes |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Geolocation Verification to dox, deanonymize, harass, bypass a
 2. **Search reference data** — `web`
 3. **Triangulate and cross-check** — `reason`
 4. **Produce assessment report** — `write`
+5. **Record reproducibility checks and alternative candidates** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

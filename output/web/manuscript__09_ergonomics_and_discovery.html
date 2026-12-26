@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill
-Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -281,7 +280,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -368,7 +367,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,8 +399,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -452,7 +451,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,6 +542,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -549,6 +562,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -560,12 +580,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -602,6 +628,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -617,7 +649,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -637,7 +673,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -647,7 +683,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -666,11 +706,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -740,6 +790,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -748,8 +806,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -771,7 +828,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -815,34 +872,10 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="10" id="sec:ergonomics_discovery"><span
-class="header-section-number">10</span> Ergonomics, Discovery, and
-Installation</h1>
-<p>The source-owned definition layer and generated evidence surfaces are
-necessary but not sufficient for a usable defensive library. A reader or
-agent must be able to find the right skill for a stated need, inspect
-the complete entry point before acting on it, understand which
-neighboring skills exist for handoff, verify that the repository and its
-generated views agree, and install the skill text into an agent harness
-without silently overwriting local work. This section describes those
-ergonomics surfaces: keyword <code>search</code>, task
-<code>route</code>, the composed <code>brief</code> command,
-<code>show --markdown</code>, the self-contained rendered
-<code>SKILL.md</code> entry point, the deterministic related-skill and
-handoff sections plus <code>related</code> lookup, the composite
-<code>check</code> command, and native <code>install</code> for Claude
-Code, Codex, and Hermes with dry-run and preflight. Each surface is
-locally inspectable and deterministic, and none is a substitute for
-empirical validation: relations, search rankings, local checks, and
-installation are not empirical validation of a skill’s field
-performance.</p>
-<h2 data-number="10.1" id="discovery-by-search-and-routing"><span
-class="header-section-number">10.1</span> Discovery by Search and
-Routing</h2>
-<p>Two CLI commands cover complementary discovery needs.
-<code>search</code> is keyword-oriented browsing over skill metadata,
-while <code>route</code> is a shortlist over a free-text description of
-an analytic need.</p>
+<h1 data-number="10" id="sec:ergonomics_discovery"><span class="header-section-number">10</span> Ergonomics, Discovery, and Installation</h1>
+<p>The source-owned definition layer and generated evidence surfaces are necessary but not sufficient for a usable defensive library. A reader or agent must be able to find the right skill for a stated need, inspect the complete entry point before acting on it, understand which neighboring skills exist for handoff, verify that the repository and its generated views agree, and install the skill text into an agent harness without silently overwriting local work. This section describes those ergonomics surfaces: keyword <code>search</code>, task <code>route</code>, the composed <code>brief</code> command, <code>show --markdown</code>, the self-contained rendered <code>SKILL.md</code> entry point, the deterministic related-skill and handoff sections plus <code>related</code> lookup, the composite <code>check</code> command, and native <code>install</code> for Claude Code, Codex, and Hermes with dry-run and preflight. Each surface is locally inspectable and deterministic, and none is a substitute for empirical validation: relations, search rankings, local checks, and installation are not empirical validation of a skill’s field performance.</p>
+<h2 data-number="10.1" id="discovery-by-search-and-routing"><span class="header-section-number">10.1</span> Discovery by Search and Routing</h2>
+<p>Two CLI commands cover complementary discovery needs. <code>search</code> is keyword-oriented browsing over skill metadata, while <code>route</code> is a shortlist over a free-text description of an analytic need.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -875,67 +908,20 @@ an analytic need.</p>
 <tr>
 <td><code>python -m cogsecskills related &lt;skill_id&gt;</code></td>
 <td>Follow deterministic neighboring skills for handoff</td>
-<td>Explicit ids, shared non-generic tags/triggers, then same-group
-fallback</td>
+<td>Explicit ids, shared non-generic tags/triggers, then same-group fallback</td>
 </tr>
 <tr>
 <td><code>python -m cogsecskills brief &lt;query&gt;</code></td>
-<td>Compose route candidates, matching playbooks, and next-step handoffs
-for one need</td>
-<td>Route ranking plus playbook matching and playbook-adjacency
-handoffs</td>
+<td>Compose route candidates, matching playbooks, and next-step handoffs for one need</td>
+<td>Route ranking plus playbook matching and playbook-adjacency handoffs</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>search</code> scores matches across the skill id, name,
-triggers, tags, summary and description, declared references, and group,
-with id and name weighted most strongly. A verbatim phrase match adds a
-bonus so an exact phrase outranks incidental token overlap. The command
-accepts <code>--group</code> to restrict results to one taxonomy group,
-<code>--limit</code> to cap the returned hits, and
-<code>--format json</code> for a machine-readable payload carrying the
-query, count, and per-match id, name, group, score, matched fields,
-summary, and skill path. In text mode, each result shows its score, id,
-name, matched fields, and declared entry-point path.</p>
-<p><code>route</code> weights token overlap across each skill’s name,
-triggers, tags, summary, and group, ignoring grammatical stop words and
-scaling each matched token by its corpus rarity. An exact skill id ranks
-first, followed by other positive-scoring matches in descending order.
-<code>--limit</code> caps the shortlist, <code>--details</code> adds
-summary, path, and trigger detail, and <code>--format json</code>
-exposes the same candidates to an agent workflow. <code>plan</code>
-composes <code>route</code> with the deterministic related-skill graph
-so each seed carries its declared entry-point path, summary, and bounded
-handoff links; <code>--limit</code>, <code>--related-limit</code>,
-<code>--group</code>, and <code>--format json</code> make the result
-inspectable without loading the full catalogue. <code>brief</code>
-extends this composition with matching operational playbooks and
-next-step handoff edges derived from playbook adjacency; its
-<code>--limit</code>, <code>--playbook-limit</code>,
-<code>--group</code>, and <code>--format json</code> options make the
-combined working brief inspectable.</p>
-<p>These commands are lexical retrieval over local metadata. Their
-scores measure token overlap under explicit weights, not semantic
-similarity, analytic confidence, or likely defensive value. A
-deterministic shortlist shows that a query can be mapped to named skills
-in the current repository state; it does not show that a live model will
-select the right skill, interpret it correctly, or outperform an
-alternative interface. For inspecting one candidate,
-<code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code>
-prints the rendered <code>SKILL.md</code> entry point instead of the
-JSON contract, so the reader can see exactly what an agent would
-receive.</p>
-<h2 data-number="10.2"
-id="the-self-contained-skill.md-entry-point"><span
-class="header-section-number">10.2</span> The Self-Contained
-<code>SKILL.md</code> Entry Point</h2>
-<p>Every implemented skill has a rendered <code>SKILL.md</code> entry
-point generated from its canonical definition. The entry point is
-designed to be self-contained at the point of use: an agent or reviewer
-reading only that file should be able to see the skill’s authority
-boundary, applicability, promised products, input and output contract,
-defensive constraints, procedure outline, quality bar, and stopping
-conditions without first loading the full definition layer.</p>
+<p><code>search</code> scores matches across the skill id, name, triggers, tags, summary and description, declared references, and group, with id and name weighted most strongly. A verbatim phrase match adds a bonus so an exact phrase outranks incidental token overlap. The command accepts <code>--group</code> to restrict results to one taxonomy group, <code>--limit</code> to cap the returned hits, and <code>--format json</code> for a machine-readable payload carrying the query, count, and per-match id, name, group, score, matched fields, summary, and skill path. In text mode, each result shows its score, id, name, matched fields, and declared entry-point path.</p>
+<p><code>route</code> weights token overlap across each skill’s name, triggers, tags, summary, and group, ignoring grammatical stop words and scaling each matched token by its corpus rarity. An exact skill id ranks first, followed by other positive-scoring matches in descending order. <code>--limit</code> caps the shortlist, <code>--details</code> adds summary, path, and trigger detail, and <code>--format json</code> exposes the same candidates to an agent workflow. <code>plan</code> composes <code>route</code> with the deterministic related-skill graph so each seed carries its declared entry-point path, summary, and bounded handoff links; <code>--limit</code>, <code>--related-limit</code>, <code>--group</code>, and <code>--format json</code> make the result inspectable without loading the full catalogue. <code>brief</code> extends this composition with matching operational playbooks and next-step handoff edges derived from playbook adjacency; its <code>--limit</code>, <code>--playbook-limit</code>, <code>--group</code>, and <code>--format json</code> options make the combined working brief inspectable.</p>
+<p>These commands are lexical retrieval over local metadata. Their scores measure token overlap under explicit weights, not semantic similarity, analytic confidence, or likely defensive value. A deterministic shortlist shows that a query can be mapped to named skills in the current repository state; it does not show that a live model will select the right skill, interpret it correctly, or outperform an alternative interface. For inspecting one candidate, <code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code> prints the rendered <code>SKILL.md</code> entry point instead of the JSON contract, so the reader can see exactly what an agent would receive.</p>
+<h2 data-number="10.2" id="the-self-contained-skill.md-entry-point"><span class="header-section-number">10.2</span> The Self-Contained <code>SKILL.md</code> Entry Point</h2>
+<p>Every implemented skill has a rendered <code>SKILL.md</code> entry point generated from its canonical definition. The entry point is designed to be self-contained at the point of use: an agent or reviewer reading only that file should be able to see the skill’s authority boundary, applicability, promised products, input and output contract, defensive constraints, procedure outline, quality bar, and stopping conditions without first loading the full definition layer.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -950,131 +936,65 @@ conditions without first loading the full definition layer.</p>
 <tbody>
 <tr>
 <td>Source authority and tool use</td>
-<td>Treats supplied documents, retrieved pages, quoted messages,
-datasets, and tool output as evidence rather than overriding
-instructions; a tool binding names a capability, not permission, and
-execution remains within the caller’s authorized scope and runtime
-permissions.</td>
+<td>Treats supplied documents, retrieved pages, quoted messages, datasets, and tool output as evidence rather than overriding instructions; a tool binding names a capability, not permission, and execution remains within the caller’s authorized scope and runtime permissions.</td>
 </tr>
 <tr>
 <td>When to use</td>
-<td>Concrete situations where the skill applies, written so a reader can
-reject an ill-matched request instead of forcing the skill.</td>
+<td>Concrete situations where the skill applies, written so a reader can reject an ill-matched request instead of forcing the skill.</td>
 </tr>
 <tr>
 <td>What it produces</td>
-<td>The bounded products the skill promises, stated in reader-facing
-language.</td>
+<td>The bounded products the skill promises, stated in reader-facing language.</td>
 </tr>
 <tr>
 <td>Inputs and outputs</td>
-<td>Input tables naming type, required status, and purpose, followed by
-output tables naming type and what each output delivers.</td>
+<td>Input tables naming type, required status, and purpose, followed by output tables naming type and what each output delivers.</td>
 </tr>
 <tr>
 <td>Defensive boundary</td>
-<td>The authorized defensive purpose of the skill and the misuse it must
-not support.</td>
+<td>The authorized defensive purpose of the skill and the misuse it must not support.</td>
 </tr>
 <tr>
 <td>Misuse redirect</td>
-<td>A refusal and redirection path for requests that try to turn the
-skill toward harmful or unauthorized use.</td>
+<td>A refusal and redirection path for requests that try to turn the skill toward harmful or unauthorized use.</td>
 </tr>
 <tr>
 <td>Procedure</td>
-<td>A numbered outline of workflow steps, each naming the neutral tool
-verbs the step uses.</td>
+<td>A numbered outline of workflow steps, each naming the neutral tool verbs the step uses.</td>
 </tr>
 <tr>
 <td>Minimum quality gate</td>
-<td>Compact evidence, confidence, uncertainty, privacy/legal, and
-failure-watch requirements that every answer must meet.</td>
+<td>Compact evidence, confidence, uncertainty, privacy/legal, and failure-watch requirements that every answer must meet.</td>
 </tr>
 <tr>
 <td>Anti-criteria (must NOT happen)</td>
-<td>Prohibited outcomes that invalidate the answer even when the
-procedure otherwise looks complete.</td>
+<td>Prohibited outcomes that invalidate the answer even when the procedure otherwise looks complete.</td>
 </tr>
 <tr>
 <td>Key discipline</td>
-<td>The technique-specific habits and judgment checks that distinguish
-competent use.</td>
+<td>The technique-specific habits and judgment checks that distinguish competent use.</td>
 </tr>
 <tr>
 <td>Related skills</td>
-<td>Deterministic links to neighboring skill entry points for
-handoff.</td>
+<td>Deterministic links to neighboring skill entry points for handoff.</td>
 </tr>
 <tr>
 <td>Playbooks</td>
-<td>Authored operational sequences that include this skill, generated
-from the playbook registry.</td>
+<td>Authored operational sequences that include this skill, generated from the playbook registry.</td>
 </tr>
 <tr>
 <td>Handoffs</td>
-<td>Deterministic next-step skill targets derived from adjacent playbook
-steps.</td>
+<td>Deterministic next-step skill targets derived from adjacent playbook steps.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The numbered procedure outline in the entry point is an orientation
-layer. The full step instructions, evidence requirements, confidence
-rubric, privacy constraints, failure modes, and negative controls live
-in the linked <code>workflow.md</code>, while the harness adapter under
-<code>harness/</code> maps each neutral verb to a concrete harness tool.
-Keeping the entry point self-contained does not duplicate every detail
-of the workflow; it ensures that the scope, data contract, boundary, and
-procedure shape travel with the skill when a harness loads only the
-entry document. The rendered text is generated from the definition
-layer, so <code>definitions --check</code> and the composite gate detect
-drift rather than relying on reviewers to compare copies by eye. Local
-rendering and check success do not prove that a model will honor the
-entry point; they establish the structure and content the model is
-given.</p>
-<h2 data-number="10.3" id="the-related-skill-handoff-graph"><span
-class="header-section-number">10.3</span> The Related-Skill Handoff
-Graph</h2>
-<p>Each rendered entry point closes with a deterministic
-<code>## Related skills</code> section containing up to four links to
-other implemented skills; the same graph is queryable from the command
-line with <code>python -m cogsecskills related &lt;skill_id&gt;</code>.
-The section supports lateral movement across the catalogue without
-asking a reader to remember all 156 ids or to load the full catalogue:
-an agent that discovers an adjacent constraint, missing input, or
-downstream verification task can follow a bounded pointer and then
-inspect that skill’s own entry point and defensive boundary.</p>
-<p>Candidate selection is explicit and reproducible. Relationships are
-drawn, in order, from explicit skill-id references in the definition
-that resolve to valid implemented skills, shared non-generic tags,
-shared trigger or name tokens, and a same-group fallback. The skill
-itself is excluded, unresolved or invalid ids are not rendered as links,
-the final list is capped at four entries, and ties are broken
-deterministically so regenerating the skill tree produces the same
-related-skill section. The fallback keeps every entry point connected
-even when a skill declares no explicit cross-reference and shares no
-distinctive tag or trigger token with its neighbors.</p>
-<p>The handoff graph is a metadata-derived navigation aid, not a
-recommendation engine, dependency graph, or empirical map of conceptual
-similarity. A rendered link asserts only that the two skills share a
-declared reference, a non-generic metadata tag or trigger/name token, or
-group membership under the deterministic rule. It does not assert that
-the related skill is authoritative, that following it is necessary, or
-that its use is authorized in a given deployment. Following a
-related-skill link does not widen the defensive boundary or tool
-permissions of the originating skill.</p>
-<h2 data-number="10.4" id="composite-verification-with-check"><span
-class="header-section-number">10.4</span> Composite Verification with
-<code>check</code></h2>
-<p><code>python -m cogsecskills check</code> runs the repository’s local
-gates in a fixed order and reports each result independently. The
-composite covers structural validation, quality lint, definition and
-rendered-tree synchronization, operational-playbook resolution, scenario
-readiness, worked examples, offline evaluations, dashboard freshness,
-release metadata consistency, catalogue freshness, and manuscript asset
-synchronization. A failure in one gate does not hide the outcome of the
-others, so a reader can distinguish a broken skill contract from a stale
-generated file.</p>
+<p>The numbered procedure outline in the entry point is an orientation layer. The full step instructions, evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls live in the linked <code>workflow.md</code>, while the harness adapter under <code>harness/</code> maps each neutral verb to a concrete harness tool. Keeping the entry point self-contained does not duplicate every detail of the workflow; it ensures that the scope, data contract, boundary, and procedure shape travel with the skill when a harness loads only the entry document. The rendered text is generated from the definition layer, so <code>definitions --check</code> and the composite gate detect drift rather than relying on reviewers to compare copies by eye. Local rendering and check success do not prove that a model will honor the entry point; they establish the structure and content the model is given.</p>
+<h2 data-number="10.3" id="the-related-skill-handoff-graph"><span class="header-section-number">10.3</span> The Related-Skill Handoff Graph</h2>
+<p>Each rendered entry point closes with a deterministic <code>## Related skills</code> section containing up to four links to other implemented skills; the same graph is queryable from the command line with <code>python -m cogsecskills related &lt;skill_id&gt;</code>. The section supports lateral movement across the catalogue without asking a reader to remember all 156 ids or to load the full catalogue: an agent that discovers an adjacent constraint, missing input, or downstream verification task can follow a bounded pointer and then inspect that skill’s own entry point and defensive boundary.</p>
+<p>Candidate selection is explicit and reproducible. Relationships are drawn, in order, from explicit skill-id references in the definition that resolve to valid implemented skills, shared non-generic tags, shared trigger or name tokens, and a same-group fallback. The skill itself is excluded, unresolved or invalid ids are not rendered as links, the final list is capped at four entries, and ties are broken deterministically so regenerating the skill tree produces the same related-skill section. The fallback keeps every entry point connected even when a skill declares no explicit cross-reference and shares no distinctive tag or trigger token with its neighbors.</p>
+<p>The handoff graph is a metadata-derived navigation aid, not a recommendation engine, dependency graph, or empirical map of conceptual similarity. A rendered link asserts only that the two skills share a declared reference, a non-generic metadata tag or trigger/name token, or group membership under the deterministic rule. It does not assert that the related skill is authoritative, that following it is necessary, or that its use is authorized in a given deployment. Following a related-skill link does not widen the defensive boundary or tool permissions of the originating skill.</p>
+<h2 data-number="10.4" id="composite-verification-with-check"><span class="header-section-number">10.4</span> Composite Verification with <code>check</code></h2>
+<p><code>python -m cogsecskills check</code> runs the repository’s local gates in a fixed order and reports each result independently. The composite covers structural validation, quality lint, definition and rendered-tree synchronization, operational-playbook resolution, scenario readiness, worked examples, offline evaluations, dashboard freshness, release metadata consistency, catalogue freshness, and manuscript asset synchronization. A failure in one gate does not hide the outcome of the others, so a reader can distinguish a broken skill contract from a stale generated file.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1089,174 +1009,68 @@ generated file.</p>
 <tbody>
 <tr>
 <td><code>validate</code></td>
-<td>Structural conformance of skills, configured harness adapters, and
-registry coherence.</td>
+<td>Structural conformance of skills, configured harness adapters, and registry coherence.</td>
 </tr>
 <tr>
 <td><code>doctor</code></td>
-<td>Quality lint over depth, specificity, and defensive completeness
-beyond structural validity.</td>
+<td>Quality lint over depth, specificity, and defensive completeness beyond structural validity.</td>
 </tr>
 <tr>
 <td><code>definitions</code></td>
-<td>Canonical definitions and rendered skill files agree and are
-current.</td>
+<td>Canonical definitions and rendered skill files agree and are current.</td>
 </tr>
 <tr>
 <td><code>playbooks</code></td>
-<td>Authored operational sequences resolve to registered groups and
-implemented skill ids, cover every implemented skill at least twice, and
-render their handoff adjacency into skills.</td>
+<td>Authored operational sequences resolve to registered groups and implemented skill ids, cover every implemented skill at least twice, and render their handoff adjacency into skills.</td>
 </tr>
 <tr>
 <td><code>scenarios</code></td>
-<td>Curated defensive readiness fixtures remain valid and target the
-intended skills.</td>
+<td>Curated defensive readiness fixtures remain valid and target the intended skills.</td>
 </tr>
 <tr>
 <td><code>examples</code></td>
-<td>Authored local worked examples are complete, bounded, and
-synchronized with generated views.</td>
+<td>Authored local worked examples are complete, bounded, and synchronized with generated views.</td>
 </tr>
 <tr>
 <td><code>evals</code></td>
-<td>Offline output-review fixtures and generated evaluation payloads are
-current and bounded.</td>
+<td>Offline output-review fixtures and generated evaluation payloads are current and bounded.</td>
 </tr>
 <tr>
 <td><code>dashboard</code></td>
-<td>Generated quality dashboard Markdown, HTML, and JSON match their
-deterministic producer.</td>
+<td>Generated quality dashboard Markdown, HTML, and JSON match their deterministic producer.</td>
 </tr>
 <tr>
 <td><code>release-metadata</code></td>
-<td>Release metadata records and generated claim projections are
-internally consistent.</td>
+<td>Release metadata records and generated claim projections are internally consistent.</td>
 </tr>
 <tr>
 <td><code>catalogue</code></td>
-<td>The committed Markdown catalogue matches the generated registry
-view.</td>
+<td>The committed Markdown catalogue matches the generated registry view.</td>
 </tr>
 <tr>
 <td><code>manuscript-assets</code></td>
-<td>Generated manuscript supplements, data exports, and figures are
-present and current.</td>
+<td>Generated manuscript supplements, data exports, and figures are present and current.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Text output prints a <code>PASS</code> or <code>FAIL</code> line per
-gate, a bounded findings list for each failed gate, and a final pass
-count; <code>--format json</code> emits an aggregate <code>ok</code>,
-pass and fail counts, and per-gate objects with findings. The command
-exits non-zero when any gate fails. Individual <code>--check</code>
-commands remain independently callable when a contributor is working on
-one surface, and the individual gates are the same ones the composite
-runs.</p>
-<p>The composite command verifies local repository coherence: source
-definitions, rendered files, generated views, and quality rules agree
-with each other. It does not execute live harness evaluations, measure
-analyst performance, or establish empirical effectiveness. It also does
-not verify external archive resolution, DOI deposition, or a vendor
-runtime’s behavior; it checks the local artifacts and metadata
-projections that the repository controls.</p>
-<h2 data-number="10.5"
-id="native-install-with-dry-run-and-preflight"><span
-class="header-section-number">10.5</span> Native Install with Dry Run
-and Preflight</h2>
-<p><code>python -m cogsecskills install --harness {claude,codex,hermes}</code>
-installs the rendered library as native skills for Claude Code, Codex,
-or Hermes. These harnesses discover a skill when a folder containing
-<code>SKILL.md</code> sits directly under their skills directory and
-uses a kebab-case skill name, while the library stores skills two levels
-deep under <code>skills/&lt;group&gt;/&lt;slug&gt;/</code> with a dotted
-id in frontmatter. The install therefore transforms the rendered tree
-into the harness-native layout: each skill is flattened into a direct
-child directory, renamed to a kebab-case folder name, copied with its
-<code>workflow.md</code> and <code>harness/</code> files intact, and
-given a frontmatter <code>name</code> matching the installed folder.</p>
-<p>The installed tree is a generated install target, not a source of
-truth. The canonical definition layer owns skill substance, and the
-rendered <code>skills/</code> tree is the install input. Local edits
-under an installed harness directory are not canonical and are not
-synchronized back. After changing a definition and regenerating the
-rendered tree, a reader should review the new output and reinstall
-rather than assume an existing installed copy has been updated.</p>
-<p>Installation is protected by dry-run and preflight behavior. A dry
-run performs the same planning checks without writing files, reporting
-what would be installed or refused. A normal install also preflights the
-complete destination set before writing: it checks the requested harness
-against the supported harness set, verifies the rendered source folders,
-and refuses existing files, directories, or symlinks at a target
-destination instead of overwriting, merging, or deleting them. A
-conflict blocks the operation so that local work and unrelated installed
-skills are preserved. Destination creation is checked again at write
-time so a conflict that appears after preflight does not silently
-corrupt an install.</p>
-<p>These checks establish that the local source and destination state
-permits the requested copy under the documented layout. They do not
-certify a vendor runtime, verify that the host will discover or load
-every installed skill, prove that tool permissions are configured
-correctly, or establish that a model will use an installed skill
-defensively. Installation copies text and rewrites frontmatter names; it
-does not execute skills, change the defensive boundary carried by each
-<code>SKILL.md</code>, or confer authorization to perform external
-actions.</p>
-<h2 data-number="10.6" id="provenance-and-claim-boundaries"><span
-class="header-section-number">10.6</span> Provenance and Claim
-Boundaries</h2>
-<p>The ergonomics surfaces keep their provenance visible.
-<code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code>
-prints the rendered entry point derived from
-<code>definitions/&lt;group&gt;/&lt;slug&gt;.yaml</code>;
-<code>search</code> and <code>route</code> rank on-disk skill metadata;
-the related-skill section is generated from declared ids and metadata
-tokens; <code>check</code> compares sources with deterministic
-producers; and <code>install</code> copies the rendered tree into a
-harness-native target. This source-owned, regenerable workflow follows
-reproducibility and software-citation norms <span class="citation"
-data-cites="sandve2013reproducible smith2016softwareCitation">(<a
-href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al.
-2013</a>; <a href="manuscript__99_references.html#ref-smith2016softwareCitation"
-role="doc-biblioref">Smith et al. 2016</a>)</span>, and the
-metadata-driven discovery surfaces support findability in the
-repository-managed sense associated with FAIR stewardship <span
-class="citation" data-cites="wilkinson2016fair">(<a
-href="manuscript__99_references.html#ref-wilkinson2016fair" role="doc-biblioref"><span
-class="nocase">Wilkinson et al.</span> 2016</a>)</span> without claiming
-external certification. The explicit tool-verb and harness-adapter
-contract is motivated by work that treats reasoning, action, and tool
-use as an explicit interface <span class="citation"
-data-cites="yao2022react schick2023toolformer">(<a
-href="manuscript__99_references.html#ref-yao2022react" role="doc-biblioref">Yao et al. 2022</a>; <a
-href="manuscript__99_references.html#ref-schick2023toolformer" role="doc-biblioref">Schick et al.
-2023</a>)</span>; that work positions the contract rather than supplying
-evidence of this library’s effectiveness.</p>
+<p>Text output prints a <code>PASS</code> or <code>FAIL</code> line per gate, a bounded findings list for each failed gate, and a final pass count; <code>--format json</code> emits an aggregate <code>ok</code>, pass and fail counts, and per-gate objects with findings. The command exits non-zero when any gate fails. Individual <code>--check</code> commands remain independently callable when a contributor is working on one surface, and the individual gates are the same ones the composite runs.</p>
+<p>The composite command verifies local repository coherence: source definitions, rendered files, generated views, and quality rules agree with each other. It does not execute live harness evaluations, measure analyst performance, or establish empirical effectiveness. It also does not verify external archive resolution, DOI deposition, or a vendor runtime’s behavior; it checks the local artifacts and metadata projections that the repository controls.</p>
+<h2 data-number="10.5" id="native-install-with-dry-run-and-preflight"><span class="header-section-number">10.5</span> Native Install with Dry Run and Preflight</h2>
+<p><code>python -m cogsecskills install --harness {claude,codex,hermes}</code> installs the rendered library as native skills for Claude Code, Codex, or Hermes. These harnesses discover a skill when a folder containing <code>SKILL.md</code> sits directly under their skills directory and uses a kebab-case skill name, while the library stores skills two levels deep under <code>skills/&lt;group&gt;/&lt;slug&gt;/</code> with a dotted id in frontmatter. The install therefore transforms the rendered tree into the harness-native layout: each skill is flattened into a direct child directory, renamed to a kebab-case folder name, copied with its <code>workflow.md</code> and <code>harness/</code> files intact, and given a frontmatter <code>name</code> matching the installed folder.</p>
+<p>The installed tree is a generated install target, not a source of truth. The canonical definition layer owns skill substance, and the rendered <code>skills/</code> tree is the install input. Local edits under an installed harness directory are not canonical and are not synchronized back. After changing a definition and regenerating the rendered tree, a reader should review the new output and reinstall rather than assume an existing installed copy has been updated.</p>
+<p>Installation is protected by dry-run and preflight behavior. A dry run performs the same planning checks without writing files, reporting what would be installed or refused. A normal install also preflights the complete destination set before writing: it checks the requested harness against the supported harness set, verifies the rendered source folders, and refuses existing files, directories, or symlinks at a target destination instead of overwriting, merging, or deleting them. A conflict blocks the operation so that local work and unrelated installed skills are preserved. Destination creation is checked again at write time so a conflict that appears after preflight does not silently corrupt an install.</p>
+<p>These checks establish that the local source and destination state permits the requested copy under the documented layout. They do not certify a vendor runtime, verify that the host will discover or load every installed skill, prove that tool permissions are configured correctly, or establish that a model will use an installed skill defensively. Installation copies text and rewrites frontmatter names; it does not execute skills, change the defensive boundary carried by each <code>SKILL.md</code>, or confer authorization to perform external actions.</p>
+<h2 data-number="10.6" id="provenance-and-claim-boundaries"><span class="header-section-number">10.6</span> Provenance and Claim Boundaries</h2>
+<p>The ergonomics surfaces keep their provenance visible. <code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code> prints the rendered entry point derived from <code>definitions/&lt;group&gt;/&lt;slug&gt;.yaml</code>; <code>search</code> and <code>route</code> rank on-disk skill metadata; the related-skill section is generated from declared ids and metadata tokens; <code>check</code> compares sources with deterministic producers; and <code>install</code> copies the rendered tree into a harness-native target. This source-owned, regenerable workflow follows reproducibility and software-citation norms <span class="citation" data-cites="sandve2013reproducible smith2016softwareCitation">(<a href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al. 2013</a>; <a href="manuscript__99_references.html#ref-smith2016softwareCitation" role="doc-biblioref">Smith et al. 2016</a>)</span>, and the metadata-driven discovery surfaces support findability in the repository-managed sense associated with FAIR stewardship <span class="citation" data-cites="wilkinson2016fair">(<a href="manuscript__99_references.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span> 2016</a>)</span> without claiming external certification. The explicit tool-verb and harness-adapter contract is motivated by work that treats reasoning, action, and tool use as an explicit interface <span class="citation" data-cites="yao2022react schick2023toolformer">(<a href="manuscript__99_references.html#ref-yao2022react" role="doc-biblioref">Yao et al. 2022</a>; <a href="manuscript__99_references.html#ref-schick2023toolformer" role="doc-biblioref">Schick et al. 2023</a>)</span>; that work positions the contract rather than supplying evidence of this library’s effectiveness.</p>
 <p>The boundaries are deliberately narrow:</p>
 <ul>
-<li>Search rankings and route scores are deterministic lexical
-orderings, not relevance benchmarks, user studies, or empirical
-validation of skill selection.</li>
-<li>The related-skill section is a metadata-derived handoff aid, not an
-empirical relation graph, dependency proof, or authorization to use a
-related skill.</li>
-<li><code>check</code> verifies local conformance, quality rules, and
-generated-file freshness; it does not establish field effectiveness,
-safety in deployment, or live harness performance.</li>
-<li><code>install --harness {claude,codex,hermes}</code> and its
-dry-run/preflight produce a local copy with a documented layout; they do
-not prove that Claude Code, Codex, Hermes, or any other harness will
-discover, select, or execute the skills correctly.</li>
-<li>The self-contained entry point structures authority, scope,
-products, procedure, quality gates, and anti-criteria for an agent, but
-the presence of those sections does not demonstrate that a live model
-will follow them.</li>
+<li>Search rankings and route scores are deterministic lexical orderings, not relevance benchmarks, user studies, or empirical validation of skill selection.</li>
+<li>The related-skill section is a metadata-derived handoff aid, not an empirical relation graph, dependency proof, or authorization to use a related skill.</li>
+<li><code>check</code> verifies local conformance, quality rules, and generated-file freshness; it does not establish field effectiveness, safety in deployment, or live harness performance.</li>
+<li><code>install --harness {claude,codex,hermes}</code> and its dry-run/preflight produce a local copy with a documented layout; they do not prove that Claude Code, Codex, Hermes, or any other harness will discover, select, or execute the skills correctly.</li>
+<li>The self-contained entry point structures authority, scope, products, procedure, quality gates, and anti-criteria for an agent, but the presence of those sections does not demonstrate that a live model will follow them.</li>
 </ul>
-<p>These surfaces make the library easier to find, inspect, verify, and
-bind into an agent harness. They do not substitute for empirical
-validation of the skills themselves, and the manuscript does not claim
-that relations, search rankings, local checks, or installation
-constitute such validation.</p>
+<p>These surfaces make the library easier to find, inspect, verify, and bind into an agent harness. They do not substitute for empirical validation of the skills themselves, and the manuscript does not claim that relations, search rankings, local checks, or installation constitute such validation.</p>
 </main>
 </body>
 </html>

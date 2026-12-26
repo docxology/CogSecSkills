@@ -158,6 +158,10 @@ models.
 dashboard for navigation and drift review across scenarios, offline evals,
 worked examples, quality capsules, harnesses, references, and source paths,
 with Markdown, static HTML, and JSON views.
+`python -m cogsecskills scorecard --write` generates a deterministic 156-skill
+readiness scorecard over definition depth, scenario and worked-example
+coverage, playbook participation, and handoff reach, with Markdown and JSON
+views.
 `python -m cogsecskills release-metadata --write` generates the local release
 claim matrix and metadata snapshot without publishing, tagging, or archiving.
 Exact git revision, branch, and dirty-state values are observed at command
@@ -238,6 +242,7 @@ uv run python -m cogsecskills scenarios --routing
 uv run python -m cogsecskills examples --check
 uv run python -m cogsecskills evals --check
 uv run python -m cogsecskills dashboard --check
+uv run python -m cogsecskills scorecard --check
 uv run python -m cogsecskills release-metadata --check
 uv run python -m cogsecskills catalogue --check
 uv run python -m cogsecskills manuscript-assets --check
@@ -259,6 +264,7 @@ uv run python -m cogsecskills catalogue --markdown --output docs/catalogue.md
 uv run python -m cogsecskills examples --write
 uv run python -m cogsecskills evals --write
 uv run python -m cogsecskills dashboard --write
+uv run python -m cogsecskills scorecard --write
 uv run python -m cogsecskills release-metadata --write
 
 # Regenerate manuscript supplements and figures from the live library
@@ -301,7 +307,9 @@ For bounded examples, see
 For claim discipline, see [`docs/claim-boundaries.md`](docs/claim-boundaries.md).
 For the generated quality dashboard, see
 [`docs/quality-dashboard.md`](docs/quality-dashboard.md) and
-[`docs/quality-dashboard.html`](docs/quality-dashboard.html). Visual style rules
+[`docs/quality-dashboard.html`](docs/quality-dashboard.html). For the generated
+skill readiness scorecard, see [`docs/skill-scorecard.md`](docs/skill-scorecard.md).
+Visual style rules
 for generated figures, the cover image, dashboard pages, and manuscript tables
 live in [`DESIGN.md`](docs/DESIGN.md).
 

@@ -56,12 +56,18 @@ outputs:
   type: markdown
   description: Narrative assessment of chain completeness, any gaps or anomalies,
     and recommendations for remediation
+- name: hash_manifest
+  type: table
+  description: Per-artifact SHA-256 manifest that allows third-party verification
+    of collection-time integrity
 references:
 - 'Casey, E. (2011). Digital Evidence and Computer Crime: Forensic Science, Computers,
   and the Internet. Academic Press.'
 - Toler, A. & Koenig, S. (2020). Bellingcat's Chain of Custody Guidelines. Bellingcat.
 - SWGDE (2016). Best Practices for Computer Forensic Acquisitions. Scientific Working
   Group on Digital Evidence.
+- ISO/IEC 27037:2012. Guidelines for identification, collection, acquisition and preservation
+  of digital evidence. International Organization for Standardization.
 when_to_use:
 - Before sharing OSINT findings with legal, journalistic, or institutional decision-makers
   who may face adversarial challenge
@@ -110,6 +116,13 @@ workflow_steps:
   text: Write the structured custody table and a narrative summary that acknowledges
     gaps, explains their cause, and recommends remediation steps (re-collection, additional
     archiving, or explicit uncertainty disclosure).
+- verbs:
+  - reason
+  - write
+  title: Document gap remediation decisions
+  text: For each gap or anomaly, decide whether to re-collect, add an archival copy,
+    or disclose the limitation. Record the decision, rationale, and owner in the custody
+    log so later reviewers can distinguish intentional handling from missing records.
 anti_criteria:
 - Do not backfill hashes after files have been processed, converted, or shared — only
   original-capture hashes have integrity value

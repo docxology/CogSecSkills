@@ -56,6 +56,10 @@ outputs:
   type: markdown
   description: Binary promotion decision (promote / hold) with documented rationale,
     confidence level, and conditions for future promotion if currently held
+- name: independent_source_register
+  type: table
+  description: Source-by-source origin and independence ledger with common-root and
+    amplification findings
 references:
 - Heuer, R. J. & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis (2nd ed.). CQ Press. [Source evaluation and corroboration]
@@ -63,6 +67,8 @@ references:
   Draft News.
 - 'Wardle, C. & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
   Framework. Council of Europe.'
+- 'UNESCO (2019). Journalism, ''Fake News'' & Disinformation: Handbook for Journalism
+  Education and Training. UNESCO.'
 when_to_use:
 - Before any OSINT claim is promoted from raw collection to an analytic product or
   shared finding
@@ -118,6 +124,13 @@ workflow_steps:
   text: Write the corroboration assessment table and the promotion decision with tier,
     rationale, confidence level, and — if held — the specific evidence that would
     warrant promotion. Record conditions under which the hold should be revisited.
+- verbs:
+  - reason
+  - write
+  title: Define conditions for revisiting the hold
+  text: For every held claim, record the specific independent evidence, new source
+    origin, or correction that would warrant promotion. Assign an owner and review
+    trigger so the hold is a documented waiting state rather than an indefinite judgment.
 anti_criteria:
 - Do not treat multiple outlets reporting the same claim as independent corroboration
   if they can be traced to a single originating source

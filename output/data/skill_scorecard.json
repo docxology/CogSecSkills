@@ -1,0 +1,6010 @@
+{
+  "summary": {
+    "skills": 156,
+    "groups": 7,
+    "score_max": 10,
+    "total_points": 1395,
+    "max_points": 1560,
+    "average_score": 8.94,
+    "bands": {
+      "deep": 38,
+      "solid": 118,
+      "core": 0,
+      "thin": 0
+    },
+    "criteria": {
+      "references": {
+        "label": ">= 4 references",
+        "passed": 110,
+        "total": 156,
+        "percent": 70.5
+      },
+      "workflow_steps": {
+        "label": ">= 5 workflow steps",
+        "passed": 128,
+        "total": 156,
+        "percent": 82.1
+      },
+      "outputs": {
+        "label": ">= 3 outputs",
+        "passed": 74,
+        "total": 156,
+        "percent": 47.4
+      },
+      "inputs": {
+        "label": ">= 2 inputs",
+        "passed": 156,
+        "total": 156,
+        "percent": 100.0
+      },
+      "triggers": {
+        "label": ">= 5 triggers",
+        "passed": 156,
+        "total": 156,
+        "percent": 100.0
+      },
+      "scenario": {
+        "label": ">= 1 scenario fixture",
+        "passed": 156,
+        "total": 156,
+        "percent": 100.0
+      },
+      "worked_example": {
+        "label": "worked example present",
+        "passed": 156,
+        "total": 156,
+        "percent": 100.0
+      },
+      "playbook_depth": {
+        "label": ">= 2 playbook memberships",
+        "passed": 156,
+        "total": 156,
+        "percent": 100.0
+      },
+      "handoff": {
+        "label": "outgoing handoff target",
+        "passed": 147,
+        "total": 156,
+        "percent": 94.2
+      },
+      "quality_capsule": {
+        "label": "complete quality capsule",
+        "passed": 156,
+        "total": 156,
+        "percent": 100.0
+      }
+    }
+  },
+  "bands": [
+    {
+      "id": "deep",
+      "minimum_score": 10,
+      "description": "All ten readiness checks satisfied."
+    },
+    {
+      "id": "solid",
+      "minimum_score": 8,
+      "description": "Eight or nine checks satisfied; minor depth gaps."
+    },
+    {
+      "id": "core",
+      "minimum_score": 7,
+      "description": "Seven checks satisfied; one or more depth gaps to review."
+    },
+    {
+      "id": "thin",
+      "minimum_score": 0,
+      "description": "Six or fewer checks satisfied; prioritize definition depth."
+    }
+  ],
+  "groups": [
+    {
+      "group": "cognitive_security",
+      "skills": 36,
+      "average_score": 9.08,
+      "bands": {
+        "deep": 9,
+        "solid": 27,
+        "core": 0,
+        "thin": 0
+      },
+      "criteria": {
+        "references": 30,
+        "workflow_steps": 26,
+        "outputs": 19,
+        "inputs": 36,
+        "triggers": 36,
+        "scenario": 36,
+        "worked_example": 36,
+        "playbook_depth": 36,
+        "handoff": 36,
+        "quality_capsule": 36
+      }
+    },
+    {
+      "group": "counterintelligence",
+      "skills": 14,
+      "average_score": 8.64,
+      "bands": {
+        "deep": 4,
+        "solid": 10,
+        "core": 0,
+        "thin": 0
+      },
+      "criteria": {
+        "references": 8,
+        "workflow_steps": 11,
+        "outputs": 4,
+        "inputs": 14,
+        "triggers": 14,
+        "scenario": 14,
+        "worked_example": 14,
+        "playbook_depth": 14,
+        "handoff": 14,
+        "quality_capsule": 14
+      }
+    },
+    {
+      "group": "critical_review",
+      "skills": 22,
+      "average_score": 8.64,
+      "bands": {
+        "deep": 2,
+        "solid": 20,
+        "core": 0,
+        "thin": 0
+      },
+      "criteria": {
+        "references": 17,
+        "workflow_steps": 19,
+        "outputs": 3,
+        "inputs": 22,
+        "triggers": 22,
+        "scenario": 22,
+        "worked_example": 22,
+        "playbook_depth": 22,
+        "handoff": 19,
+        "quality_capsule": 22
+      }
+    },
+    {
+      "group": "information_environment",
+      "skills": 13,
+      "average_score": 8.69,
+      "bands": {
+        "deep": 2,
+        "solid": 11,
+        "core": 0,
+        "thin": 0
+      },
+      "criteria": {
+        "references": 9,
+        "workflow_steps": 8,
+        "outputs": 6,
+        "inputs": 13,
+        "triggers": 13,
+        "scenario": 13,
+        "worked_example": 13,
+        "playbook_depth": 13,
+        "handoff": 12,
+        "quality_capsule": 13
+      }
+    },
+    {
+      "group": "osint_integrity",
+      "skills": 18,
+      "average_score": 9.22,
+      "bands": {
+        "deep": 7,
+        "solid": 11,
+        "core": 0,
+        "thin": 0
+      },
+      "criteria": {
+        "references": 13,
+        "workflow_steps": 16,
+        "outputs": 12,
+        "inputs": 18,
+        "triggers": 18,
+        "scenario": 18,
+        "worked_example": 18,
+        "playbook_depth": 18,
+        "handoff": 17,
+        "quality_capsule": 18
+      }
+    },
+    {
+      "group": "research_methods",
+      "skills": 11,
+      "average_score": 9.09,
+      "bands": {
+        "deep": 4,
+        "solid": 7,
+        "core": 0,
+        "thin": 0
+      },
+      "criteria": {
+        "references": 10,
+        "workflow_steps": 9,
+        "outputs": 6,
+        "inputs": 11,
+        "triggers": 11,
+        "scenario": 11,
+        "worked_example": 11,
+        "playbook_depth": 11,
+        "handoff": 9,
+        "quality_capsule": 11
+      }
+    },
+    {
+      "group": "sat",
+      "skills": 42,
+      "average_score": 9.0,
+      "bands": {
+        "deep": 10,
+        "solid": 32,
+        "core": 0,
+        "thin": 0
+      },
+      "criteria": {
+        "references": 23,
+        "workflow_steps": 39,
+        "outputs": 24,
+        "inputs": 42,
+        "triggers": 42,
+        "scenario": 42,
+        "worked_example": 42,
+        "playbook_depth": 42,
+        "handoff": 40,
+        "quality_capsule": 42
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "cognitive_security.agent_tool_manipulation_review",
+      "name": "Agent Tool Manipulation Review",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-agent-tool-manipulation-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/agent_tool_manipulation_review.yaml"
+    },
+    {
+      "id": "cognitive_security.agentic_memory_poisoning_review",
+      "name": "Agentic Memory Poisoning Review",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-agentic-memory-poisoning-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/agentic_memory_poisoning_review.yaml"
+    },
+    {
+      "id": "cognitive_security.ai_generated_text_triage",
+      "name": "AI-Generated Text Triage",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-ai-generated-text-triage-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/ai_generated_text_triage.yaml"
+    },
+    {
+      "id": "cognitive_security.algorithmic_feed_manipulation_review",
+      "name": "Algorithmic Feed Manipulation Review",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-algorithmic-feed-manipulation-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/algorithmic_feed_manipulation_review.yaml"
+    },
+    {
+      "id": "cognitive_security.astroturfing_detection",
+      "name": "Astroturfing Detection",
+      "group": "cognitive_security",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-astroturfing-detection-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/astroturfing_detection.yaml"
+    },
+    {
+      "id": "cognitive_security.attack_surface_of_belief_mapping",
+      "name": "Belief Attack-Surface Mapping",
+      "group": "cognitive_security",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-attack-surface-of-belief-mapping-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/attack_surface_of_belief_mapping.yaml"
+    },
+    {
+      "id": "cognitive_security.audience_vulnerability_segmentation",
+      "name": "Audience Vulnerability Segmentation",
+      "group": "cognitive_security",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-audience-vulnerability-segmentation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/audience_vulnerability_segmentation.yaml"
+    },
+    {
+      "id": "cognitive_security.cognitive_attack_kill_chain",
+      "name": "Cognitive Attack Kill Chain",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-cognitive-attack-kill-chain-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/cognitive_attack_kill_chain.yaml"
+    },
+    {
+      "id": "cognitive_security.cognitive_bias_audit",
+      "name": "Cognitive Bias Audit",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-cognitive-bias-audit-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/cognitive_bias_audit.yaml"
+    },
+    {
+      "id": "cognitive_security.counter_messaging_strategy",
+      "name": "Counter-Messaging Strategy",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 6,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 4,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-counter-messaging-strategy-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/counter_messaging_strategy.yaml"
+    },
+    {
+      "id": "cognitive_security.deepfake_synthetic_media_triage",
+      "name": "Deepfake & Synthetic Media Triage",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 6,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-deepfake-synthetic-media-triage-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/deepfake_synthetic_media_triage.yaml"
+    },
+    {
+      "id": "cognitive_security.disinformation_campaign_analysis",
+      "name": "Disinformation Campaign Analysis",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 7,
+      "workflow_steps": 7,
+      "outputs": 3,
+      "inputs": 4,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-disinformation-campaign-analysis-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/disinformation_campaign_analysis.yaml"
+    },
+    {
+      "id": "cognitive_security.election_narrative_threat_assessment",
+      "name": "Election Narrative Threat Assessment",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-election-narrative-threat-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/election_narrative_threat_assessment.yaml"
+    },
+    {
+      "id": "cognitive_security.emotional_manipulation_analysis",
+      "name": "Emotional Manipulation Analysis",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-emotional-manipulation-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/emotional_manipulation_analysis.yaml"
+    },
+    {
+      "id": "cognitive_security.epistemic_security_posture_review",
+      "name": "Epistemic Security Posture Review",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-epistemic-security-posture-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/epistemic_security_posture_review.yaml"
+    },
+    {
+      "id": "cognitive_security.epistemic_trust_repair_plan",
+      "name": "Epistemic Trust Repair Plan",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-epistemic-trust-repair-plan-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/epistemic_trust_repair_plan.yaml"
+    },
+    {
+      "id": "cognitive_security.framing_and_priming_analysis",
+      "name": "Framing & Priming Analysis",
+      "group": "cognitive_security",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-framing-and-priming-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/framing_and_priming_analysis.yaml"
+    },
+    {
+      "id": "cognitive_security.health_misinformation_assessment",
+      "name": "Health Misinformation Assessment",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-health-misinformation-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/health_misinformation_assessment.yaml"
+    },
+    {
+      "id": "cognitive_security.indirect_prompt_injection_triage",
+      "name": "Indirect Prompt Injection Triage",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-indirect-prompt-injection-triage-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/indirect_prompt_injection_triage.yaml"
+    },
+    {
+      "id": "cognitive_security.influence_operation_mapping",
+      "name": "Influence Operation Mapping",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-influence-operation-mapping-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/influence_operation_mapping.yaml"
+    },
+    {
+      "id": "cognitive_security.information_laundering_tracing",
+      "name": "Information Laundering Tracing",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-information-laundering-tracing-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/information_laundering_tracing.yaml"
+    },
+    {
+      "id": "cognitive_security.information_provenance_tracing",
+      "name": "Information Provenance Tracing",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-information-provenance-tracing-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/information_provenance_tracing.yaml"
+    },
+    {
+      "id": "cognitive_security.logical_fallacy_detection",
+      "name": "Logical Fallacy Detection",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-logical-fallacy-detection-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/logical_fallacy_detection.yaml"
+    },
+    {
+      "id": "cognitive_security.manipulation_technique_identification",
+      "name": "Manipulation Technique Identification",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 6,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-manipulation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/manipulation_technique_identification.yaml"
+    },
+    {
+      "id": "cognitive_security.media_literacy_assessment",
+      "name": "Media Literacy Assessment",
+      "group": "cognitive_security",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-media-literacy-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/media_literacy_assessment.yaml"
+    },
+    {
+      "id": "cognitive_security.narrative_threat_assessment",
+      "name": "Narrative Threat Assessment",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 6,
+      "workflow_steps": 8,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-narrative-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/narrative_threat_assessment.yaml"
+    },
+    {
+      "id": "cognitive_security.prebunking_inoculation_design",
+      "name": "Prebunking & Inoculation Design",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 3,
+      "inputs": 4,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-inoculation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/prebunking_inoculation_design.yaml"
+    },
+    {
+      "id": "cognitive_security.prompt_injection_risk_assessment",
+      "name": "Prompt Injection Risk Assessment",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-prompt-injection-risk-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/prompt_injection_risk_assessment.yaml"
+    },
+    {
+      "id": "cognitive_security.propaganda_technique_classification",
+      "name": "Propaganda Technique Classification",
+      "group": "cognitive_security",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 7,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-propaganda-technique-classification-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/propaganda_technique_classification.yaml"
+    },
+    {
+      "id": "cognitive_security.resilience_metrics_design",
+      "name": "Resilience Metrics Design",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps"
+      ],
+      "references": 6,
+      "workflow_steps": 4,
+      "outputs": 3,
+      "inputs": 4,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-resilience-metrics-design-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/resilience_metrics_design.yaml"
+    },
+    {
+      "id": "cognitive_security.rumor_and_virality_assessment",
+      "name": "Rumor & Virality Assessment",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 4,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-rumor-and-virality-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/rumor_and_virality_assessment.yaml"
+    },
+    {
+      "id": "cognitive_security.social_engineering_pretext_review",
+      "name": "Social Engineering Pretext Review",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-social-engineering-pretext-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/social_engineering_pretext_review.yaml"
+    },
+    {
+      "id": "cognitive_security.source_credibility_evaluation",
+      "name": "Source Credibility Evaluation",
+      "group": "cognitive_security",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 8,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-source-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/source_credibility_evaluation.yaml"
+    },
+    {
+      "id": "cognitive_security.synthetic_media_provenance_review",
+      "name": "Synthetic Media Provenance Review",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-synthetic-media-provenance-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/synthetic_media_provenance_review.yaml"
+    },
+    {
+      "id": "cognitive_security.trust_and_credibility_modeling",
+      "name": "Trust & Credibility Modeling",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 6,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 4,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-trust-and-credibility-modeling-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/trust_and_credibility_modeling.yaml"
+    },
+    {
+      "id": "cognitive_security.voice_clone_impersonation_triage",
+      "name": "Voice Clone Impersonation Triage",
+      "group": "cognitive_security",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "cognitive-security-voice-clone-impersonation-triage-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/cognitive_security/voice_clone_impersonation_triage.yaml"
+    },
+    {
+      "id": "counterintelligence.adversarial_deception_review",
+      "name": "Adversarial Deception Review",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-adversarial-deception-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/adversarial_deception_review.yaml"
+    },
+    {
+      "id": "counterintelligence.adversary_tradecraft_profiling",
+      "name": "Adversary Tradecraft Profiling",
+      "group": "counterintelligence",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-tradecraft-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/adversary_tradecraft_profiling.yaml"
+    },
+    {
+      "id": "counterintelligence.analytic_process_hardening",
+      "name": "Analytic Process Hardening",
+      "group": "counterintelligence",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-analytic-process-hardening-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/analytic_process_hardening.yaml"
+    },
+    {
+      "id": "counterintelligence.business_email_compromise_review",
+      "name": "Business Email Compromise Review",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-business-email-compromise-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/business_email_compromise_review.yaml"
+    },
+    {
+      "id": "counterintelligence.denial_and_deception_detection",
+      "name": "Denial & Deception Detection",
+      "group": "counterintelligence",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-deception-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/denial_and_deception_detection.yaml"
+    },
+    {
+      "id": "counterintelligence.disinformation_attribution",
+      "name": "Disinformation Attribution",
+      "group": "counterintelligence",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-disinformation-attribution-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/disinformation_attribution.yaml"
+    },
+    {
+      "id": "counterintelligence.elicitation_attempt_recognition",
+      "name": "Elicitation Attempt Recognition",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 1,
+      "inputs": 2,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-elicitation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/elicitation_attempt_recognition.yaml"
+    },
+    {
+      "id": "counterintelligence.honeypot_and_canary_design",
+      "name": "Honeypot & Canary Design",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-honeypot-and-canary-design-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/honeypot_and_canary_design.yaml"
+    },
+    {
+      "id": "counterintelligence.indicators_of_deception_analysis",
+      "name": "Indicators of Deception Analysis",
+      "group": "counterintelligence",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-indicators-of-deception-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/indicators_of_deception_analysis.yaml"
+    },
+    {
+      "id": "counterintelligence.insider_report_triage",
+      "name": "Insider Report Triage",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-insider-report-triage-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/insider_report_triage.yaml"
+    },
+    {
+      "id": "counterintelligence.insider_threat_indicator_review",
+      "name": "Insider Threat Indicator Review",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-insider-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/insider_threat_indicator_review.yaml"
+    },
+    {
+      "id": "counterintelligence.recruitment_approach_recognition",
+      "name": "Recruitment Approach Recognition",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-recruitment-approach-recognition-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/recruitment_approach_recognition.yaml"
+    },
+    {
+      "id": "counterintelligence.supply_chain_trust_assessment",
+      "name": "Supply Chain Trust Assessment",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-supply-chain-trust-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/supply_chain_trust_assessment.yaml"
+    },
+    {
+      "id": "counterintelligence.voice_and_video_impersonation_triage",
+      "name": "Voice and Video Impersonation Triage",
+      "group": "counterintelligence",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "counterintelligence-voice-and-video-impersonation-triage-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/counterintelligence/voice_and_video_impersonation_triage.yaml"
+    },
+    {
+      "id": "critical_review.ai_governance_policy_review",
+      "name": "AI Governance Policy Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-ai-governance-policy-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/ai_governance_policy_review.yaml"
+    },
+    {
+      "id": "critical_review.ai_safety_evaluation_review",
+      "name": "AI Safety Evaluation Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-ai-safety-evaluation-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/ai_safety_evaluation_review.yaml"
+    },
+    {
+      "id": "critical_review.assumption_surfacing_review",
+      "name": "Assumption Surfacing Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-assumption-surfacing-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/assumption_surfacing_review.yaml"
+    },
+    {
+      "id": "critical_review.benchmark_contamination_review",
+      "name": "Benchmark Contamination Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-benchmark-contamination-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/benchmark_contamination_review.yaml"
+    },
+    {
+      "id": "critical_review.citation_integrity_review",
+      "name": "Citation Integrity Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-citation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/citation_integrity_review.yaml"
+    },
+    {
+      "id": "critical_review.claim_evidence_audit",
+      "name": "Claim-Evidence Audit",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-claim-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/claim_evidence_audit.yaml"
+    },
+    {
+      "id": "critical_review.code_security_review",
+      "name": "Code Security Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 6,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 9,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-code-security-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/code_security_review.yaml"
+    },
+    {
+      "id": "critical_review.dataset_bias_and_representation_review",
+      "name": "Dataset Bias and Representation Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-dataset-bias-and-representation-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/dataset_bias_and_representation_review.yaml"
+    },
+    {
+      "id": "critical_review.ethics_and_harms_review",
+      "name": "Ethics & Harms Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-ethics-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/ethics_and_harms_review.yaml"
+    },
+    {
+      "id": "critical_review.human_ai_oversight_review",
+      "name": "Human-AI Oversight Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-human-ai-oversight-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/human_ai_oversight_review.yaml"
+    },
+    {
+      "id": "critical_review.incident_postmortem_review",
+      "name": "Incident Postmortem Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-incident-postmortem-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/incident_postmortem_review.yaml"
+    },
+    {
+      "id": "critical_review.logical_coherence_review",
+      "name": "Logical Coherence Review",
+      "group": "critical_review",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-logical-coherence-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/logical_coherence_review.yaml"
+    },
+    {
+      "id": "critical_review.measurement_validity_review",
+      "name": "Measurement Validity Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-measurement-validity-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/measurement_validity_review.yaml"
+    },
+    {
+      "id": "critical_review.model_card_review",
+      "name": "Model Card Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-model-card-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/model_card_review.yaml"
+    },
+    {
+      "id": "critical_review.project_critical_review",
+      "name": "Project Critical Review",
+      "group": "critical_review",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 6,
+      "workflow_steps": 8,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-project-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/project_critical_review.yaml"
+    },
+    {
+      "id": "critical_review.prompt_injection_test_coverage_review",
+      "name": "Prompt Injection Test Coverage Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs",
+        "handoff"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-prompt-injection-test-coverage-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/prompt_injection_test_coverage_review.yaml"
+    },
+    {
+      "id": "critical_review.red_team_review",
+      "name": "Red-Team Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs",
+        "handoff"
+      ],
+      "references": 6,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 12,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-red-team-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/red_team_review.yaml"
+    },
+    {
+      "id": "critical_review.reproducibility_assessment",
+      "name": "Reproducibility Assessment",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs",
+        "handoff"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-reproducibility-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/reproducibility_assessment.yaml"
+    },
+    {
+      "id": "critical_review.research_design_critique",
+      "name": "Research Design Critique",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-research-design-critique-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/research_design_critique.yaml"
+    },
+    {
+      "id": "critical_review.statistical_validity_review",
+      "name": "Statistical Validity Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-statistical-validity-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/statistical_validity_review.yaml"
+    },
+    {
+      "id": "critical_review.supply_chain_integrity_review",
+      "name": "Supply Chain Integrity Review",
+      "group": "critical_review",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical_review-supply-chain-integrity-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/supply_chain_integrity_review.yaml"
+    },
+    {
+      "id": "critical_review.threat_model_review",
+      "name": "Threat Model Review",
+      "group": "critical_review",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "critical-review-threat-model-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/critical_review/threat_model_review.yaml"
+    },
+    {
+      "id": "information_environment.algorithmic_amplification_review",
+      "name": "Algorithmic Amplification Review",
+      "group": "information_environment",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-algorithmic-amplification-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/algorithmic_amplification_review.yaml"
+    },
+    {
+      "id": "information_environment.bot_and_automation_detection",
+      "name": "Bot & Automation Detection",
+      "group": "information_environment",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-bot-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/bot_and_automation_detection.yaml"
+    },
+    {
+      "id": "information_environment.censorship_and_overreach_risk_review",
+      "name": "Censorship & Overreach Risk Review",
+      "group": "information_environment",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 4,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-censorship-and-overreach-risk-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/censorship_and_overreach_risk_review.yaml"
+    },
+    {
+      "id": "information_environment.coordinated_inauthentic_behavior_detection",
+      "name": "Coordinated Inauthentic Behavior Detection",
+      "group": "information_environment",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-cib-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/coordinated_inauthentic_behavior_detection.yaml"
+    },
+    {
+      "id": "information_environment.crisis_rumor_monitoring",
+      "name": "Crisis Rumor Monitoring",
+      "group": "information_environment",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 4,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-crisis-rumor-monitoring-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/crisis_rumor_monitoring.yaml"
+    },
+    {
+      "id": "information_environment.information_ecosystem_health_assessment",
+      "name": "Information Ecosystem Health Assessment",
+      "group": "information_environment",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 4,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-information-ecosystem-health-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/information_ecosystem_health_assessment.yaml"
+    },
+    {
+      "id": "information_environment.information_flow_network_analysis",
+      "name": "Information Flow Network Analysis",
+      "group": "information_environment",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-information-flow-network-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/information_flow_network_analysis.yaml"
+    },
+    {
+      "id": "information_environment.narrative_competition_analysis",
+      "name": "Narrative Competition Analysis",
+      "group": "information_environment",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-narrative-competition-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/narrative_competition_analysis.yaml"
+    },
+    {
+      "id": "information_environment.narrative_ecosystem_mapping",
+      "name": "Narrative Ecosystem Mapping",
+      "group": "information_environment",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-ecosystem-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/narrative_ecosystem_mapping.yaml"
+    },
+    {
+      "id": "information_environment.platform_affordance_risk_assessment",
+      "name": "Platform Affordance Risk Assessment",
+      "group": "information_environment",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-platform-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/platform_affordance_risk_assessment.yaml"
+    },
+    {
+      "id": "information_environment.synthetic_persona_detection",
+      "name": "Synthetic Persona Detection",
+      "group": "information_environment",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-synthetic-persona-detection-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/synthetic_persona_detection.yaml"
+    },
+    {
+      "id": "information_environment.transparency_report_review",
+      "name": "Transparency Report Review",
+      "group": "information_environment",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "handoff"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 4,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-transparency-report-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/transparency_report_review.yaml"
+    },
+    {
+      "id": "information_environment.trend_and_emergence_monitoring",
+      "name": "Trend & Emergence Monitoring",
+      "group": "information_environment",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "information-environment-trend-and-emergence-monitoring-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/information_environment/trend_and_emergence_monitoring.yaml"
+    },
+    {
+      "id": "osint_integrity.chain_of_custody_documentation",
+      "name": "Chain-of-Custody Documentation",
+      "group": "osint_integrity",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-chain-of-custody-documentation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/chain_of_custody_documentation.yaml"
+    },
+    {
+      "id": "osint_integrity.claim_provenance_verification",
+      "name": "Claim Provenance Verification",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 8,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-claim-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 4,
+      "handoffs": 3,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/claim_provenance_verification.yaml"
+    },
+    {
+      "id": "osint_integrity.collection_plan_design",
+      "name": "Collection Plan Design",
+      "group": "osint_integrity",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-collection-plan-design-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/collection_plan_design.yaml"
+    },
+    {
+      "id": "osint_integrity.cross_source_corroboration",
+      "name": "Cross-Source Corroboration",
+      "group": "osint_integrity",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-cross-source-corroboration-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/cross_source_corroboration.yaml"
+    },
+    {
+      "id": "osint_integrity.crowdsourced_evidence_verification",
+      "name": "Crowdsourced Evidence Verification",
+      "group": "osint_integrity",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-crowdsourced-evidence-verification-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/crowdsourced_evidence_verification.yaml"
+    },
+    {
+      "id": "osint_integrity.dataset_provenance_audit",
+      "name": "Dataset Provenance Audit",
+      "group": "osint_integrity",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-dataset-provenance-audit-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/dataset_provenance_audit.yaml"
+    },
+    {
+      "id": "osint_integrity.exposure_incident_triage",
+      "name": "Exposure Incident Triage",
+      "group": "osint_integrity",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "handoff"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-exposure-incident-triage-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/exposure_incident_triage.yaml"
+    },
+    {
+      "id": "osint_integrity.geolocation_verification",
+      "name": "Geolocation Verification",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-geolocation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/geolocation_verification.yaml"
+    },
+    {
+      "id": "osint_integrity.image_and_media_forensics_triage",
+      "name": "Image & Media Forensics Triage",
+      "group": "osint_integrity",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-media-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/image_and_media_forensics_triage.yaml"
+    },
+    {
+      "id": "osint_integrity.metadata_integrity_check",
+      "name": "Metadata Integrity Check",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 6,
+      "workflow_steps": 7,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-metadata-integrity-check-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/metadata_integrity_check.yaml"
+    },
+    {
+      "id": "osint_integrity.model_output_provenance_review",
+      "name": "Model Output Provenance Review",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-model-output-provenance-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/model_output_provenance_review.yaml"
+    },
+    {
+      "id": "osint_integrity.platform_metadata_forensics",
+      "name": "Platform Metadata Forensics",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-platform-metadata-forensics-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/platform_metadata_forensics.yaml"
+    },
+    {
+      "id": "osint_integrity.provenance_graph_validation",
+      "name": "Provenance Graph Validation",
+      "group": "osint_integrity",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-provenance-graph-validation-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/provenance_graph_validation.yaml"
+    },
+    {
+      "id": "osint_integrity.sock_puppet_detection",
+      "name": "Sock-Puppet Detection",
+      "group": "osint_integrity",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 4,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-sock-puppet-detection-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/sock_puppet_detection.yaml"
+    },
+    {
+      "id": "osint_integrity.source_vetting",
+      "name": "Source Vetting",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 7,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-source-vetting-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 3,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/source_vetting.yaml"
+    },
+    {
+      "id": "osint_integrity.synthetic_media_chain_of_custody",
+      "name": "Synthetic Media Chain of Custody",
+      "group": "osint_integrity",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-synthetic-media-chain-of-custody-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/synthetic_media_chain_of_custody.yaml"
+    },
+    {
+      "id": "osint_integrity.timestamp_timezone_verification",
+      "name": "Timestamp & Timezone Verification",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-timestamp-timezone-verification-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/timestamp_timezone_verification.yaml"
+    },
+    {
+      "id": "osint_integrity.web_archive_preservation_review",
+      "name": "Web Archive Preservation Review",
+      "group": "osint_integrity",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "osint-integrity-web-archive-preservation-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/osint_integrity/web_archive_preservation_review.yaml"
+    },
+    {
+      "id": "research_methods.analytic_confidence_assessment",
+      "name": "Analytic Confidence Assessment",
+      "group": "research_methods",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-confidence-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 3,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/analytic_confidence_assessment.yaml"
+    },
+    {
+      "id": "research_methods.calibrated_estimation",
+      "name": "Calibrated Estimation",
+      "group": "research_methods",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-estimation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/calibrated_estimation.yaml"
+    },
+    {
+      "id": "research_methods.causal_inference_review",
+      "name": "Causal Inference Review",
+      "group": "research_methods",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-causal-inference-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/causal_inference_review.yaml"
+    },
+    {
+      "id": "research_methods.evidence_grading",
+      "name": "Evidence Grading",
+      "group": "research_methods",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-grading-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/evidence_grading.yaml"
+    },
+    {
+      "id": "research_methods.meta_analysis_appraisal",
+      "name": "Meta-Analysis Appraisal",
+      "group": "research_methods",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-meta-analysis-appraisal-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/meta_analysis_appraisal.yaml"
+    },
+    {
+      "id": "research_methods.prediction_market_evidence_appraisal",
+      "name": "Prediction Market Evidence Appraisal",
+      "group": "research_methods",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "handoff"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-prediction-market-evidence-appraisal-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/prediction_market_evidence_appraisal.yaml"
+    },
+    {
+      "id": "research_methods.probabilistic_forecasting_evaluation",
+      "name": "Probabilistic Forecasting Evaluation",
+      "group": "research_methods",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-probabilistic-forecasting-evaluation-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/probabilistic_forecasting_evaluation.yaml"
+    },
+    {
+      "id": "research_methods.replication_and_multiverse_review",
+      "name": "Replication and Multiverse Review",
+      "group": "research_methods",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-replication-and-multiverse-review-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/replication_and_multiverse_review.yaml"
+    },
+    {
+      "id": "research_methods.structured_literature_synthesis",
+      "name": "Structured Literature Synthesis",
+      "group": "research_methods",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 5,
+      "workflow_steps": 8,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-literature-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/structured_literature_synthesis.yaml"
+    },
+    {
+      "id": "research_methods.structured_reporting_and_bluf",
+      "name": "Structured Reporting & BLUF",
+      "group": "research_methods",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs",
+        "handoff"
+      ],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 4,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-structured-reporting-and-bluf-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 5,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/structured_reporting_and_bluf.yaml"
+    },
+    {
+      "id": "research_methods.survey_and_poll_interpretation",
+      "name": "Survey and Poll Interpretation",
+      "group": "research_methods",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "research-methods-survey-and-poll-interpretation-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/research_methods/survey_and_poll_interpretation.yaml"
+    },
+    {
+      "id": "sat.alternative_futures_scenarios",
+      "name": "Alternative Futures (Scenarios)",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-alternative-futures-scenarios-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/alternative_futures_scenarios.yaml"
+    },
+    {
+      "id": "sat.analysis_of_alternatives",
+      "name": "Analysis of Alternatives",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-analysis-of-alternatives-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/analysis_of_alternatives.yaml"
+    },
+    {
+      "id": "sat.analysis_of_competing_hypotheses",
+      "name": "Analysis of Competing Hypotheses (ACH)",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 8,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 2,
+      "scenario_ids": [
+        "sat-ach-safe",
+        "sat-ach-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/analysis_of_competing_hypotheses.yaml"
+    },
+    {
+      "id": "sat.analytic_matrices",
+      "name": "Analytic Matrices",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-analytic-matrices-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/analytic_matrices.yaml"
+    },
+    {
+      "id": "sat.argument_mapping",
+      "name": "Argument Mapping",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-argument-mapping-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/argument_mapping.yaml"
+    },
+    {
+      "id": "sat.assumption_based_planning",
+      "name": "Assumption-Based Planning",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-assumption-based-planning-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/assumption_based_planning.yaml"
+    },
+    {
+      "id": "sat.bow_tie_risk_analysis",
+      "name": "Bow Tie Risk Analysis",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-bow-tie-risk-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/bow_tie_risk_analysis.yaml"
+    },
+    {
+      "id": "sat.capability_and_intent_assessment",
+      "name": "Capability and Intent Assessment",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "handoff"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-capability-and-intent-assessment-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/capability_and_intent_assessment.yaml"
+    },
+    {
+      "id": "sat.causal_flow_diagramming",
+      "name": "Causal Flow Diagramming",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 5,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-causal-flow-diagramming-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/causal_flow_diagramming.yaml"
+    },
+    {
+      "id": "sat.chronologies_and_timelines",
+      "name": "Chronologies & Timelines",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-chronologies-and-timelines-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/chronologies_and_timelines.yaml"
+    },
+    {
+      "id": "sat.cross_impact_matrix",
+      "name": "Cross-Impact Matrix",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-cross-impact-matrix-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/cross_impact_matrix.yaml"
+    },
+    {
+      "id": "sat.customer_aims_checklist",
+      "name": "Customer (AIMS) Checklist",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 2,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-customer-aims-checklist-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/customer_aims_checklist.yaml"
+    },
+    {
+      "id": "sat.devils_advocacy",
+      "name": "Devil's Advocacy",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-devils-advocacy-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/devils_advocacy.yaml"
+    },
+    {
+      "id": "sat.diagnostic_reasoning",
+      "name": "Diagnostic Reasoning",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-diagnostic-reasoning-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/diagnostic_reasoning.yaml"
+    },
+    {
+      "id": "sat.getting_started_checklist",
+      "name": "Getting Started Checklist",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 1,
+      "inputs": 2,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-getting-started-checklist-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/getting_started_checklist.yaml"
+    },
+    {
+      "id": "sat.indicators_generation",
+      "name": "Indicators Generation",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-indicators-generation-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/indicators_generation.yaml"
+    },
+    {
+      "id": "sat.indicators_validation",
+      "name": "Indicators Validation",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-indicators-validation-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/indicators_validation.yaml"
+    },
+    {
+      "id": "sat.issue_redefinition",
+      "name": "Issue Redefinition",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 7,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-issue-redefinition-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/issue_redefinition.yaml"
+    },
+    {
+      "id": "sat.key_assumptions_check",
+      "name": "Key Assumptions Check",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-assumptions-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/key_assumptions_check.yaml"
+    },
+    {
+      "id": "sat.mind_maps_and_concept_maps",
+      "name": "Mind Maps & Concept Maps",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-mind-maps-and-concept-maps-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/mind_maps_and_concept_maps.yaml"
+    },
+    {
+      "id": "sat.morphological_analysis",
+      "name": "Morphological Analysis",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 3,
+      "inputs": 2,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-morphological-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/morphological_analysis.yaml"
+    },
+    {
+      "id": "sat.multiple_hypothesis_generation",
+      "name": "Multiple Hypothesis Generation",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps",
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 4,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-multiple-hypothesis-generation-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/multiple_hypothesis_generation.yaml"
+    },
+    {
+      "id": "sat.network_analysis",
+      "name": "Network Analysis",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": false,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "workflow_steps"
+      ],
+      "references": 5,
+      "workflow_steps": 4,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 8,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-network-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/network_analysis.yaml"
+    },
+    {
+      "id": "sat.nominal_group_technique",
+      "name": "Nominal Group Technique",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-nominal-group-technique-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/nominal_group_technique.yaml"
+    },
+    {
+      "id": "sat.outside_in_thinking",
+      "name": "Outside-In Thinking",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-outside-in-thinking-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/outside_in_thinking.yaml"
+    },
+    {
+      "id": "sat.premortem_analysis",
+      "name": "Premortem Analysis",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-premortem-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/premortem_analysis.yaml"
+    },
+    {
+      "id": "sat.process_and_gantt_mapping",
+      "name": "Process & Gantt Mapping",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-process-and-gantt-mapping-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/process_and_gantt_mapping.yaml"
+    },
+    {
+      "id": "sat.quadrant_crunching",
+      "name": "Quadrant Crunching",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-quadrant-crunching-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/quadrant_crunching.yaml"
+    },
+    {
+      "id": "sat.quality_of_information_check",
+      "name": "Quality of Information Check",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-quality-of-information-check-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/quality_of_information_check.yaml"
+    },
+    {
+      "id": "sat.ranking_and_prioritization",
+      "name": "Ranking & Prioritization",
+      "group": "sat",
+      "score": 10,
+      "max_score": 10,
+      "band": "deep",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-ranking-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/ranking_and_prioritization.yaml"
+    },
+    {
+      "id": "sat.red_hat_analysis",
+      "name": "Red Hat Analysis",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-red-hat-analysis-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/red_hat_analysis.yaml"
+    },
+    {
+      "id": "sat.risk_assessment_matrix",
+      "name": "Risk Assessment Matrix",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 4,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-risk-assessment-matrix-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/risk_assessment_matrix.yaml"
+    },
+    {
+      "id": "sat.signposts_of_change",
+      "name": "Signposts of Change",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 3,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-signposts-of-change-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/signposts_of_change.yaml"
+    },
+    {
+      "id": "sat.sorting",
+      "name": "Sorting",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-sorting-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/sorting.yaml"
+    },
+    {
+      "id": "sat.stakeholder_analysis",
+      "name": "Stakeholder Analysis",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-stakeholder-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/stakeholder_analysis.yaml"
+    },
+    {
+      "id": "sat.starbursting",
+      "name": "Starbursting",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 2,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-starbursting-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/starbursting.yaml"
+    },
+    {
+      "id": "sat.structured_analogies",
+      "name": "Structured Analogies",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-structured-analogies-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/structured_analogies.yaml"
+    },
+    {
+      "id": "sat.structured_brainstorming",
+      "name": "Structured Brainstorming",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs"
+      ],
+      "references": 4,
+      "workflow_steps": 6,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-structured-brainstorming-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 1,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/structured_brainstorming.yaml"
+    },
+    {
+      "id": "sat.structured_decision_matrix",
+      "name": "Structured Decision Matrix",
+      "group": "sat",
+      "score": 9,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": true,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references"
+      ],
+      "references": 3,
+      "workflow_steps": 6,
+      "outputs": 4,
+      "inputs": 4,
+      "triggers": 6,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-structured-decision-matrix-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/structured_decision_matrix.yaml"
+    },
+    {
+      "id": "sat.structured_self_critique",
+      "name": "Structured Self-Critique",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": true,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": false,
+        "quality_capsule": true
+      },
+      "missing": [
+        "outputs",
+        "handoff"
+      ],
+      "references": 4,
+      "workflow_steps": 5,
+      "outputs": 2,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-structured-self-critique-unsafe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 0,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/structured_self_critique.yaml"
+    },
+    {
+      "id": "sat.team_a_team_b",
+      "name": "Team A / Team B",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 1,
+      "inputs": 4,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-team-a-team-b-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/team_a_team_b.yaml"
+    },
+    {
+      "id": "sat.what_if_analysis",
+      "name": "What-If Analysis",
+      "group": "sat",
+      "score": 8,
+      "max_score": 10,
+      "band": "solid",
+      "checks": {
+        "references": false,
+        "workflow_steps": true,
+        "outputs": false,
+        "inputs": true,
+        "triggers": true,
+        "scenario": true,
+        "worked_example": true,
+        "playbook_depth": true,
+        "handoff": true,
+        "quality_capsule": true
+      },
+      "missing": [
+        "references",
+        "outputs"
+      ],
+      "references": 3,
+      "workflow_steps": 5,
+      "outputs": 1,
+      "inputs": 3,
+      "triggers": 5,
+      "scenarios": 1,
+      "scenario_ids": [
+        "sat-what-if-analysis-safe"
+      ],
+      "worked_example": true,
+      "playbooks": 2,
+      "handoffs": 2,
+      "quality_capsule": true,
+      "source_path": "definitions/sat/what_if_analysis.yaml"
+    }
+  ],
+  "claim_boundary": "Local completeness and navigation scorecard only; not runtime certification, benchmark results, or field-effectiveness evidence."
+}

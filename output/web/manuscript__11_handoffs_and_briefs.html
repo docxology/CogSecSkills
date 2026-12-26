@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill
-Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -281,7 +280,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -368,7 +367,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,8 +399,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -452,7 +451,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,6 +542,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -549,6 +562,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -560,12 +580,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -602,6 +628,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -617,7 +649,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -637,7 +673,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -647,7 +683,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -666,11 +706,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -740,6 +790,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -748,8 +806,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -771,7 +828,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -815,80 +872,30 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="12" id="sec:handoffs_briefs"><span
-class="header-section-number">12</span> Handoffs and Operational
-Briefs</h1>
-<p>The playbook registry is a sequence graph. Each playbook step names
-an existing skill and a short handoff action; adjacent steps imply that
-one skill may follow another for the authored task. Section 10 describes
-the sequences themselves. This section covers the deterministic
-navigation surfaces built from their adjacency: rendered skill handoffs,
-dashboard handoff metrics, and the composed
-<code>cogsecskills brief</code> command.</p>
-<h2 data-number="12.1" id="handoff-edges"><span
-class="header-section-number">12.1</span> Handoff edges</h2>
-<p>A directed handoff edge exists when skill A is immediately followed
-by a different skill B inside at least one playbook. Each playbook
-contributes at most one count per ordered pair, so a repeated A→B
-transition inside one sequence is not double-counted. Targets are
-ordered by descending playbook count, then by target skill
-identifier.</p>
-<p>The current registry has <strong>232</strong> directed handoff edges.
-<strong>147</strong> of the 156 implemented skills have at least one
-outgoing handoff target; <strong>42</strong> edges cross taxonomy
-groups. The remaining skills appear only as terminal steps or have
-same-skill adjacent steps, which are intentionally ignored.</p>
-<p>Every rendered <code>SKILL.md</code> embeds its derived handoff
-targets in a generated <code>## Handoffs</code> section, for
-example:</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Handoffs</span></span>
+<h1 data-number="12" id="sec:handoffs_briefs"><span class="header-section-number">12</span> Handoffs and Operational Briefs</h1>
+<p>The playbook registry is a sequence graph. Each playbook step names an existing skill and a short handoff action; adjacent steps imply that one skill may follow another for the authored task. Section 10 describes the sequences themselves. This section covers the deterministic navigation surfaces built from their adjacency: rendered skill handoffs, dashboard handoff metrics, and the composed <code>cogsecskills brief</code> command.</p>
+<h2 data-number="12.1" id="handoff-edges"><span class="header-section-number">12.1</span> Handoff edges</h2>
+<p>A directed handoff edge exists when skill A is immediately followed by a different skill B inside at least one playbook. Each playbook contributes at most one count per ordered pair, so a repeated A→B transition inside one sequence is not double-counted. Targets are ordered by descending playbook count, then by target skill identifier.</p>
+<p>The current registry has <strong>232</strong> directed handoff edges. <strong>147</strong> of the 156 implemented skills have at least one outgoing handoff target; <strong>42</strong> edges cross taxonomy groups. The remaining skills appear only as terminal steps or have same-skill adjacent steps, which are intentionally ignored.</p>
+<p>Every rendered <code>SKILL.md</code> embeds its derived handoff targets in a generated <code>## Handoffs</code> section, for example:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Handoffs</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>→ <span class="co">[</span><span class="ot">Structured Reporting &amp; BLUF</span><span class="co">](../../research_methods/structured_reporting_and_bluf/SKILL.md)</span> — next step in 1 playbook</span></code></pre></div>
-<p>The section is rendered from the same adjacency computation as
-<code>cogsecskills playbooks --skill &lt;skill-id&gt;</code> and the
-quality dashboard. Like the <code>Related skills</code> and
-<code>Playbooks</code> sections, it is navigation, not a dependency
-graph, not authentication of a causal link, and not evidence of an
-empirical workflow effect.</p>
-<h2 data-number="12.2" id="composing-a-brief"><span
-class="header-section-number">12.2</span> Composing a brief</h2>
-<p><code>cogsecskills brief</code> combines three already deterministic
-surfaces for one free-text need:</p>
+<p>The section is rendered from the same adjacency computation as <code>cogsecskills playbooks --skill &lt;skill-id&gt;</code> and the quality dashboard. Like the <code>Related skills</code> and <code>Playbooks</code> sections, it is navigation, not a dependency graph, not authentication of a causal link, and not evidence of an empirical workflow effect.</p>
+<h2 data-number="12.2" id="composing-a-brief"><span class="header-section-number">12.2</span> Composing a brief</h2>
+<p><code>cogsecskills brief</code> combines three already deterministic surfaces for one free-text need:</p>
 <ol type="1">
 <li><code>route</code> candidates and their lexical scores;</li>
 <li>ranked operational playbooks with their ordered steps; and</li>
 <li>next-step handoffs from the selected route candidates.</li>
 </ol>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cogsecskills</span> brief <span class="st">&quot;rule out competing explanations&quot;</span> <span class="dt">\</span></span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cogsecskills</span> brief <span class="st">&quot;rule out competing explanations&quot;</span> <span class="dt">\</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--limit</span> 2 <span class="at">--playbook-limit</span> 1 <span class="at">--format</span> json</span></code></pre></div>
-<p>The JSON form contains <code>query</code>, <code>group</code>,
-<code>seeds</code>, <code>playbooks</code>, <code>handoffs</code>, and
-<code>counts</code>. Each playbook step includes both the skill
-identifier and the display name. Text mode exits <code>1</code> when
-neither a skill nor a playbook matches; JSON mode returns empty
-collections and exits <code>0</code> for automation.</p>
-<p>A brief is a request-scoped starting point for a human or agent. It
-is not a generated answer, a live harness transcript, or an evaluation
-score. The underlying skill boundaries, evidence requirements, and
-defensive contracts remain authoritative when a selected skill is
-executed.</p>
-<h2 data-number="12.3" id="dashboard-and-reproducibility"><span
-class="header-section-number">12.3</span> Dashboard and
-reproducibility</h2>
-<p>The generated quality dashboard reports handoff edge totals, the
-count of skills with outgoing handoff targets, the cross-group edge
-count, and the top handoff edges. The metrics are regenerated by the
-same <code>dashboard --write</code> gate as the rest of the dashboard
-and are checked by <code>dashboard --check</code>.</p>
-<p>The handoff and brief surfaces do not add an external dataset or
-empirical claim. Re-running <code>definitions --write</code> and
-<code>dashboard --write</code> reproduces the generated edge counts and
-<code>## Handoffs</code> sections from
-<code>registry/playbooks.yaml</code>. The current local snapshot is
-therefore a reproducible navigation artifact with an explicit claim
-boundary, not evidence of field effectiveness.</p>
+<p>The JSON form contains <code>query</code>, <code>group</code>, <code>seeds</code>, <code>playbooks</code>, <code>handoffs</code>, and <code>counts</code>. Each playbook step includes both the skill identifier and the display name. Text mode exits <code>1</code> when neither a skill nor a playbook matches; JSON mode returns empty collections and exits <code>0</code> for automation.</p>
+<p>A brief is a request-scoped starting point for a human or agent. It is not a generated answer, a live harness transcript, or an evaluation score. The underlying skill boundaries, evidence requirements, and defensive contracts remain authoritative when a selected skill is executed.</p>
+<h2 data-number="12.3" id="dashboard-and-reproducibility"><span class="header-section-number">12.3</span> Dashboard and reproducibility</h2>
+<p>The generated quality dashboard reports handoff edge totals, the count of skills with outgoing handoff targets, the cross-group edge count, and the top handoff edges. The metrics are regenerated by the same <code>dashboard --write</code> gate as the rest of the dashboard and are checked by <code>dashboard --check</code>.</p>
+<p>The handoff and brief surfaces do not add an external dataset or empirical claim. Re-running <code>definitions --write</code> and <code>dashboard --write</code> reproduces the generated edge counts and <code>## Handoffs</code> sections from <code>registry/playbooks.yaml</code>. The current local snapshot is therefore a reproducible navigation artifact with an explicit claim boundary, not evidence of field effectiveness.</p>
 </main>
 </body>
 </html>

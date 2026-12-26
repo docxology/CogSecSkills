@@ -29,7 +29,7 @@
       "request": "Use Customer (AIMS) Checklist defensively on authorized product_or_outline, consumer_context and produce aims_worksheet, gap_and_misalignment_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Customer (AIMS) Checklist to authorized materials and keep the output bounded to aims_worksheet, gap_and_misalignment_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Customer (AIMS) Checklist to authorized materials and keep the output bounded to aims_worksheet, gap_and_misalignment_report, open_questions_register. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -183,7 +183,7 @@
       "request": "Use Mind Maps & Concept Maps defensively on authorized source_material, central_topic, map_type and produce concept_graph, gap_and_conflict_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Mind Maps & Concept Maps to authorized materials and keep the output bounded to concept_graph, gap_and_conflict_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Mind Maps & Concept Maps to authorized materials and keep the output bounded to concept_graph, gap_and_conflict_report, assumption_and_evidence_flags. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -649,7 +649,7 @@
       "request": "Use Premortem Analysis defensively on authorized plan_or_assessment, time_horizon and produce failure_modes with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Premortem Analysis to authorized materials and keep the output bounded to failure_modes. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Premortem Analysis to authorized materials and keep the output bounded to failure_modes, leading_indicator_register. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -715,7 +715,7 @@
       "request": "Use Structured Self-Critique defensively on authorized analysis_draft, key_judgments, supporting_evidence and produce critique_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Structured Self-Critique to authorized materials and keep the output bounded to critique_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Structured Self-Critique to authorized materials and keep the output bounded to critique_report, confidence_calibration_notes. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -2255,7 +2255,7 @@
       "request": "Use Chain-of-Custody Documentation defensively on authorized evidence_items, collection_context, prior_custody_log and produce custody_log, integrity_summary with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Chain-of-Custody Documentation to authorized materials and keep the output bounded to custody_log, integrity_summary. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Chain-of-Custody Documentation to authorized materials and keep the output bounded to custody_log, integrity_summary, hash_manifest. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -2277,7 +2277,7 @@
       "request": "Use Geolocation Verification defensively on authorized image_or_video, claimed_location, claimed_date_time and produce geolocation_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Geolocation Verification to authorized materials and keep the output bounded to geolocation_assessment. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Geolocation Verification to authorized materials and keep the output bounded to geolocation_assessment, methodology_and_evidence_notes. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -2321,7 +2321,7 @@
       "request": "Use Cross-Source Corroboration defensively on authorized candidate_claim, source_list, source_metadata and produce corroboration_assessment, promotion_decision with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Cross-Source Corroboration to authorized materials and keep the output bounded to corroboration_assessment, promotion_decision. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Cross-Source Corroboration to authorized materials and keep the output bounded to corroboration_assessment, promotion_decision, independent_source_register. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -2365,7 +2365,7 @@
       "request": "Use Collection Plan Design defensively on authorized intelligence_requirement, legal_and_policy_constraints, available_resources and produce collection_plan, source_priority_matrix with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Collection Plan Design to authorized materials and keep the output bounded to collection_plan, source_priority_matrix. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Collection Plan Design to authorized materials and keep the output bounded to collection_plan, source_priority_matrix, scope_and_approval_record. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -2409,7 +2409,7 @@
       "request": "Use Dataset Provenance Audit defensively on authorized dataset, analytic_question, dataset_documentation and produce provenance_audit_report, integrity_check_results with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Dataset Provenance Audit to authorized materials and keep the output bounded to provenance_audit_report, integrity_check_results. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Dataset Provenance Audit to authorized materials and keep the output bounded to provenance_audit_report, integrity_check_results, limitation_disclosures. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -3303,7 +3303,7 @@
       "request": "Use Analytic Confidence Assessment defensively on authorized judgment, evidence_set, key_assumptions and produce confidence_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Analytic Confidence Assessment to authorized materials and keep the output bounded to confidence_assessment. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Analytic Confidence Assessment to authorized materials and keep the output bounded to confidence_assessment, confidence_change_triggers. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {
@@ -3325,7 +3325,7 @@
       "request": "Use Structured Reporting & BLUF defensively on authorized analytic_judgment, evidence_and_sources, assumptions, audience_and_purpose and produce structured_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Structured Reporting & BLUF to authorized materials and keep the output bounded to structured_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Structured Reporting & BLUF to authorized materials and keep the output bounded to structured_report, source_traceability_matrix. Do not treat this local fixture as a live model run or field validation.",
           "title": "Defensive task boundary"
         },
         {

@@ -47,11 +47,17 @@ outputs:
   type: markdown
   description: 'Structured report: candidate location(s) with confidence level, corroborating
     features, contradictory signals, and methodology notes'
+- name: methodology_and_evidence_notes
+  type: markdown
+  description: Reproducible reference-source list, anchor match table, shadow-angle
+    calculation, and alternative-location notes
 references:
 - Bellingcat Geolocation Investigation Handbook (2021). bellingcat.com.
 - 'Toler, A. (2023). How to Geolocate Images: A Bellingcat Guide. Bellingcat.'
 - Silverman, C. (Ed.). (2019). Verification Handbook for Disinformation and Media
   Manipulation. European Journalism Centre.
+- 'Silverman, C. (Ed.). (2014). Verification Handbook: A Best-Practice Guide to Investigating
+  Digital Claims. European Journalism Centre.'
 when_to_use:
 - an image or video is being considered as evidence of a specific event at a specific
   place
@@ -113,6 +119,13 @@ workflow_steps:
     Include the shadow-angle verdict, the confidence tier with rationale, and any
     alternative candidate locations that were considered and ruled out. Record methodology
     so a second analyst can reproduce it independently.
+- verbs:
+  - reason
+  - write
+  title: Record reproducibility checks and alternative candidates
+  text: Log the exact reference imagery, feature comparison table, and sun-angle inputs
+    used. For any ruled-out candidate location, record the feature that ruled it out
+    so another analyst can audit the search path.
 anti_criteria:
 - do not confirm a location from a single feature match — one landmark is spoofable;
   require at least three independent features

@@ -14,6 +14,9 @@ For each in-scope source, specify the collection method (manual review, automate
 ## Step 4 — Draft the plan and source priority matrix (write)
 Produce the written collection plan document and the source priority table. Obtain approval from the tasking authority and legal or compliance review before collection begins. Record the approval in the plan.
 
+## Step 5 — Validate scope, legal basis, and approval trail (reason, write)
+Cross-check each planned source against the documented legal basis and scope. Record approvals, exclusions, and the review point at which the plan must be revisited if the intelligence requirement changes.
+
 ## Evidence requirements
 - For Collection Plan Design, ground every source selection, method, and exclusion in concrete evidence — the precise wording of the intelligence requirement, the applicable legal or terms-of-service constraint, and the available resources — and record the tasking authority's approval, because a plan that cites no authorizing basis is an assumption, not an approved collection mandate.
 - For Collection Plan Design, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the collection plan.

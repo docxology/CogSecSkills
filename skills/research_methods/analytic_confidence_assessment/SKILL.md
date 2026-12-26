@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `confidence_assessment` | markdown | structured report stating the confidence level (high/moderate/low) with separate sub-scores for source quality, corroboration, and assumption load, plus a plain-language justification |
+| `confidence_change_triggers` | markdown | Explicit evidence conditions that would raise or lower the confidence tier |
 
 ## Defensive boundary
 
@@ -50,6 +51,7 @@ If a request asks Analytic Confidence Assessment to cherry-pick sources, fabrica
 2. **Score three confidence dimensions** — `reason`
 3. **Derive overall confidence tier** — `reason`
 4. **Write confidence statement** — `write`
+5. **Document calibration triggers and bias checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

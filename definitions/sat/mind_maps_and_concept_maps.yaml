@@ -55,12 +55,19 @@ outputs:
   description: A brief analytic note identifying nodes with no outbound links (dead
     ends), conflicting link directions, and concepts mentioned in source material
     but absent from the map
+- name: assumption_and_evidence_flags
+  type: table
+  description: Map elements that rest on assumptions or unverified claims, with the
+    evidence needed to confirm them
 references:
 - Novak, J. D., & Cañas, A. J. (2008). The Theory Underlying Concept Maps and How
   to Construct and Use Them. Florida Institute for Human and Machine Cognition.
 - Buzan, T., & Buzan, B. (1996). The Mind Map Book. BBC Books.
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis, 2nd ed. CQ Press. Chapter 6.
+- Eppler, M. J. (2006). A Comparison between Concept Maps, Mind Maps, Conceptual Diagrams,
+  and Visual Metaphors as Complementary Tools for Knowledge Construction and Sharing.
+  Information Visualization, 5(3), 202-210.
 when_to_use:
 - the problem involves many interacting concepts and verbal analysis keeps losing
   track of their relationships
@@ -108,6 +115,13 @@ workflow_steps:
     list). Append a gap-and-conflict report that names each identified structural
     problem, states what additional evidence or reasoning would resolve it, and flags
     any section of the map that rests on an assumption rather than confirmed fact.
+- verbs:
+  - read
+  - reason
+  title: Validate the map against source material
+  text: Check each node and labeled link against the supplied sources. Mark nodes
+    or edges that rest on assumption rather than confirmed fact, and note which missing
+    evidence would change the structure of the map.
 anti_criteria:
 - do not leave link labels blank — unlabeled edges reduce the map to an uninterpretable
   blob

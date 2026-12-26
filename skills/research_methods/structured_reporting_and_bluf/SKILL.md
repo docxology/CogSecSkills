@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `structured_report` | markdown | a complete structured analytic report with labeled sections: BLUF (key judgment + confidence), Key Evidence, Assumptions, Argument, Caveats and Countervailing Evidence, and Implications |
+| `source_traceability_matrix` | table | Claim-to-source or assumption ledger for every factual assertion in the report body |
 
 ## Defensive boundary
 
@@ -52,6 +53,7 @@ If a request asks Structured Reporting & BLUF to cherry-pick sources, fabricate 
 2. **Draft the BLUF and argument structure** — `reason`
 3. **Check traceability and completeness** — `reason`
 4. **Produce the final structured report** — `write`
+5. **Run an audience and traceability review** — `read`, `reason`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

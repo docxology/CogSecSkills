@@ -14,6 +14,9 @@ Walk every node: identify nodes with no inbound links (potential unexamined caus
 ## Step 4 — Emit graph and analytic narrative (write)
 Output the map in a machine-readable format (Mermaid flowchart or adjacency list). Append a gap-and-conflict report that names each identified structural problem, states what additional evidence or reasoning would resolve it, and flags any section of the map that rests on an assumption rather than confirmed fact.
 
+## Step 5 — Validate the map against source material (read, reason)
+Check each node and labeled link against the supplied sources. Mark nodes or edges that rest on assumption rather than confirmed fact, and note which missing evidence would change the structure of the map.
+
 ## Evidence requirements
 - For Mind Maps & Concept Maps, bind each node and each labeled edge to concrete evidence in the source material, preserving the raw language used for provenance, and mark any link that rests on inference rather than confirmed relationship; an edge asserted without supporting evidence is a hypothesis about structure, not a documented one.
 - For Mind Maps & Concept Maps, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the concept graph.

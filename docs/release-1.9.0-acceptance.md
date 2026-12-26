@@ -1,6 +1,6 @@
 # CogSecSkills v1.9.0 — local source candidate acceptance
 
-Measured on 2026-12-25 (America/Los_Angeles) before any GitHub pull request or
+Measured on 2026-12-26 (America/Los_Angeles) before any GitHub pull request or
 publication decision. This receipt records local source, test, and rendered
 artifact evidence for the **v1.9.0 local source candidate**. It does not
 establish hosted CI, external publication, archive deposition, live model
@@ -12,12 +12,12 @@ and [publication receipt](release-1.8.0-publication.md).
 
 | Check | Result |
 |---|---|
-| Full suite | `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99 -q`: **1713 passed**, **99.29% total coverage** with branch measurement enabled (5486 statements, 29 misses; 1946 branches, 24 partial) |
-| Composite gates | `cogsecskills check`: **11/11 gates passed** (`validate`, `doctor`, `definitions`, `playbooks`, `scenarios`, `examples`, `evals`, `dashboard`, `release-metadata`, `catalogue`, `manuscript-assets`) |
-| Lint / format / types | `ruff check src/cogsecskills tests`: clean; `ruff format --check src/cogsecskills tests`: clean; `mypy`: no issues in 58 source files |
-| Library state | 156 implemented skills; 157 curated scenarios across 7 groups with 157 expected answers; 64 operational playbooks with 319 steps covering all 156 implemented skills at least twice; all 11 generated/validation gates current |
-| New contracts covered | Deterministic related-skill relation map, `related --limit` and `plan` CLI, and `SKILL.md` links; operational playbooks (`playbooks`, `--check`, `--coverage`, `--skill`, composite gate) covering every implemented skill at least twice; bidirectional `## Playbooks` sections in every rendered `SKILL.md`; playbook membership-depth and cross-group metrics in coverage and dashboard payloads; composite `check`; native `install` for Claude Code, Codex, and Hermes with dry-run and collision preflight; `route --group`; 232-edge playbook handoff adjacency with `## Handoffs` sections, `playbooks --skill`, `brief` command, and dashboard handoff metrics; manuscript ergonomics, playbook, and handoff/brief sections and evidence ledger |
-| Skill depth audit | No definition has fewer than 3 declared references or 3 workflow steps; the targeted weak-definition pass raised 23 definitions to at least 3 references and, where needed, at least 5 workflow steps |
+| Full suite | `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99 -q`: **1719 passed**, **99.25% total coverage** with branch measurement enabled (5644 statements, 31 misses; 1984 branches, 26 partial) |
+| Composite gates | `cogsecskills check`: **12/12 gates passed** (`validate`, `doctor`, `definitions`, `playbooks`, `scenarios`, `examples`, `evals`, `dashboard`, `scorecard`, `release-metadata`, `catalogue`, `manuscript-assets`) |
+| Lint / format / types | `ruff check src/cogsecskills tests`: clean; `ruff format --check src/cogsecskills tests`: clean; `mypy`: no issues in 59 source files |
+| Library state | 156 implemented skills; 157 curated scenarios across 7 groups with 157 expected answers; 64 operational playbooks with 319 steps covering all 156 implemented skills at least twice; scorecard average 8.94/10 (38 deep, 118 solid, 0 core, 0 thin); all 12 generated/validation gates current |
+| New contracts covered | Deterministic related-skill relation map, `related --limit` and `plan` CLI, and `SKILL.md` links; operational playbooks (`playbooks`, `--check`, `--coverage`, `--skill`, composite gate) covering every implemented skill at least twice; bidirectional `## Playbooks` sections in every rendered `SKILL.md`; playbook membership-depth and cross-group metrics in coverage and dashboard payloads; composite `check`; native `install` for Claude Code, Codex, and Hermes with dry-run and collision preflight; `route --group`; 232-edge playbook handoff adjacency with `## Handoffs` sections, `playbooks --skill`, `brief` command, and dashboard handoff metrics; ten-check skill readiness scorecard with generated Markdown/JSON and composite gate; manuscript ergonomics, playbook, handoff/brief, and scorecard sections and evidence ledger |
+| Skill depth audit | No definition has fewer than 3 declared references or 4 workflow steps; the targeted weak-definition pass raised the 11 lowest-scoring definitions to the solid or deep band and reduced the scorecard core band to zero |
 
 ## Rendered Manuscript Acceptance
 
@@ -27,12 +27,12 @@ renderer staged as `projects/working/CogSecSkills`, using the public
 
 | Artifact | Value |
 |---|---|
-| Manuscript sources | 18 files: 12 main sections, 4 supplemental sections, glossary, references |
+| Manuscript sources | 19 files: 13 main sections, 4 supplemental sections, glossary, references |
 | Figures | 7 body figures plus the title-page cover, all present under `output/figures/` |
-| PDF | `CogSecSkills.pdf` and `output/pdf/CogSecSkills_combined.pdf` identical; **95 pages**, **3,637,446 bytes**, SHA256 `a917271b335c6635015e7fdf3877c448f14abb11b1e927d912d0b03e955a5775` |
-| HTML | `output/web/index.html`: **598,973 bytes**, SHA256 `52014004149fbe9eed3bbd7aa0780b21758772d0a89066d29d5aee1bfe2bd002`; 18 manuscript fragment pages including `08`, `09`, `10_operational_playbooks`, and `11_handoffs_and_briefs` |
+| PDF | `CogSecSkills.pdf` and `output/pdf/CogSecSkills_combined.pdf` identical; **97 pages**, **3,640,394 bytes**, SHA256 `eae047941eccae44f5e31602c81a2b2d1d916149cbcbedc417638c52c00fd4d4` |
+| HTML | `output/web/index.html`: **607,924 bytes**, SHA256 `4c261899c4364e4b6bc847bbb11c1b5dcf43c95eb27acd45a4d1b5ad6e60c678`; 19 manuscript fragment pages including `08`, `09`, `10_operational_playbooks`, `11_handoffs_and_briefs`, and `12_skill_readiness_scorecard` |
 | Template validation | All 9 checks passed: PDF, transmission bookends, enabled render outputs, Markdown, output structure, figure registry, evidence registry, project design overlays, artifact manifest |
-| Render provenance | Rendered provenance receipt: 881 source, 335 config, 38 output files |
+| Render provenance | Rendered provenance receipt: 889 source, 334 config, 41 output files |
 | PDF content smoke | Raw `pdftotext` output normalized for whitespace and apostrophes contains **156/156** exact skill names; full dotted ids are verified in the S10 HTML catalogue and JSON catalogue |
 | Web content smoke | `S10_skill_catalogue.html` contains **156/156** exact skill identifiers across 7 group sections; `output/data/skill_catalogue.json` contains 156 rows |
 

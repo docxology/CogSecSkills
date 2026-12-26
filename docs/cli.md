@@ -5,7 +5,7 @@ library API. It catalogues, validates, routes, scaffolds, authors, installs,
 reports on, and generates manuscript assets from the skill library. Business logic lives
 in the `core/`, `authoring/`, `quality/`, `artifacts/`, and `runtime/` packages,
 with `runtime_eval.py` as the runtime facade. Artifact owners include definitions,
-scenarios, examples, evals, dashboard, release metadata, and the
+scenarios, examples, evals, dashboard, scorecard, release metadata, and the
 `artifacts/manuscript_assets/` package. The CLI parses arguments, calls those
 owners, and prints results.
 
@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks`/`brief` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `playbooks --check`, `scenarios --check`, `examples --check`, `dashboard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks`/`brief` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `playbooks --check`, `scenarios --check`, `examples --check`, `dashboard --check`, `scorecard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -567,6 +567,45 @@ quality dashboard is current
 The dashboard rows include skill id, group, neutral verbs, configured harnesses,
 reference count, quality-capsule presence, scenario coverage, offline-eval
 coverage, worked-example coverage, local claim-boundary status, and source paths.
+
+---
+
+### `scorecard` — compute, write, or check the skill readiness scorecard
+
+Compute a deterministic ten-check completeness profile for every skill from
+canonical definitions, scenarios, worked examples, playbook memberships, and
+handoffs. The scorecard is a local maintenance and discovery aid, not runtime
+certification or field-effectiveness evidence.
+
+```
+cogsecskills scorecard [--write | --check] [--format text|json]
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `--write` | Write `docs/skill-scorecard.md` and `output/data/skill_scorecard.json`. |
+| `--check` | Fail if either generated scorecard file is missing or stale. |
+| `--format text` | Print the one-line summary when neither write nor check is set (default). |
+| `--format json` | Print the full scorecard payload when neither write nor check is set. |
+
+```bash
+cogsecskills scorecard --write
+cogsecskills scorecard --check
+cogsecskills scorecard
+cogsecskills scorecard --format json
+```
+
+```
+wrote skill readiness scorecard: 156 skills, average 8.94/10, docs/skill-scorecard.md, output/data/skill_scorecard.json
+skill readiness scorecard is current
+skill readiness scorecard: 156 skills, average 8.94/10; deep 38, solid 118, core 0, thin 0
+```
+
+Scores use ten explicit checks: `>= 4 references`, `>= 5 workflow steps`,
+`>= 3 outputs`, `>= 2 inputs`, `>= 5 triggers`, a scenario fixture, a worked
+example, `>= 2` playbook memberships, an outgoing handoff target, and a
+complete quality capsule. Bands are `deep` (10/10), `solid` (8–9), `core` (7),
+and `thin` (6 or fewer).
 
 ---
 
@@ -1243,6 +1282,7 @@ cogsecskills doctor        # validation + quality lint; exit 1 on any problem
 cogsecskills scenarios --check
 cogsecskills examples --check
 cogsecskills dashboard --check
+cogsecskills scorecard --check
 cogsecskills report        # machine-readable conformance snapshot
 cogsecskills manuscript-assets --check
 ```
