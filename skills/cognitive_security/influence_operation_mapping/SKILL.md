@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `narrative_ecosystem_review` — Narrative Ecosystem Review
+- `narrative_attack_surface_and_response` — Narrative Attack Surface and Response

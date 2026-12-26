@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
+- `collection_and_field_verification` — Collection and Field Verification

@@ -100,3 +100,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `research_and_security_review` — Research and Security Review
+- `agent_and_tool_security` — Agent and Tool Security

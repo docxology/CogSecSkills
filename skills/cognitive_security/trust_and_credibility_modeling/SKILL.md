@@ -95,3 +95,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
+- `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution

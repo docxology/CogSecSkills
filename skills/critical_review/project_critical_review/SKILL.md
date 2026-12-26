@@ -93,3 +93,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `public_ai_trust_audit` — Public AI Trust Audit
+- `analytic_challenge_and_review` — Analytic Challenge and Review

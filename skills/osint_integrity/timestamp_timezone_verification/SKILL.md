@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `election_observation_osint` — Election Observation OSINT
+- `provenance_and_metadata_review` — Provenance and Metadata Review

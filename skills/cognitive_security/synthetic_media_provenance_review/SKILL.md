@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `provenance_laundering_audit` — Provenance and Laundering Audit
+- `synthetic_media_verification` — Synthetic Media Verification

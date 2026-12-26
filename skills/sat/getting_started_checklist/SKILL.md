@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `analytic_triage_suite` — Analytic Triage Suite
+- `analytic_setup_and_framing` — Analytic Setup and Framing

@@ -86,3 +86,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `structured_deliberation` — Structured Deliberation
+- `ideation_and_group_deliberation` — Ideation and Group Deliberation

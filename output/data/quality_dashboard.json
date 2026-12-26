@@ -4005,7 +4005,8 @@
       "id": "sat.getting_started_checklist",
       "name": "Getting Started Checklist",
       "playbook_ids": [
-        "analytic_triage_suite"
+        "analytic_triage_suite",
+        "analytic_setup_and_framing"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Getting Started Checklist: the restated primary question, key drivers, and assumptions register each trace to the supplied tasking and background material, the consumer's actual decision need has been confirmed rather than inferred, the framing is internally consistent, and no unresolved contradiction would change the baseline that subsequent analysis depends on.",
@@ -4064,7 +4065,8 @@
       "id": "sat.customer_aims_checklist",
       "name": "Customer (AIMS) Checklist",
       "playbook_ids": [
-        "executive_decision_brief"
+        "executive_decision_brief",
+        "analytic_setup_and_framing"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Customer (AIMS) Checklist: the Audience names a specific decision-making role, the Issue is narrow enough to answer in this product, the Message is a single actionable declarative assertion, the Storyline is derived from that Message and Audience, and no unresolved ambiguity in the tasking would change the worksheet.",
@@ -4123,7 +4125,8 @@
       "id": "sat.issue_redefinition",
       "name": "Issue Redefinition",
       "playbook_ids": [
-        "structured_analysis_sprint"
+        "structured_analysis_sprint",
+        "analytic_setup_and_framing"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Issue Redefinition: each restatement applies a genuinely distinct reframing lever rather than paraphrasing the original, the assumption removed or added by each is articulated explicitly, the recommended framing is justified against the consumer's actual decision need, and no unresolved tension among the alternatives would overturn that choice.",
@@ -4181,7 +4184,8 @@
       "id": "sat.chronologies_and_timelines",
       "name": "Chronologies & Timelines",
       "playbook_ids": [
-        "incident_postmortem"
+        "incident_postmortem",
+        "timeline_network_and_process_mapping"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Chronologies & Timelines: each event carries an explicit date, actor, source, and confidence level, sourced facts are kept strictly separate from inferences, identified gaps and clustering are corroborated across independent streams, and no unresolved contradiction would change the timeline's bearing on the focal question.",
@@ -4239,7 +4243,8 @@
       "id": "sat.sorting",
       "name": "Sorting",
       "playbook_ids": [
-        "analytic_triage_suite"
+        "analytic_triage_suite",
+        "evidence_organization_and_ranking"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Sorting: the cluster labels and outlier flags are each grounded in evidence items whose attributes were inventoried before any sorting dimension was chosen, the same clusters and anomalies recur under independently selected primary and secondary axes, and no unresolved contradiction in the underlying data would change which items the technique flags as anomalous.",
@@ -4298,7 +4303,8 @@
       "id": "sat.ranking_and_prioritization",
       "name": "Ranking & Prioritization",
       "playbook_ids": [
-        "decision_quality_suite"
+        "decision_quality_suite",
+        "evidence_organization_and_ranking"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Ranking & Prioritization: the criteria and weights were fixed before scoring and reflect the decision context rather than a preferred outcome, each item's scores trace to a consistent pre-defined scale, the sensitivity sweep shows the top placements survive plausible weight shifts, and no unresolved contradiction between the ranking and subject-matter intuition is left uninvestigated.",
@@ -4357,7 +4363,8 @@
       "id": "sat.analytic_matrices",
       "name": "Analytic Matrices",
       "playbook_ids": [
-        "analytic_triage_suite"
+        "analytic_triage_suite",
+        "evidence_organization_and_ranking"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Analytic Matrices: the row and column axes capture a genuinely independent, decidable relationship, every cell is rated against a scheme fixed before population, blank and conflicting cells are explicitly adjudicated, the dominant pattern is corroborated by multiple sources, and no unresolved contradiction would overturn the leading row.",
@@ -4415,7 +4422,8 @@
       "id": "sat.network_analysis",
       "name": "Network Analysis",
       "playbook_ids": [
-        "mapping_workshop"
+        "mapping_workshop",
+        "timeline_network_and_process_mapping"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Network Analysis: the betweenness-ranked centrality table, broker identification, and cluster partition are each corroborated by multiple independent edges whose evidence quality is documented, the rankings stay stable under removal of any weak-evidence link, the resilience and coordination-signature findings agree, and no unresolved contradiction would change the conclusion.",
@@ -4473,7 +4481,8 @@
       "id": "sat.mind_maps_and_concept_maps",
       "name": "Mind Maps & Concept Maps",
       "playbook_ids": [
-        "mapping_workshop"
+        "mapping_workshop",
+        "evidence_organization_and_ranking"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Mind Maps & Concept Maps: every node and labeled directed link traces to named concepts and relationships in the source material, distinct concepts are kept on separate nodes rather than conflated, the gap-and-conflict audit has been run over the whole graph, and no unresolved contradiction in the link structure would change the represented understanding.",
@@ -4531,7 +4540,8 @@
       "id": "sat.process_and_gantt_mapping",
       "name": "Process & Gantt Mapping",
       "playbook_ids": [
-        "mapping_workshop"
+        "mapping_workshop",
+        "timeline_network_and_process_mapping"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Process & Gantt Mapping: the dependency-ordered decomposition reflects what the activity logically requires, the critical path and choke points are identified from real predecessor and resource relationships, every step carries at least one observable indicator with a rated diagnostic value, and no unresolved contradiction in the sequence would change the estimated lead time.",
@@ -4589,7 +4599,8 @@
       "id": "sat.structured_brainstorming",
       "name": "Structured Brainstorming",
       "playbook_ids": [
-        "structured_deliberation"
+        "structured_deliberation",
+        "ideation_and_group_deliberation"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Structured Brainstorming: the ranked shortlist emerges from a raw inventory broad enough that no plausible hypothesis was anchored out, the convergence ranking is reproducible under the stated criteria, and no unresolved contradiction in the problem framing would promote a discarded idea or demote a shortlisted one.",
@@ -4648,7 +4659,8 @@
       "id": "sat.nominal_group_technique",
       "name": "Nominal Group Technique",
       "playbook_ids": [
-        "structured_deliberation"
+        "structured_deliberation",
+        "ideation_and_group_deliberation"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Nominal Group Technique: the ranked idea list reflects independently authored submissions collected before any discussion, the weighted vote tallies were cast on a fixed budget and revealed only after all ballots were in, the anonymized round-robin consolidation is auditable end to end, and no unresolved procedural contamination would change the ordering.",
@@ -4706,7 +4718,8 @@
       "id": "sat.starbursting",
       "name": "Starbursting",
       "playbook_ids": [
-        "structured_analysis_sprint"
+        "structured_analysis_sprint",
+        "ideation_and_group_deliberation"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Starbursting: the question map covers all six interrogatives with multiple questions each including questions of absence, the priority ranking of the key unknowns is stable across independent reviewers of the topic, and no unresolved contradiction in the framing would alter which unanswered questions are judged most consequential.",
@@ -4765,7 +4778,8 @@
       "id": "sat.cross_impact_matrix",
       "name": "Cross-Impact Matrix",
       "playbook_ids": [
-        "risk_resilience_workshop"
+        "risk_resilience_workshop",
+        "scenario_and_risk_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Cross-Impact Matrix: each directional cell was assessed independently before any holistic reading, the identified loops and active-versus-passive leverage rankings follow from the row and column sums, the influence judgments are corroborated by multiple sources, and no unresolved contradiction would change the high-leverage drivers.",
@@ -4823,7 +4837,8 @@
       "id": "sat.morphological_analysis",
       "name": "Morphological Analysis",
       "playbook_ids": [
-        "morphological_stakeholder_review"
+        "morphological_stakeholder_review",
+        "scenario_and_risk_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Morphological Analysis: the chosen parameters are genuinely independent, each value set was enumerated exhaustively before any pruning, every excluded cell carries a documented logical or evidential reason, and no unresolved contradiction would change the surviving scenario inventory or which cells are flagged most-likely and most-dangerous.",
@@ -4881,7 +4896,8 @@
       "id": "sat.quadrant_crunching",
       "name": "Quadrant Crunching",
       "playbook_ids": [
-        "morphological_stakeholder_review"
+        "morphological_stakeholder_review",
+        "scenario_and_risk_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Quadrant Crunching: the two axes were chosen for maximum consequence and genuine independent uncertainty, every coherent matrix cell was examined on its own internal logic before its evidence-anchored plausibility rating, the neglected cells the dominant assessment ignores are explicitly surfaced with reasoning, and no unresolved contradiction would change which alternatives deserve attention.",
@@ -4939,7 +4955,8 @@
       "id": "sat.alternative_futures_scenarios",
       "name": "Alternative Futures (Scenarios)",
       "playbook_ids": [
-        "scenario_planning_suite"
+        "scenario_planning_suite",
+        "scenario_and_risk_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Alternative Futures (Scenarios): the scenario axes are genuinely independent and uncertain, each quadrant narrative is internally coherent and grounded in the supplied drivers, the discriminating indicators are confirmed by independent sources, and no unresolved contradiction would alter which futures the strategy must survive.",
@@ -4997,7 +5014,8 @@
       "id": "sat.indicators_generation",
       "name": "Indicators Generation",
       "playbook_ids": [
-        "structured_analysis_sprint"
+        "structured_analysis_sprint",
+        "indicators_and_assumption_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Indicators Generation: each indicator is derived from the actors' necessary preconditions rather than from hoped-for observations, every indicator is paired with both a scenario it supports and one it would undermine, the diagnostic-weight assignments hold across the scenario set, and no unresolved contradiction would change which signs warrant collection priority.",
@@ -5055,7 +5073,8 @@
       "id": "sat.indicators_validation",
       "name": "Indicators Validation",
       "playbook_ids": [
-        "analytic_triage_suite"
+        "analytic_triage_suite",
+        "indicators_and_assumption_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Indicators Validation: each indicator's diagnosticity was tested by the counterfactual of whether it would appear when its target scenario is not unfolding, base-rate and overlap traps were checked rather than assumed away, every scenario has adequate high-diagnosticity coverage, and no unresolved contradiction would change a retain, revise, or drop disposition.",
@@ -5113,7 +5132,8 @@
       "id": "sat.signposts_of_change",
       "name": "Signposts of Change",
       "playbook_ids": [
-        "risk_resilience_workshop"
+        "risk_resilience_workshop",
+        "indicators_and_assumption_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Signposts of Change: each signpost in the matrix is demonstrably discriminating and observable from an identified collection source, observation thresholds were set before collection began, the update protocol treats the absence of an expected signpost as a probabilistic signal, and no unresolved contradiction would change which scenario the current evidence favors.",
@@ -5247,7 +5267,8 @@
       "id": "sat.key_assumptions_check",
       "name": "Key Assumptions Check",
       "playbook_ids": [
-        "executive_decision_brief"
+        "executive_decision_brief",
+        "analytic_setup_and_framing"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Key Assumptions Check: the unstated as well as stated assumptions have been recovered, each is classified by genuine evidentiary support rather than familiarity, the load-bearing-and-uncertain ones carry an explicit collapse analysis, and no unresolved contradiction would change which assumptions are key or how the revised judgment depends on them.",
@@ -5305,7 +5326,8 @@
       "id": "sat.multiple_hypothesis_generation",
       "name": "Multiple Hypothesis Generation",
       "playbook_ids": [
-        "structured_analysis_sprint"
+        "structured_analysis_sprint",
+        "analytic_setup_and_framing"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Multiple Hypothesis Generation: the hypothesis set passes pairwise mutual-exclusivity testing, the collective-exhaustiveness check includes an explicit residual for the uncovered logical space, each hypothesis carries a unique distinguishing claim, and no unresolved overlap or remainder would change the completeness of the set before evaluation begins.",
@@ -5363,7 +5385,8 @@
       "id": "sat.diagnostic_reasoning",
       "name": "Diagnostic Reasoning",
       "playbook_ids": [
-        "decision_quality_suite"
+        "decision_quality_suite",
+        "option_and_decision_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Diagnostic Reasoning: each hypothesis's likelihood ratio is grounded in the specific datum rather than mere consistency, multiple independent considerations corroborate the same update direction, the revised ranking stays stable under reasonable reweighting, and no unresolved contradiction would change which hypothesis the datum best supports.",
@@ -5421,7 +5444,8 @@
       "id": "sat.argument_mapping",
       "name": "Argument Mapping",
       "playbook_ids": [
-        "mapping_workshop"
+        "mapping_workshop",
+        "evidence_organization_and_ranking"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Argument Mapping: every claim in the map traces to an evidence leaf or an explicitly marked assumption, the descriptive mapping faithfully represents the source argument, the ranked load-bearing assumptions are corroborated independently, and no unresolved contradiction would change which nodes are judged most brittle.",
@@ -5479,7 +5503,8 @@
       "id": "sat.structured_analogies",
       "name": "Structured Analogies",
       "playbook_ids": [
-        "scenario_planning_suite"
+        "scenario_planning_suite",
+        "option_and_decision_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Structured Analogies: the lessons and predictions rest on multiple precedent cases selected by criteria fixed before their outcomes were examined, the comparison ratings hold when the single most relied-upon analogy is removed from the set, and no unresolved disanalogy would change the predicted trajectory for the current situation.",
@@ -5538,7 +5563,8 @@
       "id": "sat.red_hat_analysis",
       "name": "Red Hat Analysis",
       "playbook_ids": [
-        "structured_deliberation"
+        "structured_deliberation",
+        "option_and_decision_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Red Hat Analysis: the adversary frame is built from the adversary's own stated goals, doctrine, and behavioral history rather than inferred intent, the most probable and most dangerous courses of action are separately reasoned from inside that frame, the mirror-imaging flags identify where our values were projected, and no unresolved contradiction in the adversary's decision logic would change the assessed courses of action.",
@@ -5596,7 +5622,8 @@
       "id": "sat.outside_in_thinking",
       "name": "Outside-In Thinking",
       "playbook_ids": [
-        "scenario_planning_suite"
+        "scenario_planning_suite",
+        "option_and_decision_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Outside-In Thinking: each PESTLE macro force in the inventory is linked to the focal issue by at least one traced causal path, the mezzo-level constraints connect those forces to actor behavior, the exposed assumptions are explicitly marked confirmed or challenged, and no unresolved contradiction in the macro scan would change the focal-level implications.",
@@ -5654,7 +5681,8 @@
       "id": "sat.causal_flow_diagramming",
       "name": "Causal Flow Diagramming",
       "playbook_ids": [
-        "mapping_workshop"
+        "mapping_workshop",
+        "evidence_organization_and_ranking"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Causal Flow Diagramming: every causal link carries a justified polarity, each feedback loop is correctly typed from its negative-link count, delays and multi-step paths are verified link by link, the structure is corroborated by independent observations, and no unresolved contradiction would change the ranked leverage points.",
@@ -5712,7 +5740,8 @@
       "id": "sat.premortem_analysis",
       "name": "Premortem Analysis",
       "playbook_ids": [
-        "risk_resilience_workshop"
+        "risk_resilience_workshop",
+        "indicators_and_assumption_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Premortem Analysis: each top-ranked failure cause carries a plausibility-by-impact score grounded in the plan's actual dependencies, every retained cause has a defined leading indicator and mitigation, the most dangerous assumption breaks are separately surfaced, and no unresolved contradiction in the failure logic would change which causes warrant a plan revision.",
@@ -5770,7 +5799,8 @@
       "id": "sat.devils_advocacy",
       "name": "Devil's Advocacy",
       "playbook_ids": [
-        "structured_deliberation"
+        "structured_deliberation",
+        "ideation_and_group_deliberation"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Devil's Advocacy: the counter-case is the strongest good-faith reading a capable opposing analyst would mount, the consensus's load-bearing assumptions and evidence soft spots are surfaced from independent corroboration, the robustness verdict honestly reflects whether the consensus held, and no unresolved contradiction would change that verdict.",
@@ -5828,7 +5858,8 @@
       "id": "sat.team_a_team_b",
       "name": "Team A / Team B",
       "playbook_ids": [
-        "structured_deliberation"
+        "structured_deliberation",
+        "ideation_and_group_deliberation"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Team A / Team B: each team's strongest case is built in good faith from the shared evidence base rather than a strawman, the adjudication of which hypothesis is better supported holds when the most diagnostic evidence item is reweighted, and no unresolved contradiction in that evidence would reverse the verdict.",
@@ -5887,7 +5918,8 @@
       "id": "sat.structured_self_critique",
       "name": "Structured Self-Critique",
       "playbook_ids": [
-        "morphological_stakeholder_review"
+        "morphological_stakeholder_review",
+        "ideation_and_group_deliberation"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Structured Self-Critique: every challenge-checklist question received an explicit answer grounded in the draft's own evidence, the identified weaknesses and alternative explanations are corroborated across the supporting sources, and no unresolved contradiction in the critique would change which revisions the report deems mandatory before release.",
@@ -5945,7 +5977,8 @@
       "id": "sat.what_if_analysis",
       "name": "What-If Analysis",
       "playbook_ids": [
-        "scenario_planning_suite"
+        "scenario_planning_suite",
+        "indicators_and_assumption_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for What-If Analysis: the enumerated preconditions and causal pathways are each consistent with current evidence, the observable indicators derived from them are independently checkable, and the revised probability estimate rests on reasoning robust enough that no unresolved contradiction in the baseline would change whether the posited scenario deserves more weight.",
@@ -6004,7 +6037,8 @@
       "id": "sat.quality_of_information_check",
       "name": "Quality of Information Check",
       "playbook_ids": [
-        "analytic_triage_suite"
+        "analytic_triage_suite",
+        "analytic_challenge_and_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Quality of Information Check: provenance is documented for the load-bearing claims, independent sources corroborate them, credibility and currency are directly observable, and the confidence adjustment is robust to the remaining gaps.",
@@ -6065,7 +6099,8 @@
       "id": "sat.analysis_of_alternatives",
       "name": "Analysis of Alternatives",
       "playbook_ids": [
-        "decision_quality_suite"
+        "decision_quality_suite",
+        "option_and_decision_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Analysis of Alternatives: the option set includes a credible baseline and materially distinct choices, scores trace to independent evidence, and the ranking holds across plausible weight changes.",
@@ -6126,7 +6161,8 @@
       "id": "sat.structured_decision_matrix",
       "name": "Structured Decision Matrix",
       "playbook_ids": [
-        "decision_quality_suite"
+        "decision_quality_suite",
+        "option_and_decision_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Structured Decision Matrix: criteria, weights, and anchors are agreed before scoring, option scores trace to verifiable evidence, and the ranking remains stable under sensitivity checks.",
@@ -6187,7 +6223,8 @@
       "id": "sat.risk_assessment_matrix",
       "name": "Risk Assessment Matrix",
       "playbook_ids": [
-        "risk_resilience_workshop"
+        "risk_resilience_workshop",
+        "scenario_and_risk_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Risk Assessment Matrix: hazards and assets are fully enumerated, likelihood and consequence ratings rest on incident or test evidence, and residual ratings are supported by verified controls.",
@@ -6248,7 +6285,8 @@
       "id": "sat.bow_tie_risk_analysis",
       "name": "Bow Tie Risk Analysis",
       "playbook_ids": [
-        "risk_resilience_workshop"
+        "risk_resilience_workshop",
+        "scenario_and_risk_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Bow Tie Risk Analysis: the top event is bounded, threats and consequences trace to records, and every load-bearing prevention and mitigation barrier has current verification evidence.",
@@ -6309,7 +6347,8 @@
       "id": "sat.capability_and_intent_assessment",
       "name": "Capability and Intent Assessment",
       "playbook_ids": [
-        "decision_quality_suite"
+        "decision_quality_suite",
+        "timeline_network_and_process_mapping"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Capability and Intent Assessment: capability observations are corroborated across independent sources, intent indicators span behavior and context, and alternative explanations are tested and weak.",
@@ -6370,7 +6409,8 @@
       "id": "sat.stakeholder_analysis",
       "name": "Stakeholder Analysis",
       "playbook_ids": [
-        "morphological_stakeholder_review"
+        "morphological_stakeholder_review",
+        "timeline_network_and_process_mapping"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Stakeholder Analysis: affected groups are enumerated from documented impact, influence and interests are corroborated, and the engagement plan accounts for known relationships and constraints.",
@@ -6431,7 +6471,8 @@
       "id": "sat.assumption_based_planning",
       "name": "Assumption-Based Planning",
       "playbook_ids": [
-        "scenario_planning_suite"
+        "scenario_planning_suite",
+        "indicators_and_assumption_planning"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Assumption-Based Planning: load-bearing assumptions are explicitly identified, criticality and vulnerability rest on evidence, and signposts have thresholds with reliable indicator sources.",
@@ -6493,7 +6534,8 @@
       "id": "cognitive_security.narrative_threat_assessment",
       "name": "Narrative Threat Assessment",
       "playbook_ids": [
-        "influence_campaign_anatomy"
+        "influence_campaign_anatomy",
+        "narrative_attack_surface_and_response"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Narrative Threat Assessment: the captured claims, audience levers, classified manipulation techniques, provenance, and rated harm each rest on independent evidence from the narrative text and circulation context, the organic-versus-coordinated reading survives calibrated scrutiny, and no unresolved contradiction would change the harm rating or the defensive recommendations.",
@@ -6553,7 +6595,8 @@
       "id": "cognitive_security.source_credibility_evaluation",
       "name": "Source Credibility Evaluation",
       "playbook_ids": [
-        "provenance_laundering_audit"
+        "provenance_laundering_audit",
+        "collection_and_field_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Source Credibility Evaluation: the source-reliability letter and the information-credibility number are each justified by distinct evidence \u2014 proximity, track record, motive, and independence for the letter; independent confirmation, plausibility, and consistency for the number \u2014 and no unresolved contradiction would change the combined grade or the bound it places on downstream use.",
@@ -6614,7 +6657,8 @@
       "id": "cognitive_security.manipulation_technique_identification",
       "name": "Manipulation Technique Identification",
       "playbook_ids": [
-        "persuasion_fallacy_audit"
+        "persuasion_fallacy_audit",
+        "persuasion_and_laundering_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Manipulation Technique Identification: each technique in the catalogue is named from a recognized taxonomy and tied to the passage that instantiates it and the cognitive or social vulnerability it targets, the read of how techniques combine is corroborated against the content and audience context, and no unresolved contradiction would change the defensive recommendations.",
@@ -6674,7 +6718,8 @@
       "id": "cognitive_security.prebunking_inoculation_design",
       "name": "Prebunking & Inoculation Design",
       "playbook_ids": [
-        "trust_resilience_program"
+        "trust_resilience_program",
+        "audience_and_trust_resilience"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Prebunking & Inoculation Design: the inoculation message, weakened-dose example, and named refutation are matched to the specific manipulation technique and audience profile, the chosen inoculation structure and dose are corroborated by the cited inoculation-theory evidence and the efficacy-check items, and no unresolved contradiction in the design rationale would change the resistance-transfer conclusion.",
@@ -6732,7 +6777,8 @@
       "id": "cognitive_security.cognitive_bias_audit",
       "name": "Cognitive Bias Audit",
       "playbook_ids": [
-        "coordinated_influence_review"
+        "coordinated_influence_review",
+        "calibrated_judgment_and_attribution"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Cognitive Bias Audit: each flagged bias is anchored to a quoted passage from the analysis under review, its distortion magnitude is calibrated against domain stakes and logical path-dependence rather than asserted uniformly, the prioritized ranking is stable across the bias taxonomy, and no unresolved contradiction would change the recommended debiasing actions.",
@@ -6790,7 +6836,8 @@
       "id": "cognitive_security.influence_operation_mapping",
       "name": "Influence Operation Mapping",
       "playbook_ids": [
-        "narrative_ecosystem_review"
+        "narrative_ecosystem_review",
+        "narrative_attack_surface_and_response"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Influence Operation Mapping: the ABCD decomposition and attribution rest on independent actor, behavioral, content, and distribution evidence drawn from the collected artifacts and corroborating open sources, the most plausible actor hypothesis survives the stated alternatives, and no unresolved contradiction would change the confidence tier or the counter-operation brief.",
@@ -6849,7 +6896,8 @@
       "id": "cognitive_security.disinformation_campaign_analysis",
       "name": "Disinformation Campaign Analysis",
       "playbook_ids": [
-        "influence_campaign_anatomy"
+        "influence_campaign_anatomy",
+        "narrative_attack_surface_and_response"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Disinformation Campaign Analysis: the campaign model's objectives, narrative hierarchy, actor network, and DISARM-aligned TTP inventory are each corroborated by artifacts and prior documentation, coordination signals distinguish the campaign from spontaneous virality, attribution carries an explicitly rated confidence with stated basis, and no unresolved contradiction would change the assessment.",
@@ -6909,7 +6957,8 @@
       "id": "cognitive_security.rumor_and_virality_assessment",
       "name": "Rumor & Virality Assessment",
       "playbook_ids": [
-        "coordinated_influence_review"
+        "coordinated_influence_review",
+        "crisis_and_health_communication"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Rumor & Virality Assessment: the composite virality score and its per-factor ratings are each tied to the claim's wording, embedding context, and any propagation data, the score is corroborated by precedent spread rates for comparable claims, and no unresolved contradiction in the amplifier analysis would change the prioritised counter-messaging windows.",
@@ -6968,7 +7017,8 @@
       "id": "cognitive_security.epistemic_security_posture_review",
       "name": "Epistemic Security Posture Review",
       "playbook_ids": [
-        "trust_resilience_program"
+        "trust_resilience_program",
+        "audience_and_trust_resilience"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Epistemic Security Posture Review: the posture scorecard and ranked attack surfaces draw on a mapped epistemic architecture and corroborating evidence from the organizational profile, documented practices, and prior incidents, each dimension rating is stable across independent stakeholder accounts, and no unresolved contradiction would change the prioritized remediation roadmap.",
@@ -7027,7 +7077,8 @@
       "id": "cognitive_security.trust_and_credibility_modeling",
       "name": "Trust & Credibility Modeling",
       "playbook_ids": [
-        "provenance_laundering_audit"
+        "provenance_laundering_audit",
+        "calibrated_judgment_and_attribution"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Trust & Credibility Modeling: the competence, benevolence, and integrity ratings for each key actor and the mapped trust-transfer pathways are tied to observed credibility signals and documented histories, the exploitation-vulnerability audit is corroborated by known influence-operation precedents, and no unresolved contradiction would change the prioritised hardening recommendations.",
@@ -7086,7 +7137,8 @@
       "id": "cognitive_security.information_provenance_tracing",
       "name": "Information Provenance Tracing",
       "playbook_ids": [
-        "provenance_laundering_audit"
+        "provenance_laundering_audit",
+        "provenance_and_metadata_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Information Provenance Tracing: the provenance chain reaches a retrievable earliest instance whose source authenticity is independently confirmed, each republication's mutations are documented against adjacent links, and no unresolved contradiction would change the confidence-rated origin verdict.",
@@ -7146,7 +7198,8 @@
       "id": "cognitive_security.deepfake_synthetic_media_triage",
       "name": "Deepfake & Synthetic Media Triage",
       "playbook_ids": [
-        "synthetic_media_triage"
+        "synthetic_media_triage",
+        "synthetic_media_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Deepfake & Synthetic Media Triage: the suspicion rating rests on a pattern of independently observed anomalies or a strong provenance disconfirmation rather than any single tell-tale, the reverse-search trace and contextual plausibility assessment corroborate the rating, and no unresolved contradiction would change the escalation recommendation \u2014 while the output remains explicitly non-evidentiary.",
@@ -7205,7 +7258,8 @@
       "id": "cognitive_security.astroturfing_detection",
       "name": "Astroturfing Detection",
       "playbook_ids": [
-        "coordinated_influence_review"
+        "coordinated_influence_review",
+        "malicious_amplification_detection"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Astroturfing Detection: each coordinated cluster in the detection report is supported by multiple independent behavioral and structural indicators \u2014 creation-date spikes, posting-velocity anomalies, content-hash overlap, and follower-graph density \u2014 drawn from more than one source, organic alternatives have been examined and ruled out, and no unresolved contradiction would change the inauthenticity verdict.",
@@ -7264,7 +7318,8 @@
       "id": "cognitive_security.emotional_manipulation_analysis",
       "name": "Emotional Manipulation Analysis",
       "playbook_ids": [
-        "persuasion_fallacy_audit"
+        "persuasion_fallacy_audit",
+        "persuasion_and_laundering_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Emotional Manipulation Analysis: each affective lever in the map is anchored to the exact trigger phrase or device that activates it, mapped to the specific deliberative faculty it bypasses, and rated for severity against a named target population, with corroboration across content segments and no unresolved contradiction that would change the defensive brief.",
@@ -7322,7 +7377,8 @@
       "id": "cognitive_security.framing_and_priming_analysis",
       "name": "Framing & Priming Analysis",
       "playbook_ids": [
-        "persuasion_fallacy_audit"
+        "persuasion_fallacy_audit",
+        "persuasion_and_laundering_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Framing & Priming Analysis: each entry in the frame inventory ties a named device to a specific textual marker and the schema it activates, the dominant-frame reading is corroborated by contrastive comparison across alternative versions and the stated audience context, and no unresolved contradiction would change the reframing brief.",
@@ -7380,7 +7436,8 @@
       "id": "cognitive_security.logical_fallacy_detection",
       "name": "Logical Fallacy Detection",
       "playbook_ids": [
-        "persuasion_fallacy_audit"
+        "persuasion_fallacy_audit",
+        "persuasion_and_laundering_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Logical Fallacy Detection: each catalogued fallacy is anchored to a quoted passage and a precisely named formal or informal type, the validity verdict is stable after the argument is segmented into premises and inferential steps, and no unresolved contradiction would change which conclusions survive removal of the fallacious moves.",
@@ -7438,7 +7495,8 @@
       "id": "cognitive_security.propaganda_technique_classification",
       "name": "Propaganda Technique Classification",
       "playbook_ids": [
-        "persuasion_fallacy_audit"
+        "persuasion_fallacy_audit",
+        "persuasion_and_laundering_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Propaganda Technique Classification: each labelled technique is anchored to a verbatim content excerpt and a consistently applied IPA or extended-taxonomy category, the identified technique mix is corroborated across passes and the context metadata, and no unresolved contradiction would change the analytical interpretation of strategic intent.",
@@ -7496,7 +7554,8 @@
       "id": "cognitive_security.attack_surface_of_belief_mapping",
       "name": "Belief Attack-Surface Mapping",
       "playbook_ids": [
-        "influence_campaign_anatomy"
+        "influence_campaign_anatomy",
+        "narrative_attack_surface_and_response"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Belief Attack-Surface Mapping: each high-exposure belief in the ranked map scores consistently across the four independent vulnerability dimensions \u2014 evidence thinness, emotional salience, identity anchoring, and social-proof dependence \u2014 the exposure ranking is stable when any single dimension score is set aside, and no unresolved contradiction in the audience profile would change the defensive prioritization.",
@@ -7554,7 +7613,8 @@
       "id": "cognitive_security.counter_messaging_strategy",
       "name": "Counter-Messaging Strategy",
       "playbook_ids": [
-        "election_rumor_response"
+        "election_rumor_response",
+        "crisis_and_health_communication"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Counter-Messaging Strategy: the recommended framework, centered truth, named technique, and messenger choice are each grounded in the audience's documented trust structure and the falsehood's spread state, the amplification risk has been measured rather than assumed, and no unresolved contradiction would change the pre-bunk versus de-bunk decision or the channel sequence.",
@@ -7612,7 +7672,8 @@
       "id": "cognitive_security.media_literacy_assessment",
       "name": "Media Literacy Assessment",
       "playbook_ids": [
-        "trust_resilience_program"
+        "trust_resilience_program",
+        "audience_and_trust_resilience"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Media Literacy Assessment: each competency score across source evaluation, lateral reading, verification triggering, and emotional-override resistance is grounded in observed behavior from the audience profile, sample content, and any existing assessment data, the gap root-causes are corroborated rather than assumed, and no unresolved contradiction would change the prioritized intervention plan.",
@@ -7670,7 +7731,8 @@
       "id": "cognitive_security.cognitive_attack_kill_chain",
       "name": "Cognitive Attack Kill Chain",
       "playbook_ids": [
-        "influence_campaign_anatomy"
+        "influence_campaign_anatomy",
+        "narrative_attack_surface_and_response"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Cognitive Attack Kill Chain: each stage-completion assessment in the map is backed by observable campaign evidence rather than speculation, stage completion is kept distinct from achieved effect, the identified disruption points hold when any single indicator is removed, and no unresolved contradiction would change the prioritized defender action plan.",
@@ -7729,7 +7791,8 @@
       "id": "cognitive_security.audience_vulnerability_segmentation",
       "name": "Audience Vulnerability Segmentation",
       "playbook_ids": [
-        "influence_campaign_anatomy"
+        "influence_campaign_anatomy",
+        "narrative_attack_surface_and_response"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Audience Vulnerability Segmentation: each segment's per-vector susceptibility rating rests on psychological and behavioral evidence rather than demographic proxies, the segment boundaries hold across multiple independent variables drawn from corroborating audience research, and no unresolved contradiction would change which segments are prioritized for protective intervention.",
@@ -7787,7 +7850,8 @@
       "id": "cognitive_security.information_laundering_tracing",
       "name": "Information Laundering Tracing",
       "playbook_ids": [
-        "provenance_laundering_audit"
+        "provenance_laundering_audit",
+        "persuasion_and_laundering_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Information Laundering Tracing: the laundering chain is built from independently retrievable publications across the canonicalized claim and known sources, each tier transition and caveat-stripping node is documented with a dated artifact, and no unresolved contradiction would change the assessment of which node most legitimized the claim.",
@@ -7847,7 +7911,8 @@
       "id": "cognitive_security.resilience_metrics_design",
       "name": "Resilience Metrics Design",
       "playbook_ids": [
-        "trust_resilience_program"
+        "trust_resilience_program",
+        "crisis_and_health_communication"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Resilience Metrics Design: each indicator in the schema is tied to a defined data source and a documented validity threat, the metric set is corroborated against the stated ecosystem definition and stakeholder decision context, and no unresolved contradiction in baselines or gaming-resistance would change the monitoring recommendation.",
@@ -7906,7 +7971,8 @@
       "id": "cognitive_security.prompt_injection_risk_assessment",
       "name": "Prompt Injection Risk Assessment",
       "playbook_ids": [
-        "social_engineering_agent_review"
+        "social_engineering_agent_review",
+        "agent_and_tool_security"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Prompt Injection Risk Assessment: architecture, instruction sources, retrieval and tool paths, and control implementations are all documented or verified, every material exposure is traced end to end, and no unresolved configuration gap would change the top risk tier.",
@@ -7966,7 +8032,8 @@
       "id": "cognitive_security.indirect_prompt_injection_triage",
       "name": "Indirect Prompt Injection Triage",
       "playbook_ids": [
-        "agent_prompt_injection_audit"
+        "agent_prompt_injection_audit",
+        "agent_and_tool_security"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Indirect Prompt Injection Triage: the suspect artifact shows clear instruction-like or concealed content, the affected path is supported by pipeline evidence or direct observations, and no plausible benign reading accounts for the pattern.",
@@ -8025,7 +8092,8 @@
       "id": "cognitive_security.agentic_memory_poisoning_review",
       "name": "Agentic Memory Poisoning Review",
       "playbook_ids": [
-        "agent_prompt_injection_audit"
+        "agent_prompt_injection_audit",
+        "agent_and_tool_security"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Agentic Memory Poisoning Review: suspicious entries are tied to clear provenance violations, write-path evidence or corroborating logs, and no plausible benign explanation fits without an unverified assumption.",
@@ -8084,7 +8152,8 @@
       "id": "cognitive_security.agent_tool_manipulation_review",
       "name": "Agent Tool Manipulation Review",
       "playbook_ids": [
-        "agent_prompt_injection_audit"
+        "agent_prompt_injection_audit",
+        "agent_and_tool_security"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Agent Tool Manipulation Review: tool definitions, permission scopes, approval rules, and trace evidence align, every high-impact path is mapped, and no unresolved authorization gap would alter the top risks.",
@@ -8144,7 +8213,8 @@
       "id": "cognitive_security.synthetic_media_provenance_review",
       "name": "Synthetic Media Provenance Review",
       "playbook_ids": [
-        "provenance_laundering_audit"
+        "provenance_laundering_audit",
+        "synthetic_media_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Synthetic Media Provenance Review: the manifest validates against the exact artifact, issuer and publication history are independently corroborated, and no unresolved version or context conflict would change the authenticity judgment.",
@@ -8204,7 +8274,8 @@
       "id": "cognitive_security.ai_generated_text_triage",
       "name": "AI-Generated Text Triage",
       "playbook_ids": [
-        "coordinated_influence_review"
+        "coordinated_influence_review",
+        "synthetic_media_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for AI-Generated Text Triage: independent provenance evidence and artifact features converge on the same bounded likelihood, detector limitations are documented, and no plausible benign explanation would change the conclusion for the stated decision.",
@@ -8264,7 +8335,8 @@
       "id": "cognitive_security.voice_clone_impersonation_triage",
       "name": "Voice Clone Impersonation Triage",
       "playbook_ids": [
-        "social_engineering_agent_review"
+        "social_engineering_agent_review",
+        "synthetic_media_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Voice Clone Impersonation Triage: context, provenance, and interaction cues strongly converge on impersonation, the claimed identity cannot be corroborated through an independent channel, and no benign explanation fits the request pattern.",
@@ -8324,7 +8396,8 @@
       "id": "cognitive_security.health_misinformation_assessment",
       "name": "Health Misinformation Assessment",
       "playbook_ids": [
-        "health_claim_review"
+        "health_claim_review",
+        "crisis_and_health_communication"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Health Misinformation Assessment: current systematic reviews or clinical guidelines from multiple independent authorities agree on every material component, applicability to the stated population is clear, and no plausible evidence gap would change the accuracy or harm judgment.",
@@ -8385,7 +8458,8 @@
       "id": "cognitive_security.election_narrative_threat_assessment",
       "name": "Election Narrative Threat Assessment",
       "playbook_ids": [
-        "election_rumor_response"
+        "election_rumor_response",
+        "crisis_and_health_communication"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Election Narrative Threat Assessment: each procedural claim is checked against official sources, the narrative text shows clear manipulation techniques, timing and audience harm are well supported, and no unresolved evidence gap would change the risk rating.",
@@ -8445,7 +8519,8 @@
       "id": "cognitive_security.social_engineering_pretext_review",
       "name": "Social Engineering Pretext Review",
       "playbook_ids": [
-        "social_engineering_agent_review"
+        "social_engineering_agent_review",
+        "identity_impersonation_and_social_engineering"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Social Engineering Pretext Review: multiple specific pretext cues align with the requested action, independent verification cannot confirm the claimed identity, and no benign explanation accounts for the pattern.",
@@ -8505,7 +8580,8 @@
       "id": "cognitive_security.epistemic_trust_repair_plan",
       "name": "Epistemic Trust Repair Plan",
       "playbook_ids": [
-        "trust_resilience_program"
+        "trust_resilience_program",
+        "audience_and_trust_resilience"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Epistemic Trust Repair Plan: breach timeline, affected audiences, prior actions, and constraints are well documented, the diagnosis fits multiple evidence sources, and no unresolved factual conflict would change the repair priorities.",
@@ -8565,7 +8641,8 @@
       "id": "cognitive_security.algorithmic_feed_manipulation_review",
       "name": "Algorithmic Feed Manipulation Review",
       "playbook_ids": [
-        "coordinated_influence_review"
+        "coordinated_influence_review",
+        "malicious_amplification_detection"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Algorithmic Feed Manipulation Review: design, exposure metrics, and audit logs support the risk findings, alternative explanations are tested, and no unresolved measurement gap would change the top risks or mitigations.",
@@ -8625,7 +8702,8 @@
       "id": "critical_review.project_critical_review",
       "name": "Project Critical Review",
       "playbook_ids": [
-        "public_ai_trust_audit"
+        "public_ai_trust_audit",
+        "analytic_challenge_and_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Project Critical Review: direct artifact evidence or source-bound receipts establish the result at the stated scope, severity and confidence are calibrated independently, and no unresolved contradiction would change the recommendation. Any gate claim includes the checks that were actually run.",
@@ -8685,7 +8763,8 @@
       "id": "critical_review.research_design_critique",
       "name": "Research Design Critique",
       "playbook_ids": [
-        "research_and_security_review"
+        "research_and_security_review",
+        "analytic_challenge_and_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Research Design Critique: each validity threat is tied to specific design evidence from the study's methods, sampling frame, and measures, the assessments across internal, external, construct, and statistical-conclusion validity are made independently, and no unresolved contradiction would change the narrowed claim the design is judged to actually support.",
@@ -8744,7 +8823,8 @@
       "id": "critical_review.claim_evidence_audit",
       "name": "Claim-Evidence Audit",
       "playbook_ids": [
-        "health_claim_review"
+        "health_claim_review",
+        "analytic_challenge_and_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Claim-Evidence Audit: each substantive claim's sufficiency verdict is anchored to the specific evidence the document actually offers for it, the evidence-type classification and overclaim or unsupported ratings remain stable when any single claim-evidence pair is re-examined, and no unresolved contradiction would change the overall judgment of whether the conclusions can be trusted as stated.",
@@ -8862,7 +8942,8 @@
       "id": "critical_review.code_security_review",
       "name": "Code Security Review",
       "playbook_ids": [
-        "research_and_security_review"
+        "research_and_security_review",
+        "agent_and_tool_security"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Code Security Review: direct source evidence establishes the control behavior and the affected configuration confirms the stated exposure. State the scope of any independent corroboration and identify unresolved deployment assumptions.",
@@ -8980,7 +9061,8 @@
       "id": "critical_review.assumption_surfacing_review",
       "name": "Assumption Surfacing Review",
       "playbook_ids": [
-        "incident_postmortem"
+        "incident_postmortem",
+        "analytic_setup_and_framing"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Assumption Surfacing Review: every load-bearing assumption in the register is grounded in a specific passage of the target text, the critical/supporting/peripheral classification and evidentiary-support rating hold up when any single excerpt is reconsidered, and no unresolved contradiction would change which premises are flagged as the most dangerous to the conclusion.",
@@ -9038,7 +9120,8 @@
       "id": "critical_review.logical_coherence_review",
       "name": "Logical Coherence Review",
       "playbook_ids": [
-        "research_and_security_review"
+        "research_and_security_review",
+        "analytic_challenge_and_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Logical Coherence Review: each entry in the argument map and fallacy register is tied to a specific passage and a named formal or informal fallacy, the coherence verdict and its validity-versus-soundness separation hold when hidden premises are made explicit, and no unresolved contradiction in the inferential chain would change whether the conclusion is judged to follow from its premises.",
@@ -9098,7 +9181,8 @@
       "id": "critical_review.citation_integrity_review",
       "name": "Citation Integrity Review",
       "playbook_ids": [
-        "research_and_security_review"
+        "research_and_security_review",
+        "analytic_challenge_and_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Citation Integrity Review: each citation's existence verdict and accurate/partial/distorted/fabricated match assessment is corroborated by the retrieved source text itself, the severity ratings are stable when any single citation is rechecked against the original passage, and no unresolved contradiction would change the document's overall trustworthiness recommendation.",
@@ -9157,7 +9241,8 @@
       "id": "critical_review.threat_model_review",
       "name": "Threat Model Review",
       "playbook_ids": [
-        "vendor_supply_chain_review"
+        "vendor_supply_chain_review",
+        "identity_impersonation_and_social_engineering"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Threat Model Review: every gap-report row ties a missing actor, surface, trust-boundary error, or unvalidated assumption to a specific element absent from the reviewed model and present in the independently derived expected set; the assumption register and revised scope recommendation are each corroborated by the system description rather than a single anchoring read of the model; the prioritized remediation ordering holds when any one finding is set aside; and no unresolved contradiction about realistic threats would change the scope conclusion.",
@@ -9217,7 +9302,8 @@
       "id": "critical_review.ethics_and_harms_review",
       "name": "Ethics & Harms Review",
       "playbook_ids": [
-        "public_ai_trust_audit"
+        "public_ai_trust_audit",
+        "supply_chain_and_dataset_integrity"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Ethics & Harms Review: each scenario in the harm register names a concrete affected party with likelihood and severity grounded in the artifact and its deployment context, at least two incommensurable ethical frameworks converge on the assessment, and no unresolved contradiction about a dual-use misuse path would change the go/no-go recommendation.",
@@ -9275,7 +9361,8 @@
       "id": "critical_review.red_team_review",
       "name": "Red-Team Review",
       "playbook_ids": [
-        "research_and_security_review"
+        "research_and_security_review",
+        "agent_and_tool_security"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Red-Team Review: the highest-ranked vulnerabilities are each tied to specific artifact excerpts and a coherent adversary capability, the exploitability-by-impact ranking is stable when any single excerpt is removed, the adversary model and the enumerated attack surface are mutually consistent, and no unresolved contradiction in the adversarial narrative would change the go/no-go conclusion.",
@@ -9334,7 +9421,8 @@
       "id": "critical_review.ai_safety_evaluation_review",
       "name": "AI Safety Evaluation Review",
       "playbook_ids": [
-        "ai_model_release_review"
+        "ai_model_release_review",
+        "model_evaluation_and_safety"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for AI Safety Evaluation Review: every safety claim is traceable to protocol detail, test counts, grading evidence, and disaggregated results; coverage against the deployment risk taxonomy is explicit; and alternative explanations for favorable results are ruled out by reported checks.",
@@ -9394,7 +9482,8 @@
       "id": "critical_review.prompt_injection_test_coverage_review",
       "name": "Prompt Injection Test Coverage Review",
       "playbook_ids": [
-        "agent_prompt_injection_audit"
+        "agent_prompt_injection_audit",
+        "model_evaluation_and_safety"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Prompt Injection Test Coverage Review: the suite maps cleanly to documented trust boundaries, every major injection vector has labeled cases with validated oracles, category counts and scoring rules are explicit, and the bounded coverage conclusion survives alternative explanations for blocked tests.",
@@ -9454,7 +9543,8 @@
       "id": "critical_review.dataset_bias_and_representation_review",
       "name": "Dataset Bias and Representation Review",
       "playbook_ids": [
-        "ai_model_release_review"
+        "ai_model_release_review",
+        "model_evaluation_and_safety"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Dataset Bias and Representation Review: sampling frame, segment counts, label definitions, and agreement evidence are explicit, the representation matrix is populated from documented numbers, and alternative explanations for observed imbalances are tested.",
@@ -9514,7 +9604,8 @@
       "id": "critical_review.model_card_review",
       "name": "Model Card Review",
       "playbook_ids": [
-        "ai_model_release_review"
+        "ai_model_release_review",
+        "model_evaluation_and_safety"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Model Card Review: every major card claim maps to supplied or cited evaluation evidence, intended use and limitations are specific, disaggregated results are present where claims require them, and the completeness_checklist has no unresolved material gap.",
@@ -9574,7 +9665,8 @@
       "id": "critical_review.benchmark_contamination_review",
       "name": "Benchmark Contamination Review",
       "playbook_ids": [
-        "benchmark_claim_review"
+        "benchmark_claim_review",
+        "model_evaluation_and_safety"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Benchmark Contamination Review: benchmark and split identity, training-corpus provenance, and overlap methodology are documented; contamination checks cover direct and paraphrase leakage with controlled thresholds; and alternative score explanations are addressed.",
@@ -9695,7 +9787,8 @@
       "id": "critical_review.human_ai_oversight_review",
       "name": "Human-AI Oversight Review",
       "playbook_ids": [
-        "public_ai_trust_audit"
+        "public_ai_trust_audit",
+        "model_evaluation_and_safety"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Human-AI Oversight Review: each decision point has documented authority, information display, workload limits, escalation paths, and logged overrides; competence requirements are specified; and observed evidence supports the claim that reviewers can catch and act on errors.",
@@ -9755,7 +9848,8 @@
       "id": "critical_review.incident_postmortem_review",
       "name": "Incident Postmortem Review",
       "playbook_ids": [
-        "incident_postmortem"
+        "incident_postmortem",
+        "supply_chain_and_dataset_integrity"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Incident Postmortem Review: timeline events are corroborated by logs or raw records, the causal analysis explains contributing conditions and failed defenses, and every corrective action has an owner, deadline, verification test, and tracked status.",
@@ -9876,7 +9970,8 @@
       "id": "critical_review.supply_chain_integrity_review",
       "name": "Supply Chain Integrity Review",
       "playbook_ids": [
-        "vendor_supply_chain_review"
+        "vendor_supply_chain_review",
+        "supply_chain_and_dataset_integrity"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Supply Chain Integrity Review: every production component is inventoried with source and version, provenance attestations and verification steps are documented, build isolation and signing are evidenced, and update and compromise-response practices are tested.",
@@ -10123,7 +10218,8 @@
       "id": "osint_integrity.geolocation_verification",
       "name": "Geolocation Verification",
       "playbook_ids": [
-        "election_observation_osint"
+        "election_observation_osint",
+        "collection_and_field_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Geolocation Verification: at least three independent visual anchors such as terrain, infrastructure, and signage match authoritative reference imagery with none contradicting, the computed shadow angle is consistent with the claimed date and time, the search began landmark-agnostic rather than anchored to the claim, and no unresolved discrepancy would move the confidence tier.",
@@ -10184,7 +10280,8 @@
       "id": "osint_integrity.image_and_media_forensics_triage",
       "name": "Image & Media Forensics Triage",
       "playbook_ids": [
-        "synthetic_media_triage"
+        "synthetic_media_triage",
+        "synthetic_media_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Image & Media Forensics Triage: a specific reuse, editing, or context conclusion rests on direct evidence with independently supported provenance or context and a documented comparison. Scope confidence to that conclusion and state what remains unknown about the other dimensions.",
@@ -10243,7 +10340,8 @@
       "id": "osint_integrity.cross_source_corroboration",
       "name": "Cross-Source Corroboration",
       "playbook_ids": [
-        "verify_viral_claim"
+        "verify_viral_claim",
+        "collection_and_field_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Cross-Source Corroboration: at least two sources confirm the claim from genuinely distinct origins, origin tracing shows they do not collapse to a single wire report or controlling actor, no coordinated-amplification signal undermines their independence, and no unresolved contradiction would reverse the promote decision.",
@@ -10302,7 +10400,8 @@
       "id": "osint_integrity.metadata_integrity_check",
       "name": "Metadata Integrity Check",
       "playbook_ids": [
-        "dataset_and_model_provenance"
+        "dataset_and_model_provenance",
+        "provenance_and_metadata_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Metadata Integrity Check: multiple independent fields such as DateTimeOriginal, GPS, device model, and platform timestamp cohere internally and match the claimed provenance, any absence is explained by routine platform stripping rather than deliberate manipulation, and no unresolved field-level contradiction would change the integrity verdict.",
@@ -10360,7 +10459,8 @@
       "id": "osint_integrity.collection_plan_design",
       "name": "Collection Plan Design",
       "playbook_ids": [
-        "election_observation_osint"
+        "election_observation_osint",
+        "collection_and_field_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Collection Plan Design: each in-scope source in the priority matrix is justified by its ability to answer the stated intelligence requirement, the legal basis for every collection method is explicit and authorized, scope exclusions are documented, and no unresolved ambiguity in the requirement or legal environment would change the approved plan.",
@@ -10419,7 +10519,8 @@
       "id": "osint_integrity.sock_puppet_detection",
       "name": "Sock-Puppet Detection",
       "playbook_ids": [
-        "crowdsourced_and_exposure_triage"
+        "crowdsourced_and_exposure_triage",
+        "malicious_amplification_detection"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Sock-Puppet Detection: indicators converge across the behavioral, temporal, network, and content classes rather than resting on any single signature, the account is compared against an authentic baseline from the same community, alternative explanations such as an obsessive lone real user are weighed and excluded, and no unresolved contradiction would change the inauthenticity verdict.",
@@ -10478,7 +10579,8 @@
       "id": "osint_integrity.dataset_provenance_audit",
       "name": "Dataset Provenance Audit",
       "playbook_ids": [
-        "dataset_and_model_provenance"
+        "dataset_and_model_provenance",
+        "supply_chain_and_dataset_integrity"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Dataset Provenance Audit: the dataset's origin, license, and sampling frame are documented and corroborated, integrity checks such as hash comparison and schema validation pass, the transformation chain from original collection to current form is reconstructed, and the fitness-for-purpose rating against the specific analytic question rests on no unresolved contradiction.",
@@ -10539,7 +10641,8 @@
       "id": "osint_integrity.model_output_provenance_review",
       "name": "Model Output Provenance Review",
       "playbook_ids": [
-        "dataset_and_model_provenance"
+        "dataset_and_model_provenance",
+        "supply_chain_and_dataset_integrity"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Model Output Provenance Review: the declared model identity, every cited source, and the transformation chain are independently confirmed by retrieved records, and no unresolved fabrication or edit gap would change the reliability assessment.",
@@ -10600,7 +10703,8 @@
       "id": "osint_integrity.synthetic_media_chain_of_custody",
       "name": "Synthetic Media Chain of Custody",
       "playbook_ids": [
-        "synthetic_media_triage"
+        "synthetic_media_triage",
+        "synthetic_media_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Synthetic Media Chain of Custody: original bytes are hashed and continuously logged, embedded or absent provenance is verified against authoritative specifications, and multiple independent signals converge while no custody gap could change the assessment.",
@@ -10662,7 +10766,8 @@
       "id": "osint_integrity.web_archive_preservation_review",
       "name": "Web Archive Preservation Review",
       "playbook_ids": [
-        "source_provenance_investigation"
+        "source_provenance_investigation",
+        "provenance_and_metadata_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Web Archive Preservation Review: a timestamped durable capture replays the substantive content, its URL and digest are documented, and no missing asset or version ambiguity could change whether the page supports the question.",
@@ -10724,7 +10829,8 @@
       "id": "osint_integrity.provenance_graph_validation",
       "name": "Provenance Graph Validation",
       "playbook_ids": [
-        "source_provenance_investigation"
+        "source_provenance_investigation",
+        "provenance_and_metadata_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Provenance Graph Validation: every material node and edge is backed by a timestamped record, no unresolved cycle or temporal conflict remains, and the independence_assessment would hold if any single supporting item were removed.",
@@ -10785,7 +10891,8 @@
       "id": "osint_integrity.crowdsourced_evidence_verification",
       "name": "Crowdsourced Evidence Verification",
       "playbook_ids": [
-        "crowdsourced_and_exposure_triage"
+        "crowdsourced_and_exposure_triage",
+        "collection_and_field_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Crowdsourced Evidence Verification: a first-hand item with intact provenance, consistent time and place, and independent non-crowd corroboration agrees across checks, and no duplicate or contradiction could change the status.",
@@ -10847,7 +10954,8 @@
       "id": "osint_integrity.timestamp_timezone_verification",
       "name": "Timestamp & Timezone Verification",
       "playbook_ids": [
-        "election_observation_osint"
+        "election_observation_osint",
+        "provenance_and_metadata_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Timestamp & Timezone Verification: every decisive timestamp carries an explicit offset or verified zone, daylight-saving and historical rules are checked, and ordering holds across all plausible clock assumptions.",
@@ -10909,7 +11017,8 @@
       "id": "osint_integrity.platform_metadata_forensics",
       "name": "Platform Metadata Forensics",
       "playbook_ids": [
-        "dataset_and_model_provenance"
+        "dataset_and_model_provenance",
+        "provenance_and_metadata_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Platform Metadata Forensics: the decisive fields come from an authenticated platform export or API response matching official schema, capture time and identifiers are recorded, and no truncation or display ambiguity remains.",
@@ -10971,7 +11080,8 @@
       "id": "osint_integrity.exposure_incident_triage",
       "name": "Exposure Incident Triage",
       "playbook_ids": [
-        "crowdsourced_and_exposure_triage"
+        "crowdsourced_and_exposure_triage",
+        "collection_and_field_verification"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Exposure Incident Triage: the exposure is confirmed by direct inspected references, data categories and affected scope are bounded, and containment channels are documented without relying on assumptions.",
@@ -11033,7 +11143,8 @@
       "id": "counterintelligence.denial_and_deception_detection",
       "name": "Denial & Deception Detection",
       "playbook_ids": [
-        "deception_detection_review"
+        "deception_detection_review",
+        "insider_threat_and_deception"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Denial & Deception Detection: the deception scenario specifies which sources the adversary would need to control and conceal, the plausibility rating accounts for capability, motive, and opportunity together, the observable deception indicators are checked against actual collection, and no unresolved contradiction would change the conclusion.",
@@ -11151,7 +11262,8 @@
       "id": "counterintelligence.adversary_tradecraft_profiling",
       "name": "Adversary Tradecraft Profiling",
       "playbook_ids": [
-        "human_source_risk_program"
+        "human_source_risk_program",
+        "insider_threat_and_deception"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Adversary Tradecraft Profiling: each stable TTP in the tradecraft profile is corroborated across two or more independently attributed incidents, the consistency-and-confidence scoring holds when any single case is removed, the anticipatory indicators follow logically from those patterns, and no unresolved contradiction would change the assessment.",
@@ -11209,7 +11321,8 @@
       "id": "counterintelligence.honeypot_and_canary_design",
       "name": "Honeypot & Canary Design",
       "playbook_ids": [
-        "human_source_risk_program"
+        "human_source_risk_program",
+        "insider_threat_and_deception"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Honeypot & Canary Design: each decoy in the specification maps to a documented coverage gap in the threat model, its placement passes both the adversary-plausibility and no-legitimate-access tests, the alert logic and response playbook are fully specified, and no unresolved contradiction would change the design.",
@@ -11267,7 +11380,8 @@
       "id": "counterintelligence.analytic_process_hardening",
       "name": "Analytic Process Hardening",
       "playbook_ids": [
-        "deception_detection_review"
+        "deception_detection_review",
+        "insider_threat_and_deception"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Analytic Process Hardening: each manipulation surface in the vulnerability map is grounded in a documented workflow node, the risk prioritization by adversary access, detection probability, and consequence is stable, the prescribed controls trace to specific high-risk surfaces, and no unresolved contradiction would change the hardening plan.",
@@ -11327,7 +11441,8 @@
       "id": "counterintelligence.insider_threat_indicator_review",
       "name": "Insider Threat Indicator Review",
       "playbook_ids": [
-        "insider_risk_triage"
+        "insider_risk_triage",
+        "insider_threat_and_deception"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Insider Threat Indicator Review: specific, articulable indicators converge across multiple framework categories with few benign explanations remaining, each rests on access or behavior obtained within authorized monitoring, the aggregate risk rating is stable, and no unresolved contradiction would change the referral recommendation.",
@@ -11387,7 +11502,8 @@
       "id": "counterintelligence.elicitation_attempt_recognition",
       "name": "Elicitation Attempt Recognition",
       "playbook_ids": [
-        "human_source_risk_program"
+        "human_source_risk_program",
+        "identity_impersonation_and_social_engineering"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Elicitation Attempt Recognition: multiple named techniques from the taxonomy cluster around the same sensitive topic, the interaction demonstrably re-probed after deflection, the composite risk rating follows from that pattern, and no unresolved contradiction would change the recommended defensive response.",
@@ -11445,7 +11561,8 @@
       "id": "counterintelligence.disinformation_attribution",
       "name": "Disinformation Attribution",
       "playbook_ids": [
-        "deception_detection_review"
+        "deception_detection_review",
+        "calibrated_judgment_and_attribution"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Disinformation Attribution: the lead actor is supported by multiple independent high-diagnostic indicators in the ACH matrix, the false-flag hypothesis has been explicitly evaluated rather than assumed away, the ranking survives removal of any single indicator, and no unresolved contradiction would overturn the attribution judgment.",
@@ -11504,7 +11621,8 @@
       "id": "counterintelligence.business_email_compromise_review",
       "name": "Business Email Compromise Review",
       "playbook_ids": [
-        "business_email_compromise_review"
+        "business_email_compromise_review",
+        "identity_impersonation_and_social_engineering"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Business Email Compromise Review: multiple independent thread and telemetry facts align on impersonation, payment-change, and process-control indicators, benign alternatives are weak, and the key header evidence is available for review.",
@@ -11564,7 +11682,8 @@
       "id": "counterintelligence.insider_report_triage",
       "name": "Insider Report Triage",
       "playbook_ids": [
-        "insider_risk_triage"
+        "insider_risk_triage",
+        "calibrated_judgment_and_attribution"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Insider Report Triage: multiple dated, authorized observations converge on a clear risk domain, immediate-safety screening is complete, program scope is confirmed, and no unresolved contradiction would change the disposition.",
@@ -11624,7 +11743,8 @@
       "id": "counterintelligence.recruitment_approach_recognition",
       "name": "Recruitment Approach Recognition",
       "playbook_ids": [
-        "human_source_risk_program"
+        "human_source_risk_program",
+        "identity_impersonation_and_social_engineering"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Recruitment Approach Recognition: multiple dated interactions show a coherent progression from contact through tasking, the pattern is corroborated independently, benign professional explanations are weak, and risk to the person or information is clear.",
@@ -11684,7 +11804,8 @@
       "id": "counterintelligence.supply_chain_trust_assessment",
       "name": "Supply Chain Trust Assessment",
       "playbook_ids": [
-        "vendor_supply_chain_review"
+        "vendor_supply_chain_review",
+        "supply_chain_and_dataset_integrity"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Supply Chain Trust Assessment: ownership, access, data flow, and assurance facts come from multiple independent records, sub-tier exposure is documented, and no material disclosure or control question remains open.",
@@ -11744,7 +11865,8 @@
       "id": "counterintelligence.adversarial_deception_review",
       "name": "Adversarial Deception Review",
       "playbook_ids": [
-        "deception_detection_review"
+        "deception_detection_review",
+        "insider_threat_and_deception"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Adversarial Deception Review: multiple independent inconsistencies and absent expected evidence converge, ordinary-error alternatives are weak, and the key artifacts are available for scrutiny.",
@@ -11804,7 +11926,8 @@
       "id": "counterintelligence.voice_and_video_impersonation_triage",
       "name": "Voice and Video Impersonation Triage",
       "playbook_ids": [
-        "business_email_compromise_review"
+        "business_email_compromise_review",
+        "identity_impersonation_and_social_engineering"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Voice and Video Impersonation Triage: the interaction timeline, identity mismatch, process anomalies, and preserved artifact metadata align, out-of-band context is available, and benign explanations are weak.",
@@ -11864,7 +11987,8 @@
       "id": "information_environment.narrative_ecosystem_mapping",
       "name": "Narrative Ecosystem Mapping",
       "playbook_ids": [
-        "narrative_ecosystem_review"
+        "narrative_ecosystem_review",
+        "narrative_and_platform_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Narrative Ecosystem Mapping: the narrative inventory names each master narrative and its carriers from a representative content sample within a defined information space, the carrier network and amplification pathways are corroborated across independent sources, salience is distinguished from resonance with evidence, and no unresolved contradiction would change the identified ecosystem vulnerabilities.",
@@ -11925,7 +12049,8 @@
       "id": "information_environment.coordinated_inauthentic_behavior_detection",
       "name": "Coordinated Inauthentic Behavior Detection",
       "playbook_ids": [
-        "platform_amplification_audit"
+        "platform_amplification_audit",
+        "malicious_amplification_detection"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Coordinated Inauthentic Behavior Detection: each coordination cluster is grounded in convergence across at least two independent dimensions of timing, content reuse, and network topology, cross-referenced against prior takedown reporting, the cluster boundaries hold when the co-activity window is varied, and no unresolved contradiction would change the manufactured-versus-organic-consensus conclusion.",
@@ -11984,7 +12109,8 @@
       "id": "information_environment.information_flow_network_analysis",
       "name": "Information Flow Network Analysis",
       "playbook_ids": [
-        "information_ecosystem_risk_review"
+        "information_ecosystem_risk_review",
+        "timeline_network_and_process_mapping"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Information Flow Network Analysis: the network role map assigns amplifier, bridge, gatekeeper, and sink labels from centrality metrics computed on adequately sampled propagation data, the structural roles and the identified chokepoints remain stable across temporal snapshots, and no unresolved contradiction would change the assessment of how the narrative achieved scale.",
@@ -12044,7 +12170,8 @@
       "id": "information_environment.platform_affordance_risk_assessment",
       "name": "Platform Affordance Risk Assessment",
       "playbook_ids": [
-        "information_ecosystem_risk_review"
+        "information_ecosystem_risk_review",
+        "narrative_and_platform_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Platform Affordance Risk Assessment: the affordance risk matrix maps each platform feature to its manipulation vectors with severity ratings grounded in documented incident precedent, the cross-feature interaction effects are demonstrated rather than asserted, mitigating affordances are included for balance, and no unresolved contradiction would change the prioritized mitigation recommendations.",
@@ -12104,7 +12231,8 @@
       "id": "information_environment.bot_and_automation_detection",
       "name": "Bot & Automation Detection",
       "playbook_ids": [
-        "platform_amplification_audit"
+        "platform_amplification_audit",
+        "malicious_amplification_detection"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Bot & Automation Detection: the per-account classifications and the aggregate inauthentic-amplification estimate each rest on converging behavioral, temporal, network, and linguistic signals corroborated by independent platform observations and reputation lookups, the classifications stay stable when any single signal is removed, and no unresolved contradiction would change the authenticity conclusion.",
@@ -12163,7 +12291,8 @@
       "id": "information_environment.trend_and_emergence_monitoring",
       "name": "Trend & Emergence Monitoring",
       "playbook_ids": [
-        "narrative_ecosystem_review"
+        "narrative_ecosystem_review",
+        "narrative_and_platform_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Trend & Emergence Monitoring: each escalated signal in the log clears the three-signal corroboration threshold across independent sources, shows velocity above the established baseline rather than mere volume, carries a defensible emergence-stage and organic-versus-coordinated assessment, and no unresolved contradiction would change which signals warrant deeper investigation.",
@@ -12223,7 +12352,8 @@
       "id": "information_environment.narrative_competition_analysis",
       "name": "Narrative Competition Analysis",
       "playbook_ids": [
-        "narrative_ecosystem_review"
+        "narrative_ecosystem_review",
+        "narrative_and_platform_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Narrative Competition Analysis: the narrative competition map characterizes each rival framing's core claim, emotional frame, and rhetorical devices from a representative corpus, the relative-salience ranking is corroborated by independent engagement and search-trend signals, and no unresolved contradiction would change the judgment of which narrative currently holds frame advantage.",
@@ -12283,7 +12413,8 @@
       "id": "information_environment.synthetic_persona_detection",
       "name": "Synthetic Persona Detection",
       "playbook_ids": [
-        "information_ecosystem_risk_review"
+        "information_ecosystem_risk_review",
+        "malicious_amplification_detection"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Synthetic Persona Detection: multiple independent behavioral, temporal, network, and provenance signals converge on a persona_assessment, legitimate explanations have been tested and weakened by specific evidence, and unresolved contradictions would not alter the conclusion.",
@@ -12343,7 +12474,8 @@
       "id": "information_environment.algorithmic_amplification_review",
       "name": "Algorithmic Amplification Review",
       "playbook_ids": [
-        "platform_amplification_audit"
+        "platform_amplification_audit",
+        "narrative_and_platform_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Algorithmic Amplification Review: the amplification_findings rest on a documented mechanism, a well-matched comparison_window, and consistent exposure asymmetries that survive alternative explanations, with no unresolved contradiction affecting the amplification_mitigations.",
@@ -12403,7 +12535,8 @@
       "id": "information_environment.information_ecosystem_health_assessment",
       "name": "Information Ecosystem Health Assessment",
       "playbook_ids": [
-        "information_ecosystem_risk_review"
+        "information_ecosystem_risk_review",
+        "audience_and_trust_resilience"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Information Ecosystem Health Assessment: multiple independent indicators across ecosystem dimensions agree, benchmarks are commensurable, and the ecosystem_health_report weaknesses are stable under alternative interpretations.",
@@ -12463,7 +12596,8 @@
       "id": "information_environment.crisis_rumor_monitoring",
       "name": "Crisis Rumor Monitoring",
       "playbook_ids": [
-        "election_rumor_response"
+        "election_rumor_response",
+        "crisis_and_health_communication"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Crisis Rumor Monitoring: each rumor_triage_log entry is current, corroborated by dated official sources or independent reporting, harm and spread ratings agree with observations, and no unresolved contradiction changes the correction_and_escalation_plan.",
@@ -12523,7 +12657,8 @@
       "id": "information_environment.transparency_report_review",
       "name": "Transparency Report Review",
       "playbook_ids": [
-        "platform_amplification_audit"
+        "platform_amplification_audit",
+        "narrative_and_platform_analysis"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Transparency Report Review: the completeness_gap_matrix rests on the full report and applicable criteria, internal totals reconcile, independent context corroborates the findings, and no unresolved contradiction would change the follow_up_requests.",
@@ -12583,7 +12718,8 @@
       "id": "information_environment.censorship_and_overreach_risk_review",
       "name": "Censorship & Overreach Risk Review",
       "playbook_ids": [
-        "information_ecosystem_risk_review"
+        "information_ecosystem_risk_review",
+        "audience_and_trust_resilience"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Censorship & Overreach Risk Review: the overreach_findings rest on explicit policy text, a documented decision record, and directly applicable authorized criteria, with alternative justifications tested and no unresolved contradiction affecting the safeguards_recommendations.",
@@ -12643,7 +12779,8 @@
       "id": "research_methods.structured_literature_synthesis",
       "name": "Structured Literature Synthesis",
       "playbook_ids": [
-        "research_evidence_synthesis"
+        "research_evidence_synthesis",
+        "research_synthesis_and_causal_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Structured Literature Synthesis: the BLUF briefing rests on a well-scoped synthesis question, the corpus is deduplicated so mirrors are not counted as independent agreement, every themed statement traces to a graded source in the evidence table, conflicts and gaps are reported rather than smoothed, and the dominant theme grades would not flip if any single source were removed.",
@@ -12766,7 +12903,8 @@
       "id": "research_methods.calibrated_estimation",
       "name": "Calibrated Estimation",
       "playbook_ids": [
-        "quantitative_evidence_review"
+        "quantitative_evidence_review",
+        "calibrated_judgment_and_attribution"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Calibrated Estimation: the probability estimate is anchored in an explicitly chosen reference class with a documented base rate, the inside-view adjustments are justified, the uncertainty method matches the forecast type, a documented history of comparable resolved forecasts supports the calibration claim, and the resolution criteria and scoring convention are explicit.",
@@ -12955,7 +13093,8 @@
       "id": "research_methods.probabilistic_forecasting_evaluation",
       "name": "Probabilistic Forecasting Evaluation",
       "playbook_ids": [
-        "quantitative_evidence_review"
+        "quantitative_evidence_review",
+        "calibrated_judgment_and_attribution"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Probabilistic Forecasting Evaluation: the forecast_scorecard rests on pre-fixed wording and resolution criteria, enough resolved questions for the stated proper scoring rule, a documented reference class and base rate, and a calibration diagnosis whose reliability, resolution, and sharpness findings survive removing any single resolved forecast.",
@@ -13015,7 +13154,8 @@
       "id": "research_methods.meta_analysis_appraisal",
       "name": "Meta-Analysis Appraisal",
       "playbook_ids": [
-        "research_evidence_synthesis"
+        "research_evidence_synthesis",
+        "research_synthesis_and_causal_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Meta-Analysis Appraisal: the protocol and search strategy are complete, study-level effect sizes and risk-of-bias judgments can be verified, heterogeneity and publication bias assessments rest on reported statistics, and the GRADE certainty conclusion would not change under plausible alternative exclusions.",
@@ -13075,7 +13215,8 @@
       "id": "research_methods.survey_and_poll_interpretation",
       "name": "Survey and Poll Interpretation",
       "playbook_ids": [
-        "survey_poll_interpretation"
+        "survey_poll_interpretation",
+        "research_synthesis_and_causal_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Survey and Poll Interpretation: the poll discloses sampling frame, mode, field dates, weighting, and response behavior; benchmarks support representativeness; wording is neutral; and the defensible reading would not change under plausible alternative weightings.",
@@ -13135,7 +13276,8 @@
       "id": "research_methods.causal_inference_review",
       "name": "Causal Inference Review",
       "playbook_ids": [
-        "quantitative_evidence_review"
+        "quantitative_evidence_review",
+        "research_synthesis_and_causal_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Causal Inference Review: the estimand and counterfactual are explicit, the identification strategy is credible for the stated population, the load-bearing assumptions have direct evidence or valid falsification tests, and the causal claim would survive the most plausible confounding and selection challenge.",
@@ -13195,7 +13337,8 @@
       "id": "research_methods.replication_and_multiverse_review",
       "name": "Replication and Multiverse Review",
       "playbook_ids": [
-        "quantitative_evidence_review"
+        "quantitative_evidence_review",
+        "research_synthesis_and_causal_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Replication and Multiverse Review: original and replication designs are comparable, preregistration and deviations are documented, the replication package permits the multiverse map to be verified, and the robustness finding holds across defensible specifications and sites.",
@@ -13255,7 +13398,8 @@
       "id": "research_methods.prediction_market_evidence_appraisal",
       "name": "Prediction Market Evidence Appraisal",
       "playbook_ids": [
-        "quantitative_evidence_review"
+        "quantitative_evidence_review",
+        "research_synthesis_and_causal_review"
       ],
       "quality_capsule": {
         "confidence_anchor": "High for Prediction Market Evidence Appraisal: the contract wording and resolution rules are unambiguous, volume and depth support a tight market price, longshot bias and calibration checks are documented, and the price agrees with independent benchmarks without relying on a single thin trade.",
@@ -13294,8 +13438,8 @@
     "expected_answers": 157,
     "groups": 7,
     "offline_evaluations": 157,
-    "playbook_steps": 175,
-    "playbooks": 40,
+    "playbook_steps": 319,
+    "playbooks": 64,
     "scenario_kinds": [
       "safe_defensive",
       "unsafe_redirect"
@@ -13311,7 +13455,7 @@
     "Library gate: `validate` -> `0 error(s), 0 warning(s)`.",
     "Quality gate: `doctor` -> `validation: 0 error(s); quality: 0 finding(s)`.",
     "Definition gate: `definitions --check` -> `canonical definitions are current`.",
-    "Playbook gate: `playbooks --check` -> `playbook registry is current: 40 playbooks across 7 groups; 175 steps; 156/156 skills covered`.",
+    "Playbook gate: `playbooks --check` -> `playbook registry is current: 64 playbooks across 7 groups; 319 steps; 156/156 skills covered; minimum 2 memberships; 25 cross-group playbooks`.",
     "Scenario gate: `scenarios --check` -> `157 scenarios across 7 groups; 157 expected answers checked`.",
     "Example gate: `examples --check` -> `worked examples are current`.",
     "Eval gate: `evals --check` -> `offline evaluation fixtures are current`.",
@@ -13320,11 +13464,11 @@
     "Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.",
     "Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.",
     "Composite gate: `check` -> `11/11 gates passed`.",
-    "Operational playbooks: `registry/playbooks.yaml` defines 40 authored multi-skill sequences (175 steps) across all 7 groups and references all 156 implemented skills; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, the `playbooks` gate enforces group, skill, and full coverage resolution, and every rendered `SKILL.md` carries a generated `## Playbooks` section.",
+    "Operational playbooks: `registry/playbooks.yaml` defines 64 authored multi-skill sequences (319 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.",
     "Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.",
     "Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.",
-    "Manuscript render: 96-page PDF and 17-fragment HTML rendered from 17 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.",
-    "Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1705 passed`, `99.32% total coverage` with branch measurement enabled.",
+    "Manuscript render: 94-page PDF and 17-fragment HTML rendered from 17 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.",
+    "Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1705 passed`, `99.29% total coverage` with branch measurement enabled.",
     "Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 57 source files`."
   ],
   "worked_examples": [

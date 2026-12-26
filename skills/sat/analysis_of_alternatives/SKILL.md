@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `decision_quality_suite` — Decision Quality Suite
+- `option_and_decision_analysis` — Option and Decision Analysis

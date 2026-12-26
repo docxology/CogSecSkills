@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `research_and_security_review` — Research and Security Review
+- `analytic_challenge_and_review` — Analytic Challenge and Review

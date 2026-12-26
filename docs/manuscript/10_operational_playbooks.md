@@ -8,10 +8,10 @@ therefore includes an authored layer of operational playbooks: deterministic,
 inspectable sequences of existing skills for recurring defensive tasks. This
 layer adds navigation and sequencing, not new skill substance.
 
-The current registry contains 40 playbooks whose 175 ordered steps reference
-all 156 implemented skills at least once. Coverage is distributed across every
+The current registry contains 64 playbooks whose 319 ordered steps reference
+all 156 implemented skills at least twice. Coverage is distributed across every
 taxonomy group, so each implemented skill is reachable both through direct
-search and through at least one authored multi-step workflow.
+search and through at least two authored multi-step workflows.
 
 ## Playbook Records and Validation
 
@@ -27,7 +27,7 @@ definition and rendered entry point.
 The `cogsecskills playbooks --check` gate verifies that the playbook file is
 well formed, ids are unique and syntactically bounded, every playbook group
 matches the registry, every step resolves to a registered implemented skill,
-and every implemented skill is covered by at least one playbook.
+and every implemented skill is covered by at least two playbooks.
 The composite `cogsecskills check` command includes this gate alongside the
 existing skill, scenario, example, evaluation, dashboard, and manuscript gates.
 A playbook that points at a missing or planned skill is therefore a detectable
@@ -44,8 +44,8 @@ The CLI exposes the authored sequences through one deterministic surface:
   actions for one playbook; `--format json` returns the same structure for an
   agent workflow.
 - `cogsecskills playbooks --coverage` reports implemented-skill coverage by
-  group and lists any missing skill ids; `--format json` emits the structured
-  coverage payload.
+  group, minimum membership depth, below-minimum skills, and cross-group
+  playbook counts; `--format json` emits the structured coverage payload.
 - `cogsecskills playbooks --skill <skill-id>` returns the playbooks that include
   one implemented skill with their 1-based step positions; `--format json`
   returns the same memberships for agent workflows.

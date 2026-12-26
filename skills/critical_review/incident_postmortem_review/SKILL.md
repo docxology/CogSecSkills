@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `incident_postmortem` — Incident Postmortem
+- `supply_chain_and_dataset_integrity` — Supply Chain and Dataset Integrity

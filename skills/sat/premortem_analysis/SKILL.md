@@ -82,3 +82,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `risk_resilience_workshop` — Risk and Resilience Workshop
+- `indicators_and_assumption_planning` — Indicators and Assumption Planning

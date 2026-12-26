@@ -90,3 +90,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `election_rumor_response` — Election Rumor Response
+- `crisis_and_health_communication` — Crisis and Health Communication

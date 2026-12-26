@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `trust_resilience_program` — Trust Resilience Program
+- `audience_and_trust_resilience` — Audience and Trust Resilience

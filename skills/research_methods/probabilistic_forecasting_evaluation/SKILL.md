@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `quantitative_evidence_review` — Quantitative Evidence Review
+- `calibrated_judgment_and_attribution` — Calibrated Judgment and Attribution

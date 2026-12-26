@@ -49,10 +49,11 @@ Each rendered `SKILL.md` is self-contained: it carries inputs/outputs tables, a
 numbered procedure outline, minimum quality gate, anti-criteria, a deterministic
 `Related skills` section linking up to four related entries, and a `Playbooks`
 section listing the authored operational sequences that include the skill.
-For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 40
-operational sequences over those skills, covering the full 156-skill library;
-see [`docs/playbooks.md`](docs/playbooks.md). Use `playbooks --coverage` to see
-per-group coverage.
+For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 64
+operational sequences over those skills, covering the full 156-skill library
+with at least two playbook memberships per skill; see
+[`docs/playbooks.md`](docs/playbooks.md). Use `playbooks --coverage` to see
+per-group coverage, membership depth, and cross-group sequencing.
 The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).

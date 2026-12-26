@@ -90,3 +90,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage
+- `malicious_amplification_detection` — Malicious Amplification Detection

@@ -28,6 +28,11 @@ follow semantic versioning.
 
 ### Added
 
+- Expanded the operational playbook layer from 40 to 64 sequences and from 175
+  to 319 handoffs, raising every implemented skill to at least two playbook
+  memberships and adding 25 cross-group playbooks. Enforced two-membership depth
+  in `playbooks --check` and added membership-depth and cross-group metrics to
+  `playbooks --coverage` and the dashboard-ready coverage payload.
 - Added bidirectional playbook navigation: every rendered `SKILL.md` now includes
   a `## Playbooks` section listing the operational sequences that include it;
   added `cogsecskills playbooks --skill <skill-id>` text/JSON reverse lookup;

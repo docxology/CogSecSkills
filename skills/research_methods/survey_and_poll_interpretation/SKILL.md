@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `survey_poll_interpretation` — Survey and Poll Interpretation
+- `research_synthesis_and_causal_review` — Research Synthesis and Causal Review

@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `business_email_compromise_review` — Business Email Compromise Review
+- `identity_impersonation_and_social_engineering` — Identity Impersonation and Social Engineering

@@ -90,3 +90,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `health_claim_review` — Public Health Claim Review
+- `analytic_challenge_and_review` — Analytic Challenge and Review

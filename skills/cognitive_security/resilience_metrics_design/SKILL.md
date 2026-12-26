@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `trust_resilience_program` — Trust Resilience Program
+- `crisis_and_health_communication` — Crisis and Health Communication

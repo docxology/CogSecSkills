@@ -90,3 +90,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `mapping_workshop` — Mapping Workshop
+- `evidence_organization_and_ranking` — Evidence Organization and Ranking

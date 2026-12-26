@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `agent_prompt_injection_audit` — Agent Prompt-Injection Audit
+- `model_evaluation_and_safety` — Model Evaluation and Safety

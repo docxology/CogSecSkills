@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `narrative_ecosystem_review` — Narrative Ecosystem Review
+- `narrative_and_platform_analysis` — Narrative and Platform Analysis

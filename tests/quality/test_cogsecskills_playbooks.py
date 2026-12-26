@@ -77,6 +77,29 @@ def _write_library(root: Path) -> None:
                     {"skill": "sat.ach", "action": "State indicators."},
                 ],
             },
+            {
+                "id": "coverage_review",
+                "title": "Coverage Review",
+                "group": "sat",
+                "summary": "Review the full fixture library.",
+                "triggers": ["coverage review"],
+                "tags": ["coverage"],
+                "steps": [
+                    {"skill": "sat.ach", "action": "Check hypotheses."},
+                    {
+                        "skill": "osint_integrity.claim_provenance_verification",
+                        "action": "Check claim provenance.",
+                    },
+                    {
+                        "skill": "osint_integrity.source_vetting",
+                        "action": "Check source quality.",
+                    },
+                    {
+                        "skill": "research_methods.evidence_grading",
+                        "action": "Check evidence grading.",
+                    },
+                ],
+            },
         ]
     }
     (registry / "playbooks.yaml").write_text(
@@ -90,12 +113,13 @@ def test_load_search_and_summary(tmp_path):
     assert [playbook.id for playbook in playbooks] == [
         "verify_claim",
         "analysis_sprint",
+        "coverage_review",
     ]
     assert check_playbooks(tmp_path) == []
     assert playbook_summary(tmp_path) == {
-        "count": 2,
+        "count": 3,
         "groups": 2,
-        "steps": 6,
+        "steps": 10,
         "skills": 4,
         "skills_total": 4,
     }
@@ -117,16 +141,22 @@ def test_match_playbooks_empty_query_and_zero_limit(tmp_path):
 def test_playbooks_for_skill_and_map(tmp_path):
     _write_library(tmp_path)
     rows = playbooks_for_skill("sat.ach", root=tmp_path)
-    assert len(rows) == 1
+    assert len(rows) == 2
     playbook, positions = rows[0]
     assert playbook.id == "analysis_sprint"
     assert positions == (1, 2, 3)
+    assert rows[1][0].id == "coverage_review"
+    assert rows[1][1] == (1,)
     assert playbooks_for_skill("sat.missing", root=tmp_path) == []
 
     mapping = playbooks_for_skill_map(tmp_path)
-    assert mapping["sat.ach"] == (("analysis_sprint", "Analysis Sprint"),)
+    assert mapping["sat.ach"] == (
+        ("analysis_sprint", "Analysis Sprint"),
+        ("coverage_review", "Coverage Review"),
+    )
     assert mapping["osint_integrity.source_vetting"] == (
         ("verify_claim", "Verify a Claim"),
+        ("coverage_review", "Coverage Review"),
     )
     assert "sat.missing" not in mapping
     assert playbooks_for_skill_map(tmp_path / "missing") == {}
@@ -152,6 +182,9 @@ def test_playbook_coverage_reports_uncovered_skills(tmp_path):
     assert coverage["total"] == 4
     assert coverage["covered"] == 4
     assert coverage["missing"] == []
+    assert coverage["min_memberships"] == 2
+    assert coverage["below_minimum"] == []
+    assert coverage["cross_group_playbooks"] == 2
     assert coverage["by_group"]["sat"] == {
         "total": 1,
         "covered": 1,
@@ -166,9 +199,19 @@ def test_playbook_coverage_reports_uncovered_skills(tmp_path):
     coverage = playbook_coverage(tmp_path)
     assert coverage["covered"] == 3
     assert coverage["missing"] == ["sat.ach"]
+    assert coverage["min_memberships"] == 0
+    assert coverage["below_minimum"] == [
+        "osint_integrity.claim_provenance_verification",
+        "osint_integrity.source_vetting",
+        "research_methods.evidence_grading",
+        "sat.ach",
+    ]
     assert coverage["by_group"]["sat"]["missing"] == ["sat.ach"]
     findings = check_playbooks(tmp_path)
     assert any("uncovered implemented skills: sat.ach" in item for item in findings)
+    assert any(
+        "skills with fewer than 2 playbook memberships" in item for item in findings
+    )
 
 
 def test_cli_playbooks_list_show_query_json_and_errors(tmp_path, capsys):
@@ -230,6 +273,8 @@ def test_cli_playbooks_list_show_query_json_and_errors(tmp_path, capsys):
     payload = json.loads(capsys.readouterr().out)
     assert payload["covered"] == 4
     assert payload["total"] == 4
+    assert payload["min_memberships"] == 2
+    assert payload["cross_group_playbooks"] == 2
 
     assert cli.main(["--root", str(tmp_path), "playbooks", "no match here"]) == 1
     assert "no playbook matches" in capsys.readouterr().out
@@ -248,7 +293,8 @@ def test_cli_playbooks_list_show_query_json_and_errors(tmp_path, capsys):
         == 0
     )
     payload = json.loads(capsys.readouterr().out)
-    assert payload["count"] == 1
+    assert payload["count"] == 2
+    assert any(item["id"] == "verify_claim" for item in payload["playbooks"])
     assert payload["playbooks"][0]["score"] > 0
 
 
@@ -261,6 +307,7 @@ def test_cli_playbooks_skill_text_json_and_unknown(tmp_path, capsys):
     assert cli.main(["--root", str(tmp_path), "playbooks", "--skill", "sat.ach"]) == 0
     out = capsys.readouterr().out
     assert "analysis_sprint" in out
+    assert "coverage_review" in out
     assert "steps 1, 2, 3" in out
     assert "Analysis Sprint" in out
 
@@ -280,9 +327,11 @@ def test_cli_playbooks_skill_text_json_and_unknown(tmp_path, capsys):
     )
     payload = json.loads(capsys.readouterr().out)
     assert payload["skill_id"] == "sat.ach"
-    assert payload["count"] == 1
+    assert payload["count"] == 2
     assert payload["playbooks"][0]["id"] == "analysis_sprint"
     assert payload["playbooks"][0]["step_numbers"] == [1, 2, 3]
+    assert payload["playbooks"][1]["id"] == "coverage_review"
+    assert payload["playbooks"][1]["step_numbers"] == [1]
 
     assert cli.main(["--root", str(tmp_path), "playbooks", "--skill", "nope"]) == 1
     assert "unknown skill id" in capsys.readouterr().err
@@ -443,7 +492,10 @@ def test_check_playbooks_registry_and_group_fallbacks(tmp_path):
         "id: sat.ach\n", encoding="utf-8"
     )
     (root / "registry" / "playbooks.yaml").write_text(
-        yaml.safe_dump({"playbooks": [_valid_playbook()]}, sort_keys=False),
+        yaml.safe_dump(
+            {"playbooks": [_valid_playbook("valid_one"), _valid_playbook("valid_two")]},
+            sort_keys=False,
+        ),
         encoding="utf-8",
     )
     # No groups.yaml or skills.yaml: both fall back to the definitions tree.

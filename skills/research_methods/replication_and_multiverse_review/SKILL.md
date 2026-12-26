@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `quantitative_evidence_review` — Quantitative Evidence Review
+- `research_synthesis_and_causal_review` — Research Synthesis and Causal Review

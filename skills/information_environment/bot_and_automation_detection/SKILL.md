@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `platform_amplification_audit` — Platform Amplification Audit
+- `malicious_amplification_detection` — Malicious Amplification Detection

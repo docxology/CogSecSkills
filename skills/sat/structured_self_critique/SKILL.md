@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `morphological_stakeholder_review` — Morphological and Stakeholder Review
+- `ideation_and_group_deliberation` — Ideation and Group Deliberation

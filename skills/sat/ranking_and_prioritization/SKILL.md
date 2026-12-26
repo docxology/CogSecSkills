@@ -89,3 +89,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `decision_quality_suite` — Decision Quality Suite
+- `evidence_organization_and_ranking` — Evidence Organization and Ranking

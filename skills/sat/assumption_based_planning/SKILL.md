@@ -91,3 +91,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `scenario_planning_suite` — Scenario Planning Suite
+- `indicators_and_assumption_planning` — Indicators and Assumption Planning

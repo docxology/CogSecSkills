@@ -80,11 +80,12 @@ uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
 
 The search command matches skill names, triggers, tags, and metadata. The route
 command suggests candidate skills, and `--details` adds summary, path, and
-trigger detail. `playbooks` ranks the 40 authored multi-skill sequences in
+trigger detail. `playbooks` ranks the 64 authored multi-skill sequences in
 `registry/playbooks.yaml`; `--id` shows the ordered steps with a concrete action
 for each skill handoff, `--skill` finds the playbooks that include one skill,
-and `--coverage` reports implemented-skill coverage by group. By default `show`
-prints the harness-neutral JSON
+and `--coverage` reports implemented-skill coverage, minimum membership depth,
+and cross-group playbook counts. By default `show` prints the harness-neutral
+JSON
 contract; `show --markdown` prints the rendered `SKILL.md` entry point instead,
 including its inputs/outputs tables, procedure outline, quality gate,
 anti-criteria, `Related skills` links, and `Playbooks` memberships.

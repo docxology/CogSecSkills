@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `information_ecosystem_risk_review` — Information Ecosystem Risk Review
+- `narrative_and_platform_analysis` — Narrative and Platform Analysis

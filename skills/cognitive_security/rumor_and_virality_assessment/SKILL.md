@@ -94,3 +94,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `coordinated_influence_review` — Coordinated Influence Review
+- `crisis_and_health_communication` — Crisis and Health Communication

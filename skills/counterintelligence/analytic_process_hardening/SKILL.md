@@ -87,3 +87,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `deception_detection_review` — Deception Detection Review
+- `insider_threat_and_deception` — Insider Threat and Deception

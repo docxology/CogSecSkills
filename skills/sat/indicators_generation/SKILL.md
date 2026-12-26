@@ -88,3 +88,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `structured_analysis_sprint` — Structured Analysis Sprint
+- `indicators_and_assumption_planning` — Indicators and Assumption Planning

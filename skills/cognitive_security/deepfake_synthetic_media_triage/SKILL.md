@@ -94,3 +94,4 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 ## Playbooks
 
 - `synthetic_media_triage` — Synthetic Media Triage
+- `synthetic_media_verification` — Synthetic Media Verification
