@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
 - [Customer (AIMS) Checklist](../../sat/customer_aims_checklist/SKILL.md)
 - [Issue Redefinition](../../sat/issue_redefinition/SKILL.md)
+
+## Playbooks
+
+- `analytic_triage_suite` — Analytic Triage Suite

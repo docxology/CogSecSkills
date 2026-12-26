@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
 - [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
 - [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)
+
+## Playbooks
+
+- `information_ecosystem_risk_review` — Information Ecosystem Risk Review

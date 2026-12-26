@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "linebreak",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -798,7 +748,8 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -820,7 +771,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -864,8 +815,12 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="12" id="sec:source_surface"><span class="header-section-number">12</span> Supplemental Claim-Provenance Source Map</h1>
-<p>This supplement records the source surfaces that own manuscript claims. Use it as the quick provenance map before editing prose, generated supplements, figures, or verification statements.</p>
+<h1 data-number="12" id="sec:source_surface"><span
+class="header-section-number">12</span> Supplemental Claim-Provenance
+Source Map</h1>
+<p>This supplement records the source surfaces that own manuscript
+claims. Use it as the quick provenance map before editing prose,
+generated supplements, figures, or verification statements.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -880,7 +835,8 @@ mjx-container[display="true"] {
 <tbody>
 <tr>
 <td><code>registry/skills.yaml</code></td>
-<td>Catalogue plan: skill ids, names, groups, status, summaries, and AGEINT topics.</td>
+<td>Catalogue plan: skill ids, names, groups, status, summaries, and
+AGEINT topics.</td>
 </tr>
 <tr>
 <td><code>registry/groups.yaml</code></td>
@@ -888,11 +844,13 @@ mjx-container[display="true"] {
 </tr>
 <tr>
 <td><code>skills/**/skill.yaml</code></td>
-<td>Skill build contract: triggers, verbs, inputs, outputs, references, and harness paths.</td>
+<td>Skill build contract: triggers, verbs, inputs, outputs, references,
+and harness paths.</td>
 </tr>
 <tr>
 <td><code>skills/**/SKILL.md</code></td>
-<td>Harness-facing one-skill description and “when to use” guidance.</td>
+<td>Harness-facing one-skill description and “when to use”
+guidance.</td>
 </tr>
 <tr>
 <td><code>skills/**/workflow.md</code></td>
@@ -900,11 +858,13 @@ mjx-container[display="true"] {
 </tr>
 <tr>
 <td><code>skills/**/harness/*.md</code></td>
-<td>Adapter bindings for every configured harness; the default set is Claude, Codex, and Hermes.</td>
+<td>Adapter bindings for every configured harness; the default set is
+Claude, Codex, and Hermes.</td>
 </tr>
 <tr>
 <td><code>scenarios/defensive_readiness.yaml</code></td>
-<td>Curated safe-use, unsafe-redirect, expected response-shape, and expected-answer fixtures for deterministic scenario readiness.</td>
+<td>Curated safe-use, unsafe-redirect, expected response-shape, and
+expected-answer fixtures for deterministic scenario readiness.</td>
 </tr>
 <tr>
 <td><code>examples/skill-worked-examples.yaml</code></td>
@@ -912,7 +872,9 @@ mjx-container[display="true"] {
 </tr>
 <tr>
 <td><code>examples/</code></td>
-<td>Local non-secret harness smoke transcripts, group examples, and source worked examples; these are fixtures, not live runtime evidence.</td>
+<td>Local non-secret harness smoke transcripts, group examples, and
+source worked examples; these are fixtures, not live runtime
+evidence.</td>
 </tr>
 <tr>
 <td><code>docs/skill-worked-examples.md</code></td>
@@ -923,20 +885,26 @@ mjx-container[display="true"] {
 <td>Generated machine-readable worked-example snapshot.</td>
 </tr>
 <tr>
-<td><code>docs/quality-dashboard.md</code> / <code>docs/quality-dashboard.html</code></td>
-<td>Generated Markdown and static HTML dashboard over all 156 skills, quality capsules, scenario coverage, worked-example coverage, harnesses, references, claim-boundary status, and verified-state rows.</td>
+<td><code>docs/quality-dashboard.md</code> /
+<code>docs/quality-dashboard.html</code></td>
+<td>Generated Markdown and static HTML dashboard over all 156 skills,
+quality capsules, scenario coverage, worked-example coverage, harnesses,
+references, claim-boundary status, and verified-state rows.</td>
 </tr>
 <tr>
 <td><code>output/data/quality_dashboard.json</code></td>
-<td>Generated machine-readable dashboard snapshot used for drift review.</td>
+<td>Generated machine-readable dashboard snapshot used for drift
+review.</td>
 </tr>
 <tr>
 <td><code>docs/claim-boundaries.md</code></td>
-<td>Reader-facing statement of what local gates prove and do not prove.</td>
+<td>Reader-facing statement of what local gates prove and do not
+prove.</td>
 </tr>
 <tr>
 <td><code>docs/connector-boundaries.md</code></td>
-<td>Optional OSINT/web connector boundaries before any live connector is wired.</td>
+<td>Optional OSINT/web connector boundaries before any live connector is
+wired.</td>
 </tr>
 <tr>
 <td><code>docs/analyst-output-review.md</code></td>
@@ -944,7 +912,8 @@ mjx-container[display="true"] {
 </tr>
 <tr>
 <td><code>docs/future-validation-protocols.md</code></td>
-<td>Future-only protocols for baseline comparison, analyst usability, connector readiness, and DOI/publication readiness.</td>
+<td>Future-only protocols for baseline comparison, analyst usability,
+connector readiness, and DOI/publication readiness.</td>
 </tr>
 <tr>
 <td><code>docs/release-checklist.md</code></td>
@@ -956,11 +925,13 @@ mjx-container[display="true"] {
 </tr>
 <tr>
 <td><code>src/cogsecskills/</code></td>
-<td>Parser, validator, authoring, insights, scenario checker, CLI, and manuscript asset generator.</td>
+<td>Parser, validator, authoring, insights, scenario checker, CLI, and
+manuscript asset generator.</td>
 </tr>
 <tr>
 <td><code>tests/</code></td>
-<td>Regression evidence for contract, CLI, configuration, insights, scenarios, and generated assets.</td>
+<td>Regression evidence for contract, CLI, configuration, insights,
+scenarios, and generated assets.</td>
 </tr>
 <tr>
 <td><code>CITATION.cff</code></td>
@@ -972,7 +943,8 @@ mjx-container[display="true"] {
 </tr>
 <tr>
 <td><code>pyproject.toml</code></td>
-<td>Package metadata, dependency declaration, and test/coverage configuration.</td>
+<td>Package metadata, dependency declaration, and test/coverage
+configuration.</td>
 </tr>
 <tr>
 <td><code>uv.lock</code></td>
@@ -996,15 +968,22 @@ mjx-container[display="true"] {
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="12.1" id="expansion-checklist"><span class="header-section-number">12.1</span> Expansion Checklist</h2>
+<h2 data-number="12.1" id="expansion-checklist"><span
+class="header-section-number">12.1</span> Expansion Checklist</h2>
 <ul>
-<li>Confirm which files are authored source and which are generated.</li>
+<li>Confirm which files are authored source and which are
+generated.</li>
 <li>Confirm which commands reproduce the current outputs.</li>
-<li>Confirm whether a value belongs in prose, a generated supplement, or a data export.</li>
+<li>Confirm whether a value belongs in prose, a generated supplement, or
+a data export.</li>
 <li>Confirm which external references need verified BibTeX entries.</li>
-<li>Confirm all manuscript citation keys resolve in <code>docs/manuscript/references.bib</code>.</li>
-<li>Confirm reproducibility instructions use <code>${PROJECT_ROOT}</code> and <code>${TEMPLATE_ROOT}</code> rather than author-local absolute paths.</li>
-<li>Confirm whether any private material must be summarized rather than quoted or copied.</li>
+<li>Confirm all manuscript citation keys resolve in
+<code>docs/manuscript/references.bib</code>.</li>
+<li>Confirm reproducibility instructions use
+<code>${PROJECT_ROOT}</code> and <code>${TEMPLATE_ROOT}</code> rather
+than author-local absolute paths.</li>
+<li>Confirm whether any private material must be summarized rather than
+quoted or copied.</li>
 </ul>
 </main>
 </body>

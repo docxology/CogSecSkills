@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Supply Chain Integrity Review](../../critical_review/supply_chain_integrity_review/SKILL.md)
 - [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md)
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+
+## Playbooks
+
+- `incident_postmortem` — Incident Postmortem

@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Research Design Critique](../../critical_review/research_design_critique/SKILL.md)
 - [Causal Inference Review](../../research_methods/causal_inference_review/SKILL.md)
 - [Meta-Analysis Appraisal](../../research_methods/meta_analysis_appraisal/SKILL.md)
+
+## Playbooks
+
+- `quantitative_evidence_review` — Quantitative Evidence Review

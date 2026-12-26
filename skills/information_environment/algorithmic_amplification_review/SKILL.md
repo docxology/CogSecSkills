@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
 - [Censorship & Overreach Risk Review](../../information_environment/censorship_and_overreach_risk_review/SKILL.md)
 - [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
+
+## Playbooks
+
+- `platform_amplification_audit` — Platform Amplification Audit

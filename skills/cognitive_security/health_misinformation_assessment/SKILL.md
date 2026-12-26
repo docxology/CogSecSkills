@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
 - [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)
+
+## Playbooks
+
+- `health_claim_review` — Public Health Claim Review

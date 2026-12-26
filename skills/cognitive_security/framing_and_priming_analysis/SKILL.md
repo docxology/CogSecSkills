@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Counter-Messaging Strategy](../../cognitive_security/counter_messaging_strategy/SKILL.md)
 - [Deepfake & Synthetic Media Triage](../../cognitive_security/deepfake_synthetic_media_triage/SKILL.md)
 - [Emotional Manipulation Analysis](../../cognitive_security/emotional_manipulation_analysis/SKILL.md)
+
+## Playbooks
+
+- `persuasion_fallacy_audit` — Persuasion and Fallacy Audit

@@ -88,3 +88,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Ranking & Prioritization](../../sat/ranking_and_prioritization/SKILL.md)
 - [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
 - [Analysis of Alternatives](../../sat/analysis_of_alternatives/SKILL.md)
+
+## Playbooks
+
+- `decision_quality_suite` — Decision Quality Suite

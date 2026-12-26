@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Insider Threat Indicator Review](../../counterintelligence/insider_threat_indicator_review/SKILL.md)
 - [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
 - [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)
+
+## Playbooks
+
+- `insider_risk_triage` — Insider Risk Triage

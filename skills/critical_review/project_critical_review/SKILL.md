@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Model Card Review](../../critical_review/model_card_review/SKILL.md)
 - [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
 - [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
+
+## Playbooks
+
+- `public_ai_trust_audit` — Public AI Trust Audit

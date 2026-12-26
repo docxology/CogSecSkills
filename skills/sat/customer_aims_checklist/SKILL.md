@@ -80,3 +80,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Assumption Surfacing Review](../../critical_review/assumption_surfacing_review/SKILL.md)
 - [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+
+## Playbooks
+
+- `executive_decision_brief` — Executive Decision Brief

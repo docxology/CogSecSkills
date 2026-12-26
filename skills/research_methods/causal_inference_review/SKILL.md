@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Information Laundering Tracing](../../cognitive_security/information_laundering_tracing/SKILL.md)
 - [Citation Integrity Review](../../critical_review/citation_integrity_review/SKILL.md)
 - [Claim-Evidence Audit](../../critical_review/claim_evidence_audit/SKILL.md)
+
+## Playbooks
+
+- `quantitative_evidence_review` — Quantitative Evidence Review

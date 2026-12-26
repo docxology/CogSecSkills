@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Narrative Competition Analysis](../../information_environment/narrative_competition_analysis/SKILL.md)
 - [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
 - [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
+
+## Playbooks
+
+- `narrative_ecosystem_review` — Narrative Ecosystem Review

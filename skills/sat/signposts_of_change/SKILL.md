@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Indicators Validation](../../sat/indicators_validation/SKILL.md)
 - [What-If Analysis](../../sat/what_if_analysis/SKILL.md)
 - [Crisis Rumor Monitoring](../../information_environment/crisis_rumor_monitoring/SKILL.md)
+
+## Playbooks
+
+- `risk_resilience_workshop` — Risk and Resilience Workshop

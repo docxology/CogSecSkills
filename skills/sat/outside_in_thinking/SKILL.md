@@ -80,3 +80,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
 - [Getting Started Checklist](../../sat/getting_started_checklist/SKILL.md)
 - [Issue Redefinition](../../sat/issue_redefinition/SKILL.md)
+
+## Playbooks
+
+- `scenario_planning_suite` — Scenario Planning Suite

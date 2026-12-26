@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
 - [Chain-of-Custody Documentation](../../osint_integrity/chain_of_custody_documentation/SKILL.md)
 - [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
+
+## Playbooks
+
+- `source_provenance_investigation` — Source Provenance Investigation

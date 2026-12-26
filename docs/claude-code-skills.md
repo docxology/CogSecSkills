@@ -96,9 +96,10 @@ cogsec-<group hyphens>-<slug hyphens>
 For example, `sat.analysis_of_competing_hypotheses` installs to
 `.claude/skills/cogsec-sat-analysis-of-competing-hypotheses/`. The installed
 `SKILL.md` frontmatter `name:` is rewritten to that same folder name, so Claude
-Code sees a valid skill name. The rendered `SKILL.md` stays self-contained,
-including its `## Related skills` section with up to four relative links to
-related skills in the library.
+ Code sees a valid skill name. The rendered `SKILL.md` stays self-contained,
+ including its `## Related skills` section with up to four relative links to
+ related skills in the library and its `## Playbooks` section listing authored
+ operational sequences that include the skill.
 
 ### Collision refusal and preflight
 

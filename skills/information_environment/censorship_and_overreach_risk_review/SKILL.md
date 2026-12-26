@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Algorithmic Amplification Review](../../information_environment/algorithmic_amplification_review/SKILL.md)
 - [Platform Affordance Risk Assessment](../../information_environment/platform_affordance_risk_assessment/SKILL.md)
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+
+## Playbooks
+
+- `information_ecosystem_risk_review` — Information Ecosystem Risk Review

@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
 - [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md)
 - [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)
+
+## Playbooks
+
+- `trust_resilience_program` — Trust Resilience Program

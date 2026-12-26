@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
 - [Incident Postmortem Review](../../critical_review/incident_postmortem_review/SKILL.md)
 - [Model Card Review](../../critical_review/model_card_review/SKILL.md)
+
+## Playbooks
+
+- `ai_model_release_review` — AI Model Release Review

@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Adversary Tradecraft Profiling](../../counterintelligence/adversary_tradecraft_profiling/SKILL.md)
 - [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
 - [Disinformation Campaign Analysis](../../cognitive_security/disinformation_campaign_analysis/SKILL.md)
+
+## Playbooks
+
+- `deception_detection_review` — Deception Detection Review

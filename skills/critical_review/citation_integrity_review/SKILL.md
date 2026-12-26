@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
 - [Metadata Integrity Check](../../osint_integrity/metadata_integrity_check/SKILL.md)
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+
+## Playbooks
+
+- `research_and_security_review` — Research and Security Review

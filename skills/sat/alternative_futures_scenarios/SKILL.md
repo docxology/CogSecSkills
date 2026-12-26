@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md)
 - [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
 - [Indicators Generation](../../sat/indicators_generation/SKILL.md)
+
+## Playbooks
+
+- `scenario_planning_suite` — Scenario Planning Suite

@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
 - [Bot & Automation Detection](../../information_environment/bot_and_automation_detection/SKILL.md)
 - [Synthetic Persona Detection](../../information_environment/synthetic_persona_detection/SKILL.md)
+
+## Playbooks
+
+- `platform_amplification_audit` — Platform Amplification Audit

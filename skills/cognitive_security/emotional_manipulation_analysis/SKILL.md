@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
 - [Audience Vulnerability Segmentation](../../cognitive_security/audience_vulnerability_segmentation/SKILL.md)
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
+
+## Playbooks
+
+- `persuasion_fallacy_audit` — Persuasion and Fallacy Audit

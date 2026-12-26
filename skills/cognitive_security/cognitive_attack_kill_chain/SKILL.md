@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
 - [Manipulation Technique Identification](../../cognitive_security/manipulation_technique_identification/SKILL.md)
 - [Narrative Threat Assessment](../../cognitive_security/narrative_threat_assessment/SKILL.md)
+
+## Playbooks
+
+- `influence_campaign_anatomy` — Influence Campaign Anatomy

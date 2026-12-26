@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Cognitive Attack Kill Chain](../../cognitive_security/cognitive_attack_kill_chain/SKILL.md)
 - [Influence Operation Mapping](../../cognitive_security/influence_operation_mapping/SKILL.md)
 - [Red-Team Review](../../critical_review/red_team_review/SKILL.md)
+
+## Playbooks
+
+- `influence_campaign_anatomy` — Influence Campaign Anatomy

@@ -32,8 +32,9 @@ verbs are bound; it never changes the skill's defensive contract.
 1. Route the user request to a skill id (or `search` metadata when browsing).
 2. Inspect the selected skill so you load the correct group and slug; use
    `show <id> --markdown` for the self-contained `SKILL.md` entry point,
-   which also carries a deterministic `## Related skills` list of up to four
-   relative links to related skills.
+    which also carries a deterministic `## Related skills` list of up to four
+    relative links to related skills and a `## Playbooks` list of operational
+    sequences that include the skill.
 3. Load `SKILL.md`, `workflow.md`, and the adapter listed for your harness in `skill.yaml`.
 4. Produce only the bounded defensive output declared by the skill — no extra
    fields, no inferred capabilities.
@@ -104,7 +105,7 @@ uv run python -m cogsecskills install --harness claude --dest .claude/skills --a
  [`claude-code-skills.md`](claude-code-skills.md). The same installer accepts
  `--harness codex` and `--harness hermes` for their corresponding
  `.codex/skills` and `.hermes/skills` destinations. Installed skills remain
- self-contained, including the `## Related skills` links.
+ self-contained, including the `## Related skills` and `## Playbooks` sections.
 
 Claude loads the same three layers and keeps the chain-of-evidence discipline in
 the visible answer:

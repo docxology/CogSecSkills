@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Assumption-Based Planning](../../sat/assumption_based_planning/SKILL.md)
 - [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)
 - [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)
+
+## Playbooks
+
+- `mapping_workshop` — Mapping Workshop

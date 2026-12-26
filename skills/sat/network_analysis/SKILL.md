@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Astroturfing Detection](../../cognitive_security/astroturfing_detection/SKILL.md)
 - [Information Flow Network Analysis](../../information_environment/information_flow_network_analysis/SKILL.md)
 - [Sock-Puppet Detection](../../osint_integrity/sock_puppet_detection/SKILL.md)
+
+## Playbooks
+
+- `mapping_workshop` — Mapping Workshop

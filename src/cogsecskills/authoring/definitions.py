@@ -38,6 +38,7 @@ from cogsecskills.core.quality_constants import (
 from cogsecskills.core.registry import RegistryEntry, load_registry
 from cogsecskills.core.outputs import write_text_files
 from cogsecskills.core.spec import SkillSpec, SpecError, ToolVerb
+from cogsecskills.quality.playbooks import playbooks_for_skill_map
 
 DEFINITIONS_DIRNAME = "definitions"
 DEFINITION_SUFFIX = ".yaml"
@@ -269,6 +270,7 @@ def write_definitions(
     """Write canonical definitions and render every definition-owned skill."""
     definitions = _definitions_for_write(root)
     related_map = related_skill_map(definitions, load_registry(root).entries)
+    playbook_map = playbooks_for_skill_map(root)
     # Stage once, so the bytes we publish are exactly the ones preflighted.
     files: dict[Path, str] = {}
     written_defs: list[Path] = []
@@ -276,7 +278,11 @@ def write_definitions(
     for skill_id, definition in sorted(definitions.items()):
         path = definition_path(skill_id, root)
         outputs = rendered_definition_files(
-            definition, root=root, harnesses=harnesses, related=related_map
+            definition,
+            root=root,
+            harnesses=harnesses,
+            related=related_map,
+            playbooks=playbook_map,
         )
         unknown = set(definition).difference(ALLOWED_DEFINITION_FIELDS)
         if unknown:
@@ -508,6 +514,7 @@ def check_definitions(
     findings.extend(_reused_negative_control_findings(valid_fields))
     findings.extend(_reused_quality_field_findings(valid_fields))
     related_map = related_skill_map(definitions, registry.entries)
+    playbook_map = playbooks_for_skill_map(root)
 
     for skill_id, definition in sorted(definitions.items()):
         expected_path = definition_path(skill_id, root)
@@ -535,6 +542,7 @@ def check_definitions(
                 root=root,
                 harnesses=harnesses,
                 related=related_map,
+                playbooks=playbook_map,
             )
         except (AuthorError, SpecError, ValueError) as exc:
             findings.append(f"{skill_id}: cannot render definition: {exc}")

@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Devil's Advocacy](../../sat/devils_advocacy/SKILL.md)
 - [Assumption Surfacing Review](../../critical_review/assumption_surfacing_review/SKILL.md)
 - [Argument Mapping](../../sat/argument_mapping/SKILL.md)
+
+## Playbooks
+
+- `executive_decision_brief` — Executive Decision Brief

@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Multiple Hypothesis Generation](../../sat/multiple_hypothesis_generation/SKILL.md)
 - [Quadrant Crunching](../../sat/quadrant_crunching/SKILL.md)
 - [Structured Brainstorming](../../sat/structured_brainstorming/SKILL.md)
+
+## Playbooks
+
+- `morphological_stakeholder_review` — Morphological and Stakeholder Review

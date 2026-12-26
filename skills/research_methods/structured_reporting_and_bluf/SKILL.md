@@ -83,3 +83,11 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Evidence Grading](../../research_methods/evidence_grading/SKILL.md)
 - [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
 - [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
+
+## Playbooks
+
+- `executive_decision_brief` — Executive Decision Brief
+- `research_evidence_synthesis` — Research Evidence Synthesis
+- `survey_poll_interpretation` — Survey and Poll Interpretation
+- `incident_postmortem` — Incident Postmortem
+- `health_claim_review` — Public Health Claim Review

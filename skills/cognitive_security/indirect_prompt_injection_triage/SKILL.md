@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Prompt Injection Test Coverage Review](../../critical_review/prompt_injection_test_coverage_review/SKILL.md)
 - [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)
 - [Voice Clone Impersonation Triage](../../cognitive_security/voice_clone_impersonation_triage/SKILL.md)
+
+## Playbooks
+
+- `agent_prompt_injection_audit` — Agent Prompt-Injection Audit

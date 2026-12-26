@@ -80,3 +80,9 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md)
 - [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md)
 - [Probabilistic Forecasting Evaluation](../../research_methods/probabilistic_forecasting_evaluation/SKILL.md)
+
+## Playbooks
+
+- `verify_viral_claim` — Verify a Viral Claim
+- `research_evidence_synthesis` — Research Evidence Synthesis
+- `business_email_compromise_review` — Business Email Compromise Review

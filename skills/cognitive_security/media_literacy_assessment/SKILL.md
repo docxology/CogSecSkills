@@ -79,3 +79,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Information Provenance Tracing](../../cognitive_security/information_provenance_tracing/SKILL.md)
 - [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
 - [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
+
+## Playbooks
+
+- `trust_resilience_program` — Trust Resilience Program

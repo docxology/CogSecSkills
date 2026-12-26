@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
 - [Source Credibility Evaluation](../../cognitive_security/source_credibility_evaluation/SKILL.md)
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
+
+## Playbooks
+
+- `provenance_laundering_audit` — Provenance and Laundering Audit

@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
 - [Code Security Review](../../critical_review/code_security_review/SKILL.md)
 - [Dataset Provenance Audit](../../osint_integrity/dataset_provenance_audit/SKILL.md)
+
+## Playbooks
+
+- `vendor_supply_chain_review` — Vendor and Supply-Chain Review

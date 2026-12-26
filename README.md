@@ -46,8 +46,9 @@ uv run python -m cogsecskills install --harness claude --dest .claude/skills --a
 To connect an agent harness, point it at `skills/<group>/<slug>/SKILL.md`, run
 `workflow.md`, and bind tools through the adapter path in the `skill.yaml` harness map.
 Each rendered `SKILL.md` is self-contained: it carries inputs/outputs tables, a
-numbered procedure outline, minimum quality gate, anti-criteria, and a
-deterministic `Related skills` section linking up to four related entries.
+numbered procedure outline, minimum quality gate, anti-criteria, a deterministic
+`Related skills` section linking up to four related entries, and a `Playbooks`
+section listing the authored operational sequences that include the skill.
 For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 40
 operational sequences over those skills, covering the full 156-skill library;
 see [`docs/playbooks.md`](docs/playbooks.md). Use `playbooks --coverage` to see
@@ -205,6 +206,7 @@ uv run python -m cogsecskills route "verify a viral claim before sharing it" --d
 uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
 uv run python -m cogsecskills playbooks "verify a viral claim"
 uv run python -m cogsecskills playbooks --coverage
+uv run python -m cogsecskills playbooks --skill osint_integrity.claim_provenance_verification
 uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
 
 # Install native skills for Claude Code, Codex, or Hermes (dry-run first; refuses collisions)

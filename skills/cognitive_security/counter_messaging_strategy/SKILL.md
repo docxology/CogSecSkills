@@ -91,3 +91,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Collection Plan Design](../../osint_integrity/collection_plan_design/SKILL.md)
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
 - [Framing & Priming Analysis](../../cognitive_security/framing_and_priming_analysis/SKILL.md)
+
+## Playbooks
+
+- `election_rumor_response` — Election Rumor Response

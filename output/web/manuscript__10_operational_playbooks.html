@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "linebreak",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -798,7 +748,8 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -820,7 +771,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -864,27 +815,118 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="11" id="sec:operational_playbooks"><span class="header-section-number">11</span> Operational Playbooks</h1>
-<p>Individual skills operate at the granularity of one analytic or defensive method. Real work often proceeds as a chain: verify a claim before drafting a response, test assumptions before comparing hypotheses, or review a model release across documentation, data, evaluation, and governance. The library therefore includes an authored layer of operational playbooks: deterministic, inspectable sequences of existing skills for recurring defensive tasks. This layer adds navigation and sequencing, not new skill substance.</p>
-<p>The current registry contains 40 playbooks whose 175 ordered steps reference all 156 implemented skills at least once. Coverage is distributed across every taxonomy group, so each implemented skill is reachable both through direct search and through at least one authored multi-step workflow.</p>
-<h2 data-number="11.1" id="playbook-records-and-validation"><span class="header-section-number">11.1</span> Playbook Records and Validation</h2>
-<p>Playbooks live in <code>registry/playbooks.yaml</code>, separate from the canonical skill definitions under <code>definitions/</code>. Each record declares an id, title, taxonomy group, summary, trigger phrases, tags, and an ordered list of steps. Every step names an implemented skill id and a short action describing the handoff the reader or agent should attempt in that skill. The record is intentionally small: the substantive evidence requirements, confidence rubric, privacy constraints, failure modes, and anti-criteria remain in the referenced skill definition and rendered entry point.</p>
-<p>The <code>cogsecskills playbooks --check</code> gate verifies that the playbook file is well formed, ids are unique and syntactically bounded, every playbook group matches the registry, every step resolves to a registered implemented skill, and every implemented skill is covered by at least one playbook. The composite <code>cogsecskills check</code> command includes this gate alongside the existing skill, scenario, example, evaluation, dashboard, and manuscript gates. A playbook that points at a missing or planned skill is therefore a detectable drift condition rather than a silent broken link.</p>
-<h2 data-number="11.2" id="discovery-and-inspection"><span class="header-section-number">11.2</span> Discovery and Inspection</h2>
-<p>The CLI exposes the authored sequences through one deterministic surface:</p>
+<h1 data-number="11" id="sec:operational_playbooks"><span
+class="header-section-number">11</span> Operational Playbooks</h1>
+<p>Individual skills operate at the granularity of one analytic or
+defensive method. Real work often proceeds as a chain: verify a claim
+before drafting a response, test assumptions before comparing
+hypotheses, or review a model release across documentation, data,
+evaluation, and governance. The library therefore includes an authored
+layer of operational playbooks: deterministic, inspectable sequences of
+existing skills for recurring defensive tasks. This layer adds
+navigation and sequencing, not new skill substance.</p>
+<p>The current registry contains 40 playbooks whose 175 ordered steps
+reference all 156 implemented skills at least once. Coverage is
+distributed across every taxonomy group, so each implemented skill is
+reachable both through direct search and through at least one authored
+multi-step workflow.</p>
+<h2 data-number="11.1" id="playbook-records-and-validation"><span
+class="header-section-number">11.1</span> Playbook Records and
+Validation</h2>
+<p>Playbooks live in <code>registry/playbooks.yaml</code>, separate from
+the canonical skill definitions under <code>definitions/</code>. Each
+record declares an id, title, taxonomy group, summary, trigger phrases,
+tags, and an ordered list of steps. Every step names an implemented
+skill id and a short action describing the handoff the reader or agent
+should attempt in that skill. The record is intentionally small: the
+substantive evidence requirements, confidence rubric, privacy
+constraints, failure modes, and anti-criteria remain in the referenced
+skill definition and rendered entry point.</p>
+<p>The <code>cogsecskills playbooks --check</code> gate verifies that
+the playbook file is well formed, ids are unique and syntactically
+bounded, every playbook group matches the registry, every step resolves
+to a registered implemented skill, and every implemented skill is
+covered by at least one playbook. The composite
+<code>cogsecskills check</code> command includes this gate alongside the
+existing skill, scenario, example, evaluation, dashboard, and manuscript
+gates. A playbook that points at a missing or planned skill is therefore
+a detectable drift condition rather than a silent broken link.</p>
+<h2 data-number="11.2" id="discovery-and-inspection"><span
+class="header-section-number">11.2</span> Discovery and Inspection</h2>
+<p>The CLI exposes the authored sequences through one deterministic
+surface:</p>
 <ul>
-<li><code>cogsecskills playbooks</code> lists the registry, optionally filtered by <code>--group</code>.</li>
-<li><code>cogsecskills playbooks "&lt;need&gt;"</code> ranks sequences by lexical overlap over id, title, triggers, summary, tags, and step text.</li>
-<li><code>cogsecskills playbooks --id &lt;playbook-id&gt;</code> prints the full ordered steps and actions for one playbook; <code>--format json</code> returns the same structure for an agent workflow.</li>
-<li><code>cogsecskills playbooks --coverage</code> reports implemented-skill coverage by group and lists any missing skill ids; <code>--format json</code> emits the structured coverage payload.</li>
+<li><code>cogsecskills playbooks</code> lists the registry, optionally
+filtered by <code>--group</code>.</li>
+<li><code>cogsecskills playbooks "&lt;need&gt;"</code> ranks sequences
+by lexical overlap over id, title, triggers, summary, tags, and step
+text.</li>
+<li><code>cogsecskills playbooks --id &lt;playbook-id&gt;</code> prints
+the full ordered steps and actions for one playbook;
+<code>--format json</code> returns the same structure for an agent
+workflow.</li>
+<li><code>cogsecskills playbooks --coverage</code> reports
+implemented-skill coverage by group and lists any missing skill ids;
+<code>--format json</code> emits the structured coverage payload.</li>
+<li><code>cogsecskills playbooks --skill &lt;skill-id&gt;</code> returns
+the playbooks that include one implemented skill with their 1-based step
+positions; <code>--format json</code> returns the same memberships for
+agent workflows.</li>
 </ul>
-<p>Playbook matching is a lexical navigation heuristic, not a learned recommender or an empirical workflow-performance claim. The ranking is reproducible from the checked-in registry, and a no-match query is surfaced explicitly in text mode. The discovery surface is complementary to <code>route</code>, <code>plan</code>, <code>search</code>, and <code>related</code>: those commands find individual skills or graph neighbors, while <code>playbooks</code> proposes a bounded sequence of skill handoffs for a named task.</p>
-<h2 data-number="11.3" id="handoff-semantics"><span class="header-section-number">11.3</span> Handoff Semantics</h2>
-<p>A step action tells the reader what to attempt before moving to the next skill, for example tracing a claim to an earliest observed source before grading a source or corroborating the claim. It is not a license to skip a skill’s own defensive boundary. Every step inherits the same source-use, authorization, uncertainty, privacy, and anti-criteria requirements described for the referenced skill. If the evidence for a step is thin, the reader should stop and report the gap rather than treating the playbook as an oracle.</p>
-<p>Playbooks cover the full implemented library: claim verification, election rumor response, prompt-injection auditing, synthetic-media triage, provenance investigation, structured analysis, model and benchmark review, evidence synthesis, incident postmortem, supply-chain and insider-risk review, platform amplification, narrative ecosystem mapping, health claim review, election observation, public AI trust review, and group-complete coverage of cognitive security, counterintelligence, critical review, information environment, OSINT integrity, research methods, and structured analytic techniques. The sequences are curated to exercise handoffs across groups without changing the skills’ individual authority or content contracts.</p>
-<h2 data-number="11.4" id="provenance-and-boundaries"><span class="header-section-number">11.4</span> Provenance and Boundaries</h2>
-<p>The playbook registry is source-owned and regenerable in the same sense as the rest of the skill system: the YAML file is the source, the CLI reads it, and the repository gate checks it against the live skill registry. That supports the reproducible and inspectable metadata workflow discussed in this manuscript <span class="citation" data-cites="sandve2013reproducible">(<a href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al. 2013</a>)</span>, without claiming that a playbook sequence has been validated as a field intervention or that an external model will follow it.</p>
-<p>The boundaries are explicit. A playbook is a navigation aid over skills and their declared steps. It does not create new skill methods, authorize external actions, certify a harness’s implementation, or demonstrate empirical effectiveness. It preserves the library’s claim discipline: the existence of an authored sequence is a local, reproducible statement about the repository’s organization, not evidence that using that sequence improves a live analyst’s judgment or an agent’s defensive behavior.</p>
+<p>Each rendered skill entry point also carries a
+<code>## Playbooks</code> section listing its playbook memberships. This
+keeps the navigation bidirectional: the playbook points into the skills,
+and a skill loaded in isolation still points back to the authored
+sequences that place it in context.</p>
+<p>Playbook matching is a lexical navigation heuristic, not a learned
+recommender or an empirical workflow-performance claim. The ranking is
+reproducible from the checked-in registry, and a no-match query is
+surfaced explicitly in text mode. The discovery surface is complementary
+to <code>route</code>, <code>plan</code>, <code>search</code>, and
+<code>related</code>: those commands find individual skills or graph
+neighbors, while <code>playbooks</code> proposes a bounded sequence of
+skill handoffs for a named task.</p>
+<h2 data-number="11.3" id="handoff-semantics"><span
+class="header-section-number">11.3</span> Handoff Semantics</h2>
+<p>A step action tells the reader what to attempt before moving to the
+next skill, for example tracing a claim to an earliest observed source
+before grading a source or corroborating the claim. It is not a license
+to skip a skill’s own defensive boundary. Every step inherits the same
+source-use, authorization, uncertainty, privacy, and anti-criteria
+requirements described for the referenced skill. If the evidence for a
+step is thin, the reader should stop and report the gap rather than
+treating the playbook as an oracle.</p>
+<p>Playbooks cover the full implemented library: claim verification,
+election rumor response, prompt-injection auditing, synthetic-media
+triage, provenance investigation, structured analysis, model and
+benchmark review, evidence synthesis, incident postmortem, supply-chain
+and insider-risk review, platform amplification, narrative ecosystem
+mapping, health claim review, election observation, public AI trust
+review, and group-complete coverage of cognitive security,
+counterintelligence, critical review, information environment, OSINT
+integrity, research methods, and structured analytic techniques. The
+sequences are curated to exercise handoffs across groups without
+changing the skills’ individual authority or content contracts.</p>
+<h2 data-number="11.4" id="provenance-and-boundaries"><span
+class="header-section-number">11.4</span> Provenance and Boundaries</h2>
+<p>The playbook registry is source-owned and regenerable in the same
+sense as the rest of the skill system: the YAML file is the source, the
+CLI reads it, and the repository gate checks it against the live skill
+registry. That supports the reproducible and inspectable metadata
+workflow discussed in this manuscript <span class="citation"
+data-cites="sandve2013reproducible">(<a
+href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al.
+2013</a>)</span>, without claiming that a playbook sequence has been
+validated as a field intervention or that an external model will follow
+it.</p>
+<p>The boundaries are explicit. A playbook is a navigation aid over
+skills and their declared steps. It does not create new skill methods,
+authorize external actions, certify a harness’s implementation, or
+demonstrate empirical effectiveness. It preserves the library’s claim
+discipline: the existence of an authored sequence is a local,
+reproducible statement about the repository’s organization, not evidence
+that using that sequence improves a live analyst’s judgment or an
+agent’s defensive behavior.</p>
 </main>
 </body>
 </html>

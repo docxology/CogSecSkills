@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Cross-Impact Matrix](../../sat/cross_impact_matrix/SKILL.md)
 - [Human-AI Oversight Review](../../critical_review/human_ai_oversight_review/SKILL.md)
 - [Incident Postmortem Review](../../critical_review/incident_postmortem_review/SKILL.md)
+
+## Playbooks
+
+- `mapping_workshop` — Mapping Workshop

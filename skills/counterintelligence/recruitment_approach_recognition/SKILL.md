@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Social Engineering Pretext Review](../../cognitive_security/social_engineering_pretext_review/SKILL.md)
 - [Business Email Compromise Review](../../counterintelligence/business_email_compromise_review/SKILL.md)
 - [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
+
+## Playbooks
+
+- `human_source_risk_program` — Human Source Risk Program

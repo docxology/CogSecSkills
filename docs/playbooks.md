@@ -19,6 +19,10 @@ uv run python -m cogsecskills playbooks "prompt injection audit" --format json
 uv run python -m cogsecskills playbooks --id verify_viral_claim
 uv run python -m cogsecskills playbooks --id verify_viral_claim --format json
 
+# Show every playbook that includes one implemented skill
+uv run python -m cogsecskills playbooks --skill osint_integrity.claim_provenance_verification
+uv run python -m cogsecskills playbooks --skill osint_integrity.claim_provenance_verification --format json
+
 # Validate the playbook registry against registered skills and groups
 uv run python -m cogsecskills playbooks --check
 
@@ -31,7 +35,10 @@ Playbook matching uses lexical overlap over id, title, triggers, summary, tags,
 and step text. The `playbooks` repository gate checks that every step names a
 registered implemented skill and every group is valid, and requires every
 implemented skill to appear in at least one playbook. `--coverage` reports the
-per-group coverage and any missing skill ids.
+per-group coverage and any missing skill ids. `--skill` returns the playbooks
+that include one skill together with its 1-based step positions. Each rendered
+`SKILL.md` also has a `## Playbooks` section listing those memberships, so a
+skill loaded alone still points back to the workflows that use it.
 
 ## Catalogue
 

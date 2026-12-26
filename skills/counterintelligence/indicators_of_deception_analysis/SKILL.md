@@ -86,3 +86,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md)
 - [Adversarial Deception Review](../../counterintelligence/adversarial_deception_review/SKILL.md)
 - [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)
+
+## Playbooks
+
+- `insider_risk_triage` — Insider Risk Triage
+- `business_email_compromise_review` — Business Email Compromise Review

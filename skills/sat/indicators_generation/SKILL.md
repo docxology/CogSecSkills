@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Signposts of Change](../../sat/signposts_of_change/SKILL.md)
 - [What-If Analysis](../../sat/what_if_analysis/SKILL.md)
 - [Alternative Futures (Scenarios)](../../sat/alternative_futures_scenarios/SKILL.md)
+
+## Playbooks
+
+- `structured_analysis_sprint` — Structured Analysis Sprint

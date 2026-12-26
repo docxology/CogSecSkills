@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Evidence Grading](../../research_methods/evidence_grading/SKILL.md)
 - [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
 - [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)
+
+## Playbooks
+
+- `research_evidence_synthesis` — Research Evidence Synthesis

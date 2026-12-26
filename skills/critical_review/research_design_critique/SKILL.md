@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Threat Model Review](../../critical_review/threat_model_review/SKILL.md)
 - [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
 - [Logical Coherence Review](../../critical_review/logical_coherence_review/SKILL.md)
+
+## Playbooks
+
+- `research_and_security_review` — Research and Security Review

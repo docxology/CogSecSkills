@@ -460,6 +460,8 @@ def test_manuscript_describes_operational_playbooks():
     assert "cogsecskills playbooks --check" in text
     assert "cogsecskills playbooks --id" in text
     assert "cogsecskills playbooks --coverage" in text
+    assert "cogsecskills playbooks --skill" in text
+    assert "## Playbooks" in text
     assert "40 playbooks" in text
     assert "175 ordered steps" in text
     assert "all 156 implemented skills" in text

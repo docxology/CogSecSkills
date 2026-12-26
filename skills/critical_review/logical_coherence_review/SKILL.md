@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Research Design Critique](../../critical_review/research_design_critique/SKILL.md)
 - [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
 - [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
+
+## Playbooks
+
+- `research_and_security_review` — Research and Security Review

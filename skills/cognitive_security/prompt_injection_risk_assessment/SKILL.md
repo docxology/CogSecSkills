@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Indirect Prompt Injection Triage](../../cognitive_security/indirect_prompt_injection_triage/SKILL.md)
 - [Prompt Injection Test Coverage Review](../../critical_review/prompt_injection_test_coverage_review/SKILL.md)
 - [Algorithmic Amplification Review](../../information_environment/algorithmic_amplification_review/SKILL.md)
+
+## Playbooks
+
+- `social_engineering_agent_review` — Social Engineering and Agent Review

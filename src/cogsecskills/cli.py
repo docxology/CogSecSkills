@@ -11,7 +11,7 @@ Usage::
     python -m cogsecskills report
     python -m cogsecskills route "free text need" [--group G] [--limit N] [--details]
     python -m cogsecskills plan "free text need" [--group G] [--limit N] [--related-limit N] [--format F]
-    python -m cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--check|--coverage] [--format F]
+    python -m cogsecskills playbooks [query] [--group G] [--id ID] [--skill SKILL_ID] [--limit N] [--check|--coverage] [--format F]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
     python -m cogsecskills related <skill-id> [--limit N] [--format F]
     python -m cogsecskills check
@@ -94,6 +94,7 @@ from cogsecskills.quality.playbooks import (
     match_playbooks,
     playbook_by_id,
     playbook_coverage,
+    playbooks_for_skill,
     playbook_summary,
     playbooks_for_query,
     render_playbook_text,
@@ -459,6 +460,44 @@ def _cmd_playbooks(args: argparse.Namespace) -> int:
             )
         if coverage["missing"]:
             print("missing: " + ", ".join(coverage["missing"]))
+        return 0
+    skill_id = getattr(args, "skill", None)
+    if skill_id:
+        registry = load_registry(args.root)
+        entry = registry.get(skill_id)
+        if entry is None or entry.status != "implemented":
+            print(f"unknown skill id: {skill_id}", file=sys.stderr)
+            return 1
+        try:
+            memberships = playbooks_for_skill(skill_id, args.root)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        if args.format == "json":
+            payload = {
+                "skill_id": skill_id,
+                "count": len(memberships),
+                "playbooks": [
+                    {
+                        "id": playbook.id,
+                        "title": playbook.title,
+                        "group": playbook.group,
+                        "step_numbers": list(positions),
+                    }
+                    for playbook, positions in memberships
+                ],
+            }
+            print(json.dumps(payload, indent=2))
+            return 0
+        if not memberships:
+            print(f"no playbooks include skill {skill_id}")
+            return 1
+        for playbook, positions in memberships:
+            steps = ", ".join(str(position) for position in positions)
+            print(
+                f"{playbook.id:32}  {playbook.group:22}  "
+                f"steps {steps}  {playbook.title}"
+            )
         return 0
     playbook_id = getattr(args, "playbook_id", None)
     if playbook_id:
@@ -1083,6 +1122,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--id",
         dest="playbook_id",
         help="show the full step sequence for one playbook",
+    )
+    p_playbooks.add_argument(
+        "--skill",
+        help="show playbooks that include one skill id",
     )
     p_playbooks.add_argument(
         "--limit",

@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md)
 - [Probabilistic Forecasting Evaluation](../../research_methods/probabilistic_forecasting_evaluation/SKILL.md)
 - [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)
+
+## Playbooks
+
+- `quantitative_evidence_review` — Quantitative Evidence Review

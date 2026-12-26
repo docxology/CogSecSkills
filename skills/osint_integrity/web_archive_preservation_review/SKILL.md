@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Platform Metadata Forensics](../../osint_integrity/platform_metadata_forensics/SKILL.md)
 - [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+
+## Playbooks
+
+- `source_provenance_investigation` — Source Provenance Investigation

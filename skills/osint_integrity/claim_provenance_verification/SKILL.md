@@ -86,3 +86,10 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
 - [Crowdsourced Evidence Verification](../../osint_integrity/crowdsourced_evidence_verification/SKILL.md)
 - [Model Output Provenance Review](../../osint_integrity/model_output_provenance_review/SKILL.md)
+
+## Playbooks
+
+- `verify_viral_claim` — Verify a Viral Claim
+- `election_rumor_response` — Election Rumor Response
+- `synthetic_media_triage` — Synthetic Media Triage
+- `source_provenance_investigation` — Source Provenance Investigation

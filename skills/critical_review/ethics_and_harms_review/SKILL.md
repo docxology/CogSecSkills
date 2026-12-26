@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
 - [AI-Generated Text Triage](../../cognitive_security/ai_generated_text_triage/SKILL.md)
 - [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md)
+
+## Playbooks
+
+- `public_ai_trust_audit` — Public AI Trust Audit

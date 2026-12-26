@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
 - [Platform Affordance Risk Assessment](../../information_environment/platform_affordance_risk_assessment/SKILL.md)
 - [Agentic Memory Poisoning Review](../../cognitive_security/agentic_memory_poisoning_review/SKILL.md)
+
+## Playbooks
+
+- `agent_prompt_injection_audit` — Agent Prompt-Injection Audit

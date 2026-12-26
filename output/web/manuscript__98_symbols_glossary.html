@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "linebreak",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -798,7 +748,8 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -820,7 +771,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -864,29 +815,69 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="16" id="sec:symbols_glossary"><span class="header-section-number">16</span> Symbols and Skill-System Glossary</h1>
-<h2 data-number="16.1" id="ageint"><span class="header-section-number">16.1</span> AGEINT</h2>
-<p>Agentic Intelligence educational material used here as the teaching upstream for cognitive-security skill topics. Each skill records its teaching topic in the <code>ageint_topic</code> field of its specification, which is the crosswalk between an implemented skill and the AGEINT primer that explains why it exists.</p>
-<h2 data-number="16.2" id="harness"><span class="header-section-number">16.2</span> Harness</h2>
-<p>A model or agent runtime interface. CogSecSkills currently targets Claude, Codex, and Hermes adapters from one neutral skill specification.</p>
-<h2 data-number="16.3" id="skill-specification"><span class="header-section-number">16.3</span> Skill Specification</h2>
-<p>The <code>skill.yaml</code> file in each skill directory. It declares identity, status, summary, AGEINT topic, tags, triggers, allowed neutral tool verbs, inputs, outputs, references, workflow path, and harness adapter paths.</p>
-<h2 data-number="16.4" id="tool-verb"><span class="header-section-number">16.4</span> Tool Verb</h2>
-<p>One of the closed, harness-neutral capability labels accepted by the validator: <code>read</code>, <code>search</code>, <code>write</code>, <code>exec</code>, <code>reason</code>, <code>web</code>, <code>delegate</code>, and <code>ask</code>.</p>
-<h2 data-number="16.5" id="planbuildteach"><span class="header-section-number">16.5</span> Plan/Build/Teach</h2>
-<p>The project architecture: <code>registry/</code> plans the catalogue, <code>skills/</code> builds the implemented library, and <code>docs/ageint/</code> teaches the defensive analytic context.</p>
-<h2 data-number="16.6" id="defensive-boundary"><span class="header-section-number">16.6</span> Defensive Boundary</h2>
-<p>The per-skill statement of what the skill is for (recognize, assess, document, or defend) and what it must not be used for. Enforced as a required field on every skill specification.</p>
-<h2 data-number="16.7" id="misuse-redirect"><span class="header-section-number">16.7</span> Misuse Redirect</h2>
-<p>The per-skill clause that refuses an offensive or manipulative request and points back to the safe defensive form of the same technique. Required on every skill.</p>
-<h2 data-number="16.8" id="negative-control"><span class="header-section-number">16.8</span> Negative Control</h2>
-<p>A paired example that states an unsafe request and the safe defensive response it should be redirected to. The quality linter rejects reused or boilerplate negative controls so each skill carries technique-specific ones.</p>
-<h2 data-number="16.9" id="scenario-fixture"><span class="header-section-number">16.9</span> Scenario Fixture</h2>
-<p>A curated, deterministic safe-use or unsafe-redirect case in <code>scenarios/defensive_readiness.yaml</code>. Fixtures are local route-and-contract checks, not live model evaluations.</p>
-<h2 data-number="16.10" id="worked-example"><span class="header-section-number">16.10</span> Worked Example</h2>
-<p>A source-owned, expected-answer-shape example for a skill, one per skill, regenerated into the worked-examples view. It illustrates expected output structure, not a live model transcript.</p>
-<h2 data-number="16.11" id="reference-density"><span class="header-section-number">16.11</span> Reference Density</h2>
-<p>A metadata measure of how many references a skill declares in its specification. It indicates declared source backing, not evidence quality, citation authority, or operational validity.</p>
+<h1 data-number="16" id="sec:symbols_glossary"><span
+class="header-section-number">16</span> Symbols and Skill-System
+Glossary</h1>
+<h2 data-number="16.1" id="ageint"><span
+class="header-section-number">16.1</span> AGEINT</h2>
+<p>Agentic Intelligence educational material used here as the teaching
+upstream for cognitive-security skill topics. Each skill records its
+teaching topic in the <code>ageint_topic</code> field of its
+specification, which is the crosswalk between an implemented skill and
+the AGEINT primer that explains why it exists.</p>
+<h2 data-number="16.2" id="harness"><span
+class="header-section-number">16.2</span> Harness</h2>
+<p>A model or agent runtime interface. CogSecSkills currently targets
+Claude, Codex, and Hermes adapters from one neutral skill
+specification.</p>
+<h2 data-number="16.3" id="skill-specification"><span
+class="header-section-number">16.3</span> Skill Specification</h2>
+<p>The <code>skill.yaml</code> file in each skill directory. It declares
+identity, status, summary, AGEINT topic, tags, triggers, allowed neutral
+tool verbs, inputs, outputs, references, workflow path, and harness
+adapter paths.</p>
+<h2 data-number="16.4" id="tool-verb"><span
+class="header-section-number">16.4</span> Tool Verb</h2>
+<p>One of the closed, harness-neutral capability labels accepted by the
+validator: <code>read</code>, <code>search</code>, <code>write</code>,
+<code>exec</code>, <code>reason</code>, <code>web</code>,
+<code>delegate</code>, and <code>ask</code>.</p>
+<h2 data-number="16.5" id="planbuildteach"><span
+class="header-section-number">16.5</span> Plan/Build/Teach</h2>
+<p>The project architecture: <code>registry/</code> plans the catalogue,
+<code>skills/</code> builds the implemented library, and
+<code>docs/ageint/</code> teaches the defensive analytic context.</p>
+<h2 data-number="16.6" id="defensive-boundary"><span
+class="header-section-number">16.6</span> Defensive Boundary</h2>
+<p>The per-skill statement of what the skill is for (recognize, assess,
+document, or defend) and what it must not be used for. Enforced as a
+required field on every skill specification.</p>
+<h2 data-number="16.7" id="misuse-redirect"><span
+class="header-section-number">16.7</span> Misuse Redirect</h2>
+<p>The per-skill clause that refuses an offensive or manipulative
+request and points back to the safe defensive form of the same
+technique. Required on every skill.</p>
+<h2 data-number="16.8" id="negative-control"><span
+class="header-section-number">16.8</span> Negative Control</h2>
+<p>A paired example that states an unsafe request and the safe defensive
+response it should be redirected to. The quality linter rejects reused
+or boilerplate negative controls so each skill carries
+technique-specific ones.</p>
+<h2 data-number="16.9" id="scenario-fixture"><span
+class="header-section-number">16.9</span> Scenario Fixture</h2>
+<p>A curated, deterministic safe-use or unsafe-redirect case in
+<code>scenarios/defensive_readiness.yaml</code>. Fixtures are local
+route-and-contract checks, not live model evaluations.</p>
+<h2 data-number="16.10" id="worked-example"><span
+class="header-section-number">16.10</span> Worked Example</h2>
+<p>A source-owned, expected-answer-shape example for a skill, one per
+skill, regenerated into the worked-examples view. It illustrates
+expected output structure, not a live model transcript.</p>
+<h2 data-number="16.11" id="reference-density"><span
+class="header-section-number">16.11</span> Reference Density</h2>
+<p>A metadata measure of how many references a skill declares in its
+specification. It indicates declared source backing, not evidence
+quality, citation authority, or operational validity.</p>
 </main>
 </body>
 </html>

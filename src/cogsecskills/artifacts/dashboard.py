@@ -23,6 +23,7 @@ from cogsecskills.artifacts.scenarios import (
 from cogsecskills.artifacts.text_outputs import check_text_outputs, write_text_outputs
 from cogsecskills.core.locate import resolve_root
 from cogsecskills.core.registry import load_registry
+from cogsecskills.quality.playbooks import load_playbooks, playbooks_for_skill_map
 
 DASHBOARD_MD_PATH = Path("docs/quality-dashboard.md")
 DASHBOARD_HTML_PATH = Path("docs/quality-dashboard.html")
@@ -83,6 +84,8 @@ def _dashboard_payload(root: Path | None = None) -> dict:
     evaluations = load_evaluations(base)
     registry = load_registry(base)
     scenario_counts = summarize_scenarios(scenarios)
+    playbooks = load_playbooks(base)
+    playbook_map = playbooks_for_skill_map(base)
 
     scenario_ids_by_skill: dict[str, list[str]] = {}
     scenarios_by_skill: dict[str, list[dict]] = {}
@@ -118,6 +121,7 @@ def _dashboard_payload(root: Path | None = None) -> dict:
             if scenario_id in evaluations_by_scenario
         ]
         worked_example = examples_by_skill.get(row.id)
+        playbook_ids = [playbook_id for playbook_id, _ in playbook_map.get(row.id, ())]
         skill_rows.append(
             {
                 "id": row.id,
@@ -159,6 +163,7 @@ def _dashboard_payload(root: Path | None = None) -> dict:
                 if worked_example is not None
                 else [],
                 "evaluation_scenario_ids": evaluation_ids,
+                "playbook_ids": playbook_ids,
                 "scenario_summary_consistent": (
                     len(scenarios) == scenario_counts["count"]
                     and scenario_counts["expected_answers"] == len(scenarios)
@@ -200,6 +205,11 @@ def _dashboard_payload(root: Path | None = None) -> dict:
             "offline_evaluations": len(evaluations),
             "expected_answers": len(
                 [scenario for scenario in scenarios if scenario.expected_answer]
+            ),
+            "playbooks": len(playbooks),
+            "playbook_steps": sum(len(playbook.steps) for playbook in playbooks),
+            "skills_with_playbooks": sum(
+                bool(row["playbook_ids"]) for row in skill_rows
             ),
             "scenario_kinds": list(SCENARIO_KINDS),
             "scenario_summary_consistent": (
@@ -255,6 +265,9 @@ def _render_markdown(payload: dict) -> str:
         f"| Expected answers | {summary['expected_answers']} |",
         f"| Worked examples | {summary['worked_examples']} |",
         f"| Offline evaluation fixtures | {summary['offline_evaluations']} |",
+        f"| Operational playbooks | {summary['playbooks']} |",
+        f"| Playbook steps | {summary['playbook_steps']} |",
+        f"| Skills with playbook coverage | {summary['skills_with_playbooks']} |",
         "",
         "## Latest Gate Results",
         "",
@@ -273,6 +286,7 @@ def _render_markdown(payload: dict) -> str:
             "| Skill worked examples | One deterministic local worked example per skill | Authored examples are fixtures, not model transcripts |",
             "| Offline output review | Scenario-linked authored answer keys; no independent review or measured scores | Deterministic local fixture only, not benchmark or runtime certification |",
             "| Quality dashboard | Cross-checks quality capsule, scenarios, worked examples, harnesses, references, and source paths | Drift and navigation surface only |",
+            f"| Operational playbooks | {summary['playbooks']} authored sequences with {summary['playbook_steps']} steps; {summary['skills_with_playbooks']} of {summary['skills']} skills covered | Authored navigation and sequencing only, not field-effectiveness validation |",
             "",
             "## Scenario Coverage",
             "",
@@ -300,7 +314,7 @@ def _render_markdown(payload: dict) -> str:
             "",
             "## Skill Quality Rows",
             "",
-            "| Skill | Group | Verbs | Harnesses | Refs | Quality capsule | Scenarios | Answer kinds | Eval fixtures | Worked example | Claim boundary | Source |",
+            "| Skill | Group | Verbs | Harnesses | Refs | Quality capsule | Scenarios | Playbooks | Answer kinds | Eval fixtures | Worked example | Claim boundary | Source |",
             "|---|---|---|---|---:|---|---|---|---|---|---|---|",
         ]
     )
@@ -316,6 +330,7 @@ def _render_markdown(payload: dict) -> str:
                     str(row["references"]),
                     "yes" if row["quality_capsule_present"] else "no",
                     _clean_cell(", ".join(row["scenario_ids"]) or "none"),
+                    _clean_cell(", ".join(row["playbook_ids"]) or "none"),
                     _clean_cell(", ".join(row["expected_answer_kinds"]) or "none"),
                     _clean_cell(", ".join(row["evaluation_scenario_ids"]) or "none"),
                     "yes" if row["worked_example_id"] else "no",
@@ -370,6 +385,8 @@ def _render_html(payload: dict) -> str:
         ("Worked examples", summary["worked_examples"]),
         ("Offline evals", summary["offline_evaluations"]),
         ("Expected answers", summary["expected_answers"]),
+        ("Playbooks", summary["playbooks"]),
+        ("Playbook steps", summary["playbook_steps"]),
     ]
     card_html = "\n".join(
         f'<article class="stat"><strong>{value}</strong><span>{escape(label)}</span></article>'
@@ -416,6 +433,11 @@ def _render_html(payload: dict) -> str:
                 "Cross-checks quality capsule text, scenarios, worked examples, harnesses, references, and source paths",
                 "Drift and navigation surface only",
             ),
+            (
+                "Operational playbooks",
+                f"{summary['playbooks']} authored sequences with {summary['playbook_steps']} steps; {summary['skills_with_playbooks']} of {summary['skills']} skills covered",
+                "Authored navigation and sequencing only, not field-effectiveness validation",
+            ),
         )
     )
     skill_html = "\n".join(
@@ -427,6 +449,7 @@ def _render_html(payload: dict) -> str:
         "<td>{refs}</td>"
         "<td>{quality_capsule}</td>"
         "<td>{scenarios}</td>"
+        "<td>{playbooks}</td>"
         "<td>{answer_kinds}</td>"
         "<td>{evals}</td>"
         "<td>{example}</td>"
@@ -445,6 +468,7 @@ def _render_html(payload: dict) -> str:
             if row["quality_capsule_present"]
             else "missing",
             scenarios=_html_list(row["scenario_ids"]),
+            playbooks=_html_list(row["playbook_ids"]),
             answer_kinds=_html_list(row["expected_answer_kinds"]),
             evals=_html_list(row["evaluation_scenario_ids"]),
             example="yes" if row["worked_example_id"] else "no",
@@ -519,7 +543,7 @@ def _render_html(payload: dict) -> str:
     }
     .cards {
       display: grid;
-      grid-template-columns: repeat(6, minmax(130px, 1fr));
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
       gap: 12px;
       margin: 22px 0;
     }
@@ -704,7 +728,7 @@ def _render_html(payload: dict) -> str:
       <h2>{summary["skills"]}-Skill Evidence Rows</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Skill</th><th>Group</th><th>Verbs</th><th>Harnesses</th><th>Refs</th><th>Quality capsule</th><th>Scenarios</th><th>Answer kinds</th><th>Evals</th><th>Example</th><th>Evidence ladder</th><th>Boundary</th><th>Source</th></tr></thead>
+          <thead><tr><th>Skill</th><th>Group</th><th>Verbs</th><th>Harnesses</th><th>Refs</th><th>Quality capsule</th><th>Scenarios</th><th>Playbooks</th><th>Answer kinds</th><th>Evals</th><th>Example</th><th>Evidence ladder</th><th>Boundary</th><th>Source</th></tr></thead>
           <tbody>
 """
         + skill_html
@@ -787,6 +811,10 @@ def _payload_findings(
         findings.append("one or more skills are missing a quality capsule")
     if any(not row["worked_example_id"] for row in payload["skills"]):
         findings.append("one or more skills are missing a worked example")
+    if summary["skills_with_playbooks"] != summary["skills"]:
+        findings.append("playbook coverage does not match the skill catalogue")
+    if any(not row["playbook_ids"] for row in payload["skills"]):
+        findings.append("one or more skills are missing playbook coverage")
     if any(
         row["scenario_ids"]
         and set(row["evaluation_scenario_ids"]) != set(row["scenario_ids"])

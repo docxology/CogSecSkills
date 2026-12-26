@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Prediction Market Evidence Appraisal](../../research_methods/prediction_market_evidence_appraisal/SKILL.md)
 - [Analytic Confidence Assessment](../../research_methods/analytic_confidence_assessment/SKILL.md)
 - [Quality of Information Check](../../sat/quality_of_information_check/SKILL.md)
+
+## Playbooks
+
+- `quantitative_evidence_review` — Quantitative Evidence Review

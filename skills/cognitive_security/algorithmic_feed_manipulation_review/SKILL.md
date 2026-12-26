@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Analytic Process Hardening](../../counterintelligence/analytic_process_hardening/SKILL.md)
 - [Election Narrative Threat Assessment](../../cognitive_security/election_narrative_threat_assessment/SKILL.md)
 - [Agent Tool Manipulation Review](../../cognitive_security/agent_tool_manipulation_review/SKILL.md)
+
+## Playbooks
+
+- `coordinated_influence_review` — Coordinated Influence Review

@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Claim Provenance Verification](../../osint_integrity/claim_provenance_verification/SKILL.md)
 - [Cross-Source Corroboration](../../osint_integrity/cross_source_corroboration/SKILL.md)
 - [Adversarial Deception Review](../../counterintelligence/adversarial_deception_review/SKILL.md)
+
+## Playbooks
+
+- `provenance_laundering_audit` — Provenance and Laundering Audit

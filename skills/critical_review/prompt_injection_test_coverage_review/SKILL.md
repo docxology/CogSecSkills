@@ -84,3 +84,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md)
 - [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
 - [Indirect Prompt Injection Triage](../../cognitive_security/indirect_prompt_injection_triage/SKILL.md)
+
+## Playbooks
+
+- `agent_prompt_injection_audit` — Agent Prompt-Injection Audit

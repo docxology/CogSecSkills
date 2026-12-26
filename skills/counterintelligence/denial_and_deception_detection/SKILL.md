@@ -83,3 +83,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Platform Metadata Forensics](../../osint_integrity/platform_metadata_forensics/SKILL.md)
 - [Web Archive Preservation Review](../../osint_integrity/web_archive_preservation_review/SKILL.md)
 - [Honeypot & Canary Design](../../counterintelligence/honeypot_and_canary_design/SKILL.md)
+
+## Playbooks
+
+- `deception_detection_review` — Deception Detection Review

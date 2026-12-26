@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Recruitment Approach Recognition](../../counterintelligence/recruitment_approach_recognition/SKILL.md)
 - [Analytic Process Hardening](../../counterintelligence/analytic_process_hardening/SKILL.md)
 - [Starbursting](../../sat/starbursting/SKILL.md)
+
+## Playbooks
+
+- `human_source_risk_program` — Human Source Risk Program

@@ -26,6 +26,13 @@ def source_count(relative: str, key: str) -> int:
 SKILL_COUNT = source_count("registry/skills.yaml", "skills")
 GROUP_COUNT = source_count("registry/groups.yaml", "groups")
 SCENARIO_COUNT = source_count("scenarios/defensive_readiness.yaml", "scenarios")
+PLAYBOOK_DOC = yaml.safe_load(
+    (PROJECT_ROOT / "registry" / "playbooks.yaml").read_text()
+)
+PLAYBOOK_COUNT = len(PLAYBOOK_DOC["playbooks"])
+PLAYBOOK_STEP_COUNT = sum(
+    len(playbook["steps"]) for playbook in PLAYBOOK_DOC["playbooks"]
+)
 
 
 def _copy_dashboard_fixture(tmp_path: Path) -> Path:
@@ -66,6 +73,9 @@ def test_dashboard_write_and_check_on_repo_shaped_fixture(tmp_path):
     assert payload["summary"]["expected_answers"] == SCENARIO_COUNT
     assert payload["summary"]["worked_examples"] == SKILL_COUNT
     assert payload["summary"]["offline_evaluations"] == SCENARIO_COUNT
+    assert payload["summary"]["playbooks"] == PLAYBOOK_COUNT
+    assert payload["summary"]["playbook_steps"] == PLAYBOOK_STEP_COUNT
+    assert payload["summary"]["skills_with_playbooks"] == SKILL_COUNT
     assert len(payload["skills"]) == SKILL_COUNT
     assert len(payload["worked_examples"]) == SKILL_COUNT
     assert len(payload["offline_evaluations"]) == SCENARIO_COUNT
@@ -74,6 +84,7 @@ def test_dashboard_write_and_check_on_repo_shaped_fixture(tmp_path):
     assert all("worked_example_id" in row for row in payload["skills"])
     assert all("expected_answer_kinds" in row for row in payload["skills"])
     assert all("evaluation_scenario_ids" in row for row in payload["skills"])
+    assert all("playbook_ids" in row for row in payload["skills"])
     assert all("quality_capsule" in row for row in payload["skills"])
     assert all("source_path" in row for row in payload["skills"])
     assert "Boundary" in html
@@ -104,6 +115,8 @@ def test_dashboard_json_and_markdown_cover_all_scenarios(tmp_path):
     assert "Skill worked examples" in html
     assert "Offline output review" in markdown
     assert "Offline output review" in html
+    assert "Operational playbooks" in markdown
+    assert "Operational playbooks" in html
     assert "local deterministic fixture only" in html
     assert html.count("data-skill-id=") == SKILL_COUNT
 
@@ -176,6 +189,8 @@ def test_dashboard_payload_findings_report_each_quality_gate(tmp_path):
     )
     broken["skills"][0]["quality_capsule_present"] = False
     broken["skills"][1]["worked_example_id"] = ""
+    broken["summary"]["skills_with_playbooks"] = 1
+    broken["skills"][2]["playbook_ids"] = []
     broken["skills"][covered_index]["evaluation_scenario_ids"] = []
     broken["skills"][3]["selected_skill_consistent"] = False
     broken["skills"][4]["claim_boundary_status"] = "unbounded"
@@ -191,6 +206,8 @@ def test_dashboard_payload_findings_report_each_quality_gate(tmp_path):
         "not every scenario has an expected answer",
         "one or more skills are missing a quality capsule",
         "one or more skills are missing a worked example",
+        "playbook coverage does not match the skill catalogue",
+        "one or more skills are missing playbook coverage",
         "one or more scenario-covered skills lack eval fixtures",
         "one or more scenario selected-skill checks are inconsistent",
         "scenario summary does not match dashboard scenario rows",

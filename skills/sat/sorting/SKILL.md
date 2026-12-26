@@ -81,3 +81,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Analytic Matrices](../../sat/analytic_matrices/SKILL.md)
 - [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)
 - [Health Misinformation Assessment](../../cognitive_security/health_misinformation_assessment/SKILL.md)
+
+## Playbooks
+
+- `analytic_triage_suite` — Analytic Triage Suite

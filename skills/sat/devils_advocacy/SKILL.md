@@ -82,3 +82,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Premortem Analysis](../../sat/premortem_analysis/SKILL.md)
 - [Analysis of Competing Hypotheses (ACH)](../../sat/analysis_of_competing_hypotheses/SKILL.md)
 - [Key Assumptions Check](../../sat/key_assumptions_check/SKILL.md)
+
+## Playbooks
+
+- `structured_deliberation` — Structured Deliberation

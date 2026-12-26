@@ -88,3 +88,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md)
 - [Calibrated Estimation](../../research_methods/calibrated_estimation/SKILL.md)
 - [Bow Tie Risk Analysis](../../sat/bow_tie_risk_analysis/SKILL.md)
+
+## Playbooks
+
+- `risk_resilience_workshop` — Risk and Resilience Workshop

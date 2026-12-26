@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Dataset Bias and Representation Review](../../critical_review/dataset_bias_and_representation_review/SKILL.md)
 - [Cognitive Bias Audit](../../cognitive_security/cognitive_bias_audit/SKILL.md)
 - [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
+
+## Playbooks
+
+- `public_ai_trust_audit` — Public AI Trust Audit

@@ -86,3 +86,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Resilience Metrics Design](../../cognitive_security/resilience_metrics_design/SKILL.md)
 - [Narrative Ecosystem Mapping](../../information_environment/narrative_ecosystem_mapping/SKILL.md)
 - [Media Literacy Assessment](../../cognitive_security/media_literacy_assessment/SKILL.md)
+
+## Playbooks
+
+- `information_ecosystem_risk_review` — Information Ecosystem Risk Review

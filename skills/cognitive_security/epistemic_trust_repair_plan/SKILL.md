@@ -87,3 +87,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Trust & Credibility Modeling](../../cognitive_security/trust_and_credibility_modeling/SKILL.md)
 - [Source Vetting](../../osint_integrity/source_vetting/SKILL.md)
 - [Belief Attack-Surface Mapping](../../cognitive_security/attack_surface_of_belief_mapping/SKILL.md)
+
+## Playbooks
+
+- `trust_resilience_program` — Trust Resilience Program

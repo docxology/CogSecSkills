@@ -85,3 +85,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md)
 - [Measurement Validity Review](../../critical_review/measurement_validity_review/SKILL.md)
 - [Causal Inference Review](../../research_methods/causal_inference_review/SKILL.md)
+
+## Playbooks
+
+- `survey_poll_interpretation` — Survey and Poll Interpretation

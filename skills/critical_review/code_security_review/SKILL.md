@@ -89,3 +89,7 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Supply Chain Trust Assessment](../../counterintelligence/supply_chain_trust_assessment/SKILL.md)
 - [Algorithmic Feed Manipulation Review](../../cognitive_security/algorithmic_feed_manipulation_review/SKILL.md)
 - [Prompt Injection Risk Assessment](../../cognitive_security/prompt_injection_risk_assessment/SKILL.md)
+
+## Playbooks
+
+- `research_and_security_review` — Research and Security Review

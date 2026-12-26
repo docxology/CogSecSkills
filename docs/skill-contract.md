@@ -91,6 +91,7 @@ The rendered entry point requires these sections:
   refusal criteria.
 - **`## Key discipline`** — the definition's key-discipline bullets.
 - **`## Related skills`** — up to four deterministic links to related skills.
+- **`## Playbooks`** — authored operational playbooks that include this skill.
 
 ### `Related skills` derivation and scope
 
@@ -107,6 +108,15 @@ Scope matters: related links are in-library navigation and related-reading hints
 They are not routing scores, retrieval rankings, or empirical evidence that one
 skill routes to another. Routing evidence comes from `route`/`search` and the
 scenario routing report (`scenarios --routing`), not from the related-skill list.
+
+### `Playbooks` memberships
+
+The `## Playbooks` section lists the authored operational sequences from
+`registry/playbooks.yaml` that include the skill, as code ids with playbook
+titles. It is rendered from the same registry as `cogsecskills playbooks --skill
+<skill-id>` and the reverse lookup used by the dashboard. Playbook memberships
+are navigation and sequencing aids, not skill authority, dependency claims, or
+evidence of field effectiveness.
 
 ## Part 1 — `skill.yaml` parsing (`spec.py`)
 

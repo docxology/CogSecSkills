@@ -85,3 +85,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 - [Transparency Report Review](../../information_environment/transparency_report_review/SKILL.md)
 - [AI Safety Evaluation Review](../../critical_review/ai_safety_evaluation_review/SKILL.md)
 - [Benchmark Contamination Review](../../critical_review/benchmark_contamination_review/SKILL.md)
+
+## Playbooks
+
+- `ai_model_release_review` — AI Model Release Review
+- `public_ai_trust_audit` — Public AI Trust Audit
