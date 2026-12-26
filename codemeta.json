@@ -15,9 +15,9 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/CogSecSkills",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-26",
   "identifier": "10.5281/zenodo.21513316",
-  "description": "A defensive, educational, harness-neutral library of 156 agentic tool-use skills for Cognitive Security and analytic tradecraft, with configured structural adapters for Claude Code, Codex, and Hermes.",
+  "description": "Multiharness agentic tool-use skills for Cognitive Security and analytic tradecraft",
   "keywords": [
     "cognitive security",
     "structured analytic techniques",
@@ -28,7 +28,7 @@
     "multiharness skills"
   ],
   "license": "https://spdx.org/licenses/Apache-2.0",
-  "name": "CogSecSkills: Multiharness Agentic Skills for Cognitive Security",
+  "name": "CogSecSkills",
   "programmingLanguage": "Python",
   "version": "1.9.0"
 }
