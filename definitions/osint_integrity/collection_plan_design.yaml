@@ -55,11 +55,17 @@ outputs:
   type: table
   description: Ranked list of sources with rationale, expected yield, reliability
     tier, and access method
+- name: scope_and_approval_record
+  type: table
+  description: Approval trail and explicit in-scope and out-of-scope boundaries for
+    each collection method
 references:
 - 'Lowenthal, M. M. (2019). Intelligence: From Secrets to Policy (8th ed.). CQ Press.'
 - NATO (2016). Open Source Intelligence Handbook. NATO Open Source Intelligence Reader.
 - Heuer, R. J., & Pherson, R. H. (2021). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). CQ Press.
+- 'U.S. Department of Defense (2014). Joint Publication 2-0: Joint Intelligence. Department
+  of Defense.'
 when_to_use:
 - At the start of any OSINT investigation before collecting any data
 - When an existing investigation risks expanding beyond its original mandate
@@ -111,6 +117,13 @@ workflow_steps:
   text: Produce the written collection plan document and the source priority table.
     Obtain approval from the tasking authority and legal or compliance review before
     collection begins. Record the approval in the plan.
+- verbs:
+  - reason
+  - write
+  title: Validate scope, legal basis, and approval trail
+  text: Cross-check each planned source against the documented legal basis and scope.
+    Record approvals, exclusions, and the review point at which the plan must be revisited
+    if the intelligence requirement changes.
 anti_criteria:
 - Do not begin collection before legal basis and scope are documented and approved
 - Do not include sources in the plan simply because they are accessible — include

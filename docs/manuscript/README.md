@@ -23,6 +23,7 @@ A defensive, educational, harness-neutral library of Cognitive Security and anal
 - [`09_ergonomics_and_discovery.md`](09_ergonomics_and_discovery.md)
 - [`10_operational_playbooks.md`](10_operational_playbooks.md)
 - [`11_handoffs_and_briefs.md`](11_handoffs_and_briefs.md)
+- [`12_skill_readiness_scorecard.md`](12_skill_readiness_scorecard.md)
 - `S01_source_surface.md`
 - `S02_release_manifest.md`
 - `S10_skill_catalogue.md` - generated; do not edit by hand

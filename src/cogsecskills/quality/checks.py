@@ -29,6 +29,7 @@ from cogsecskills.quality.insights import (
     render_catalogue_markdown,
 )
 from cogsecskills.quality.playbooks import check_playbooks, playbook_summary
+from cogsecskills.quality.scorecard import check_scorecard, scorecard_summary
 from cogsecskills.quality.validate import validate_library
 
 CATALOGUE_DOC_PATH = Path("docs/catalogue.md")
@@ -173,6 +174,20 @@ def run_library_checks(root: Path | None = None) -> ChecksReport:
         findings = tuple(check_dashboard(base))
         return _outcome("dashboard", not findings, _drift_detail(findings), findings)
 
+    def _scorecard() -> GateResult:
+        findings = tuple(check_scorecard(base))
+        if findings:
+            return _outcome("scorecard", False, _drift_detail(findings), findings)
+        summary = scorecard_summary(base)
+        bands = summary["bands"]
+        detail = (
+            f"{summary['skills']} skills scored; "
+            f"average {summary['average_score']:.2f}/{summary['score_max']}; "
+            f"deep {bands['deep']}, solid {bands['solid']}, "
+            f"core {bands['core']}, thin {bands['thin']}"
+        )
+        return _outcome("scorecard", True, detail)
+
     def _catalogue() -> GateResult:
         findings = tuple(catalogue_findings(base))
         return _outcome("catalogue", not findings, _drift_detail(findings), findings)
@@ -198,6 +213,7 @@ def run_library_checks(root: Path | None = None) -> ChecksReport:
         ("examples", _examples),
         ("evals", _evals),
         ("dashboard", _dashboard),
+        ("scorecard", _scorecard),
         ("release-metadata", _release_metadata),
         ("catalogue", _catalogue),
         ("manuscript-assets", _manuscript_assets),

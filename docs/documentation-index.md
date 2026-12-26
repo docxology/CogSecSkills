@@ -128,6 +128,7 @@ This index lists every Markdown document tracked under `docs/` in this repositor
 | [repository-standard.md](repository-standard.md) | docxology public-repository standard (v0.1.0) |
 | [review-2026-10-01.md](review-2026-10-01.md) | Repository review and local acceptance — 2026-10-01 |
 | [skill-contract.md](skill-contract.md) | The Skill Conformance Contract |
+| [skill-scorecard.md](skill-scorecard.md) | CogSecSkills Skill Readiness Scorecard |
 | [skill-worked-examples.md](skill-worked-examples.md) | CogSecSkills Skill Worked Examples |
 | [static-evidence-verification.md](static-evidence-verification.md) | Static evidence verification |
 | [verification.md](verification.md) | Verification — CogSecSkills |

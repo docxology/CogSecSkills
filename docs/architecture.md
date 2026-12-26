@@ -137,7 +137,9 @@ mirror the data flow above and form a clean dependency DAG (`core` ← `authorin
   each `SKILL.md` frontmatter `name`).
 - **`quality/`** — prove conformance: `validate.py` (the contract gate),
   `insights.py` (route/stats/catalogue/doctor quality lint), and
-  `playbooks.py` (operational skill sequences, handoff adjacency, and their validation gate) and `briefs.py` (deterministic request-scoped brief assembly).
+  `playbooks.py` (operational skill sequences, handoff adjacency, and their
+  validation gate), `briefs.py` (deterministic request-scoped brief assembly),
+  and `scorecard.py` (ten-check readiness scorecard and drift gate).
 - **`artifacts/`** — generated views over the library: `scenarios.py`
   (defensive-readiness), `examples.py`, `evals.py`, `dashboard.py`,
   `release_metadata.py`, and the `manuscript_assets/` package (split into

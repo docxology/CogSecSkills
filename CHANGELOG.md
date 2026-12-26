@@ -14,6 +14,12 @@ follow semantic versioning.
 
 ### Added
 
+- Added `cogsecskills scorecard` with ten explicit readiness checks, deterministic
+  `deep`/`solid`/`core`/`thin` bands, a generated `docs/skill-scorecard.md` and
+  `output/data/skill_scorecard.json`, and a composite `check` gate. Deepened 11
+  lowest-scoring skill definitions with additional references, workflow steps,
+  and outputs; added manuscript section 12 and refreshed docs and acceptance
+  evidence.
 - Added a deterministic playbook handoff graph: 232 directed next-step edges
   across 147 skills (42 cross-group), `## Handoffs` sections in rendered
   `SKILL.md` files, and a `handoffs_for_skill_map` helper shared by authoring,

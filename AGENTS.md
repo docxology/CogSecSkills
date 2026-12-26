@@ -69,13 +69,14 @@ Never patch a generated file by hand. Use the output header to find its owner.
 | [Worked examples](docs/skill-worked-examples.md) | `examples --write` |
 | [Evaluation readiness](docs/evaluation-readiness.md) | `evals --write` |
 | Quality dashboard in Markdown and HTML | `dashboard --write` |
+| Skill readiness scorecard in Markdown and JSON | `scorecard --write` |
 | Release claim matrix and metadata | `release-metadata --write` |
 | Manuscript supplements S10 and S11, data and figures | `manuscript-assets --write` |
 
 ```bash
 uv run --no-sync cogsecskills validate
 uv run --no-sync cogsecskills doctor
-for item in definitions playbooks scenarios examples evals dashboard release-metadata catalogue manuscript-assets
+for item in definitions playbooks scenarios examples evals dashboard scorecard release-metadata catalogue manuscript-assets
 do
   uv run --no-sync cogsecskills "$item" --check || exit 1
 done

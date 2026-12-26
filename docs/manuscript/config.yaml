@@ -62,4 +62,4 @@ bibliography:
   fail_on_unused: false
 
 # Canonical ordered manuscript sections (docxology public-repository standard).
-files: ["00_abstract.md", "01_introduction.md", "02_system_context.md", "03_methods.md", "04_artifacts_and_evidence.md", "05_reproducibility.md", "06_limitations_and_next_steps.md", "07_ethics_and_responsible_use.md", "08_static_evidence_verification.md", "09_ergonomics_and_discovery.md", "10_operational_playbooks.md", "11_handoffs_and_briefs.md", "S01_source_surface.md", "S02_release_manifest.md", "S10_skill_catalogue.md", "S11_skill_metadata_matrix.md", "98_symbols_glossary.md", "99_references.md"]
+files: ["00_abstract.md", "01_introduction.md", "02_system_context.md", "03_methods.md", "04_artifacts_and_evidence.md", "05_reproducibility.md", "06_limitations_and_next_steps.md", "07_ethics_and_responsible_use.md", "08_static_evidence_verification.md", "09_ergonomics_and_discovery.md", "10_operational_playbooks.md", "11_handoffs_and_briefs.md", "12_skill_readiness_scorecard.md", "S01_source_surface.md", "S02_release_manifest.md", "S10_skill_catalogue.md", "S11_skill_metadata_matrix.md", "98_symbols_glossary.md", "99_references.md"]

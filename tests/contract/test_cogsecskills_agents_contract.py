@@ -138,6 +138,7 @@ def test_cli_surface_keeps_documented_gate_commands():
         "scenarios",
         "examples",
         "dashboard",
+        "scorecard",
         "manuscript-assets",
         "scaffold",
         "author",

@@ -61,6 +61,10 @@ outputs:
   type: table
   description: 'Row-level results of automated integrity checks: hash status, schema
     conformance, duplicate rates, and sampling coverage'
+- name: limitation_disclosures
+  type: markdown
+  description: Plain-language limitations that must accompany any analytic product
+    using the dataset
 references:
 - Gebru, T. et al. (2021). Datasheets for Datasets. Communications of the ACM, 64(12),
   86-92.
@@ -124,6 +128,13 @@ workflow_steps:
     the use/no-use recommendation with specific conditions: if usable, list the limitation
     disclosures that must accompany any product; if not usable, state what would make
     it acceptable or what alternative sources should be sought.'
+- verbs:
+  - write
+  - reason
+  title: Specify downstream disclosures and re-audit triggers
+  text: Translate audit findings into limitation disclosures for downstream users.
+    Name the changes in ownership, transformations, or collection scope that would
+    require a re-audit before reuse.
 anti_criteria:
 - Do not use a dataset in an analytic product without completing the provenance audit
   and documenting its limitations

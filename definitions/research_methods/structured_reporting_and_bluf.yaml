@@ -58,6 +58,10 @@ outputs:
   description: 'a complete structured analytic report with labeled sections: BLUF
     (key judgment + confidence), Key Evidence, Assumptions, Argument, Caveats and
     Countervailing Evidence, and Implications'
+- name: source_traceability_matrix
+  type: table
+  description: Claim-to-source or assumption ledger for every factual assertion in
+    the report body
 references:
 - 'Office of the Director of National Intelligence (2015). ICD 203: Analytic Standards.
   ODNI.'
@@ -67,6 +71,8 @@ references:
   (3rd ed.). CQ Press.
 - 'U.S. Army (2020). ATP 2-33.4: Intelligence Analysis. Headquarters, Department of
   the Army. (BLUF and analytic line standards.)'
+- 'U.S. Joint Chiefs of Staff (2012). Joint Publication 2-0: Joint Intelligence. Department
+  of Defense.'
 when_to_use:
 - when delivering any analytic product that will inform a decision by someone who
   may not read past the first paragraph
@@ -122,6 +128,14 @@ workflow_steps:
     and Implications for the decision audience. Use standardized confidence language
     throughout. Include a one-line ''What Would Change This Assessment'' note at the
     end.'
+- verbs:
+  - read
+  - reason
+  title: Run an audience and traceability review
+  text: Read the report as the decision audience. Confirm that the BLUF is self-sufficient,
+    each body claim has a source or explicit assumption tag, and the caveats state
+    what would change the judgment. Remove detail that does not serve the decision
+    context.
 anti_criteria:
 - do not bury the main judgment at the end of the report in a narrative-reveal structure
   — the BLUF must appear first

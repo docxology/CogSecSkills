@@ -496,3 +496,24 @@ def test_manuscript_describes_handoffs_and_briefs():
     assert "not evidence of field effectiveness" in text
     assert "11_handoffs_and_briefs.md" in _read(MANUSCRIPT / "README.md")
     assert "sec:handoffs_briefs" in _read(MANUSCRIPT / "SYNTAX.md")
+
+
+def test_manuscript_describes_skill_readiness_scorecard():
+    section = MANUSCRIPT / "12_skill_readiness_scorecard.md"
+    assert section.is_file()
+    text = _read(section)
+    assert _section_headings([section]) == {
+        "12_skill_readiness_scorecard.md": (
+            "Skill Readiness Scorecard",
+            "sec:skill_scorecard",
+        )
+    }
+    assert "cogsecskills scorecard --write" in text
+    assert "cogsecskills scorecard --check" in text
+    assert "156 skills" in text
+    assert "8.94 / 10" in text
+    assert "38 deep" in text
+    assert "118 solid" in text
+    assert "not runtime certification" in text
+    assert "12_skill_readiness_scorecard.md" in _read(MANUSCRIPT / "README.md")
+    assert "sec:skill_scorecard" in _read(MANUSCRIPT / "SYNTAX.md")

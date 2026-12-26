@@ -23,6 +23,7 @@ Usage::
     python -m cogsecskills examples --write|--check
     python -m cogsecskills evals --write|--check
     python -m cogsecskills dashboard --write|--check
+    python -m cogsecskills scorecard --write|--check [--format text|json]
     python -m cogsecskills release-metadata --write|--check
     python -m cogsecskills manuscript-assets --write|--check
     python -m cogsecskills [--root PATH] scaffold <skill-id>
@@ -105,6 +106,12 @@ from cogsecskills.quality.playbooks import (
     playbook_summary,
     playbooks_for_query,
     render_playbook_text,
+)
+from cogsecskills.quality.scorecard import (
+    build_scorecard,
+    check_scorecard,
+    scorecard_summary,
+    write_scorecard,
 )
 from cogsecskills.runtime_eval import (
     MODES,
@@ -795,6 +802,39 @@ def _cmd_dashboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_scorecard(args: argparse.Namespace) -> int:
+    if args.write:
+        result = write_scorecard(args.root)
+        print(
+            "wrote skill readiness scorecard: "
+            f"{result['skills']} skills, average {result['average_score']:.2f}/10, "
+            f"{result['markdown']}, {result['data']}"
+        )
+        return 0
+    if args.check:
+        findings = check_scorecard(args.root)
+        if findings:
+            for finding in findings:
+                print(f"SCORECARD  {finding}")
+            print(f"\n{len(findings)} scorecard issue(s)")
+            return 1
+        print("skill readiness scorecard is current")
+        return 0
+    if args.format == "json":
+        print(json.dumps(build_scorecard(args.root), indent=2))
+        return 0
+    summary = scorecard_summary(args.root)
+    bands = summary["bands"]
+    print(
+        "skill readiness scorecard: "
+        f"{summary['skills']} skills, average {summary['average_score']:.2f}/"
+        f"{summary['score_max']}; "
+        f"deep {bands['deep']}, solid {bands['solid']}, "
+        f"core {bands['core']}, thin {bands['thin']}"
+    )
+    return 0
+
+
 def _cmd_examples(args: argparse.Namespace) -> int:
     if args.write:
         result = write_examples(args.root)
@@ -1331,6 +1371,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="fail if generated quality dashboard files are missing or stale",
     )
     p_dashboard.set_defaults(func=_cmd_dashboard)
+    p_scorecard = sub.add_parser(
+        "scorecard",
+        help="generate, check, or print the deterministic skill readiness scorecard",
+    )
+    scorecard_mode = p_scorecard.add_mutually_exclusive_group()
+    scorecard_mode.add_argument(
+        "--write",
+        action="store_true",
+        help="write generated scorecard Markdown and JSON",
+    )
+    scorecard_mode.add_argument(
+        "--check",
+        action="store_true",
+        help="fail if generated scorecard files are missing or stale",
+    )
+    p_scorecard.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format for summary mode (default: text)",
+    )
+    p_scorecard.set_defaults(func=_cmd_scorecard)
     p_examples = sub.add_parser(
         "examples",
         help="generate or check deterministic worked skill examples",

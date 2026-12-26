@@ -110,6 +110,13 @@ workflow_steps:
   text: Write the structured custody table and a narrative summary that acknowledges
     gaps, explains their cause, and recommends remediation steps (re-collection, additional
     archiving, or explicit uncertainty disclosure).
+- verbs:
+  - reason
+  - write
+  title: Document gap remediation decisions
+  text: For each gap or anomaly, decide whether to re-collect, add an archival copy,
+    or disclose the limitation. Record the decision, rationale, and owner in the custody
+    log so later reviewers can distinguish intentional handling from missing records.
 anti_criteria:
 - Do not backfill hashes after files have been processed, converted, or shared — only
   original-capture hashes have integrity value

@@ -48,6 +48,10 @@ outputs:
   description: structured report stating the confidence level (high/moderate/low)
     with separate sub-scores for source quality, corroboration, and assumption load,
     plus a plain-language justification
+- name: confidence_change_triggers
+  type: markdown
+  description: Explicit evidence conditions that would raise or lower the confidence
+    tier
 references:
 - 'Office of the Director of National Intelligence (2015). ICD 203: Analytic Standards.
   ODNI.'
@@ -55,6 +59,8 @@ references:
   Analysis (2nd ed.). CQ Press.
 - 'Tetlock, P. E., & Gardner, D. (2015). Superforecasting: The Art and Science of
   Prediction. Crown.'
+- 'National Research Council (2011). Intelligence Analysis for Tomorrow: Advances
+  from the Behavioral and Social Sciences. National Academies Press.'
 when_to_use:
 - before publishing or briefing an analytic conclusion that will drive decisions
 - when evidence is sparse, mixed, or derived from single sources
@@ -102,6 +108,14 @@ workflow_steps:
     justification citing each dimension score, list the two or three conditions that
     would raise or lower confidence, and note any cognitive biases (availability,
     anchoring) that may have inflated the initial estimate.'
+- verbs:
+  - reason
+  - write
+  title: Document calibration triggers and bias checks
+  text: State the specific observations or source changes that would raise or lower
+    the tier, and record which availability, anchoring, or confirmation cues were
+    considered. Keep the trigger list actionable so a later reader can tell when the
+    confidence label should change.
 anti_criteria:
 - do not assign confidence based on how comfortable the analyst feels with the conclusion
   rather than on evidence and assumption load

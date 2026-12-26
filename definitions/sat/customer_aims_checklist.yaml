@@ -50,6 +50,10 @@ outputs:
   type: markdown
   description: Assessment of where the current draft or outline fails to align with
     one or more AIMS parameters, with specific revision recommendations
+- name: open_questions_register
+  type: table
+  description: Unresolved AIMS parameters, assumptions made in place of answers, and
+    questions for the requester
 references:
 - Pherson, R. H., & Pherson, K. H. (2020). Critical Thinking for Strategic Intelligence,
   3rd ed. CQ Press.
@@ -57,6 +61,8 @@ references:
   CQ Press. (Chapter: AIMS Checklist)'
 - 'Office of the Director of National Intelligence. (2009). A Tradecraft Primer: Structured
   Analytic Techniques for Improving Intelligence Analysis. ODNI.'
+- Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
+  Analysis (2nd ed.). CQ Press.
 when_to_use:
 - before drafting any intelligence product to ensure it is scoped to the decision-maker's
   actual need
@@ -109,6 +115,13 @@ workflow_steps:
   text: Fill the AIMS worksheet with the four resolved parameters. Write specific,
     actionable revision recommendations for every misalignment found, citing the paragraph
     or section that needs revision and explaining why it fails the relevant parameter.
+- verbs:
+  - ask
+  - write
+  title: Confirm alignment and unresolved questions
+  text: Return the resolved worksheet to the requester when ownership of a parameter
+    is in doubt. Record unresolved questions, the substitute assumption used for drafting,
+    and the point at which the product should be revised if the answer changes.
 anti_criteria:
 - do not allow the Message field to be a topic sentence ('this paper discusses X')
   — it must be an assertive conclusion ('we assess X because Y')
