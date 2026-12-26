@@ -19,9 +19,9 @@ README.md:190-193 (raw, verbatim):
 
 ```
 For bounded examples, see
-[`examples/harness-smoke-transcripts.md`](examples/harness-smoke-transcripts.md)
-[`examples/group-worked-examples.md`](examples/group-worked-examples.md), and
-[`docs/skill-worked-examples.md`](docs/skill-worked-examples.md).
+`examples/harness-smoke-transcripts.md`
+`examples/group-worked-examples.md`, and
+`docs/skill-worked-examples.md`.
 ```
 
 The two links are adjacent with no `·` or comma between them, while the third link gets an explicit ", and". No lint/markdown gate in the repo enforces link separation (no markdownlint config found in the repo layout).

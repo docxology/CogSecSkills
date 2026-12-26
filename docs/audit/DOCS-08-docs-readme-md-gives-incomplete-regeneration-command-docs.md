@@ -18,7 +18,7 @@ The catalogue row in docs/README.md tells readers to regenerate the generated in
 docs/README.md:30 (verbatim; the finding cited line 22, the row is at line 30 in the current file):
 
 ```
-| **Browse all 100 skills** | [`catalogue.md`](catalogue.md) — generated index, grouped (regenerate: `cogsecskills catalogue`) |
+| **Browse all 100 skills** | `catalogue.md` — generated index, grouped (regenerate: `cogsecskills catalogue`) |
 ```
 
 cli.py:191-195 (`_cmd_catalogue`) only writes a file when `--output` is passed; otherwise it prints the markdown to stdout with exit 0. The correct full command is documented elsewhere: CLAUDE.md:34 (`catalogue --markdown --output docs/catalogue.md`), README.md:154, docs/cli.md:610/780, docs/authoring-skills.md:383. No gate enforces docs/catalogue.md staleness (drift checks exist only for manuscript-assets, evals, examples, dashboard — not docs/catalogue.md), so this doc hint is the only regeneration guidance for that file.
