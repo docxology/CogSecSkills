@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "659fa15612da7b7ef4a3d69462aa7df898ebc784436b0d0602ce9de009b3938b",
+  "binding_sha256": "238f9c47b80149e77d8ae82bf3d3777217d6f3db411275c55022bf3b18951a61",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "bbf4392848c68d215a84d014f6cbdf48ef2df76938cb464d3394d9c9d5e9045f",
-  "combined_size_bytes": 887433,
+  "combined_sha256": "61657740e23fc039a8059c31984966f5c0c2c7c39c35155c199b2d5034b6538c",
+  "combined_size_bytes": 887365,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -75,8 +75,8 @@
     {
       "ordinal": 12,
       "path": "docs/manuscript/11_handoffs_and_briefs.md",
-      "sha256": "6c4eabcecebe94716006351a9ab99bf5976425814a89eea3071e59a953a54913",
-      "size_bytes": 3414
+      "sha256": "1cb838cd3af9c0c3e20de1d27dc6511468940f151cc203c623bfc4f438639496",
+      "size_bytes": 3341
     },
     {
       "ordinal": 13,
@@ -93,8 +93,8 @@
     {
       "ordinal": 15,
       "path": "docs/manuscript/S02_release_manifest.md",
-      "sha256": "b996769c6595503fb394e10a8af4d2cf29756656b8829aedef9655a7eb45f8d3",
-      "size_bytes": 6158
+      "sha256": "0211b4395b91dde42b0092d6a484e3710bef2234ebac4fe56b95795d8d8927be",
+      "size_bytes": 6163
     },
     {
       "ordinal": 16,
@@ -121,7 +121,7 @@
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "d6acecaad3074f9bf406ffa7b2f94791f9674bb98a1e17b793255c2b974412bc",
+  "ordered_inputs_sha256": "676a8b7537adc3e6a3bf145cf8df28099162afec7abf90c45d051b1bc80a8a8e",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }
