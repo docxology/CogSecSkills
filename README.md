@@ -78,9 +78,11 @@ For discoverable Codex access to all 156 techniques, install the optional
 
 - **Manuscript:** [`CogSecSkills.pdf`](CogSecSkills.pdf) and
   [HTML](output/web/index.html). The manuscript's
-  [release manifest](docs/manuscript/S02_release_manifest.md) records the current
-  release candidate **v1.10.0** dated 2026-12-26. Its local render and gate
-  receipt is [`docs/release-1.10.0-acceptance.md`](docs/release-1.10.0-acceptance.md).
+  [release manifest](docs/manuscript/S02_release_manifest.md) records the released
+  **v1.10.0** (2026-12-26). Its local render and gate receipt is
+  [`docs/release-1.10.0-acceptance.md`](docs/release-1.10.0-acceptance.md) and its
+  [publication receipt](docs/release-1.10.0-publication.md) records the GitHub
+  release, exact source, hosted CI, and archive record.
   The earlier **v1.9.0** local candidate remains historical in
   [`docs/release-1.9.0-acceptance.md`](docs/release-1.9.0-acceptance.md).
   The historical published **v1.8.0** manuscript (2026-10-01) is
@@ -91,12 +93,14 @@ For discoverable Codex access to all 156 techniques, install the optional
   and limits; use each release's receipt for later artifact identities.
 - **Software archive:** concept DOI
   [10.5281/zenodo.21513316](https://doi.org/10.5281/zenodo.21513316).
-  Historically published **v1.8.0** has version DOI
-  [10.5281/zenodo.23090954](https://doi.org/10.5281/zenodo.23090954) and a
-  [GitHub release](https://github.com/docxology/CogSecSkills/releases/tag/v1.8.0)
+  The current release **v1.10.0** has version DOI
+  [10.5281/zenodo.25669339](https://doi.org/10.5281/zenodo.25669339) and a
+  [GitHub release](https://github.com/docxology/CogSecSkills/releases/tag/v1.10.0)
   with the verified manuscript, web bundle, source archive, and distributions.
-  The v1.10.0 release candidate has no version DOI or archive receipt until
-  publication. The separate historical v1.0.0 manuscript archive has concept
+  Historically published **v1.8.0** has version DOI
+  [10.5281/zenodo.23090954](https://doi.org/10.5281/zenodo.23090954) and its
+  [GitHub release](https://github.com/docxology/CogSecSkills/releases/tag/v1.8.0).
+  The separate historical v1.0.0 manuscript archive has concept
   [10.5281/zenodo.20804585](https://doi.org/10.5281/zenodo.20804585), version
   [10.5281/zenodo.20804586](https://doi.org/10.5281/zenodo.20804586).
   Citation metadata is in [`CITATION.cff`](CITATION.cff). The tag and retained
