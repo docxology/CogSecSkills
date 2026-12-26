@@ -61,6 +61,10 @@ outputs:
   type: list
   description: Ranked defensive mitigations such as access minimization, contract
     controls, monitoring, and contingency plans, with residual uncertainty.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - NIST. (2022). Cybersecurity Supply Chain Risk Management Practices for Systems and
   Organizations (NIST Special Publication 800-161 Revision 1). National Institute
@@ -70,6 +74,8 @@ references:
   and concepts. International Organization for Standardization.'
 - National Cyber Security Centre (NCSC). (2018). Supply Chain Security Guidance. UK
   Government. https://www.ncsc.gov.uk/collection/supply-chain-security
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 when_to_use:
 - A new vendor or subcontractor will receive access to sensitive systems or data.
 - A software dependency needs a counterintelligence-aware trust review before adoption

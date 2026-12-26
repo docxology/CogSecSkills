@@ -139,6 +139,13 @@ workflow_steps:
     specific remediation. Write the assumption register as a tagged list. Write the
     scope recommendation narrative explaining whether boundaries should be expanded
     and why. Produce a prioritized remediation list (critical gaps first).'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not accept the existing model's scope as the correct scope without independently
   deriving what should be in scope from the system description

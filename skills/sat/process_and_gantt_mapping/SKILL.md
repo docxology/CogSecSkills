@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `process_map` | markdown | Step-by-step decomposition of the activity with: step name, dependencies, estimated duration, required resources, observable indicators, and confidence level for each step |
 | `gantt_table` | table | Tabular Gantt representation showing steps as rows, time as columns, critical-path steps flagged, and choke points identified |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

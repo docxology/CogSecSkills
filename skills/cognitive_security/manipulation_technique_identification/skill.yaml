@@ -65,6 +65,10 @@ outputs:
   description: Narrative describing the overall manipulation strategy, how techniques
     combine or reinforce each other, which audiences are most vulnerable, and defensive
     awareness recommendations — written for a non-specialist reader
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

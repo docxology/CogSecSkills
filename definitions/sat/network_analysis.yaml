@@ -136,6 +136,13 @@ workflow_steps:
     coordination signatures, and resilience. Append a collection gaps section listing
     each missing node or edge, its estimated importance, and a recommended collection
     action.
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not rank nodes by degree centrality alone — a high-degree hub that bridges no
   communities is far less strategically significant than a low-degree broker spanning

@@ -50,6 +50,14 @@ outputs:
   type: markdown
   description: A structured report identifying which elicitation techniques appear
     present, a composite risk rating, and specific recommended defensive responses
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

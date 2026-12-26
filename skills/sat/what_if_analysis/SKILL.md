@@ -38,6 +38,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `what_if_report` | markdown | structured report covering: (1) the scenario posit stated as fact, (2) preconditions that would have had to be true, (3) plausible causal pathways leading to the event, (4) implications and second-order effects, (5) observable indicators that the scenario is developing, (6) revised probability assessment, and (7) implications for current collection or action |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

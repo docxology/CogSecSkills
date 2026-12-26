@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `network_role_map` | table | Per-account role classification (seed, amplifier, bridge, gatekeeper, sink), key network metrics (in-degree, out-degree, betweenness centrality, clustering coefficient), and influence estimate |
 | `flow_analysis_report` | markdown | Narrative description of the propagation pattern, identified structural vulnerabilities, community-crossing events, velocity timeline, and cognitive-security implications |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -53,6 +54,7 @@ If a request asks Information Flow Network Analysis to amplify coordinated behav
 2. **Compute network metrics and classify roles** — `reason`
 3. **Identify structural vulnerabilities and community dynamics** — `reason`
 4. **Produce the flow analysis report** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

@@ -61,6 +61,10 @@ outputs:
   description: 'A structured audit documenting: (a) the MECE test result for each
     pair of hypotheses, (b) any logical remainder (the space not covered by any hypothesis),
     and (c) hypotheses that overlap and were merged or split'
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

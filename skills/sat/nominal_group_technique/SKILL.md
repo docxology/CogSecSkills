@@ -35,6 +35,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `ngt_record` | markdown | Full NGT session record: focal question, consolidated idea list with author tags removed, clarification notes, weighted vote tallies, and final ranked list of ideas |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -61,6 +61,10 @@ outputs:
   type: table
   description: Table of specific deception indicators, bias markers, or access inconsistencies
     found during vetting, each with an evidence pointer
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis (2nd ed.). CQ Press. Chapter on Source Evaluation.

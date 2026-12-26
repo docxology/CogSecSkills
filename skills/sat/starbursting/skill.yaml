@@ -52,6 +52,10 @@ outputs:
 - name: key_unknowns_summary
   type: markdown
   description: the highest-priority unanswered questions and their analytic significance
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

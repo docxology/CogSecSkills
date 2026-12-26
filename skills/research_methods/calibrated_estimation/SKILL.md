@@ -36,6 +36,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `calibrated_estimate` | markdown | probability estimate with reference class, base rate, adjustment narrative, forecast-type-specific uncertainty statement, scoring plan, and resolution criteria |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -51,6 +53,7 @@ If a request asks Calibrated Estimation to cherry-pick sources, fabricate citati
 2. **Apply inside-view adjustments** — `reason`
 3. **Match uncertainty and scoring to the forecast** — `reason`
 4. **Document and communicate the estimate** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

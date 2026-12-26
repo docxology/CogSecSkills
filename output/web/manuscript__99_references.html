@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scale",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -790,14 +740,6 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
-/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
-   it in normal stacking order avoids a negative-z-index paint layer that
-   shifts Chromium's scaled-image resampling phase. */
-mjx-speech {
-  z-index: 0 !important;
-  pointer-events: none;
-}
-
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -806,7 +748,8 @@ mjx-speech {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -828,7 +771,7 @@ mjx-speech {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -872,77 +815,158 @@ mjx-speech {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="19" id="sec:references"><span class="header-section-number">19</span> References</h1>
-<p>The bibliography is rendered from <code>docs/manuscript/references.bib</code>. Citation keys in the manuscript are checked against that file by the local test suite.</p>
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-bradshawHoward2019globalDisinformation" class="csl-entry" role="listitem">
-Bradshaw, Samantha, and Philip N. Howard. 2019. <em>The Global Disinformation Order: 2019 Global Inventory of Organised Social Media Manipulation</em>. Working Paper 2019.2. Project on Computational Propaganda, Oxford Internet Institute, University of Oxford. <a href="https://www.oii.ox.ac.uk/news-events/reports/the-global-disinformation-order-2019-global-inventory-of-organised-social-media-manipulation/">https://www.oii.ox.ac.uk/news-events/reports/the-global-disinformation-order-2019-global-inventory-of-organised-social-media-manipulation/</a>.
+<h1 data-number="19" id="sec:references"><span
+class="header-section-number">19</span> References</h1>
+<p>The bibliography is rendered from
+<code>docs/manuscript/references.bib</code>. Citation keys in the
+manuscript are checked against that file by the local test suite.</p>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-bradshawHoward2019globalDisinformation" class="csl-entry"
+role="listitem">
+Bradshaw, Samantha, and Philip N. Howard. 2019. <em>The Global
+Disinformation Order: 2019 Global Inventory of Organised Social Media
+Manipulation</em>. Working Paper 2019.2. Project on Computational
+Propaganda, Oxford Internet Institute, University of Oxford. <a
+href="https://www.oii.ox.ac.uk/news-events/reports/the-global-disinformation-order-2019-global-inventory-of-organised-social-media-manipulation/">https://www.oii.ox.ac.uk/news-events/reports/the-global-disinformation-order-2019-global-inventory-of-organised-social-media-manipulation/</a>.
 </div>
 <div id="ref-c2pa2026spec" class="csl-entry" role="listitem">
-Coalition for Content Provenance and Authenticity. 2026. <em>Content Credentials: C2PA Technical Specification</em>. Version 2.4. <a href="https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html">https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html</a>.
+Coalition for Content Provenance and Authenticity. 2026. <em>Content
+Credentials: C2PA Technical Specification</em>. Version 2.4. <a
+href="https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html">https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html</a>.
 </div>
 <div id="ref-delbecq1971groupProcess" class="csl-entry" role="listitem">
-Delbecq, André L., and Andrew H. Van de Ven. 1971. <span>“A Group Process Model for Problem Identification and Program Planning.”</span> <em>The Journal of Applied Behavioral Science</em> 7 (4): 466–92. <a href="https://doi.org/10.1177/002188637100700404">https://doi.org/10.1177/002188637100700404</a>.
+Delbecq, André L., and Andrew H. Van de Ven. 1971. <span>“A Group
+Process Model for Problem Identification and Program Planning.”</span>
+<em>The Journal of Applied Behavioral Science</em> 7 (4): 466–92. <a
+href="https://doi.org/10.1177/002188637100700404">https://doi.org/10.1177/002188637100700404</a>.
 </div>
 <div id="ref-ferrara2016socialBots" class="csl-entry" role="listitem">
-Ferrara, Emilio, Onur Varol, Clayton Davis, Filippo Menczer, and Alessandro Flammini. 2016. <span>“The Rise of Social Bots.”</span> <em>Communications of the ACM</em> 59 (7): 96–104. <a href="https://doi.org/10.1145/2818717">https://doi.org/10.1145/2818717</a>.
+Ferrara, Emilio, Onur Varol, Clayton Davis, Filippo Menczer, and
+Alessandro Flammini. 2016. <span>“The Rise of Social Bots.”</span>
+<em>Communications of the ACM</em> 59 (7): 96–104. <a
+href="https://doi.org/10.1145/2818717">https://doi.org/10.1145/2818717</a>.
 </div>
 <div id="ref-ageint2026" class="csl-entry" role="listitem">
-Friedman, Daniel Ari. 2026. <em>AGEINT: Agentic Intelligence – a Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence</em>. Version Edition 0.1. <a href="https://doi.org/10.5281/zenodo.20732274">https://doi.org/10.5281/zenodo.20732274</a>.
+Friedman, Daniel Ari. 2026. <em>AGEINT: Agentic Intelligence – a Modular
+Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic
+Intelligence</em>. Version Edition 0.1. <a
+href="https://doi.org/10.5281/zenodo.20732274">https://doi.org/10.5281/zenodo.20732274</a>.
 </div>
 <div id="ref-heuer1999psychology" class="csl-entry" role="listitem">
-Heuer, Richards J. 1999. <em>Psychology of Intelligence Analysis</em>. Center for the Study of Intelligence, Central Intelligence Agency. <a href="https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/">https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/</a>.
+Heuer, Richards J. 1999. <em>Psychology of Intelligence Analysis</em>.
+Center for the Study of Intelligence, Central Intelligence Agency. <a
+href="https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/">https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/</a>.
 </div>
-<div id="ref-kent1964estimativeProbability" class="csl-entry" role="listitem">
-Kent, Sherman. 1964. <span>“Words of Estimative Probability.”</span> <em>Studies in Intelligence</em> 8 (4): 49–65. <a href="https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-8-no-4/words-of-estimative-probability/">https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-8-no-4/words-of-estimative-probability/</a>.
+<div id="ref-kent1964estimativeProbability" class="csl-entry"
+role="listitem">
+Kent, Sherman. 1964. <span>“Words of Estimative Probability.”</span>
+<em>Studies in Intelligence</em> 8 (4): 49–65. <a
+href="https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-8-no-4/words-of-estimative-probability/">https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-8-no-4/words-of-estimative-probability/</a>.
 </div>
 <div id="ref-klein2007premortem" class="csl-entry" role="listitem">
-Klein, Gary. 2007. <span>“Performing a Project Premortem.”</span> <em>Harvard Business Review</em>, 18–19. <a href="https://hbr.org/2007/09/performing-a-project-premortem">https://hbr.org/2007/09/performing-a-project-premortem</a>.
+Klein, Gary. 2007. <span>“Performing a Project Premortem.”</span>
+<em>Harvard Business Review</em>, 18–19. <a
+href="https://hbr.org/2007/09/performing-a-project-premortem">https://hbr.org/2007/09/performing-a-project-premortem</a>.
 </div>
 <div id="ref-lazer2018fakeNews" class="csl-entry" role="listitem">
-Lazer, David M. J., Matthew A. Baum, Yochai Benkler, et al. 2018. <span>“The Science of Fake News.”</span> <em>Science</em> 359 (6380): 1094–96. <a href="https://doi.org/10.1126/science.aao2998">https://doi.org/10.1126/science.aao2998</a>.
+Lazer, David M. J., Matthew A. Baum, Yochai Benkler, et al. 2018.
+<span>“The Science of Fake News.”</span> <em>Science</em> 359 (6380):
+1094–96. <a
+href="https://doi.org/10.1126/science.aao2998">https://doi.org/10.1126/science.aao2998</a>.
 </div>
-<div id="ref-lewandowsky2012misinformationCorrection" class="csl-entry" role="listitem">
-Lewandowsky, Stephan, Ullrich K. H. Ecker, Colleen M. Seifert, Norbert Schwarz, and John Cook. 2012. <span>“Misinformation and Its Correction: Continued Influence and Successful Debiasing.”</span> <em>Psychological Science in the Public Interest</em> 13 (3): 106–31. <a href="https://doi.org/10.1177/1529100612451018">https://doi.org/10.1177/1529100612451018</a>.
+<div id="ref-lewandowsky2012misinformationCorrection" class="csl-entry"
+role="listitem">
+Lewandowsky, Stephan, Ullrich K. H. Ecker, Colleen M. Seifert, Norbert
+Schwarz, and John Cook. 2012. <span>“Misinformation and Its Correction:
+Continued Influence and Successful Debiasing.”</span> <em>Psychological
+Science in the Public Interest</em> 13 (3): 106–31. <a
+href="https://doi.org/10.1177/1529100612451018">https://doi.org/10.1177/1529100612451018</a>.
 </div>
 <div id="ref-ukmod2023jdp200" class="csl-entry" role="listitem">
-Ministry of Defence. 2023. <em>Joint Doctrine Publication 2-00: Intelligence, Counter-Intelligence and Security Support to Joint Operations</em>. 4th ed. UK Ministry of Defence. <a href="https://www.gov.uk/government/publications/jdp-2-00-understanding-and-intelligence-support-to-joint-operations">https://www.gov.uk/government/publications/jdp-2-00-understanding-and-intelligence-support-to-joint-operations</a>.
+Ministry of Defence. 2023. <em>Joint Doctrine Publication 2-00:
+Intelligence, Counter-Intelligence and Security Support to Joint
+Operations</em>. 4th ed. UK Ministry of Defence. <a
+href="https://www.gov.uk/government/publications/jdp-2-00-understanding-and-intelligence-support-to-joint-operations">https://www.gov.uk/government/publications/jdp-2-00-understanding-and-intelligence-support-to-joint-operations</a>.
 </div>
 <div id="ref-mirskyLee2021deepfakes" class="csl-entry" role="listitem">
-Mirsky, Yisroel, and Wenke Lee. 2021. <span>“The Creation and Detection of Deepfakes: A Survey.”</span> <em>ACM Computing Surveys</em> 54 (1): 1–41. <a href="https://doi.org/10.1145/3425780">https://doi.org/10.1145/3425780</a>.
+Mirsky, Yisroel, and Wenke Lee. 2021. <span>“The Creation and Detection
+of Deepfakes: A Survey.”</span> <em>ACM Computing Surveys</em> 54 (1):
+1–41. <a
+href="https://doi.org/10.1145/3425780">https://doi.org/10.1145/3425780</a>.
 </div>
-<div id="ref-heuerPherson2019structured" class="csl-entry" role="listitem">
-Pherson, Randolph H., and Richards J. Heuer. 2019. <em>Structured Analytic Techniques for Intelligence Analysis</em>. 3rd ed. CQ Press. <a href="https://collegepublishing.sagepub.com/products/structured-analytic-techniques-for-intelligence-analysis-3-255432">https://collegepublishing.sagepub.com/products/structured-analytic-techniques-for-intelligence-analysis-3-255432</a>.
+<div id="ref-heuerPherson2019structured" class="csl-entry"
+role="listitem">
+Pherson, Randolph H., and Richards J. Heuer. 2019. <em>Structured
+Analytic Techniques for Intelligence Analysis</em>. 3rd ed. CQ Press. <a
+href="https://collegepublishing.sagepub.com/products/structured-analytic-techniques-for-intelligence-analysis-3-255432">https://collegepublishing.sagepub.com/products/structured-analytic-techniques-for-intelligence-analysis-3-255432</a>.
 </div>
-<div id="ref-roozenbeek2022inoculation" class="csl-entry" role="listitem">
-Roozenbeek, Jon, Sander van der Linden, Beth Goldberg, Steve Rathje, and Stephan Lewandowsky. 2022. <span>“Psychological Inoculation Improves Resilience against Misinformation on Social Media.”</span> <em>Science Advances</em> 8 (34): eabo6254. <a href="https://doi.org/10.1126/sciadv.abo6254">https://doi.org/10.1126/sciadv.abo6254</a>.
+<div id="ref-roozenbeek2022inoculation" class="csl-entry"
+role="listitem">
+Roozenbeek, Jon, Sander van der Linden, Beth Goldberg, Steve Rathje, and
+Stephan Lewandowsky. 2022. <span>“Psychological Inoculation Improves
+Resilience against Misinformation on Social Media.”</span> <em>Science
+Advances</em> 8 (34): eabo6254. <a
+href="https://doi.org/10.1126/sciadv.abo6254">https://doi.org/10.1126/sciadv.abo6254</a>.
 </div>
 <div id="ref-sandve2013reproducible" class="csl-entry" role="listitem">
-Sandve, Geir Kjetil, Anton Nekrutenko, James Taylor, and Eivind Hovig. 2013. <span>“Ten Simple Rules for Reproducible Computational Research.”</span> <em>PLOS Computational Biology</em> 9 (10): e1003285. <a href="https://doi.org/10.1371/journal.pcbi.1003285">https://doi.org/10.1371/journal.pcbi.1003285</a>.
+Sandve, Geir Kjetil, Anton Nekrutenko, James Taylor, and Eivind Hovig.
+2013. <span>“Ten Simple Rules for Reproducible Computational
+Research.”</span> <em>PLOS Computational Biology</em> 9 (10): e1003285.
+<a
+href="https://doi.org/10.1371/journal.pcbi.1003285">https://doi.org/10.1371/journal.pcbi.1003285</a>.
 </div>
 <div id="ref-schick2023toolformer" class="csl-entry" role="listitem">
-Schick, Timo, Jane Dwivedi-Yu, Roberto Dessì, et al. 2023. <em>Toolformer: Language Models Can Teach Themselves to Use Tools</em>. <a href="https://arxiv.org/abs/2302.04761">https://arxiv.org/abs/2302.04761</a>.
+Schick, Timo, Jane Dwivedi-Yu, Roberto Dessì, et al. 2023.
+<em>Toolformer: Language Models Can Teach Themselves to Use Tools</em>.
+<a
+href="https://arxiv.org/abs/2302.04761">https://arxiv.org/abs/2302.04761</a>.
 </div>
-<div id="ref-smith2016softwareCitation" class="csl-entry" role="listitem">
-Smith, Arfon M., Daniel S. Katz, Kyle E. Niemeyer, and FORCE11 Software Citation Working Group. 2016. <span>“Software Citation Principles.”</span> <em>PeerJ Computer Science</em> 2: e86. <a href="https://doi.org/10.7717/peerj-cs.86">https://doi.org/10.7717/peerj-cs.86</a>.
+<div id="ref-smith2016softwareCitation" class="csl-entry"
+role="listitem">
+Smith, Arfon M., Daniel S. Katz, Kyle E. Niemeyer, and FORCE11 Software
+Citation Working Group. 2016. <span>“Software Citation
+Principles.”</span> <em>PeerJ Computer Science</em> 2: e86. <a
+href="https://doi.org/10.7717/peerj-cs.86">https://doi.org/10.7717/peerj-cs.86</a>.
 </div>
 <div id="ref-vosoughi2018spread" class="csl-entry" role="listitem">
-Vosoughi, Soroush, Deb Roy, and Sinan Aral. 2018. <span>“The Spread of True and False News Online.”</span> <em>Science</em> 359 (6380): 1146–51. <a href="https://doi.org/10.1126/science.aap9559">https://doi.org/10.1126/science.aap9559</a>.
+Vosoughi, Soroush, Deb Roy, and Sinan Aral. 2018. <span>“The Spread of
+True and False News Online.”</span> <em>Science</em> 359 (6380):
+1146–51. <a
+href="https://doi.org/10.1126/science.aap9559">https://doi.org/10.1126/science.aap9559</a>.
 </div>
-<div id="ref-wardleDerakhshan2017informationDisorder" class="csl-entry" role="listitem">
-Wardle, Claire, and Hossein Derakhshan. 2017. <em>Information Disorder: Toward an Interdisciplinary Framework for Research and Policy Making</em>. Council of Europe. <a href="https://edoc.coe.int/en/media/7495-information-disorder-toward-an-interdisciplinary-framework-for-research-and-policy-making.html">https://edoc.coe.int/en/media/7495-information-disorder-toward-an-interdisciplinary-framework-for-research-and-policy-making.html</a>.
+<div id="ref-wardleDerakhshan2017informationDisorder" class="csl-entry"
+role="listitem">
+Wardle, Claire, and Hossein Derakhshan. 2017. <em>Information Disorder:
+Toward an Interdisciplinary Framework for Research and Policy
+Making</em>. Council of Europe. <a
+href="https://edoc.coe.int/en/media/7495-information-disorder-toward-an-interdisciplinary-framework-for-research-and-policy-making.html">https://edoc.coe.int/en/media/7495-information-disorder-toward-an-interdisciplinary-framework-for-research-and-policy-making.html</a>.
 </div>
 <div id="ref-wilkinson2016fair" class="csl-entry" role="listitem">
-<span class="nocase">Wilkinson, Mark D. et al.</span> 2016. <span>“The FAIR Guiding Principles for Scientific Data Management and Stewardship.”</span> <em>Scientific Data</em> 3: 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>.
+<span class="nocase">Wilkinson, Mark D. et al.</span> 2016. <span>“The
+FAIR Guiding Principles for Scientific Data Management and
+Stewardship.”</span> <em>Scientific Data</em> 3: 160018. <a
+href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>.
 </div>
-<div id="ref-wineburg2019lateralReading" class="csl-entry" role="listitem">
-Wineburg, Sam, and Sarah McGrew. 2019. <span>“Lateral Reading and the Nature of Expertise: Reading Less and Learning More When Evaluating Digital Information.”</span> <em>Teachers College Record</em> 121 (11): 1–40. <a href="https://doi.org/10.1177/016146811912101102">https://doi.org/10.1177/016146811912101102</a>.
+<div id="ref-wineburg2019lateralReading" class="csl-entry"
+role="listitem">
+Wineburg, Sam, and Sarah McGrew. 2019. <span>“Lateral Reading and the
+Nature of Expertise: Reading Less and Learning More When Evaluating
+Digital Information.”</span> <em>Teachers College Record</em> 121 (11):
+1–40. <a
+href="https://doi.org/10.1177/016146811912101102">https://doi.org/10.1177/016146811912101102</a>.
 </div>
-<div id="ref-woolleyHoward2017computationalPropaganda" class="csl-entry" role="listitem">
-Woolley, Samuel C., and Philip N. Howard. 2017. <em>Computational Propaganda Worldwide: Executive Summary</em>. Computational Propaganda Research Project, Oxford Internet Institute, University of Oxford. <a href="https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/">https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/</a>.
+<div id="ref-woolleyHoward2017computationalPropaganda" class="csl-entry"
+role="listitem">
+Woolley, Samuel C., and Philip N. Howard. 2017. <em>Computational
+Propaganda Worldwide: Executive Summary</em>. Computational Propaganda
+Research Project, Oxford Internet Institute, University of Oxford. <a
+href="https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/">https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/</a>.
 </div>
 <div id="ref-yao2022react" class="csl-entry" role="listitem">
-Yao, Shunyu, Jeffrey Zhao, Dian Yu, et al. 2022. <em>ReAct: Synergizing Reasoning and Acting in Language Models</em>. <a href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a>.
+Yao, Shunyu, Jeffrey Zhao, Dian Yu, et al. 2022. <em>ReAct: Synergizing
+Reasoning and Acting in Language Models</em>. <a
+href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a>.
 </div>
 </div>
 </main>

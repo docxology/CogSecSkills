@@ -33,29 +33,30 @@ field outcomes.
 ## Current snapshot
 
 The generated scorecard covers all 156 skills across seven groups. The current
-local snapshot has an average of **8.94 / 10**, with **38 deep**, **118 solid**,
-**0 core**, and **0 thin** skills. Criterion coverage makes the remaining
-maintenance pressure visible:
+local snapshot has an average of **10.00 / 10**, with **156 deep**, **0 solid**,
+**0 core**, and **0 thin** skills. Every criterion now passes for every skill:
 
 | Criterion | Passing skills | Coverage |
 | --- | ---: | ---: |
-| References | 110 / 156 | 70.5% |
-| Workflow steps | 128 / 156 | 82.1% |
-| Outputs | 74 / 156 | 47.4% |
+| References | 156 / 156 | 100.0% |
+| Workflow steps | 156 / 156 | 100.0% |
+| Outputs | 156 / 156 | 100.0% |
 | Inputs | 156 / 156 | 100.0% |
 | Triggers | 156 / 156 | 100.0% |
 | Scenario fixture | 156 / 156 | 100.0% |
 | Worked example | 156 / 156 | 100.0% |
 | Playbook depth | 156 / 156 | 100.0% |
-| Handoff target | 147 / 156 | 94.2% |
+| Handoff target | 156 / 156 | 100.0% |
 | Quality capsule | 156 / 156 | 100.0% |
 
-The lowest-scoring definitions were deepened in the same pass: the eleven
-skills that previously sat at 7/10 received additional workflow, output, or
-reference detail, and the scorecard now reports no `core` or `thin` skills.
-The remaining concentration of gaps is in references and outputs, which are
-clear targets for later authoring passes rather than failures of the current
-gate.
+This final gap-closing pass added an explicit uncertainty/next-checks output to
+under-specified definitions, completed workflow depth where it was below five
+steps, added a fourth group-relevant reference where fewer than four were
+present, and added three closing playbooks so every previously terminal skill
+also has a next-step handoff. The result is **67 playbooks, 332 steps, and 242
+handoff edges (50 cross-group)**. The scorecard therefore now certifies local
+structural completeness across the full corpus; it does not certify runtime
+quality, model behavior, or field effectiveness.
 
 ## Reproduction and boundary
 

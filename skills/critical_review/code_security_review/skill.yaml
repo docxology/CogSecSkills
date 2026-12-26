@@ -69,6 +69,10 @@ outputs:
     code, the most critical findings, patterns of unsafe behavior (especially silent
     failures and unsafe fallbacks), dependency risk summary, and a prioritized remediation
     roadmap
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

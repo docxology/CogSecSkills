@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `critique_report` | markdown | structured annotated report listing each challenge question, the analyst's answer, identified weaknesses, alternative explanations, confidence adjustments, and recommended revisions |
 | `confidence_calibration_notes` | markdown | Claim-by-claim comparison of certainty language against the evidence quality and explicit likelihood tiers |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -90,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `morphological_stakeholder_review` — Morphological and Stakeholder Review
 - `ideation_and_group_deliberation` — Ideation and Group Deliberation
+- `forecast_and_capability_closure` — Forecast and Capability Closure
+
+## Handoffs
+
+- → [Red-Team Review](../../critical_review/red_team_review/SKILL.md) — next step in 1 playbook

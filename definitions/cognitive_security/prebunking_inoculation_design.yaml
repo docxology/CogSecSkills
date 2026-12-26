@@ -140,6 +140,13 @@ workflow_steps:
     confidence in the technique''s persuasiveness decreased?), and behavioral probes
     (will they share content using this technique?). Document design choices and their
     evidence base in the design rationale output.'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not model the manipulation technique so vividly in the weakened dose that it
   functions as actual persuasion — dose calibration is non-negotiable

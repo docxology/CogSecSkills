@@ -14,6 +14,9 @@ Simulate targeted removal of the top-3 nodes by betweenness centrality and asses
 ## Step 4 — Report centrality findings and analytic narrative (write)
 Produce the centrality table ranked by betweenness centrality as the primary sort key. Write the structural findings narrative covering brokers, clusters, coordination signatures, and resilience. Append a collection gaps section listing each missing node or edge, its estimated importance, and a recommended collection action.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Network Analysis, bind every centrality ranking, broker claim, and cluster boundary to concrete evidence — a documented edge, its relationship type, and its recorded evidence quality drawn from the node and edge lists — and flag any node or link that rests only on low-confidence or single-source reporting as provisional rather than established.
 - For Network Analysis, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the centrality report.

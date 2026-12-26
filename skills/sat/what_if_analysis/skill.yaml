@@ -60,6 +60,14 @@ outputs:
     leading to the event, (4) implications and second-order effects, (5) observable
     indicators that the scenario is developing, (6) revised probability assessment,
     and (7) implications for current collection or action'
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -73,6 +81,8 @@ references:
 - 'Betts, R.K. (1978). Analysis, War, and Decision: Why Intelligence Failures Are
   Inevitable. World Politics, 31(1), 61-89. (The warning-failure problem that What-If
   addresses.)'
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 defensive_boundary: 'Use What-If Analysis only for structured analytic technique support:
   recognize, assess, document, or defend analytic rigor, alternative hypotheses, and
   calibrated judgment. Do not use this skill to force a preferred conclusion, hide

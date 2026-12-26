@@ -55,6 +55,10 @@ outputs:
   type: table
   description: clustered and ranked ideas from the convergence phase with rationale
     for ranking and notes on discarded ideas
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Osborn, A. F. (1953). Applied Imagination: Principles and Procedures of Creative
   Problem-Solving. Scribner.'

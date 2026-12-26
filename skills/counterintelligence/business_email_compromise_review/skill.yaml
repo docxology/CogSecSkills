@@ -70,6 +70,10 @@ outputs:
   description: A prioritized defensive checklist for out-of-band verification of the
     payment-change request, internal escalation, and containment steps that avoid
     interacting with the suspected sender.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -82,6 +86,8 @@ references:
   Standards and Technology.
 - CISA. (2023). Business Email Compromise. Cybersecurity and Infrastructure Security
   Agency. https://www.cisa.gov/
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 defensive_boundary: 'Use Business Email Compromise Review only for defensive fraud
   and counterintelligence work: recognize, assess, document, or defend an organization''s
   payment and communication processes. Do not use it to author deceptive email content

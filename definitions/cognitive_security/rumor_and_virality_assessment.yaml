@@ -60,6 +60,10 @@ outputs:
   description: row-per-factor table showing emotional valence, ambiguity level, moral-outrage
     load, novelty, narrative fit, and network amplification potential with rating
     and rationale
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'DiFonzo, N., & Bordia, P. (2007). Rumor Psychology: Social and Organizational Approaches.
   American Psychological Association.'

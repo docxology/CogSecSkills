@@ -91,3 +91,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `platform_amplification_audit` — Platform Amplification Audit
 - `narrative_and_platform_analysis` — Narrative and Platform Analysis
+- `exposure_and_transparency_closure` — Exposure and Transparency Closure
+
+## Handoffs
+
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook

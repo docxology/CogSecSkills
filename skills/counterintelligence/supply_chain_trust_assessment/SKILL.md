@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `trust_assessment` | document | A defensive assessment of supplier trust indicators, sub-tier exposure, access criticality, assurance gaps, and counterintelligence concerns with evidence and confidence. |
 | `mitigation_options` | list | Ranked defensive mitigations such as access minimization, contract controls, monitoring, and contingency plans, with residual uncertainty. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

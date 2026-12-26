@@ -54,6 +54,10 @@ outputs:
   type: markdown
   description: narrative summary of where the body of evidence points, which grades
     dominate, and what gaps or contradictions exist
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis (2nd ed.). CQ Press. (NATO STANAG 2511 source reliability / information
@@ -115,6 +119,13 @@ workflow_steps:
     tier, critical gaps (things that would strongly bear on the question but are absent),
     and any contradictions between high-weight items. Write the graded evidence table
     and weight-of-evidence summary narrative.
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not let the volume of low-quality evidence substitute for a small number of high-quality
   items

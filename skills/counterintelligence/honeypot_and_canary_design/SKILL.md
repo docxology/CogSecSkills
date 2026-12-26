@@ -36,6 +36,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `canary_design_spec` | markdown | A design document specifying each decoy type, its placement rationale, the triggering event, the alert mechanism, response playbook, and a legal/ethical review checklist |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -51,6 +53,7 @@ If a request asks Honeypot & Canary Design to evade detection, improve elicitati
 2. **Select decoy types and placement** — `reason`
 3. **Design alert logic and response playbook** — `reason`
 4. **Produce design specification and legal checklist** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

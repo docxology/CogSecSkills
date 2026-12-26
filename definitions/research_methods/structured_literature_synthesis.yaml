@@ -48,6 +48,10 @@ outputs:
 - name: evidence_table
   type: table
   description: Per-claim extraction with source citation and quality grade.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - GRADE / evidence-grading practice; PRISMA-style structured review.
 - 'Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement:

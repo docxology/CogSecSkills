@@ -53,6 +53,7 @@ If a request asks Prebunking & Inoculation Design to increase persuasive impact,
 2. **Select inoculation structure and dose** — `reason`
 3. **Draft the inoculation content** — `write`
 4. **Produce efficacy-check items and design rationale** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

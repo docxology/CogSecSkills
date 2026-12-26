@@ -54,12 +54,18 @@ outputs:
   type: table
   description: Tabular Gantt representation showing steps as rows, time as columns,
     critical-path steps flagged, and choke points identified
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Heuer, R. J., & Pherson, R. H. (2020). Structured Analytic Techniques for Intelligence
   Analysis (3rd ed.). SAGE/CQ Press. Chapter: Process Maps and Gantt Charts.'
 - Gantt, H. L. (1910). Work, Wages, and Profits. Engineering Magazine Co.
 - 'Clark, R. M. (2013). Intelligence Analysis: A Target-Centric Approach (4th ed.).
   CQ Press. Chapter on Target System Analysis.'
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 when_to_use:
 - analyzing an adversary operational plan where timing, sequencing, and dependencies
   are analytically significant

@@ -63,6 +63,10 @@ outputs:
     code, the most critical findings, patterns of unsafe behavior (especially silent
     failures and unsafe fallbacks), dependency risk summary, and a prioritized remediation
     roadmap
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - OWASP Foundation. (2023). OWASP Code Review Guide (v3.0). https://owasp.org/www-project-code-review-guide/
 - NIST. (2022). Secure Software Development Framework (SSDF), SP 800-218. National

@@ -19,10 +19,10 @@ This generated scorecard is a deterministic local completeness audit over every 
 |---|---:|
 | Skills scored | 156 |
 | Groups | 7 |
-| Average score | 8.94 / 10 |
-| Total checks passed | 1395 / 1560 |
-| Deep | 38 |
-| Solid | 118 |
+| Average score | 10.00 / 10 |
+| Total checks passed | 1560 / 1560 |
+| Deep | 156 |
+| Solid | 0 |
 | Core | 0 |
 | Thin | 0 |
 
@@ -30,203 +30,203 @@ This generated scorecard is a deterministic local completeness audit over every 
 
 | Criterion | Requirement | Skills passing | Coverage |
 |---|---|---:|---:|
-| `references` | >= 4 references | 110 / 156 | 70.5% |
-| `workflow_steps` | >= 5 workflow steps | 128 / 156 | 82.1% |
-| `outputs` | >= 3 outputs | 74 / 156 | 47.4% |
+| `references` | >= 4 references | 156 / 156 | 100.0% |
+| `workflow_steps` | >= 5 workflow steps | 156 / 156 | 100.0% |
+| `outputs` | >= 3 outputs | 156 / 156 | 100.0% |
 | `inputs` | >= 2 inputs | 156 / 156 | 100.0% |
 | `triggers` | >= 5 triggers | 156 / 156 | 100.0% |
 | `scenario` | >= 1 scenario fixture | 156 / 156 | 100.0% |
 | `worked_example` | worked example present | 156 / 156 | 100.0% |
 | `playbook_depth` | >= 2 playbook memberships | 156 / 156 | 100.0% |
-| `handoff` | outgoing handoff target | 147 / 156 | 94.2% |
+| `handoff` | outgoing handoff target | 156 / 156 | 100.0% |
 | `quality_capsule` | complete quality capsule | 156 / 156 | 100.0% |
 
 ## Group Summary
 
 | Group | Skills | Average | Deep | Solid | Core | Thin |
 |---|---:|---:|---:|---:|---:|---:|
-| `cognitive_security` | 36 | 9.08 | 9 | 27 | 0 | 0 |
-| `counterintelligence` | 14 | 8.64 | 4 | 10 | 0 | 0 |
-| `critical_review` | 22 | 8.64 | 2 | 20 | 0 | 0 |
-| `information_environment` | 13 | 8.69 | 2 | 11 | 0 | 0 |
-| `osint_integrity` | 18 | 9.22 | 7 | 11 | 0 | 0 |
-| `research_methods` | 11 | 9.09 | 4 | 7 | 0 | 0 |
-| `sat` | 42 | 9.00 | 10 | 32 | 0 | 0 |
+| `cognitive_security` | 36 | 10.00 | 36 | 0 | 0 | 0 |
+| `counterintelligence` | 14 | 10.00 | 14 | 0 | 0 | 0 |
+| `critical_review` | 22 | 10.00 | 22 | 0 | 0 | 0 |
+| `information_environment` | 13 | 10.00 | 13 | 0 | 0 | 0 |
+| `osint_integrity` | 18 | 10.00 | 18 | 0 | 0 | 0 |
+| `research_methods` | 11 | 10.00 | 11 | 0 | 0 | 0 |
+| `sat` | 42 | 10.00 | 42 | 0 | 0 | 0 |
 
 ## Lowest-scoring skills
 
 | Skill | Group | Score | Band | Missing checks |
 |---|---|---:|---|---|
-| `cognitive_security.astroturfing_detection` | `cognitive_security` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `cognitive_security.attack_surface_of_belief_mapping` | `cognitive_security` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `cognitive_security.audience_vulnerability_segmentation` | `cognitive_security` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `cognitive_security.framing_and_priming_analysis` | `cognitive_security` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `cognitive_security.media_literacy_assessment` | `cognitive_security` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `cognitive_security.propaganda_technique_classification` | `cognitive_security` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `counterintelligence.adversarial_deception_review` | `counterintelligence` | 8 / 10 | solid | `references`, `outputs` |
-| `counterintelligence.business_email_compromise_review` | `counterintelligence` | 8 / 10 | solid | `references`, `outputs` |
-| `counterintelligence.elicitation_attempt_recognition` | `counterintelligence` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `counterintelligence.honeypot_and_canary_design` | `counterintelligence` | 8 / 10 | solid | `workflow_steps`, `outputs` |
-| `counterintelligence.insider_report_triage` | `counterintelligence` | 8 / 10 | solid | `references`, `outputs` |
-| `counterintelligence.insider_threat_indicator_review` | `counterintelligence` | 8 / 10 | solid | `workflow_steps`, `outputs` |
+| `cognitive_security.agent_tool_manipulation_review` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.agentic_memory_poisoning_review` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.ai_generated_text_triage` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.algorithmic_feed_manipulation_review` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.astroturfing_detection` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.attack_surface_of_belief_mapping` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.audience_vulnerability_segmentation` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.cognitive_attack_kill_chain` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.cognitive_bias_audit` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.counter_messaging_strategy` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.deepfake_synthetic_media_triage` | `cognitive_security` | 10 / 10 | deep | none |
+| `cognitive_security.disinformation_campaign_analysis` | `cognitive_security` | 10 / 10 | deep | none |
 
 ## All Skill Scores
 
 | Skill | Group | Score | Band | Refs | Steps | Outputs | Inputs | Triggers | Scenarios | Playbooks | Handoffs | Capsule |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `cognitive_security.agent_tool_manipulation_review` | `cognitive_security` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `cognitive_security.agent_tool_manipulation_review` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `cognitive_security.agentic_memory_poisoning_review` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `cognitive_security.ai_generated_text_triage` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `cognitive_security.algorithmic_feed_manipulation_review` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `cognitive_security.astroturfing_detection` | `cognitive_security` | 8 / 10 | solid | 4 | 4 | 2 | 2 | 7 | 1 | 2 | 2 | yes |
-| `cognitive_security.attack_surface_of_belief_mapping` | `cognitive_security` | 8 / 10 | solid | 4 | 4 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
-| `cognitive_security.audience_vulnerability_segmentation` | `cognitive_security` | 8 / 10 | solid | 4 | 4 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
-| `cognitive_security.cognitive_attack_kill_chain` | `cognitive_security` | 9 / 10 | solid | 5 | 4 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
-| `cognitive_security.cognitive_bias_audit` | `cognitive_security` | 9 / 10 | solid | 5 | 5 | 2 | 3 | 5 | 1 | 2 | 1 | yes |
-| `cognitive_security.counter_messaging_strategy` | `cognitive_security` | 9 / 10 | solid | 6 | 5 | 2 | 4 | 7 | 1 | 2 | 1 | yes |
-| `cognitive_security.deepfake_synthetic_media_triage` | `cognitive_security` | 9 / 10 | solid | 6 | 6 | 2 | 3 | 8 | 1 | 2 | 2 | yes |
+| `cognitive_security.astroturfing_detection` | `cognitive_security` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 7 | 1 | 2 | 2 | yes |
+| `cognitive_security.attack_surface_of_belief_mapping` | `cognitive_security` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `cognitive_security.audience_vulnerability_segmentation` | `cognitive_security` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `cognitive_security.cognitive_attack_kill_chain` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
+| `cognitive_security.cognitive_bias_audit` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
+| `cognitive_security.counter_messaging_strategy` | `cognitive_security` | 10 / 10 | deep | 6 | 5 | 3 | 4 | 7 | 1 | 2 | 1 | yes |
+| `cognitive_security.deepfake_synthetic_media_triage` | `cognitive_security` | 10 / 10 | deep | 6 | 6 | 3 | 3 | 8 | 1 | 2 | 2 | yes |
 | `cognitive_security.disinformation_campaign_analysis` | `cognitive_security` | 10 / 10 | deep | 7 | 7 | 3 | 4 | 7 | 1 | 2 | 1 | yes |
-| `cognitive_security.election_narrative_threat_assessment` | `cognitive_security` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `cognitive_security.emotional_manipulation_analysis` | `cognitive_security` | 9 / 10 | solid | 5 | 5 | 2 | 2 | 7 | 1 | 2 | 1 | yes |
-| `cognitive_security.epistemic_security_posture_review` | `cognitive_security` | 9 / 10 | solid | 5 | 4 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `cognitive_security.election_narrative_threat_assessment` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `cognitive_security.emotional_manipulation_analysis` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 2 | 7 | 1 | 2 | 1 | yes |
+| `cognitive_security.epistemic_security_posture_review` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
 | `cognitive_security.epistemic_trust_repair_plan` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `cognitive_security.framing_and_priming_analysis` | `cognitive_security` | 8 / 10 | solid | 5 | 4 | 2 | 3 | 8 | 1 | 2 | 1 | yes |
+| `cognitive_security.framing_and_priming_analysis` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 8 | 1 | 2 | 1 | yes |
 | `cognitive_security.health_misinformation_assessment` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `cognitive_security.indirect_prompt_injection_triage` | `cognitive_security` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `cognitive_security.indirect_prompt_injection_triage` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `cognitive_security.influence_operation_mapping` | `cognitive_security` | 10 / 10 | deep | 5 | 6 | 3 | 3 | 8 | 1 | 2 | 2 | yes |
-| `cognitive_security.information_laundering_tracing` | `cognitive_security` | 9 / 10 | solid | 5 | 5 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
-| `cognitive_security.information_provenance_tracing` | `cognitive_security` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `cognitive_security.logical_fallacy_detection` | `cognitive_security` | 9 / 10 | solid | 4 | 5 | 2 | 2 | 7 | 1 | 2 | 1 | yes |
-| `cognitive_security.manipulation_technique_identification` | `cognitive_security` | 9 / 10 | solid | 6 | 5 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `cognitive_security.media_literacy_assessment` | `cognitive_security` | 8 / 10 | solid | 4 | 4 | 2 | 3 | 5 | 1 | 2 | 2 | yes |
-| `cognitive_security.narrative_threat_assessment` | `cognitive_security` | 9 / 10 | solid | 6 | 8 | 2 | 2 | 7 | 1 | 2 | 2 | yes |
-| `cognitive_security.prebunking_inoculation_design` | `cognitive_security` | 9 / 10 | solid | 5 | 4 | 3 | 4 | 5 | 1 | 2 | 1 | yes |
+| `cognitive_security.information_laundering_tracing` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `cognitive_security.information_provenance_tracing` | `cognitive_security` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `cognitive_security.logical_fallacy_detection` | `cognitive_security` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 7 | 1 | 2 | 1 | yes |
+| `cognitive_security.manipulation_technique_identification` | `cognitive_security` | 10 / 10 | deep | 6 | 5 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `cognitive_security.media_literacy_assessment` | `cognitive_security` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
+| `cognitive_security.narrative_threat_assessment` | `cognitive_security` | 10 / 10 | deep | 6 | 8 | 3 | 2 | 7 | 1 | 2 | 2 | yes |
+| `cognitive_security.prebunking_inoculation_design` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 4 | 5 | 1 | 2 | 1 | yes |
 | `cognitive_security.prompt_injection_risk_assessment` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
-| `cognitive_security.propaganda_technique_classification` | `cognitive_security` | 8 / 10 | solid | 7 | 4 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
-| `cognitive_security.resilience_metrics_design` | `cognitive_security` | 9 / 10 | solid | 6 | 4 | 3 | 4 | 6 | 1 | 2 | 1 | yes |
-| `cognitive_security.rumor_and_virality_assessment` | `cognitive_security` | 9 / 10 | solid | 5 | 5 | 2 | 4 | 6 | 1 | 2 | 2 | yes |
-| `cognitive_security.social_engineering_pretext_review` | `cognitive_security` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `cognitive_security.propaganda_technique_classification` | `cognitive_security` | 10 / 10 | deep | 7 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `cognitive_security.resilience_metrics_design` | `cognitive_security` | 10 / 10 | deep | 6 | 5 | 3 | 4 | 6 | 1 | 2 | 1 | yes |
+| `cognitive_security.rumor_and_virality_assessment` | `cognitive_security` | 10 / 10 | deep | 5 | 5 | 3 | 4 | 6 | 1 | 2 | 2 | yes |
+| `cognitive_security.social_engineering_pretext_review` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `cognitive_security.source_credibility_evaluation` | `cognitive_security` | 10 / 10 | deep | 5 | 8 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
-| `cognitive_security.synthetic_media_provenance_review` | `cognitive_security` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `cognitive_security.trust_and_credibility_modeling` | `cognitive_security` | 9 / 10 | solid | 6 | 5 | 2 | 4 | 8 | 1 | 2 | 2 | yes |
-| `cognitive_security.voice_clone_impersonation_triage` | `cognitive_security` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `counterintelligence.adversarial_deception_review` | `counterintelligence` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
+| `cognitive_security.synthetic_media_provenance_review` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `cognitive_security.trust_and_credibility_modeling` | `cognitive_security` | 10 / 10 | deep | 6 | 5 | 3 | 4 | 8 | 1 | 2 | 2 | yes |
+| `cognitive_security.voice_clone_impersonation_triage` | `cognitive_security` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `counterintelligence.adversarial_deception_review` | `counterintelligence` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `counterintelligence.adversary_tradecraft_profiling` | `counterintelligence` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `counterintelligence.analytic_process_hardening` | `counterintelligence` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `counterintelligence.business_email_compromise_review` | `counterintelligence` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 7 | 1 | 2 | 1 | yes |
+| `counterintelligence.business_email_compromise_review` | `counterintelligence` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
 | `counterintelligence.denial_and_deception_detection` | `counterintelligence` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
 | `counterintelligence.disinformation_attribution` | `counterintelligence` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `counterintelligence.elicitation_attempt_recognition` | `counterintelligence` | 8 / 10 | solid | 4 | 4 | 1 | 2 | 6 | 1 | 2 | 2 | yes |
-| `counterintelligence.honeypot_and_canary_design` | `counterintelligence` | 8 / 10 | solid | 4 | 4 | 1 | 3 | 7 | 1 | 2 | 1 | yes |
-| `counterintelligence.indicators_of_deception_analysis` | `counterintelligence` | 9 / 10 | solid | 4 | 6 | 1 | 3 | 7 | 1 | 2 | 2 | yes |
-| `counterintelligence.insider_report_triage` | `counterintelligence` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `counterintelligence.insider_threat_indicator_review` | `counterintelligence` | 8 / 10 | solid | 5 | 4 | 1 | 3 | 6 | 1 | 2 | 2 | yes |
-| `counterintelligence.recruitment_approach_recognition` | `counterintelligence` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `counterintelligence.supply_chain_trust_assessment` | `counterintelligence` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
-| `counterintelligence.voice_and_video_impersonation_triage` | `counterintelligence` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
-| `critical_review.ai_governance_policy_review` | `critical_review` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.ai_safety_evaluation_review` | `critical_review` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.assumption_surfacing_review` | `critical_review` | 8 / 10 | solid | 3 | 5 | 2 | 2 | 6 | 1 | 2 | 2 | yes |
-| `critical_review.benchmark_contamination_review` | `critical_review` | 9 / 10 | solid | 4 | 6 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.citation_integrity_review` | `critical_review` | 9 / 10 | solid | 4 | 5 | 2 | 2 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.claim_evidence_audit` | `critical_review` | 9 / 10 | solid | 5 | 5 | 2 | 2 | 8 | 1 | 2 | 2 | yes |
-| `critical_review.code_security_review` | `critical_review` | 9 / 10 | solid | 6 | 6 | 2 | 3 | 9 | 1 | 2 | 1 | yes |
-| `critical_review.dataset_bias_and_representation_review` | `critical_review` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.ethics_and_harms_review` | `critical_review` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
-| `critical_review.human_ai_oversight_review` | `critical_review` | 9 / 10 | solid | 4 | 6 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.incident_postmortem_review` | `critical_review` | 9 / 10 | solid | 4 | 6 | 2 | 3 | 7 | 1 | 2 | 1 | yes |
+| `counterintelligence.elicitation_attempt_recognition` | `counterintelligence` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 6 | 1 | 2 | 2 | yes |
+| `counterintelligence.honeypot_and_canary_design` | `counterintelligence` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
+| `counterintelligence.indicators_of_deception_analysis` | `counterintelligence` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `counterintelligence.insider_report_triage` | `counterintelligence` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 3 | 3 | yes |
+| `counterintelligence.insider_threat_indicator_review` | `counterintelligence` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `counterintelligence.recruitment_approach_recognition` | `counterintelligence` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `counterintelligence.supply_chain_trust_assessment` | `counterintelligence` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `counterintelligence.voice_and_video_impersonation_triage` | `counterintelligence` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `critical_review.ai_governance_policy_review` | `critical_review` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.ai_safety_evaluation_review` | `critical_review` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.assumption_surfacing_review` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 6 | 1 | 2 | 2 | yes |
+| `critical_review.benchmark_contamination_review` | `critical_review` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.citation_integrity_review` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.claim_evidence_audit` | `critical_review` | 10 / 10 | deep | 5 | 5 | 3 | 2 | 8 | 1 | 2 | 2 | yes |
+| `critical_review.code_security_review` | `critical_review` | 10 / 10 | deep | 6 | 6 | 3 | 3 | 9 | 1 | 2 | 1 | yes |
+| `critical_review.dataset_bias_and_representation_review` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.ethics_and_harms_review` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `critical_review.human_ai_oversight_review` | `critical_review` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.incident_postmortem_review` | `critical_review` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
 | `critical_review.logical_coherence_review` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.measurement_validity_review` | `critical_review` | 9 / 10 | solid | 4 | 6 | 2 | 3 | 7 | 1 | 2 | 1 | yes |
-| `critical_review.model_card_review` | `critical_review` | 8 / 10 | solid | 3 | 5 | 2 | 3 | 7 | 1 | 2 | 1 | yes |
+| `critical_review.measurement_validity_review` | `critical_review` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
+| `critical_review.model_card_review` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
 | `critical_review.project_critical_review` | `critical_review` | 10 / 10 | deep | 6 | 8 | 3 | 3 | 8 | 1 | 2 | 1 | yes |
-| `critical_review.prompt_injection_test_coverage_review` | `critical_review` | 8 / 10 | solid | 4 | 5 | 2 | 3 | 7 | 1 | 2 | 0 | yes |
-| `critical_review.red_team_review` | `critical_review` | 8 / 10 | solid | 6 | 6 | 2 | 3 | 12 | 1 | 2 | 0 | yes |
-| `critical_review.reproducibility_assessment` | `critical_review` | 8 / 10 | solid | 4 | 5 | 2 | 3 | 7 | 1 | 2 | 0 | yes |
-| `critical_review.research_design_critique` | `critical_review` | 8 / 10 | solid | 4 | 4 | 2 | 2 | 6 | 1 | 2 | 2 | yes |
-| `critical_review.statistical_validity_review` | `critical_review` | 8 / 10 | solid | 5 | 4 | 2 | 2 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.supply_chain_integrity_review` | `critical_review` | 8 / 10 | solid | 3 | 6 | 2 | 3 | 7 | 1 | 2 | 2 | yes |
-| `critical_review.threat_model_review` | `critical_review` | 9 / 10 | solid | 5 | 4 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
+| `critical_review.prompt_injection_test_coverage_review` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 7 | 1 | 3 | 1 | yes |
+| `critical_review.red_team_review` | `critical_review` | 10 / 10 | deep | 6 | 6 | 3 | 3 | 12 | 1 | 4 | 1 | yes |
+| `critical_review.reproducibility_assessment` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 7 | 1 | 3 | 1 | yes |
+| `critical_review.research_design_critique` | `critical_review` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 6 | 1 | 2 | 2 | yes |
+| `critical_review.statistical_validity_review` | `critical_review` | 10 / 10 | deep | 5 | 5 | 3 | 2 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.supply_chain_integrity_review` | `critical_review` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
+| `critical_review.threat_model_review` | `critical_review` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
 | `information_environment.algorithmic_amplification_review` | `information_environment` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 2 | yes |
-| `information_environment.bot_and_automation_detection` | `information_environment` | 8 / 10 | solid | 4 | 4 | 2 | 2 | 6 | 1 | 2 | 2 | yes |
-| `information_environment.censorship_and_overreach_risk_review` | `information_environment` | 9 / 10 | solid | 3 | 6 | 3 | 4 | 8 | 1 | 2 | 2 | yes |
-| `information_environment.coordinated_inauthentic_behavior_detection` | `information_environment` | 8 / 10 | solid | 4 | 4 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
+| `information_environment.bot_and_automation_detection` | `information_environment` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 6 | 1 | 2 | 2 | yes |
+| `information_environment.censorship_and_overreach_risk_review` | `information_environment` | 10 / 10 | deep | 4 | 6 | 3 | 4 | 8 | 1 | 2 | 2 | yes |
+| `information_environment.coordinated_inauthentic_behavior_detection` | `information_environment` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `information_environment.crisis_rumor_monitoring` | `information_environment` | 10 / 10 | deep | 4 | 6 | 3 | 4 | 7 | 1 | 2 | 2 | yes |
-| `information_environment.information_ecosystem_health_assessment` | `information_environment` | 9 / 10 | solid | 3 | 6 | 3 | 4 | 7 | 1 | 2 | 2 | yes |
-| `information_environment.information_flow_network_analysis` | `information_environment` | 8 / 10 | solid | 4 | 4 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
-| `information_environment.narrative_competition_analysis` | `information_environment` | 8 / 10 | solid | 5 | 4 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
-| `information_environment.narrative_ecosystem_mapping` | `information_environment` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 5 | 1 | 2 | 1 | yes |
-| `information_environment.platform_affordance_risk_assessment` | `information_environment` | 8 / 10 | solid | 5 | 4 | 2 | 3 | 5 | 1 | 2 | 2 | yes |
-| `information_environment.synthetic_persona_detection` | `information_environment` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
-| `information_environment.transparency_report_review` | `information_environment` | 8 / 10 | solid | 3 | 6 | 3 | 4 | 7 | 1 | 2 | 0 | yes |
-| `information_environment.trend_and_emergence_monitoring` | `information_environment` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
+| `information_environment.information_ecosystem_health_assessment` | `information_environment` | 10 / 10 | deep | 4 | 6 | 3 | 4 | 7 | 1 | 2 | 2 | yes |
+| `information_environment.information_flow_network_analysis` | `information_environment` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `information_environment.narrative_competition_analysis` | `information_environment` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `information_environment.narrative_ecosystem_mapping` | `information_environment` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
+| `information_environment.platform_affordance_risk_assessment` | `information_environment` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
+| `information_environment.synthetic_persona_detection` | `information_environment` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
+| `information_environment.transparency_report_review` | `information_environment` | 10 / 10 | deep | 4 | 6 | 3 | 4 | 7 | 1 | 3 | 1 | yes |
+| `information_environment.trend_and_emergence_monitoring` | `information_environment` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `osint_integrity.chain_of_custody_documentation` | `osint_integrity` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
-| `osint_integrity.claim_provenance_verification` | `osint_integrity` | 9 / 10 | solid | 4 | 8 | 2 | 2 | 8 | 1 | 4 | 3 | yes |
+| `osint_integrity.claim_provenance_verification` | `osint_integrity` | 10 / 10 | deep | 4 | 8 | 3 | 2 | 8 | 1 | 4 | 3 | yes |
 | `osint_integrity.collection_plan_design` | `osint_integrity` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
 | `osint_integrity.cross_source_corroboration` | `osint_integrity` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
 | `osint_integrity.crowdsourced_evidence_verification` | `osint_integrity` | 10 / 10 | deep | 5 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `osint_integrity.dataset_provenance_audit` | `osint_integrity` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
-| `osint_integrity.exposure_incident_triage` | `osint_integrity` | 8 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 0 | yes |
-| `osint_integrity.geolocation_verification` | `osint_integrity` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 5 | 1 | 2 | 2 | yes |
-| `osint_integrity.image_and_media_forensics_triage` | `osint_integrity` | 8 / 10 | solid | 4 | 4 | 1 | 3 | 7 | 1 | 2 | 1 | yes |
-| `osint_integrity.metadata_integrity_check` | `osint_integrity` | 9 / 10 | solid | 6 | 7 | 2 | 2 | 7 | 1 | 2 | 1 | yes |
-| `osint_integrity.model_output_provenance_review` | `osint_integrity` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `osint_integrity.platform_metadata_forensics` | `osint_integrity` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `osint_integrity.exposure_incident_triage` | `osint_integrity` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 3 | 1 | yes |
+| `osint_integrity.geolocation_verification` | `osint_integrity` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
+| `osint_integrity.image_and_media_forensics_triage` | `osint_integrity` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 7 | 1 | 2 | 1 | yes |
+| `osint_integrity.metadata_integrity_check` | `osint_integrity` | 10 / 10 | deep | 6 | 7 | 3 | 2 | 7 | 1 | 2 | 1 | yes |
+| `osint_integrity.model_output_provenance_review` | `osint_integrity` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `osint_integrity.platform_metadata_forensics` | `osint_integrity` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `osint_integrity.provenance_graph_validation` | `osint_integrity` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `osint_integrity.sock_puppet_detection` | `osint_integrity` | 8 / 10 | solid | 4 | 4 | 2 | 4 | 7 | 1 | 2 | 2 | yes |
-| `osint_integrity.source_vetting` | `osint_integrity` | 9 / 10 | solid | 5 | 7 | 2 | 3 | 7 | 1 | 3 | 2 | yes |
+| `osint_integrity.sock_puppet_detection` | `osint_integrity` | 10 / 10 | deep | 4 | 5 | 3 | 4 | 7 | 1 | 2 | 2 | yes |
+| `osint_integrity.source_vetting` | `osint_integrity` | 10 / 10 | deep | 5 | 7 | 3 | 3 | 7 | 1 | 3 | 2 | yes |
 | `osint_integrity.synthetic_media_chain_of_custody` | `osint_integrity` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `osint_integrity.timestamp_timezone_verification` | `osint_integrity` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `osint_integrity.web_archive_preservation_review` | `osint_integrity` | 9 / 10 | solid | 3 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `research_methods.analytic_confidence_assessment` | `research_methods` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 5 | 1 | 3 | 1 | yes |
-| `research_methods.calibrated_estimation` | `research_methods` | 8 / 10 | solid | 5 | 4 | 1 | 3 | 5 | 1 | 2 | 1 | yes |
+| `osint_integrity.timestamp_timezone_verification` | `osint_integrity` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `osint_integrity.web_archive_preservation_review` | `osint_integrity` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `research_methods.analytic_confidence_assessment` | `research_methods` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 3 | 1 | yes |
+| `research_methods.calibrated_estimation` | `research_methods` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
 | `research_methods.causal_inference_review` | `research_methods` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `research_methods.evidence_grading` | `research_methods` | 8 / 10 | solid | 4 | 4 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
+| `research_methods.evidence_grading` | `research_methods` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `research_methods.meta_analysis_appraisal` | `research_methods` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `research_methods.prediction_market_evidence_appraisal` | `research_methods` | 9 / 10 | solid | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 0 | yes |
-| `research_methods.probabilistic_forecasting_evaluation` | `research_methods` | 9 / 10 | solid | 3 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `research_methods.prediction_market_evidence_appraisal` | `research_methods` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 3 | 1 | yes |
+| `research_methods.probabilistic_forecasting_evaluation` | `research_methods` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `research_methods.replication_and_multiverse_review` | `research_methods` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `research_methods.structured_literature_synthesis` | `research_methods` | 9 / 10 | solid | 5 | 8 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
-| `research_methods.structured_reporting_and_bluf` | `research_methods` | 8 / 10 | solid | 5 | 5 | 2 | 4 | 6 | 1 | 5 | 0 | yes |
+| `research_methods.structured_literature_synthesis` | `research_methods` | 10 / 10 | deep | 5 | 8 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `research_methods.structured_reporting_and_bluf` | `research_methods` | 10 / 10 | deep | 5 | 5 | 3 | 4 | 6 | 1 | 8 | 1 | yes |
 | `research_methods.survey_and_poll_interpretation` | `research_methods` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
 | `sat.alternative_futures_scenarios` | `sat` | 10 / 10 | deep | 4 | 5 | 4 | 3 | 6 | 1 | 2 | 2 | yes |
-| `sat.analysis_of_alternatives` | `sat` | 9 / 10 | solid | 3 | 6 | 4 | 3 | 6 | 1 | 2 | 2 | yes |
+| `sat.analysis_of_alternatives` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 3 | 6 | 1 | 2 | 2 | yes |
 | `sat.analysis_of_competing_hypotheses` | `sat` | 10 / 10 | deep | 4 | 8 | 3 | 3 | 5 | 2 | 2 | 2 | yes |
-| `sat.analytic_matrices` | `sat` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.analytic_matrices` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `sat.argument_mapping` | `sat` | 10 / 10 | deep | 5 | 5 | 3 | 2 | 7 | 1 | 2 | 1 | yes |
-| `sat.assumption_based_planning` | `sat` | 9 / 10 | solid | 3 | 6 | 4 | 3 | 6 | 1 | 2 | 1 | yes |
-| `sat.bow_tie_risk_analysis` | `sat` | 9 / 10 | solid | 3 | 6 | 4 | 3 | 6 | 1 | 2 | 1 | yes |
-| `sat.capability_and_intent_assessment` | `sat` | 8 / 10 | solid | 3 | 6 | 4 | 3 | 6 | 1 | 2 | 0 | yes |
+| `sat.assumption_based_planning` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.bow_tie_risk_analysis` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.capability_and_intent_assessment` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 3 | 6 | 1 | 3 | 1 | yes |
 | `sat.causal_flow_diagramming` | `sat` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 8 | 1 | 2 | 1 | yes |
-| `sat.chronologies_and_timelines` | `sat` | 9 / 10 | solid | 3 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
-| `sat.cross_impact_matrix` | `sat` | 9 / 10 | solid | 3 | 5 | 4 | 3 | 5 | 1 | 2 | 2 | yes |
+| `sat.chronologies_and_timelines` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
+| `sat.cross_impact_matrix` | `sat` | 10 / 10 | deep | 4 | 5 | 4 | 3 | 5 | 1 | 2 | 2 | yes |
 | `sat.customer_aims_checklist` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 5 | 1 | 2 | 2 | yes |
-| `sat.devils_advocacy` | `sat` | 9 / 10 | solid | 4 | 6 | 2 | 2 | 6 | 1 | 2 | 1 | yes |
+| `sat.devils_advocacy` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 2 | 6 | 1 | 2 | 1 | yes |
 | `sat.diagnostic_reasoning` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
-| `sat.getting_started_checklist` | `sat` | 8 / 10 | solid | 3 | 6 | 1 | 2 | 5 | 1 | 2 | 2 | yes |
-| `sat.indicators_generation` | `sat` | 8 / 10 | solid | 3 | 5 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
-| `sat.indicators_validation` | `sat` | 9 / 10 | solid | 4 | 5 | 2 | 3 | 6 | 1 | 2 | 2 | yes |
-| `sat.issue_redefinition` | `sat` | 9 / 10 | solid | 4 | 5 | 2 | 2 | 7 | 1 | 2 | 2 | yes |
+| `sat.getting_started_checklist` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 2 | 5 | 1 | 2 | 2 | yes |
+| `sat.indicators_generation` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.indicators_validation` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `sat.issue_redefinition` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 7 | 1 | 2 | 2 | yes |
 | `sat.key_assumptions_check` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
 | `sat.mind_maps_and_concept_maps` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `sat.morphological_analysis` | `sat` | 9 / 10 | solid | 4 | 4 | 3 | 2 | 6 | 1 | 2 | 2 | yes |
-| `sat.multiple_hypothesis_generation` | `sat` | 8 / 10 | solid | 4 | 4 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
-| `sat.network_analysis` | `sat` | 9 / 10 | solid | 5 | 4 | 3 | 3 | 8 | 1 | 2 | 1 | yes |
-| `sat.nominal_group_technique` | `sat` | 9 / 10 | solid | 4 | 5 | 1 | 3 | 5 | 1 | 2 | 2 | yes |
-| `sat.outside_in_thinking` | `sat` | 8 / 10 | solid | 3 | 5 | 1 | 3 | 5 | 1 | 2 | 1 | yes |
-| `sat.premortem_analysis` | `sat` | 9 / 10 | solid | 4 | 5 | 2 | 2 | 5 | 1 | 2 | 1 | yes |
-| `sat.process_and_gantt_mapping` | `sat` | 8 / 10 | solid | 3 | 5 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.morphological_analysis` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 6 | 1 | 2 | 2 | yes |
+| `sat.multiple_hypothesis_generation` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.network_analysis` | `sat` | 10 / 10 | deep | 5 | 5 | 3 | 3 | 8 | 1 | 2 | 1 | yes |
+| `sat.nominal_group_technique` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |
+| `sat.outside_in_thinking` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
+| `sat.premortem_analysis` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 2 | 5 | 1 | 2 | 1 | yes |
+| `sat.process_and_gantt_mapping` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
 | `sat.quadrant_crunching` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
-| `sat.quality_of_information_check` | `sat` | 9 / 10 | solid | 3 | 6 | 4 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.quality_of_information_check` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 3 | 6 | 1 | 2 | 1 | yes |
 | `sat.ranking_and_prioritization` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `sat.red_hat_analysis` | `sat` | 9 / 10 | solid | 3 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
-| `sat.risk_assessment_matrix` | `sat` | 9 / 10 | solid | 3 | 6 | 4 | 4 | 6 | 1 | 2 | 2 | yes |
-| `sat.signposts_of_change` | `sat` | 9 / 10 | solid | 3 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
-| `sat.sorting` | `sat` | 9 / 10 | solid | 4 | 6 | 2 | 2 | 5 | 1 | 2 | 2 | yes |
-| `sat.stakeholder_analysis` | `sat` | 9 / 10 | solid | 3 | 6 | 4 | 3 | 6 | 1 | 2 | 2 | yes |
-| `sat.starbursting` | `sat` | 9 / 10 | solid | 4 | 6 | 2 | 2 | 5 | 1 | 2 | 2 | yes |
-| `sat.structured_analogies` | `sat` | 8 / 10 | solid | 3 | 5 | 2 | 3 | 5 | 1 | 2 | 1 | yes |
-| `sat.structured_brainstorming` | `sat` | 9 / 10 | solid | 4 | 6 | 2 | 3 | 6 | 1 | 2 | 1 | yes |
-| `sat.structured_decision_matrix` | `sat` | 9 / 10 | solid | 3 | 6 | 4 | 4 | 6 | 1 | 2 | 2 | yes |
-| `sat.structured_self_critique` | `sat` | 8 / 10 | solid | 4 | 5 | 2 | 3 | 5 | 1 | 2 | 0 | yes |
-| `sat.team_a_team_b` | `sat` | 8 / 10 | solid | 3 | 5 | 1 | 4 | 5 | 1 | 2 | 2 | yes |
-| `sat.what_if_analysis` | `sat` | 8 / 10 | solid | 3 | 5 | 1 | 3 | 5 | 1 | 2 | 2 | yes |
+| `sat.red_hat_analysis` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 2 | yes |
+| `sat.risk_assessment_matrix` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 4 | 6 | 1 | 2 | 2 | yes |
+| `sat.signposts_of_change` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.sorting` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 2 | 5 | 1 | 2 | 2 | yes |
+| `sat.stakeholder_analysis` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 3 | 6 | 1 | 2 | 2 | yes |
+| `sat.starbursting` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 2 | 5 | 1 | 2 | 2 | yes |
+| `sat.structured_analogies` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 1 | yes |
+| `sat.structured_brainstorming` | `sat` | 10 / 10 | deep | 4 | 6 | 3 | 3 | 6 | 1 | 2 | 1 | yes |
+| `sat.structured_decision_matrix` | `sat` | 10 / 10 | deep | 4 | 6 | 4 | 4 | 6 | 1 | 2 | 2 | yes |
+| `sat.structured_self_critique` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 3 | 1 | yes |
+| `sat.team_a_team_b` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 4 | 5 | 1 | 2 | 2 | yes |
+| `sat.what_if_analysis` | `sat` | 10 / 10 | deep | 4 | 5 | 3 | 3 | 5 | 1 | 2 | 2 | yes |

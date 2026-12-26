@@ -56,6 +56,10 @@ outputs:
   type: markdown
   description: Structured description of narrative competition dynamics, carrier network
     nodes, amplification pathways, audience segments, and identified ecosystem vulnerabilities
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Beskow, D. & Carley, K. (2019). Social Cybersecurity: An Emerging National Security
   Requirement. Military Review.'

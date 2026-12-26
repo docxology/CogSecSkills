@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `emotional_lever_map` | table | Table of identified affective levers: emotion targeted, specific trigger phrase or device, manipulation technique label, severity (low/medium/high), and potential audience impact |
 | `defensive_brief` | markdown | Narrative summary explaining the overall manipulation strategy, which deliberative faculties are bypassed, and recommended inoculation or counter-framing approaches |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

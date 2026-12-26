@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `technique_classification_table` | table | Table mapping each identified technique to: canonical label, verbatim content excerpt, mechanism of persuasion, likely cognitive lever exploited, and confidence level |
 | `analytical_interpretation` | markdown | Narrative interpretation of the technique mix: strategic intent, target audience vulnerabilities exploited, interaction effects between co-deployed techniques, and countermeasures |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -50,6 +51,7 @@ If a request asks Propaganda Technique Classification to increase persuasive imp
 2. **Apply taxonomy pass 1 — IPA seven techniques** — `reason`
 3. **Apply taxonomy pass 2 — extended techniques** — `reason`
 4. **Assess strategic intent and produce classification output** — `reason`, `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

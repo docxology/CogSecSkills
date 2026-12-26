@@ -47,6 +47,10 @@ outputs:
   type: markdown
   description: Summary of the detection methodology, aggregate bot-likelihood distribution,
     caveats, and recommended follow-on actions
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Varol, O., Ferrara, E., Davis, C.A., Menczer, F., & Flammini, A. (2017). Online
   human-bot interactions: Detection, estimation, and characterization. ICWSM.'
@@ -104,6 +108,13 @@ workflow_steps:
     share. Write the classification table and a detection report that documents methodology,
     confidence, specific signal evidence per account, false-positive risk factors,
     and recommended investigative or defensive actions.
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - Do not classify an account as a bot based on any single signal such as high posting
   frequency alone — high-volume human journalists and activists exist

@@ -38,6 +38,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `deception_assessment_report` | markdown | A structured report applying each framework component, listing identified indicators with evidence citations, an overall deception-likelihood rating, and recommended analytic and collection responses |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

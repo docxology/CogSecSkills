@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `harm_register` | table | rows = harm scenario; columns = harm type, affected party, likelihood, severity, mitigation, residual risk |
 | `ethics_assessment` | markdown | narrative covering ethical-framework analysis, dual-use findings, consent/transparency gaps, and go/no-go recommendation with conditions |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

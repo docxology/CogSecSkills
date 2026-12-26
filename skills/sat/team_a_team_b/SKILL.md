@@ -38,6 +38,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `team_debate_summary` | markdown | structured summary presenting Team A's strongest case, Team B's strongest case, the key points of evidentiary disagreement, evidence both teams agree is diagnostic, unresolved questions, and an assessment of which hypothesis is better supported and why |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

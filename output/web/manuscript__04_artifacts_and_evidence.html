@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scale",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -790,14 +740,6 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
-/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
-   it in normal stacking order avoids a negative-z-index paint layer that
-   shifts Chromium's scaled-image resampling phase. */
-mjx-speech {
-  z-index: 0 !important;
-  pointer-events: none;
-}
-
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -806,7 +748,8 @@ mjx-speech {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -828,7 +771,7 @@ mjx-speech {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -872,8 +815,11 @@ mjx-speech {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="5" id="sec:artifacts_evidence"><span class="header-section-number">5</span> Evidence Surfaces, Generated Views, and Claim Discipline</h1>
-<h2 data-number="5.1" id="claim-support-surfaces"><span class="header-section-number">5.1</span> Claim-Support Surfaces</h2>
+<h1 data-number="5" id="sec:artifacts_evidence"><span
+class="header-section-number">5</span> Evidence Surfaces, Generated
+Views, and Claim Discipline</h1>
+<h2 data-number="5.1" id="claim-support-surfaces"><span
+class="header-section-number">5.1</span> Claim-Support Surfaces</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -892,96 +838,310 @@ mjx-speech {
 </tr>
 <tr>
 <td><code>registry/groups.yaml</code></td>
-<td>Defines the seven taxonomy groups used by the catalogue and figures.</td>
+<td>Defines the seven taxonomy groups used by the catalogue and
+figures.</td>
 </tr>
 <tr>
 <td><code>definitions/**.yaml</code></td>
-<td>Owns canonical skill substance, workflow steps, quality controls, and negative controls.</td>
+<td>Owns canonical skill substance, workflow steps, quality controls,
+and negative controls.</td>
 </tr>
 <tr>
 <td><code>skills/**/skill.yaml</code></td>
-<td>Declares the harness-neutral contract for each implemented skill.</td>
+<td>Declares the harness-neutral contract for each implemented
+skill.</td>
 </tr>
 <tr>
 <td><code>skills/**/SKILL.md</code> and <code>workflow.md</code></td>
-<td>Provide the human-facing skill description and neutral procedure.</td>
+<td>Provide the human-facing skill description and neutral
+procedure.</td>
 </tr>
 <tr>
 <td><code>skills/**/harness/*.md</code></td>
-<td>Bind the neutral verbs to every configured harness; the default set is Claude, Codex, and Hermes.</td>
+<td>Bind the neutral verbs to every configured harness; the default set
+is Claude, Codex, and Hermes.</td>
 </tr>
 <tr>
 <td><code>scenarios/defensive_readiness.yaml</code></td>
-<td>Curated safe-use, unsafe-redirect, expected-response, and expected-answer fixtures used by the deterministic scenario-readiness gate.</td>
+<td>Curated safe-use, unsafe-redirect, expected-response, and
+expected-answer fixtures used by the deterministic scenario-readiness
+gate.</td>
 </tr>
 <tr>
 <td><code>examples/skill-worked-examples.yaml</code></td>
-<td>Source-owned deterministic worked examples, one per implemented skill.</td>
+<td>Source-owned deterministic worked examples, one per implemented
+skill.</td>
 </tr>
 <tr>
-<td><code>docs/skill-worked-examples.md</code> and <code>output/data/skill_worked_examples.json</code></td>
+<td><code>docs/skill-worked-examples.md</code> and
+<code>output/data/skill_worked_examples.json</code></td>
 <td>Generated worked-example views for all 156 skills.</td>
 </tr>
 <tr>
-<td><code>docs/quality-dashboard.md</code> and <code>output/data/quality_dashboard.json</code></td>
-<td>Generated dashboard and machine-readable snapshot over all 156 skills, quality capsules, scenario coverage, worked-example coverage, harnesses, references, claim-boundary status, and verified-state rows.</td>
+<td><code>docs/quality-dashboard.md</code> and
+<code>output/data/quality_dashboard.json</code></td>
+<td>Generated dashboard and machine-readable snapshot over all 156
+skills, quality capsules, scenario coverage, worked-example coverage,
+harnesses, references, claim-boundary status, and verified-state
+rows.</td>
 </tr>
 <tr>
 <td><code>docs/ageint/</code></td>
-<td>Supplies the educational upstream used for AGEINT topic alignment.</td>
+<td>Supplies the educational upstream used for AGEINT topic
+alignment.</td>
 </tr>
 <tr>
 <td><code>src/cogsecskills/</code></td>
-<td>Owns parsing, validation, reporting, routing, quality linting, scenario checking, and manuscript asset generation.</td>
+<td>Owns parsing, validation, reporting, routing, quality linting,
+scenario checking, and manuscript asset generation.</td>
 </tr>
 <tr>
 <td><code>tests/</code></td>
-<td>Guards parser, authoring, validation, reporting, routing, configuration, scenario checking, and manuscript generator behavior.</td>
+<td>Guards parser, authoring, validation, reporting, routing,
+configuration, scenario checking, and manuscript generator
+behavior.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="5.2" id="generated-figure-evidence"><span class="header-section-number">5.2</span> Generated Figure Evidence</h2>
-<p>The figure set is generated from the live registry and skill metadata. The taxonomy count and skill grid figures show library coverage at a glance. The verb heatmap shows how neutral tool capabilities are distributed by group. The AGEINT network shows how group membership connects to teaching topics. The Reference Density figure shows where declared source-reference backing is concentrated, and the Harness Contract figure shows whether the configured harness adapters cover every group. The flow figure in fig. <a href="manuscript__02_system_context.html#fig:plan-build-teach-flow">1</a> shows how the source surfaces, gates, and manuscript assets fit together. The title-page cover image is also generated: it shows the public GitHub install path, validation command, route command, and harness-binding files a reader needs to connect CogSecSkills to an agent harness.</p>
-<p>The figures should be read as descriptive system views. They are strong evidence for what is implemented, declared, generated, installable, and checked in the local project. They are not evidence that any specific defensive workflow will succeed in an operational setting. That distinction is important because visual polish can otherwise make metadata counts or installation diagrams feel like empirical validation.</p>
+<h2 data-number="5.2" id="generated-figure-evidence"><span
+class="header-section-number">5.2</span> Generated Figure Evidence</h2>
+<p>The figure set is generated from the live registry and skill
+metadata. The taxonomy count and skill grid figures show library
+coverage at a glance. The verb heatmap shows how neutral tool
+capabilities are distributed by group. The AGEINT network shows how
+group membership connects to teaching topics. The Reference Density
+figure shows where declared source-reference backing is concentrated,
+and the Harness Contract figure shows whether the configured harness
+adapters cover every group. The flow figure in fig. <a
+href="manuscript__02_system_context.html#fig:plan-build-teach-flow">1</a> shows how the source surfaces,
+gates, and manuscript assets fit together. The title-page cover image is
+also generated: it shows the public GitHub install path, validation
+command, route command, and harness-binding files a reader needs to
+connect CogSecSkills to an agent harness.</p>
+<p>The figures should be read as descriptive system views. They are
+strong evidence for what is implemented, declared, generated,
+installable, and checked in the local project. They are not evidence
+that any specific defensive workflow will succeed in an operational
+setting. That distinction is important because visual polish can
+otherwise make metadata counts or installation diagrams feel like
+empirical validation.</p>
 <figure id="fig:verb-heatmap">
-<a class="figure-full-size-link" href="../figures/cogsecskills_verb_heatmap.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, cogsecskills_verb_heatmap.png: Group-by-tool-verb heatmap over the closed neutral verb…"><img src="../figures/cogsecskills_verb_heatmap.png" style="width:100.0%" alt="Group-by-tool-verb heatmap over the closed neutral verb vocabulary." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: cogsecskills_verb_heatmap.png: Group-by-tool-verb heatmap over the closed neutral verb vocabulary. Use this figure to see which taxonomy groups require mostly reading and reasoning and which groups invoke web, search, delegation, or execution support. The figure proves declared capability distribution in source metadata; it does not prove that any agent used those tools successfully.</figcaption>
+<a class="figure-full-size-link" href="../figures/cogsecskills_verb_heatmap.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, cogsecskills_verb_heatmap.png: Group-by-tool-verb heatmap over the closed neutral verb…"><img src="../figures/cogsecskills_verb_heatmap.png"
+style="width:100.0%"
+alt="Group-by-tool-verb heatmap over the closed neutral verb vocabulary." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: cogsecskills_verb_heatmap.png:
+Group-by-tool-verb heatmap over the closed neutral verb vocabulary. Use
+this figure to see which taxonomy groups require mostly reading and
+reasoning and which groups invoke web, search, delegation, or execution
+support. The figure proves declared capability distribution in source
+metadata; it does not prove that any agent used those tools
+successfully.</figcaption>
 </figure>
 <figure id="fig:ageint-network">
-<a class="figure-full-size-link" href="../figures/cogsecskills_ageint_network.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, cogsecskills_ageint_network.png: Group-to-AGEINT-topic crosswalk with count-weighted links."><img src="../figures/cogsecskills_ageint_network.png" style="width:100.0%" alt="Group-to-AGEINT-topic crosswalk with count-weighted links." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 5: cogsecskills_ageint_network.png: Group-to-AGEINT-topic crosswalk with count-weighted links. Use this figure to move from a library group to the AGEINT teaching topics that explain why the skills exist. The figure proves declared teaching alignment for the current catalogue; it does not make a pedagogical or empirical learning-outcome claim.</figcaption>
+<a class="figure-full-size-link" href="../figures/cogsecskills_ageint_network.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, cogsecskills_ageint_network.png: Group-to-AGEINT-topic crosswalk with count-weighted links."><img src="../figures/cogsecskills_ageint_network.png"
+style="width:100.0%"
+alt="Group-to-AGEINT-topic crosswalk with count-weighted links." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 5:
+cogsecskills_ageint_network.png: Group-to-AGEINT-topic crosswalk with
+count-weighted links. Use this figure to move from a library group to
+the AGEINT teaching topics that explain why the skills exist. The figure
+proves declared teaching alignment for the current catalogue; it does
+not make a pedagogical or empirical learning-outcome claim.</figcaption>
 </figure>
 <figure id="fig:reference-density">
-<a class="figure-full-size-link" href="../figures/cogsecskills_reference_density.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, cogsecskills_reference_density.png: Declared references per implemented skill by taxonomy group."><img src="../figures/cogsecskills_reference_density.png" style="width:100.0%" alt="Declared references per implemented skill by taxonomy group." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 6: cogsecskills_reference_density.png: Declared references per implemented skill by taxonomy group. Use this figure to spot where source-reference metadata is concentrated and where future bibliography or source-curation work may be useful. The figure proves metadata density in <code>skill.yaml</code>; it does not grade evidence quality, citation authority, or operational validity.</figcaption>
+<a class="figure-full-size-link" href="../figures/cogsecskills_reference_density.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, cogsecskills_reference_density.png: Declared references per implemented skill by taxonomy group."><img src="../figures/cogsecskills_reference_density.png"
+style="width:100.0%"
+alt="Declared references per implemented skill by taxonomy group." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 6:
+cogsecskills_reference_density.png: Declared references per implemented
+skill by taxonomy group. Use this figure to spot where source-reference
+metadata is concentrated and where future bibliography or
+source-curation work may be useful. The figure proves metadata density
+in <code>skill.yaml</code>; it does not grade evidence quality, citation
+authority, or operational validity.</figcaption>
 </figure>
 <figure id="fig:harness-contract">
-<a class="figure-full-size-link" href="../figures/cogsecskills_harness_contract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, cogsecskills_harness_contract.png: Adapter coverage scorecard"><img src="../figures/cogsecskills_harness_contract.png" style="width:100.0%" alt="Adapter coverage scorecard for the configured harness set, defaulting to Claude, Codex, and Hermes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 7: cogsecskills_harness_contract.png: Adapter coverage scorecard for the configured harness set, defaulting to Claude, Codex, and Hermes. Use this figure before installing the library into an agent harness to see, at a glance, that every group declares the configured-harness adapters. The cells count skills that <em>declare</em> an adapter for each configured harness, by group and as whole-library totals; the stronger invariants — that each declared adapter file exists on disk and that its binding table covers every verb the skill uses — are enforced separately by <code>validate</code> and the conformance suite, not by this figure. The figure does not claim behavioral success for any external runtime.</figcaption>
+<a class="figure-full-size-link" href="../figures/cogsecskills_harness_contract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, cogsecskills_harness_contract.png: Adapter coverage scorecard"><img src="../figures/cogsecskills_harness_contract.png"
+style="width:100.0%"
+alt="Adapter coverage scorecard for the configured harness set, defaulting to Claude, Codex, and Hermes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 7:
+cogsecskills_harness_contract.png: Adapter coverage scorecard for the
+configured harness set, defaulting to Claude, Codex, and Hermes. Use
+this figure before installing the library into an agent harness to see,
+at a glance, that every group declares the configured-harness adapters.
+The cells count skills that <em>declare</em> an adapter for each
+configured harness, by group and as whole-library totals; the stronger
+invariants — that each declared adapter file exists on disk and that its
+binding table covers every verb the skill uses — are enforced separately
+by <code>validate</code> and the conformance suite, not by this figure.
+The figure does not claim behavioral success for any external
+runtime.</figcaption>
 </figure>
-<p>The Reference Density view complements the catalogue because it makes source backing visible by group rather than by individual row. The Harness Contract view complements the validator because it presents configured-harness adapter coverage in the reader’s visual path, including Codex and Hermes in the default set rather than treating them as secondary implementation details.</p>
-<p>Per-skill <code>refs</code> counts are metadata fields declared in <code>skill.yaml</code>; they are not equivalent to resolved citation markers in the manuscript bibliography. The manuscript-level bibliography supports external concepts, standards, and methods that appear in the prose, while per-skill <code>refs</code> support local navigation and source-backlog discipline inside the library.</p>
-<h2 data-number="5.3" id="generated-catalogue-and-matrix-supplements"><span class="header-section-number">5.3</span> Generated Catalogue and Matrix Supplements</h2>
-<p>The two generated supplemental sections make the library navigable without requiring the reader to open 156 folders. sec. <a href="manuscript__S10_skill_catalogue.html#sec:supplemental_skill_catalogue">16</a> lists every skill with one-line functionality and use conditions. sec. <a href="manuscript__S11_skill_metadata_matrix.html#sec:supplemental_skill_metadata_matrix">17</a> summarizes the same data as matrices and points back to the figure files. Both sections carry a generated-file header and should be refreshed with <code>python -m cogsecskills manuscript-assets --write</code>.</p>
-<p>The catalogue includes both broad analytic methods and concrete defensive checks: for example, <code>osint_integrity.claim_provenance_verification</code> appears as Claim Provenance Verification, with its use conditions, neutral verbs, AGEINT topic, reference count, and source path generated from the live skill metadata.</p>
-<h2 data-number="5.4" id="self-contained-skill-entry-points-and-composite-verification"><span class="header-section-number">5.4</span> Self-Contained Skill Entry Points and Composite Verification</h2>
-<p>Every implemented skill renders a <code>SKILL.md</code> entry point that is readable on its own: it carries source-authority guidance, when-to-use conditions, promised products, input and output tables, the defensive boundary, the misuse redirect, a numbered procedure outline, the minimum quality gate, anti-criteria, key discipline, and harness links. <code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code> prints that entry point exactly as a harness would read it, while <code>python -m cogsecskills search &lt;query&gt;</code> performs keyword discovery over skill metadata and <code>route</code> ranks candidates for a described need.</p>
-<p>Each rendered entry point also closes with a deterministic <code>## Related skills</code> section listing up to four relative links. Candidates come from explicit valid skill-id references, shared non-generic tags, shared trigger or name tokens, and a same-group fallback; the skill itself is excluded and ties are broken deterministically, so regenerating the tree reproduces the same list. Related-skill links are a metadata-derived handoff aid, not a dependency graph, recommendation, or authorization to widen the defensive boundary of the originating skill. The entry point also carries a <code>## Playbooks</code> section listing authored operational sequences that include the skill, generated from the same registry that <code>playbooks --skill</code> queries.</p>
-<p><code>python -m cogsecskills check</code> is the composite local gate: it runs the eleven individual gates (<code>validate</code>, <code>doctor</code>, <code>definitions</code>, <code>playbooks</code>, <code>scenarios</code>, <code>examples</code>, <code>evals</code>, <code>dashboard</code>, <code>release-metadata</code>, <code>catalogue</code>, and <code>manuscript-assets</code>) in a fixed order, reports each result independently, and exits non-zero if any gate fails. It verifies local source, rendered-tree, generated-view, and quality coherence; it does not execute a live harness, certify a vendor runtime, or establish field effectiveness. The individual <code>--check</code> commands remain available for focused repair.</p>
-<h2 data-number="5.5" id="per-skill-quality-audit-and-anti-boilerplate-checks"><span class="header-section-number">5.5</span> Per-Skill Quality Audit and Anti-Boilerplate Checks</h2>
-<p>The skill-quality surface is now source-owned rather than a prose-only governance promise. Every canonical definition must carry the same required quality bundle: defensive boundary, misuse redirect, evidence requirements, confidence rubric, uncertainty handling, privacy/legal constraints, failure modes, and negative controls. The renderer places those fields into the skill files, while <code>definitions --check</code>, <code>doctor</code>, and the pytest contract suite check that the rendered tree and manuscript views remain synchronized with the definitions.</p>
-<p>The audit is intentionally stricter than checking whether a safety heading exists. It rejects negative controls that only repeat generic boilerplate, requires both an unsafe redirect and a safe defensive request pattern, requires each definition to include skill-specific unsafe and safe examples, and rejects reused individual negative-control entries across the corpus. It also rejects repeated confidence-rubric, evidence-requirement, and privacy/legal entries, requires evidence requirements to label evidence and inference, and requires uncertainty handling to preserve unknowns and credible alternatives. A cognitive-security manipulation skill, an OSINT geolocation skill, a counterintelligence elicitation skill, and a structured analytic technique should therefore carry different governance language even though they share the same defensive contract shape.</p>
-<p>This is a local quality gate, not a safety proof. It can show that all 156 skills include group-aware defensive boundaries, skill-specific and non-reused confidence, evidence, privacy/legal, and negative-control entries, evidence labeling, and uncertainty discipline in the current repository state. It cannot prove that every future user, external model, or organizational deployment will interpret the skill correctly.</p>
-<h2 data-number="5.6" id="evidence-ladder-and-scenario-readiness-gate"><span class="header-section-number">5.6</span> Evidence Ladder and Scenario Readiness Gate</h2>
-<p>The evidence ladder adds two levels above static corpus inspection. The 157 curated fixtures in <code>scenarios/defensive_readiness.yaml</code> target all 156 implemented skills. Each of the seven groups includes both safe requests and refusal or redirection probes. A skill must be the expected target of a distinct query to count as covered. An incidental appearance in the shortlist does not count.</p>
-<p><code>python -m cogsecskills scenarios --check</code> requires the target among the first five suggestions. The gate checks declared outputs, the expected defensive response shape, quality terms and the content of each authored answer. It also checks for duplicate prompts and prohibited wording. The fixtures use fictional or bounded examples. For instance, a network case asks whether a missing link could change which library appears most central. The answer identifies the tie that the added link would create and explains which records to check.</p>
-<p><code>examples/skill-worked-examples.yaml</code> adds one authored local worked example per skill. <code>python -m cogsecskills examples --check</code> verifies exact 156-skill coverage, defensive evidence/inference/gap labeling, confidence and uncertainty language, declared-output references, local fixture provenance, absence of operational misuse wording, and generated Markdown/JSON freshness. These examples are expected-answer shapes, not live model transcripts.</p>
-<p>These gates are deliberately deterministic. They do not ask Claude, Codex, Hermes, Gemini, a browser, an OSINT connector, or any live platform to perform the task. Their claim is narrower and more useful for a repository manuscript: curated defensive scenarios and worked examples can still be mapped to concrete skill contracts, and the referenced skills expose the local metadata an agent harness needs to stay bounded. The gates do not show that a live runtime will select the same skill, use tools correctly, or produce a high-quality answer in the field.</p>
-<h2 data-number="5.7" id="live-quality-and-coverage-dashboard"><span class="header-section-number">5.7</span> Live Quality and Coverage Dashboard</h2>
-<p><code>python -m cogsecskills dashboard --write</code> generates <code>docs/quality-dashboard.md</code>, <code>docs/quality-dashboard.html</code>, and <code>output/data/quality_dashboard.json</code>. The dashboard gives readers a compact row for every implemented skill: group, verbs, configured harnesses, reference count, quality-capsule presence, scenario coverage, worked-example coverage, local claim-boundary status, and source path. The static HTML view is a dependency-free reader surface for scanning the same payload with responsive tables and print styling. It also surfaces the 157 scenario fixtures, their expected-answer section titles, the 156 worked examples, and the latest verified-state lines from <code>TODO.md</code>.</p>
-<p>The dashboard is useful for review because it turns the corpus into a scannable summary. Missing scenario coverage, missing worked examples, missing quality capsules, stale generated files, or missing verified-state rows make <code>dashboard --check</code> fail. It is not a benchmark, user study, or live harness transcript; it is a generated view of repository-local evidence.</p>
-<h2 data-number="5.8" id="comparative-scholarship-map"><span class="header-section-number">5.8</span> Comparative Scholarship Map</h2>
-<p>External scholarship is used here to position the system, not to validate its effectiveness. The table below maps each literature spine to the local manuscript claim it supports and the claim it does not support.</p>
+<p>The Reference Density view complements the catalogue because it makes
+source backing visible by group rather than by individual row. The
+Harness Contract view complements the validator because it presents
+configured-harness adapter coverage in the reader’s visual path,
+including Codex and Hermes in the default set rather than treating them
+as secondary implementation details.</p>
+<p>Per-skill <code>refs</code> counts are metadata fields declared in
+<code>skill.yaml</code>; they are not equivalent to resolved citation
+markers in the manuscript bibliography. The manuscript-level
+bibliography supports external concepts, standards, and methods that
+appear in the prose, while per-skill <code>refs</code> support local
+navigation and source-backlog discipline inside the library.</p>
+<h2 data-number="5.3"
+id="generated-catalogue-and-matrix-supplements"><span
+class="header-section-number">5.3</span> Generated Catalogue and Matrix
+Supplements</h2>
+<p>The two generated supplemental sections make the library navigable
+without requiring the reader to open 156 folders. sec. <a
+href="manuscript__S10_skill_catalogue.html#sec:supplemental_skill_catalogue">16</a> lists every skill with
+one-line functionality and use conditions. sec. <a
+href="manuscript__S11_skill_metadata_matrix.html#sec:supplemental_skill_metadata_matrix">17</a> summarizes the
+same data as matrices and points back to the figure files. Both sections
+carry a generated-file header and should be refreshed with
+<code>python -m cogsecskills manuscript-assets --write</code>.</p>
+<p>The catalogue includes both broad analytic methods and concrete
+defensive checks: for example,
+<code>osint_integrity.claim_provenance_verification</code> appears as
+Claim Provenance Verification, with its use conditions, neutral verbs,
+AGEINT topic, reference count, and source path generated from the live
+skill metadata.</p>
+<h2 data-number="5.4"
+id="self-contained-skill-entry-points-and-composite-verification"><span
+class="header-section-number">5.4</span> Self-Contained Skill Entry
+Points and Composite Verification</h2>
+<p>Every implemented skill renders a <code>SKILL.md</code> entry point
+that is readable on its own: it carries source-authority guidance,
+when-to-use conditions, promised products, input and output tables, the
+defensive boundary, the misuse redirect, a numbered procedure outline,
+the minimum quality gate, anti-criteria, key discipline, and harness
+links.
+<code>python -m cogsecskills show &lt;skill_id&gt; --markdown</code>
+prints that entry point exactly as a harness would read it, while
+<code>python -m cogsecskills search &lt;query&gt;</code> performs
+keyword discovery over skill metadata and <code>route</code> ranks
+candidates for a described need.</p>
+<p>Each rendered entry point also closes with a deterministic
+<code>## Related skills</code> section listing up to four relative
+links. Candidates come from explicit valid skill-id references, shared
+non-generic tags, shared trigger or name tokens, and a same-group
+fallback; the skill itself is excluded and ties are broken
+deterministically, so regenerating the tree reproduces the same list.
+Related-skill links are a metadata-derived handoff aid, not a dependency
+graph, recommendation, or authorization to widen the defensive boundary
+of the originating skill. The entry point also carries a
+<code>## Playbooks</code> section listing authored operational sequences
+that include the skill, generated from the same registry that
+<code>playbooks --skill</code> queries.</p>
+<p><code>python -m cogsecskills check</code> is the composite local
+gate: it runs the eleven individual gates (<code>validate</code>,
+<code>doctor</code>, <code>definitions</code>, <code>playbooks</code>,
+<code>scenarios</code>, <code>examples</code>, <code>evals</code>,
+<code>dashboard</code>, <code>release-metadata</code>,
+<code>catalogue</code>, and <code>manuscript-assets</code>) in a fixed
+order, reports each result independently, and exits non-zero if any gate
+fails. It verifies local source, rendered-tree, generated-view, and
+quality coherence; it does not execute a live harness, certify a vendor
+runtime, or establish field effectiveness. The individual
+<code>--check</code> commands remain available for focused repair.</p>
+<h2 data-number="5.5"
+id="per-skill-quality-audit-and-anti-boilerplate-checks"><span
+class="header-section-number">5.5</span> Per-Skill Quality Audit and
+Anti-Boilerplate Checks</h2>
+<p>The skill-quality surface is now source-owned rather than a
+prose-only governance promise. Every canonical definition must carry the
+same required quality bundle: defensive boundary, misuse redirect,
+evidence requirements, confidence rubric, uncertainty handling,
+privacy/legal constraints, failure modes, and negative controls. The
+renderer places those fields into the skill files, while
+<code>definitions --check</code>, <code>doctor</code>, and the pytest
+contract suite check that the rendered tree and manuscript views remain
+synchronized with the definitions.</p>
+<p>The audit is intentionally stricter than checking whether a safety
+heading exists. It rejects negative controls that only repeat generic
+boilerplate, requires both an unsafe redirect and a safe defensive
+request pattern, requires each definition to include skill-specific
+unsafe and safe examples, and rejects reused individual negative-control
+entries across the corpus. It also rejects repeated confidence-rubric,
+evidence-requirement, and privacy/legal entries, requires evidence
+requirements to label evidence and inference, and requires uncertainty
+handling to preserve unknowns and credible alternatives. A
+cognitive-security manipulation skill, an OSINT geolocation skill, a
+counterintelligence elicitation skill, and a structured analytic
+technique should therefore carry different governance language even
+though they share the same defensive contract shape.</p>
+<p>This is a local quality gate, not a safety proof. It can show that
+all 156 skills include group-aware defensive boundaries, skill-specific
+and non-reused confidence, evidence, privacy/legal, and negative-control
+entries, evidence labeling, and uncertainty discipline in the current
+repository state. It cannot prove that every future user, external
+model, or organizational deployment will interpret the skill
+correctly.</p>
+<h2 data-number="5.6"
+id="evidence-ladder-and-scenario-readiness-gate"><span
+class="header-section-number">5.6</span> Evidence Ladder and Scenario
+Readiness Gate</h2>
+<p>The evidence ladder adds two levels above static corpus inspection.
+The 157 curated fixtures in
+<code>scenarios/defensive_readiness.yaml</code> target all 156
+implemented skills. Each of the seven groups includes both safe requests
+and refusal or redirection probes. A skill must be the expected target
+of a distinct query to count as covered. An incidental appearance in the
+shortlist does not count.</p>
+<p><code>python -m cogsecskills scenarios --check</code> requires the
+target among the first five suggestions. The gate checks declared
+outputs, the expected defensive response shape, quality terms and the
+content of each authored answer. It also checks for duplicate prompts
+and prohibited wording. The fixtures use fictional or bounded examples.
+For instance, a network case asks whether a missing link could change
+which library appears most central. The answer identifies the tie that
+the added link would create and explains which records to check.</p>
+<p><code>examples/skill-worked-examples.yaml</code> adds one authored
+local worked example per skill.
+<code>python -m cogsecskills examples --check</code> verifies exact
+156-skill coverage, defensive evidence/inference/gap labeling,
+confidence and uncertainty language, declared-output references, local
+fixture provenance, absence of operational misuse wording, and generated
+Markdown/JSON freshness. These examples are expected-answer shapes, not
+live model transcripts.</p>
+<p>These gates are deliberately deterministic. They do not ask Claude,
+Codex, Hermes, Gemini, a browser, an OSINT connector, or any live
+platform to perform the task. Their claim is narrower and more useful
+for a repository manuscript: curated defensive scenarios and worked
+examples can still be mapped to concrete skill contracts, and the
+referenced skills expose the local metadata an agent harness needs to
+stay bounded. The gates do not show that a live runtime will select the
+same skill, use tools correctly, or produce a high-quality answer in the
+field.</p>
+<h2 data-number="5.7" id="live-quality-and-coverage-dashboard"><span
+class="header-section-number">5.7</span> Live Quality and Coverage
+Dashboard</h2>
+<p><code>python -m cogsecskills dashboard --write</code> generates
+<code>docs/quality-dashboard.md</code>,
+<code>docs/quality-dashboard.html</code>, and
+<code>output/data/quality_dashboard.json</code>. The dashboard gives
+readers a compact row for every implemented skill: group, verbs,
+configured harnesses, reference count, quality-capsule presence,
+scenario coverage, worked-example coverage, local claim-boundary status,
+and source path. The static HTML view is a dependency-free reader
+surface for scanning the same payload with responsive tables and print
+styling. It also surfaces the 157 scenario fixtures, their
+expected-answer section titles, the 156 worked examples, and the latest
+verified-state lines from <code>TODO.md</code>.</p>
+<p>The dashboard is useful for review because it turns the corpus into a
+scannable summary. Missing scenario coverage, missing worked examples,
+missing quality capsules, stale generated files, or missing
+verified-state rows make <code>dashboard --check</code> fail. It is not
+a benchmark, user study, or live harness transcript; it is a generated
+view of repository-local evidence.</p>
+<h2 data-number="5.8" id="comparative-scholarship-map"><span
+class="header-section-number">5.8</span> Comparative Scholarship
+Map</h2>
+<p>External scholarship is used here to position the system, not to
+validate its effectiveness. The table below maps each literature spine
+to the local manuscript claim it supports and the claim it does not
+support.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -997,46 +1157,118 @@ mjx-speech {
 </thead>
 <tbody>
 <tr>
-<td>Intelligence analysis, structured techniques, and estimative language <span class="citation" data-cites="heuer1999psychology heuerPherson2019structured kent1964estimativeProbability ukmod2023jdp200">(<a href="manuscript__99_references.html#ref-heuer1999psychology" role="doc-biblioref">Heuer 1999</a>; <a href="manuscript__99_references.html#ref-heuerPherson2019structured" role="doc-biblioref">Pherson and Heuer 2019</a>; <a href="manuscript__99_references.html#ref-kent1964estimativeProbability" role="doc-biblioref">Kent 1964</a>; <a href="manuscript__99_references.html#ref-ukmod2023jdp200" role="doc-biblioref">Ministry of Defence 2023</a>)</span></td>
-<td>The need for explicit analytic procedure, confidence discipline, and decision-support boundaries.</td>
+<td>Intelligence analysis, structured techniques, and estimative
+language <span class="citation"
+data-cites="heuer1999psychology heuerPherson2019structured kent1964estimativeProbability ukmod2023jdp200">(<a
+href="manuscript__99_references.html#ref-heuer1999psychology" role="doc-biblioref">Heuer 1999</a>; <a
+href="manuscript__99_references.html#ref-heuerPherson2019structured" role="doc-biblioref">Pherson and
+Heuer 2019</a>; <a href="manuscript__99_references.html#ref-kent1964estimativeProbability"
+role="doc-biblioref">Kent 1964</a>; <a href="manuscript__99_references.html#ref-ukmod2023jdp200"
+role="doc-biblioref">Ministry of Defence 2023</a>)</span></td>
+<td>The need for explicit analytic procedure, confidence discipline, and
+decision-support boundaries.</td>
 <td>That CogSecSkills improves analyst judgment in practice.</td>
 </tr>
 <tr>
-<td>Information disorder, false-news diffusion, correction, and inoculation <span class="citation" data-cites="wardleDerakhshan2017informationDisorder vosoughi2018spread lewandowsky2012misinformationCorrection roozenbeek2022inoculation lazer2018fakeNews">(<a href="manuscript__99_references.html#ref-wardleDerakhshan2017informationDisorder" role="doc-biblioref">Wardle and Derakhshan 2017</a>; <a href="manuscript__99_references.html#ref-vosoughi2018spread" role="doc-biblioref">Vosoughi et al. 2018</a>; <a href="manuscript__99_references.html#ref-lewandowsky2012misinformationCorrection" role="doc-biblioref">Lewandowsky et al. 2012</a>; <a href="manuscript__99_references.html#ref-roozenbeek2022inoculation" role="doc-biblioref">Roozenbeek et al. 2022</a>; <a href="manuscript__99_references.html#ref-lazer2018fakeNews" role="doc-biblioref">Lazer et al. 2018</a>)</span></td>
-<td>The relevance of defensive skills for mis-, dis-, and malinformation, corrective reasoning, and resilience-oriented analysis.</td>
-<td>That the library reduces misinformation spread or changes user beliefs.</td>
+<td>Information disorder, false-news diffusion, correction, and
+inoculation <span class="citation"
+data-cites="wardleDerakhshan2017informationDisorder vosoughi2018spread lewandowsky2012misinformationCorrection roozenbeek2022inoculation lazer2018fakeNews">(<a
+href="manuscript__99_references.html#ref-wardleDerakhshan2017informationDisorder"
+role="doc-biblioref">Wardle and Derakhshan 2017</a>; <a
+href="manuscript__99_references.html#ref-vosoughi2018spread" role="doc-biblioref">Vosoughi et al.
+2018</a>; <a href="manuscript__99_references.html#ref-lewandowsky2012misinformationCorrection"
+role="doc-biblioref">Lewandowsky et al. 2012</a>; <a
+href="manuscript__99_references.html#ref-roozenbeek2022inoculation" role="doc-biblioref">Roozenbeek et
+al. 2022</a>; <a href="manuscript__99_references.html#ref-lazer2018fakeNews"
+role="doc-biblioref">Lazer et al. 2018</a>)</span></td>
+<td>The relevance of defensive skills for mis-, dis-, and
+malinformation, corrective reasoning, and resilience-oriented
+analysis.</td>
+<td>That the library reduces misinformation spread or changes user
+beliefs.</td>
 </tr>
 <tr>
-<td>Source evaluation, social bots, computational propaganda, and coordinated manipulation <span class="citation" data-cites="wineburg2019lateralReading ferrara2016socialBots woolleyHoward2017computationalPropaganda bradshawHoward2019globalDisinformation">(<a href="manuscript__99_references.html#ref-wineburg2019lateralReading" role="doc-biblioref">Wineburg and McGrew 2019</a>; <a href="manuscript__99_references.html#ref-ferrara2016socialBots" role="doc-biblioref">Ferrara et al. 2016</a>; <a href="manuscript__99_references.html#ref-woolleyHoward2017computationalPropaganda" role="doc-biblioref">Woolley and Howard 2017</a>; <a href="manuscript__99_references.html#ref-bradshawHoward2019globalDisinformation" role="doc-biblioref">Bradshaw and Howard 2019</a>)</span></td>
-<td>The need to analyze sources, lateral corroboration, account ecology, automation, and coordination rather than content alone.</td>
-<td>That the skills detect live campaigns, bots, or coordinated activity with validated accuracy.</td>
+<td>Source evaluation, social bots, computational propaganda, and
+coordinated manipulation <span class="citation"
+data-cites="wineburg2019lateralReading ferrara2016socialBots woolleyHoward2017computationalPropaganda bradshawHoward2019globalDisinformation">(<a
+href="manuscript__99_references.html#ref-wineburg2019lateralReading" role="doc-biblioref">Wineburg and
+McGrew 2019</a>; <a href="manuscript__99_references.html#ref-ferrara2016socialBots"
+role="doc-biblioref">Ferrara et al. 2016</a>; <a
+href="manuscript__99_references.html#ref-woolleyHoward2017computationalPropaganda"
+role="doc-biblioref">Woolley and Howard 2017</a>; <a
+href="manuscript__99_references.html#ref-bradshawHoward2019globalDisinformation"
+role="doc-biblioref">Bradshaw and Howard 2019</a>)</span></td>
+<td>The need to analyze sources, lateral corroboration, account ecology,
+automation, and coordination rather than content alone.</td>
+<td>That the skills detect live campaigns, bots, or coordinated activity
+with validated accuracy.</td>
 </tr>
 <tr>
-<td>Synthetic media and provenance standards <span class="citation" data-cites="mirskyLee2021deepfakes c2pa2026spec">(<a href="manuscript__99_references.html#ref-mirskyLee2021deepfakes" role="doc-biblioref">Mirsky and Lee 2021</a>; <a href="manuscript__99_references.html#ref-c2pa2026spec" role="doc-biblioref">Coalition for Content Provenance and Authenticity 2026</a>)</span></td>
-<td>The need for authenticity-aware media review and explicit content-provenance metadata in source-integrity work.</td>
-<td>That C2PA metadata or this library proves authenticity, detects deepfakes, or replaces forensic analysis.</td>
+<td>Synthetic media and provenance standards <span class="citation"
+data-cites="mirskyLee2021deepfakes c2pa2026spec">(<a
+href="manuscript__99_references.html#ref-mirskyLee2021deepfakes" role="doc-biblioref">Mirsky and Lee
+2021</a>; <a href="manuscript__99_references.html#ref-c2pa2026spec" role="doc-biblioref">Coalition for
+Content Provenance and Authenticity 2026</a>)</span></td>
+<td>The need for authenticity-aware media review and explicit
+content-provenance metadata in source-integrity work.</td>
+<td>That C2PA metadata or this library proves authenticity, detects
+deepfakes, or replaces forensic analysis.</td>
 </tr>
 <tr>
-<td>LLM reasoning/action and tool-use systems <span class="citation" data-cites="yao2022react schick2023toolformer">(<a href="manuscript__99_references.html#ref-yao2022react" role="doc-biblioref">Yao et al. 2022</a>; <a href="manuscript__99_references.html#ref-schick2023toolformer" role="doc-biblioref">Schick et al. 2023</a>)</span></td>
-<td>The positioning of CogSecSkills as a validated interface between reasoning, tool verbs, and harness-specific adapters.</td>
-<td>That any configured model runtime will choose or execute tools correctly in the field.</td>
+<td>LLM reasoning/action and tool-use systems <span class="citation"
+data-cites="yao2022react schick2023toolformer">(<a
+href="manuscript__99_references.html#ref-yao2022react" role="doc-biblioref">Yao et al. 2022</a>; <a
+href="manuscript__99_references.html#ref-schick2023toolformer" role="doc-biblioref">Schick et al.
+2023</a>)</span></td>
+<td>The positioning of CogSecSkills as a validated interface between
+reasoning, tool verbs, and harness-specific adapters.</td>
+<td>That any configured model runtime will choose or execute tools
+correctly in the field.</td>
 </tr>
 <tr>
-<td>Reproducible research software, FAIR stewardship, and software citation <span class="citation" data-cites="sandve2013reproducible wilkinson2016fair smith2016softwareCitation">(<a href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al. 2013</a>; <a href="manuscript__99_references.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span> 2016</a>; <a href="manuscript__99_references.html#ref-smith2016softwareCitation" role="doc-biblioref">Smith et al. 2016</a>)</span></td>
-<td>The source-owned definition layer, generated supplements, release manifest, and citable software boundary.</td>
+<td>Reproducible research software, FAIR stewardship, and software
+citation <span class="citation"
+data-cites="sandve2013reproducible wilkinson2016fair smith2016softwareCitation">(<a
+href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al.
+2013</a>; <a href="manuscript__99_references.html#ref-wilkinson2016fair" role="doc-biblioref"><span
+class="nocase">Wilkinson et al.</span> 2016</a>; <a
+href="manuscript__99_references.html#ref-smith2016softwareCitation" role="doc-biblioref">Smith et al.
+2016</a>)</span></td>
+<td>The source-owned definition layer, generated supplements, release
+manifest, and citable software boundary.</td>
 <td>That local reproducibility proves empirical security efficacy.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="5.9" id="claim-support-rules"><span class="header-section-number">5.9</span> Claim Support Rules</h2>
-<p>A claim is manuscript-ready only when it has one of the following support types:</p>
+<h2 data-number="5.9" id="claim-support-rules"><span
+class="header-section-number">5.9</span> Claim Support Rules</h2>
+<p>A claim is manuscript-ready only when it has one of the following
+support types:</p>
 <ul>
 <li>A passing test or validator command.</li>
 <li>A generated output with a deterministic producer.</li>
 <li>A source ledger, manifest, or configuration file.</li>
-<li>A resolved entry in <code>references.bib</code> for external literature.</li>
+<li>A resolved entry in <code>references.bib</code> for external
+literature.</li>
 </ul>
-<p>This pass intentionally keeps external scholarly claims bounded. The manuscript therefore emphasizes local structure, implementation status, reproducibility, and visualization rather than empirical effectiveness or deployment outcomes. When external context is needed, citations are used for problem framing, agent-interface positioning, reproducibility and software-citation norms, AGEINT, structured analytic techniques, named defensive methods, information-environment scholarship, provenance standards, and official doctrine rather than for unsupported performance claims <span class="citation" data-cites="sandve2013reproducible smith2016softwareCitation ageint2026 wardleDerakhshan2017informationDisorder yao2022react">(<a href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al. 2013</a>; <a href="manuscript__99_references.html#ref-smith2016softwareCitation" role="doc-biblioref">Smith et al. 2016</a>; <a href="manuscript__99_references.html#ref-ageint2026" role="doc-biblioref">Friedman 2026</a>; <a href="manuscript__99_references.html#ref-wardleDerakhshan2017informationDisorder" role="doc-biblioref">Wardle and Derakhshan 2017</a>; <a href="manuscript__99_references.html#ref-yao2022react" role="doc-biblioref">Yao et al. 2022</a>)</span>.</p>
+<p>This pass intentionally keeps external scholarly claims bounded. The
+manuscript therefore emphasizes local structure, implementation status,
+reproducibility, and visualization rather than empirical effectiveness
+or deployment outcomes. When external context is needed, citations are
+used for problem framing, agent-interface positioning, reproducibility
+and software-citation norms, AGEINT, structured analytic techniques,
+named defensive methods, information-environment scholarship, provenance
+standards, and official doctrine rather than for unsupported performance
+claims <span class="citation"
+data-cites="sandve2013reproducible smith2016softwareCitation ageint2026 wardleDerakhshan2017informationDisorder yao2022react">(<a
+href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al.
+2013</a>; <a href="manuscript__99_references.html#ref-smith2016softwareCitation"
+role="doc-biblioref">Smith et al. 2016</a>; <a href="manuscript__99_references.html#ref-ageint2026"
+role="doc-biblioref">Friedman 2026</a>; <a
+href="manuscript__99_references.html#ref-wardleDerakhshan2017informationDisorder"
+role="doc-biblioref">Wardle and Derakhshan 2017</a>; <a
+href="manuscript__99_references.html#ref-yao2022react" role="doc-biblioref">Yao et al.
+2022</a>)</span>.</p>
 </main>
 </body>
 </html>

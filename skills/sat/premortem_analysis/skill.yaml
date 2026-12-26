@@ -49,6 +49,10 @@ outputs:
   type: table
   description: Observable early-warning indicators, owners, thresholds, and monitoring
     cadence for high-priority failure causes
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

@@ -66,6 +66,10 @@ outputs:
   type: table
   description: A register of each oversight or escalation gap with decision point,
     evidence status, risk level, owner role, and confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

@@ -79,6 +79,8 @@ references:
 - 'Mitnick, K. D., & Simon, W. L. (2002). The Art of Deception: Controlling the Human
   Element of Security. Wiley.'
 - Verizon. (2024). 2024 Data Breach Investigations Report. Verizon Business. https://www.verizon.com/business/resources/reports/dbir/
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe.'
 defensive_boundary: Use Social Engineering Pretext Review only for defensive recognition,
   documentation, verification, and incident response on authorized interactions. Never
   use it to construct lures, impersonate anyone, or coach persuasion for deception.

@@ -62,6 +62,10 @@ outputs:
   type: list
   description: Prioritized steps for protecting the person approached, documenting
     interactions, and reporting through authorized security channels.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - National Counterintelligence and Security Center (NCSC). (2016). Counterintelligence
   Strategy of the United States of America 2016-2018. Office of the Director of National
@@ -69,6 +73,8 @@ references:
 - Federal Bureau of Investigation. (2024). Counterintelligence. https://www.fbi.gov/investigate/counterintelligence
 - U.S. Department of Defense. (2016). Counterintelligence Awareness and Reporting
   for DoD Employees (DoD Directive 5240.06). U.S. Department of Defense.
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 when_to_use:
 - A person or manager reports an unsolicited approach that feels unusually flattering,
   secretive, or task-driven.

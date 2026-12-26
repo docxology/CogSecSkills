@@ -14,6 +14,9 @@ For beliefs with high exposure scores, identify the specific adversary manipulat
 ## Step 4 — Produce ranked map and defensive priorities (write)
 Compile the belief attack-surface table ranked by composite vulnerability score. For each high-exposure belief, specify: the dominant manipulation vectors, the estimated impact if exploited, and the recommended defensive action (prebunking campaign, source-diversification initiative, norm-based reframing, or alliance with trusted in-group messengers). Flag any beliefs where intervention may itself carry backfire risk.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Belief Attack-Surface Mapping, tie every exposure rating and every recommended intervention to concrete evidence from the audience profile, belief inventory, or adversary playbook that justifies each dimension score, and distinguish observed belief commitments from inferred vulnerability so the map is not mistaken for a targeting document.
 - For Belief Attack-Surface Mapping, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the belief attack surface map.

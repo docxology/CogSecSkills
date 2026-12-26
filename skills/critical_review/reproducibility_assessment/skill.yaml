@@ -66,6 +66,10 @@ outputs:
   type: markdown
   description: narrative analysis of each reproducibility gap, its likely cause, and
     specific recommendations to close it; overall reproducibility tier assessment
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

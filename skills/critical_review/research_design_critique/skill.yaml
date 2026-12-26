@@ -56,6 +56,10 @@ outputs:
   type: markdown
   description: A narrative judgment of whether the study's design justifies the scope
     of its stated conclusions, and what narrower claim the evidence actually supports
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

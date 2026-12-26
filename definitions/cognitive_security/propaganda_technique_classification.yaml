@@ -57,6 +57,10 @@ outputs:
   description: 'Narrative interpretation of the technique mix: strategic intent, target
     audience vulnerabilities exploited, interaction effects between co-deployed techniques,
     and countermeasures'
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Institute for Propaganda Analysis (1937). How to Detect Propaganda. Propaganda Analysis,
   1(2), 1–4.
@@ -136,6 +140,13 @@ workflow_steps:
     Rate confidence in intent attribution separately from technique identification.
     Compose the classification table and the analytical interpretation narrative,
     including suggested countermeasures appropriate to each identified technique.'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not attribute intent (who made this and why) with the same confidence level as
   technique identification — intent is an inference, not a classification

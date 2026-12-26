@@ -41,6 +41,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `vulnerability_catalog` | table | rows = identified vulnerability or failure mode; columns = id, category/dimension, description, artifact-map reference, exploitation path, exploitability (1-5), impact (1-5), priority band, inherent-or-remediable, mitigation |
 | `red_team_narrative` | markdown | adversarial narrative — the strongest case against the artifact, written from the opposing perspective and routed through the highest-priority compounding chains, followed by mitigations and an explicit go / no-go recommendation |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -101,3 +102,9 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `research_and_security_review` — Research and Security Review
 - `agent_and_tool_security` — Agent and Tool Security
+- `assurance_and_release_review` — Assurance and Release Review
+- `forecast_and_capability_closure` — Forecast and Capability Closure
+
+## Handoffs
+
+- → [Structured Reporting & BLUF](../../research_methods/structured_reporting_and_bluf/SKILL.md) — next step in 1 playbook

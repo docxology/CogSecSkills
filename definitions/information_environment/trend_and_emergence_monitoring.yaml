@@ -61,6 +61,10 @@ outputs:
   type: markdown
   description: Analyst narrative covering the top emerging signals, evidence for each,
     assessment of organic vs. coordinated origin, and escalation/follow-on recommendations
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Ferrara, E., et al. (2016). The Rise of Social Bots. Communications of the ACM.
 - Starbird, K. (2017). Examining the Alternative Media Ecosystem through the Production

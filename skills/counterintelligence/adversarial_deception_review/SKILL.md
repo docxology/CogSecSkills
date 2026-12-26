@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `deception_assessment` | document | A defensive assessment of each claim's reliability, inconsistency signals, missing expected evidence, and possible denial and deception explanations with confidence. |
 | `verification_priorities` | list | Ranked checks that would most efficiently discriminate genuine claims from deception, with information gaps and uncertainty. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

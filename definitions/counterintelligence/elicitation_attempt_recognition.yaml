@@ -44,6 +44,14 @@ outputs:
   type: markdown
   description: A structured report identifying which elicitation techniques appear
     present, a composite risk rating, and specific recommended defensive responses
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Navarro, J. (2012). Louder Than Words: Take Your Career from Average to Exceptional
   with the Hidden Power of Nonverbal Intelligence. HarperBusiness. (Chapter on elicitation.)'
@@ -104,6 +112,13 @@ workflow_steps:
     risk rating with rationale, the information domains targeted, and specific recommended
     defensive actions (limit future contact, report to security officer, provide only
     authorized information, document the interaction).
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - Do not attribute malicious intent solely on a single technique hit — a pattern of
   multiple techniques re-probing the same topic is required for high confidence

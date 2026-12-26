@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `narrative_inventory` | table | Each narrative named, framed in a single sentence, with dominant carrier types and estimated salience |
 | `ecosystem_map` | markdown | Structured description of narrative competition dynamics, carrier network nodes, amplification pathways, audience segments, and identified ecosystem vulnerabilities |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

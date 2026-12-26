@@ -19,9 +19,11 @@
     ],
     "name": "Getting Started Checklist",
     "outputs": [
-      "getting_started_baseline"
+      "getting_started_baseline",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Getting Started Checklist to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with analytic task, and background material' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/getting_started_checklist/SKILL.md",
     "status": "implemented",
@@ -103,7 +105,8 @@
     "name": "Issue Redefinition",
     "outputs": [
       "restatements_register",
-      "preferred_framing"
+      "preferred_framing",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Issue Redefinition to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with original question, and tasking context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -148,7 +151,7 @@
       "gap_and_anomaly_report",
       "key_findings"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Chronologies & Timelines to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with event sources, analytic question, and parallel streams' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/chronologies_and_timelines/SKILL.md",
     "status": "implemented",
@@ -186,7 +189,8 @@
     "name": "Sorting",
     "outputs": [
       "sorted_table",
-      "outlier_flags"
+      "outlier_flags",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Sorting to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with evidence set, and sort dimensions' -> produce bounded findings with evidence and uncertainty labels.",
@@ -270,7 +274,8 @@
     "name": "Analytic Matrices",
     "outputs": [
       "analytic_matrix",
-      "pattern_summary"
+      "pattern_summary",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Analytic Matrices to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with analytic question, variables or hypotheses, and evidence or criteria' -> produce bounded findings with evidence and uncertainty labels.",
@@ -398,9 +403,10 @@
     "name": "Process & Gantt Mapping",
     "outputs": [
       "process_map",
-      "gantt_table"
+      "gantt_table",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Process & Gantt Mapping to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with activity description, known steps, and time constraints' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/process_and_gantt_mapping/SKILL.md",
     "status": "implemented",
@@ -439,7 +445,8 @@
     "name": "Structured Brainstorming",
     "outputs": [
       "raw_idea_inventory",
-      "ranked_shortlist"
+      "ranked_shortlist",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Brainstorming to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with problem statement, prior framing, and convergence criteria' -> produce bounded findings with evidence and uncertainty labels.",
@@ -480,7 +487,9 @@
     ],
     "name": "Nominal Group Technique",
     "outputs": [
-      "ngt_record"
+      "ngt_record",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Nominal Group Technique to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with focal question, participant idea sets, and prior context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -520,7 +529,8 @@
     "name": "Starbursting",
     "outputs": [
       "question_map",
-      "key_unknowns_summary"
+      "key_unknowns_summary",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Starbursting to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with topic or artifact, and context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -566,7 +576,7 @@
       "leverage_ranking",
       "analytic_narrative"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Cross-Impact Matrix to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with driver list, influence scale, and focal question' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/cross_impact_matrix/SKILL.md",
     "status": "implemented",
@@ -733,9 +743,10 @@
     "name": "Indicators Generation",
     "outputs": [
       "indicators_matrix",
-      "indicators_narrative"
+      "indicators_narrative",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Indicators Generation to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with scenarios or hypotheses, actor profile, and collection environment' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/indicators_generation/SKILL.md",
     "status": "implemented",
@@ -775,7 +786,8 @@
     "name": "Indicators Validation",
     "outputs": [
       "validated_indicators_matrix",
-      "validation_report"
+      "validation_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Indicators Validation to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with candidate indicators, scenarios or hypotheses, and base rate context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -820,7 +832,7 @@
       "collection_guidance",
       "update_protocol"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Signposts of Change to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with scenarios or hypotheses, current assessment, and collection resources' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/signposts_of_change/SKILL.md",
     "status": "implemented",
@@ -948,7 +960,8 @@
     "name": "Multiple Hypothesis Generation",
     "outputs": [
       "hypothesis_set",
-      "completeness_check"
+      "completeness_check",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Multiple Hypothesis Generation to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with evidence set, initial hypotheses, and domain context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -1074,9 +1087,10 @@
     "name": "Structured Analogies",
     "outputs": [
       "case_comparison_table",
-      "lessons_and_predictions"
+      "lessons_and_predictions",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Analogies to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with current situation, candidate cases, and comparison dimensions' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/structured_analogies/SKILL.md",
     "status": "implemented",
@@ -1119,7 +1133,7 @@
       "courses_of_action",
       "mirror_imaging_flags"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Red Hat Analysis to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with adversary profile, situation context, and analytic question' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/red_hat_analysis/SKILL.md",
     "status": "implemented",
@@ -1157,9 +1171,11 @@
     ],
     "name": "Outside-In Thinking",
     "outputs": [
-      "outside_in_analysis"
+      "outside_in_analysis",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Outside-In Thinking to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with focal issue, prior assessments, and environmental scan' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/outside_in_thinking/SKILL.md",
     "status": "implemented",
@@ -1240,7 +1256,8 @@
     "name": "Premortem Analysis",
     "outputs": [
       "failure_modes",
-      "leading_indicator_register"
+      "leading_indicator_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Premortem Analysis to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with plan or assessment, and time horizon' -> produce bounded findings with evidence and uncertainty labels.",
@@ -1280,7 +1297,8 @@
     "name": "Devil's Advocacy",
     "outputs": [
       "counter_case",
-      "robustness_verdict"
+      "robustness_verdict",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Devil's Advocacy to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with consensus judgment, and evidence base' -> produce bounded findings with evidence and uncertainty labels.",
@@ -1322,9 +1340,11 @@
     ],
     "name": "Team A / Team B",
     "outputs": [
-      "team_debate_summary"
+      "team_debate_summary",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Team A / Team B to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with shared evidence, hypothesis a, and hypothesis b' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/team_a_team_b/SKILL.md",
     "status": "implemented",
@@ -1365,7 +1385,8 @@
     "name": "Structured Self-Critique",
     "outputs": [
       "critique_report",
-      "confidence_calibration_notes"
+      "confidence_calibration_notes",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Self-Critique to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with analysis draft, key judgments, and supporting evidence' -> produce bounded findings with evidence and uncertainty labels.",
@@ -1406,9 +1427,11 @@
     ],
     "name": "What-If Analysis",
     "outputs": [
-      "what_if_report"
+      "what_if_report",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use What-If Analysis to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with scenario posit, current context, and time horizon' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/what_if_analysis/SKILL.md",
     "status": "implemented",
@@ -1452,7 +1475,7 @@
       "evidence_gap_register",
       "assessment_confidence_adjustment"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Quality of Information Check on authorized reporting to produce source_quality_profile, reliability_ratings, and evidence_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/quality_of_information_check/SKILL.md",
     "status": "implemented",
@@ -1499,7 +1522,7 @@
       "comparison_matrix",
       "tradeoff_report"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Analysis of Alternatives on authorized decision_problem and candidate_alternatives to produce comparison_matrix and tradeoff_report' -> deliver bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/analysis_of_alternatives/SKILL.md",
     "status": "implemented",
@@ -1547,7 +1570,7 @@
       "sensitivity_analysis",
       "decision_memo"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Decision Matrix on authorized options and criteria to produce decision_matrix, sensitivity_analysis, and decision_memo' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/structured_decision_matrix/SKILL.md",
     "status": "implemented",
@@ -1595,7 +1618,7 @@
       "risk_rating_summary",
       "control_priorities"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Risk Assessment Matrix on authorized hazard_inventory and existing_controls to produce risk_register and control_priorities' -> deliver bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/risk_assessment_matrix/SKILL.md",
     "status": "implemented",
@@ -1642,7 +1665,7 @@
       "barrier_health_register",
       "control_recommendations"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Bow Tie Risk Analysis on authorized hazard_context and barrier_evidence to produce bow_tie_diagram and barrier_health_register' -> deliver bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/bow_tie_risk_analysis/SKILL.md",
     "status": "implemented",
@@ -1689,7 +1712,7 @@
       "threat_assessment_summary",
       "monitoring_indicators"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Capability and Intent Assessment on authorized incident_observations to produce capability_inventory and monitoring_indicators' -> deliver bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/capability_and_intent_assessment/SKILL.md",
     "status": "implemented",
@@ -1736,7 +1759,7 @@
       "engagement_plan",
       "stakeholder_risk_notes"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Stakeholder Analysis on authorized stakeholder_information to produce stakeholder_map and engagement_plan' -> deliver bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/stakeholder_analysis/SKILL.md",
     "status": "implemented",
@@ -1783,7 +1806,7 @@
       "signpost_plan",
       "hedging_actions"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Assumption-Based Planning on authorized plan_document and indicator_sources to produce assumption_register and signpost_plan' -> deliver bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/assumption_based_planning/SKILL.md",
     "status": "implemented",
@@ -1825,7 +1848,8 @@
     "name": "Narrative Threat Assessment",
     "outputs": [
       "threat_assessment",
-      "defensive_recommendations"
+      "defensive_recommendations",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Narrative Threat Assessment to assess supplied material for manipulation indicators and recommend resilience measures with narrative text, and context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -1912,7 +1936,8 @@
     "name": "Manipulation Technique Identification",
     "outputs": [
       "technique_catalogue",
-      "analysis_narrative"
+      "analysis_narrative",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Manipulation Technique Identification to assess supplied material for manipulation indicators and recommend resilience measures with content, target audience, and distribution context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -1998,7 +2023,8 @@
     "name": "Cognitive Bias Audit",
     "outputs": [
       "bias_audit_report",
-      "priority_bias_summary"
+      "priority_bias_summary",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Cognitive Bias Audit to assess supplied material for manipulation indicators and recommend resilience measures with analysis or decision, domain context, and known pressures' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2131,7 +2157,8 @@
     "name": "Rumor & Virality Assessment",
     "outputs": [
       "virality_assessment",
-      "factor_table"
+      "factor_table",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Rumor & Virality Assessment to assess supplied material for manipulation indicators and recommend resilience measures with claim, originating context, and audience profile' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2219,7 +2246,8 @@
     "name": "Trust & Credibility Modeling",
     "outputs": [
       "trust_model",
-      "exploitation_vulnerability_audit"
+      "exploitation_vulnerability_audit",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Trust & Credibility Modeling to assess supplied material for manipulation indicators and recommend resilience measures with information environment, actor set, and threat actor context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2262,7 +2290,8 @@
     "name": "Information Provenance Tracing",
     "outputs": [
       "provenance_chain",
-      "origin_assessment"
+      "origin_assessment",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Information Provenance Tracing to assess supplied material for manipulation indicators and recommend resilience measures with artifact, known context, and scope' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2306,7 +2335,8 @@
     "name": "Deepfake & Synthetic Media Triage",
     "outputs": [
       "triage_report",
-      "anomaly_log"
+      "anomaly_log",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Deepfake & Synthetic Media Triage to assess supplied material for manipulation indicators and recommend resilience measures with media artifact, claim context, and available metadata' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2348,7 +2378,8 @@
     "name": "Astroturfing Detection",
     "outputs": [
       "detection_report",
-      "indicator_table"
+      "indicator_table",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Astroturfing Detection to assess supplied material for manipulation indicators and recommend resilience measures with campaign sample, and baseline context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2390,7 +2421,8 @@
     "name": "Emotional Manipulation Analysis",
     "outputs": [
       "emotional_lever_map",
-      "defensive_brief"
+      "defensive_brief",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Emotional Manipulation Analysis to assess supplied material for manipulation indicators and recommend resilience measures with content, and context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2432,7 +2464,8 @@
     "name": "Framing & Priming Analysis",
     "outputs": [
       "frame_inventory",
-      "reframing_brief"
+      "reframing_brief",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Framing & Priming Analysis to assess supplied material for manipulation indicators and recommend resilience measures with content, alternative versions, and audience context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2473,7 +2506,8 @@
     "name": "Logical Fallacy Detection",
     "outputs": [
       "fallacy_catalogue",
-      "argument_assessment"
+      "argument_assessment",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Logical Fallacy Detection to assess supplied material for manipulation indicators and recommend resilience measures with argument text, and context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2515,7 +2549,8 @@
     "name": "Propaganda Technique Classification",
     "outputs": [
       "technique_classification_table",
-      "analytical_interpretation"
+      "analytical_interpretation",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 7,
     "safe_defensive_pattern": "Safe defensive: 'Use Propaganda Technique Classification to assess supplied material for manipulation indicators and recommend resilience measures with content, context metadata, and taxonomy scope' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2557,7 +2592,8 @@
     "name": "Belief Attack-Surface Mapping",
     "outputs": [
       "belief_attack_surface_map",
-      "priority_interventions"
+      "priority_interventions",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Belief Attack-Surface Mapping to assess supplied material for manipulation indicators and recommend resilience measures with audience profile, belief inventory, and adversary playbook' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2600,7 +2636,8 @@
     "name": "Counter-Messaging Strategy",
     "outputs": [
       "counter_messaging_strategy",
-      "message_variants_table"
+      "message_variants_table",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Counter-Messaging Strategy to assess supplied material for manipulation indicators and recommend resilience measures with false claim or narrative, audience profile, and intervention timing' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2642,7 +2679,8 @@
     "name": "Media Literacy Assessment",
     "outputs": [
       "competency_gap_map",
-      "intervention_recommendations"
+      "intervention_recommendations",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Media Literacy Assessment to assess supplied material for manipulation indicators and recommend resilience measures with audience profile, sample content, and existing assessment data' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2728,7 +2766,8 @@
     "name": "Audience Vulnerability Segmentation",
     "outputs": [
       "segment_profiles",
-      "intervention_map"
+      "intervention_map",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Audience Vulnerability Segmentation to assess supplied material for manipulation indicators and recommend resilience measures with audience research, threat vectors, and intervention constraints' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2770,7 +2809,8 @@
     "name": "Information Laundering Tracing",
     "outputs": [
       "laundering_chain",
-      "analysis_narrative"
+      "analysis_narrative",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Information Laundering Tracing to assess supplied material for manipulation indicators and recommend resilience measures with claim text, known publications, and time window' -> produce bounded findings with evidence and uncertainty labels.",
@@ -2906,7 +2946,7 @@
       "affected_path_map",
       "containment_actions"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Indirect Prompt Injection Triage on an authorized retrieved document and pipeline_context to produce triage_finding, affected_path_map, and containment_actions with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
     "source_path": "skills/cognitive_security/indirect_prompt_injection_triage/SKILL.md",
     "status": "implemented",
@@ -2992,7 +3032,7 @@
       "manipulation_indicators",
       "safeguard_plan"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Agent Tool Manipulation Review on an authorized agent_tool_inventory and permission_policy to produce tool_risk_matrix, manipulation_indicators, and safeguard_plan with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
     "source_path": "skills/cognitive_security/agent_tool_manipulation_review/SKILL.md",
     "status": "implemented",
@@ -3036,7 +3076,7 @@
       "manifest_verification",
       "verification_next_steps"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Synthetic Media Provenance Review on an authorized media_provenance_record and media_claim to produce provenance_assessment, manifest_verification, and verification_next_steps with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
     "source_path": "skills/cognitive_security/synthetic_media_provenance_review/SKILL.md",
     "status": "implemented",
@@ -3124,7 +3164,7 @@
       "impersonation_indicators",
       "response_actions"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Voice Clone Impersonation Triage on an authorized audio_artifact and impersonation_context to produce suspicion_assessment, impersonation_indicators, and response_actions with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
     "source_path": "skills/cognitive_security/voice_clone_impersonation_triage/SKILL.md",
     "status": "implemented",
@@ -3213,7 +3253,7 @@
       "audience_harm_map",
       "protective_responses"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Election Narrative Threat Assessment on an authorized election_narrative and election_context to produce narrative_risk_assessment, audience_harm_map, and protective_responses with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
     "source_path": "skills/cognitive_security/election_narrative_threat_assessment/SKILL.md",
     "status": "implemented",
@@ -3257,7 +3297,7 @@
       "verification_actions",
       "incident_summary"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Social Engineering Pretext Review on an authorized interaction_artifact and interaction_context to produce pretext_indicator_report, verification_actions, and incident_summary with evidence and uncertainty labels' -> produce bounded findings with confidence and remaining gaps.",
     "source_path": "skills/cognitive_security/social_engineering_pretext_review/SKILL.md",
     "status": "implemented",
@@ -3430,7 +3470,8 @@
     "name": "Research Design Critique",
     "outputs": [
       "validity_critique",
-      "inferential_reach_assessment"
+      "inferential_reach_assessment",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Research Design Critique to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with study text, and claim under review' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3471,7 +3512,8 @@
     "name": "Claim-Evidence Audit",
     "outputs": [
       "claim_evidence_table",
-      "audit_summary"
+      "audit_summary",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Claim-Evidence Audit to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with document, and claim taxonomy' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3513,7 +3555,8 @@
     "name": "Reproducibility Assessment",
     "outputs": [
       "reproducibility_scorecard",
-      "gap_report"
+      "gap_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Reproducibility Assessment to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with artifact, key claims, and environment spec' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3556,7 +3599,8 @@
     "name": "Code Security Review",
     "outputs": [
       "findings_table",
-      "security_review_narrative"
+      "security_review_narrative",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Code Security Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with code, threat model, and review scope' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3598,7 +3642,8 @@
     "name": "Statistical Validity Review",
     "outputs": [
       "statistical_findings_table",
-      "corrected_inference"
+      "corrected_inference",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Statistical Validity Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with study text, and primary claim' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3639,9 +3684,10 @@
     "name": "Assumption Surfacing Review",
     "outputs": [
       "assumption_register",
-      "assumption_review_narrative"
+      "assumption_review_narrative",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Assumption Surfacing Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with target text, and domain context' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/critical_review/assumption_surfacing_review/SKILL.md",
     "status": "implemented",
@@ -3722,7 +3768,8 @@
     "name": "Citation Integrity Review",
     "outputs": [
       "citation_audit_table",
-      "integrity_summary"
+      "integrity_summary",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Citation Integrity Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with document, and citation list' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3808,7 +3855,8 @@
     "name": "Ethics & Harms Review",
     "outputs": [
       "harm_register",
-      "ethics_assessment"
+      "ethics_assessment",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Ethics & Harms Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with artifact, intended use, and deployment context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3850,7 +3898,8 @@
     "name": "Red-Team Review",
     "outputs": [
       "vulnerability_catalog",
-      "red_team_narrative"
+      "red_team_narrative",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Red-Team Review to review supplied artifacts for defects, evidence gaps, safety risks, or reproducibility failures with artifact, adversary profile, and review scope' -> produce a bounded vulnerability catalog and adversarial narrative with evidence labels, uncertainty labels, and a go/no-go recommendation.",
@@ -3892,9 +3941,10 @@
     "name": "AI Safety Evaluation Review",
     "outputs": [
       "safety_eval_findings",
-      "coverage_gap_register"
+      "coverage_gap_register",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use AI Safety Evaluation Review to assess the supplied safety report, protocol, and deployment context and produce safety_eval_findings with a coverage_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/critical_review/ai_safety_evaluation_review/SKILL.md",
     "status": "implemented",
@@ -3935,7 +3985,8 @@
     "name": "Prompt Injection Test Coverage Review",
     "outputs": [
       "injection_coverage_findings",
-      "coverage_matrix"
+      "coverage_matrix",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Prompt Injection Test Coverage Review to audit the authorized test suite, architecture, and threat model and produce injection_coverage_findings with a coverage_matrix' -> produce bounded findings with evidence and uncertainty labels.",
@@ -3978,7 +4029,8 @@
     "name": "Dataset Bias and Representation Review",
     "outputs": [
       "bias_findings",
-      "representation_matrix"
+      "representation_matrix",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Dataset Bias and Representation Review to audit the authorized dataset_documentation, sampling_notes, and annotation_protocol and produce bias_findings with a representation_matrix' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4021,9 +4073,10 @@
     "name": "Model Card Review",
     "outputs": [
       "model_card_findings",
-      "completeness_checklist"
+      "completeness_checklist",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Model Card Review to audit the authorized model_card_document, supporting_evaluation_evidence, and deployment_use_context and produce model_card_findings with a completeness_checklist' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/critical_review/model_card_review/SKILL.md",
     "status": "implemented",
@@ -4064,7 +4117,8 @@
     "name": "Benchmark Contamination Review",
     "outputs": [
       "contamination_findings",
-      "leakage_risk_register"
+      "leakage_risk_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Benchmark Contamination Review to assess authorized benchmark_report, data_provenance_notes, and contamination_check_results and produce contamination_findings with a leakage_risk_register' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4107,9 +4161,10 @@
     "name": "AI Governance Policy Review",
     "outputs": [
       "policy_findings",
-      "control_gap_register"
+      "control_gap_register",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use AI Governance Policy Review to assess the authorized governance_policy_document, control_implementation_evidence, and organizational_context and produce policy_findings with a control_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/critical_review/ai_governance_policy_review/SKILL.md",
     "status": "implemented",
@@ -4150,7 +4205,8 @@
     "name": "Human-AI Oversight Review",
     "outputs": [
       "oversight_findings",
-      "escalation_gap_register"
+      "escalation_gap_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Human-AI Oversight Review to assess authorized system_design_document, oversight_procedure, and operator_context and produce oversight_findings with an escalation_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4193,7 +4249,8 @@
     "name": "Incident Postmortem Review",
     "outputs": [
       "postmortem_findings",
-      "corrective_action_matrix"
+      "corrective_action_matrix",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Incident Postmortem Review to review authorized postmortem_report, incident_timeline, and action_tracking_record and produce postmortem_findings with a corrective_action_matrix' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4236,7 +4293,8 @@
     "name": "Measurement Validity Review",
     "outputs": [
       "validity_findings",
-      "reliability_evidence_table"
+      "reliability_evidence_table",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Measurement Validity Review to assess authorized measurement_description, validation_evidence, and intended_use_context and produce validity_findings with a reliability_evidence_table' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4279,9 +4337,10 @@
     "name": "Supply Chain Integrity Review",
     "outputs": [
       "supply_chain_findings",
-      "provenance_gap_register"
+      "provenance_gap_register",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Supply Chain Integrity Review to assess authorized supply_chain_evidence, dependency_inventory, and build_provenance_record and produce supply_chain_findings with a provenance_gap_register' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/critical_review/supply_chain_integrity_review/SKILL.md",
     "status": "implemented",
@@ -4321,7 +4380,8 @@
     "name": "Claim Provenance Verification",
     "outputs": [
       "provenance_chain",
-      "verdict"
+      "verdict",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Claim Provenance Verification to verify supplied claims, media, sources, or datasets with documented public-source methods with claim, and starting sources' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4366,7 +4426,8 @@
     "name": "Source Vetting",
     "outputs": [
       "source_reliability_assessment",
-      "red_flags"
+      "red_flags",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Source Vetting to verify supplied claims, media, sources, or datasets with documented public-source methods with source identifier, claim context, and prior assessments' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4454,7 +4515,8 @@
     "name": "Geolocation Verification",
     "outputs": [
       "geolocation_assessment",
-      "methodology_and_evidence_notes"
+      "methodology_and_evidence_notes",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Geolocation Verification to verify supplied claims, media, sources, or datasets with documented public-source methods with image or video, claimed location, and claimed date time' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4495,7 +4557,9 @@
     ],
     "name": "Image & Media Forensics Triage",
     "outputs": [
-      "triage_report"
+      "triage_report",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Image & Media Forensics Triage to verify supplied claims, media, sources, or datasets with documented public-source methods with media item, accompanying claim, and source account' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4580,7 +4644,8 @@
     "name": "Metadata Integrity Check",
     "outputs": [
       "metadata_assessment",
-      "integrity_narrative"
+      "integrity_narrative",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 6,
     "safe_defensive_pattern": "Safe defensive: 'Use Metadata Integrity Check to verify supplied claims, media, sources, or datasets with documented public-source methods with media file or post, and claimed provenance' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4666,7 +4731,8 @@
     "name": "Sock-Puppet Detection",
     "outputs": [
       "indicator_assessment",
-      "inauthenticity_report"
+      "inauthenticity_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Sock-Puppet Detection to verify supplied claims, media, sources, or datasets with documented public-source methods with account identifier, platform, and related accounts' -> produce bounded findings with evidence and uncertainty labels.",
@@ -4756,7 +4822,7 @@
       "reliability_findings",
       "verification_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Model Output Provenance Review defensively to trace citations, model identity, and edit history for an authorized draft' -> produce provenance_review, reliability_findings, and verification_checks with uncertainty labels.",
     "source_path": "skills/osint_integrity/model_output_provenance_review/SKILL.md",
     "status": "implemented",
@@ -4847,7 +4913,7 @@
       "capture_gaps",
       "archive_recommendations"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Web Archive Preservation Review defensively to check durable captures, replay fidelity, and version identity for an authorized URL' -> produce preservation_assessment, capture_gaps, and archive_recommendations with uncertainty labels.",
     "source_path": "skills/osint_integrity/web_archive_preservation_review/SKILL.md",
     "status": "implemented",
@@ -4984,7 +5050,7 @@
       "timezone_findings",
       "ordering_gaps"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Timestamp & Timezone Verification defensively to normalize authorized records, check DST ambiguity, and report stable ordering' -> produce normalized_timeline, timezone_findings, and ordering_gaps with confidence labels.",
     "source_path": "skills/osint_integrity/timestamp_timezone_verification/SKILL.md",
     "status": "implemented",
@@ -5030,7 +5096,7 @@
       "field_reliability_matrix",
       "verification_gaps"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Platform Metadata Forensics defensively to rate field reliability and verification gaps in authorized platform items' -> produce metadata_findings, field_reliability_matrix, and verification_gaps with uncertainty labels.",
     "source_path": "skills/osint_integrity/platform_metadata_forensics/SKILL.md",
     "status": "implemented",
@@ -5076,7 +5142,7 @@
       "containment_priorities",
       "preservation_record"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Exposure Incident Triage defensively to scope an authorized leak report and order protective containment' -> produce triage_report, containment_priorities, and preservation_record with uncertainty labels.",
     "source_path": "skills/osint_integrity/exposure_incident_triage/SKILL.md",
     "status": "implemented",
@@ -5160,7 +5226,9 @@
     ],
     "name": "Indicators of Deception Analysis",
     "outputs": [
-      "deception_assessment_report"
+      "deception_assessment_report",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Indicators of Deception Analysis to review supplied interactions or processes for deception, elicitation, or insider-risk indicators with evidence corpus, source profile, and baseline expectations' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5243,7 +5311,9 @@
     ],
     "name": "Honeypot & Canary Design",
     "outputs": [
-      "canary_design_spec"
+      "canary_design_spec",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Honeypot & Canary Design to review supplied interactions or processes for deception, elicitation, or insider-risk indicators with threat model, asset inventory, and monitoring coverage' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5326,7 +5396,9 @@
     ],
     "name": "Insider Threat Indicator Review",
     "outputs": [
-      "insider_threat_indicator_review_report"
+      "insider_threat_indicator_review_report",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Insider Threat Indicator Review to review supplied interactions or processes for deception, elicitation, or insider-risk indicators with behavioral observations, access and technical indicators, and contextual background' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5365,7 +5437,9 @@
     ],
     "name": "Elicitation Attempt Recognition",
     "outputs": [
-      "elicitation_recognition_report"
+      "elicitation_recognition_report",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Elicitation Attempt Recognition to review supplied interactions or processes for deception, elicitation, or insider-risk indicators with conversation or description, and context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5449,9 +5523,10 @@
     "name": "Business Email Compromise Review",
     "outputs": [
       "bec_indicator_review",
-      "verification_checklist"
+      "verification_checklist",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Business Email Compromise Review to review an authorized suspicious invoice thread for business email compromise indicators and produce bec_indicator_review, verification_checklist with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/counterintelligence/business_email_compromise_review/SKILL.md",
     "status": "implemented",
@@ -5493,9 +5568,10 @@
     "name": "Insider Report Triage",
     "outputs": [
       "triage_disposition",
-      "indicator_gap_summary"
+      "indicator_gap_summary",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Insider Report Triage to triage an authorized insider concern and produce triage_disposition, indicator_gap_summary with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/counterintelligence/insider_report_triage/SKILL.md",
     "status": "implemented",
@@ -5537,9 +5613,10 @@
     "name": "Recruitment Approach Recognition",
     "outputs": [
       "approach_indicator_report",
-      "reporting_guidance"
+      "reporting_guidance",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Recruitment Approach Recognition to review an authorized suspicious approach and produce approach_indicator_report, reporting_guidance with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/counterintelligence/recruitment_approach_recognition/SKILL.md",
     "status": "implemented",
@@ -5581,9 +5658,10 @@
     "name": "Supply Chain Trust Assessment",
     "outputs": [
       "trust_assessment",
-      "mitigation_options"
+      "mitigation_options",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Supply Chain Trust Assessment to assess an authorized supplier profile and access data flows and produce trust_assessment, mitigation_options with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/counterintelligence/supply_chain_trust_assessment/SKILL.md",
     "status": "implemented",
@@ -5625,9 +5703,10 @@
     "name": "Adversarial Deception Review",
     "outputs": [
       "deception_assessment",
-      "verification_priorities"
+      "verification_priorities",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Adversarial Deception Review to review authorized claims for deception indicators and produce deception_assessment, verification_priorities with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/counterintelligence/adversarial_deception_review/SKILL.md",
     "status": "implemented",
@@ -5669,9 +5748,10 @@
     "name": "Voice and Video Impersonation Triage",
     "outputs": [
       "impersonation_triage",
-      "escalation_checklist"
+      "escalation_checklist",
+      "uncertainty_and_next_checks"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Voice and Video Impersonation Triage to triage an authorized suspected deepfake call and produce impersonation_triage, escalation_checklist with evidence and uncertainty labels' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/counterintelligence/voice_and_video_impersonation_triage/SKILL.md",
     "status": "implemented",
@@ -5713,7 +5793,8 @@
     "name": "Narrative Ecosystem Mapping",
     "outputs": [
       "narrative_inventory",
-      "ecosystem_map"
+      "ecosystem_map",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Narrative Ecosystem Mapping to map supplied narratives, automation signals, or platform affordance risks for defensive review with information space definition, content sample, and known actors' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5756,7 +5837,8 @@
     "name": "Coordinated Inauthentic Behavior Detection",
     "outputs": [
       "coordination_clusters",
-      "cib_report"
+      "cib_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Coordinated Inauthentic Behavior Detection to map supplied narratives, automation signals, or platform affordance risks for defensive review with account activity dataset, investigation scope, and known seed accounts' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5798,7 +5880,8 @@
     "name": "Information Flow Network Analysis",
     "outputs": [
       "network_role_map",
-      "flow_analysis_report"
+      "flow_analysis_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Information Flow Network Analysis to map supplied narratives, automation signals, or platform affordance risks for defensive review with propagation data, narrative seed, and account metadata' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5839,7 +5922,8 @@
     "name": "Platform Affordance Risk Assessment",
     "outputs": [
       "affordance_risk_matrix",
-      "risk_narrative"
+      "risk_narrative",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Platform Affordance Risk Assessment to map supplied narratives, automation signals, or platform affordance risks for defensive review with platform name, threat actor profile, and prior incident reports' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5881,7 +5965,8 @@
     "name": "Bot & Automation Detection",
     "outputs": [
       "account_classifications",
-      "detection_report"
+      "detection_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Bot & Automation Detection to map supplied narratives, automation signals, or platform affordance risks for defensive review with account data, and context' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5923,7 +6008,8 @@
     "name": "Trend & Emergence Monitoring",
     "outputs": [
       "signal_log",
-      "monitoring_report"
+      "monitoring_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Trend & Emergence Monitoring to map supplied narratives, automation signals, or platform affordance risks for defensive review with monitoring scope, watchlist, and baseline report' -> produce bounded findings with evidence and uncertainty labels.",
@@ -5967,7 +6053,8 @@
     "name": "Narrative Competition Analysis",
     "outputs": [
       "narrative_competition_map",
-      "competition_assessment_report"
+      "competition_assessment_report",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Narrative Competition Analysis to map supplied narratives, automation signals, or platform affordance risks for defensive review with narrative corpus, topic definition, and engagement metrics' -> produce bounded findings with evidence and uncertainty labels.",
@@ -6012,7 +6099,7 @@
       "persona_assessment",
       "defensive_actions"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Synthetic Persona Detection on authorized public account observations to produce a persona_signal_matrix, persona_assessment, and defensive_actions' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/information_environment/synthetic_persona_detection/SKILL.md",
     "status": "implemented",
@@ -6103,7 +6190,7 @@
       "ecosystem_health_report",
       "ecosystem_intervention_priorities"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Information Ecosystem Health Assessment on authorized indicator_data and ecosystem_scope to produce a health_indicator_scorecard, ecosystem_health_report, and ecosystem_intervention_priorities' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/information_environment/information_ecosystem_health_assessment/SKILL.md",
     "status": "implemented",
@@ -6195,7 +6282,7 @@
       "transparency_findings",
       "follow_up_requests"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Transparency Report Review on authorized transparency_report and earlier_transparency_reports to produce a completeness_gap_matrix, transparency_findings, and follow_up_requests' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/information_environment/transparency_report_review/SKILL.md",
     "status": "implemented",
@@ -6241,7 +6328,7 @@
       "overreach_findings",
       "safeguards_recommendations"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Censorship & Overreach Risk Review on authorized policy_or_decision and legal_and_rights_criteria to produce an overreach_risk_matrix, overreach_findings, and safeguards_recommendations' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/information_environment/censorship_and_overreach_risk_review/SKILL.md",
     "status": "implemented",
@@ -6283,7 +6370,8 @@
     "name": "Structured Literature Synthesis",
     "outputs": [
       "synthesis_briefing",
-      "evidence_table"
+      "evidence_table",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Literature Synthesis to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with synthesis question, sources, and inclusion criteria' -> produce bounded findings with evidence and uncertainty labels.",
@@ -6327,7 +6415,8 @@
     "name": "Evidence Grading",
     "outputs": [
       "graded_evidence_table",
-      "weight_of_evidence_summary"
+      "weight_of_evidence_summary",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Evidence Grading to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with analytic question, evidence items, and grading rubric' -> produce bounded findings with evidence and uncertainty labels.",
@@ -6368,7 +6457,9 @@
     ],
     "name": "Calibrated Estimation",
     "outputs": [
-      "calibrated_estimate"
+      "calibrated_estimate",
+      "evidence_register",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Calibrated Estimation to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with question, evidence, and prior estimate' -> produce bounded findings with evidence and uncertainty labels.",
@@ -6411,7 +6502,8 @@
     "name": "Analytic Confidence Assessment",
     "outputs": [
       "confidence_assessment",
-      "confidence_change_triggers"
+      "confidence_change_triggers",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Analytic Confidence Assessment to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with judgment, evidence set, and key assumptions' -> produce bounded findings with evidence and uncertainty labels.",
@@ -6454,7 +6546,8 @@
     "name": "Structured Reporting & BLUF",
     "outputs": [
       "structured_report",
-      "source_traceability_matrix"
+      "source_traceability_matrix",
+      "uncertainty_and_next_checks"
     ],
     "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Reporting & BLUF to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with analytic judgment, evidence and sources, and assumptions' -> produce bounded findings with evidence and uncertainty labels.",
@@ -6499,7 +6592,7 @@
       "calibration_diagnosis",
       "resolution_audit"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Probabilistic Forecasting Evaluation to audit the authorized forecast record and outcome data, producing a bounded scorecard with evidence and uncertainty labels' -> produce the bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/research_methods/probabilistic_forecasting_evaluation/SKILL.md",
     "status": "implemented",

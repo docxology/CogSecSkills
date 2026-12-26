@@ -40,6 +40,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `virality_assessment` | markdown | structured report with composite virality score, factor-by-factor breakdown, predicted spread trajectory, and counter-messaging windows |
 | `factor_table` | table | row-per-factor table showing emotional valence, ambiguity level, moral-outrage load, novelty, narrative fit, and network amplification potential with rating and rationale |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

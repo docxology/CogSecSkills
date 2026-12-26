@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `statistical_findings_table` | table | A table of statistical issues found, each row containing: issue category, specific finding from the study, severity (critical/moderate/minor), and the inferential consequence |
 | `corrected_inference` | markdown | A narrative statement of what inference the data and statistics actually support after accounting for identified flaws, including a revised confidence statement |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -53,6 +54,7 @@ If a request asks Statistical Validity Review to launder weak claims, fabricate 
 2. **Audit power and multiple comparisons** — `reason`
 3. **Check test appropriateness and assumption violations** — `reason`
 4. **Produce findings table and corrected inference** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

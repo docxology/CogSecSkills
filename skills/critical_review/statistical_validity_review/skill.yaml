@@ -60,6 +60,10 @@ outputs:
   description: A narrative statement of what inference the data and statistics actually
     support after accounting for identified flaws, including a revised confidence
     statement
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

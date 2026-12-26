@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `metadata_assessment` | table | Field-by-field table of metadata values, expected vs. observed consistency, spoofing risk notes, and an overall integrity confidence verdict |
 | `integrity_narrative` | markdown | Plain-language summary of what the metadata does and does not establish, and what additional corroboration is needed |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -85,6 +85,8 @@ references:
   & Blackburn, J. (2019). Disinformation warfare: Understanding state-sponsored trolls
   on Twitter and their influence on the web. Companion Proceedings of the 2019 World
   Wide Web Conference (WWW), 218-226.'
+- 'Wardle, C., & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
+  Framework for Research and Policy Making. Council of Europe.'
 defensive_boundary: Use Synthetic Persona Detection only for defensive trust-and-safety,
   research-integrity, and community-protection review on authorized, privacy-respecting
   account observations. Do not use it to construct personas, sharpen inauthentic accounts,

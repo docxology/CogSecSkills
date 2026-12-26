@@ -52,6 +52,10 @@ outputs:
   type: list
   description: Prioritized defensive responses (prebunking, lateral reading prompts,
     counter-framing) for protecting the target audience.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Pamment, J. (2020). The ABCDE framework for analyzing influence operations (Actor,
   Behavior, Content, Degree, Effect), Carnegie Endowment / Partnership for Countering

@@ -54,6 +54,10 @@ outputs:
   type: markdown
   description: confidence-weighted lessons drawn from the case set, predicted trajectories,
     and noted limitations of the analogy
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'May, E. R. (1973). Lessons of the Past: The Use and Misuse of History in American
   Foreign Policy. Oxford University Press.'
@@ -61,6 +65,8 @@ references:
   Analysis (3rd ed.). SAGE/CQ Press.
 - 'Neustadt, R. E., & May, E. R. (1986). Thinking in Time: The Uses of History for
   Decision-Makers. Free Press.'
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 when_to_use:
 - a situation is novel enough that direct evidence is sparse but historical precedents
   plausibly exist

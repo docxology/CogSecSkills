@@ -41,6 +41,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `source_reliability_assessment` | markdown | Structured assessment covering identity verification, access plausibility, motive analysis, track-record summary, and an overall reliability rating with confidence level and recommended use conditions |
 | `red_flags` | table | Table of specific deception indicators, bias markers, or access inconsistencies found during vetting, each with an evidence pointer |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

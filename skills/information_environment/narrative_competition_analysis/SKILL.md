@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `narrative_competition_map` | table | Structured comparison of competing narratives: core claim, emotional frame, target audience, propagation channels, estimated salience, rhetorical strengths, and identified vulnerabilities |
 | `competition_assessment_report` | markdown | Analytical report covering narrative dynamics, salience trends, resilience factors, and recommendations for monitoring or protective intervention |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -53,6 +54,7 @@ If a request asks Narrative Competition Analysis to amplify coordinated behavior
 2. **Characterize each narrative using framing analysis** — `reason`
 3. **Assess salience, resilience, and competition dynamics** — `reason`
 4. **Produce the competition map and assessment report** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

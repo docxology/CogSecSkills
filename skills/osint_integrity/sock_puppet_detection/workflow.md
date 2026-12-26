@@ -14,6 +14,9 @@ Evaluate the account against the four indicator classes: (1) Behavioral — post
 ## Step 4 — Synthesize verdict and disposition (reason, write)
 Assess how many indicator classes are flagged and whether the pattern is better explained by inauthenticity or by plausible authentic behavior (e.g., a political activist posting intensely during a crisis). Consider alternative explanations: a lone real person who posts obsessively is different from a coordinated network even if surface indicators overlap. Assign a confidence tier. Write the inauthenticity report documenting each flagged indicator, alternative explanations considered, the confidence verdict, and a recommended disposition (flag for platform reporting, exclude from analysis, or continue monitoring).
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Sock-Puppet Detection, tie every flagged indicator in the assessment to concrete evidence — the archived creation date, posting-pace data, follower-growth curve, reverse-image result, or interaction-cluster overlap that supports it — record alternative explanations considered, and treat account signals as support for a hypothesis rather than a definitive identification, because an unsupported inauthenticity label is speculation, not evidence.
 - For Sock-Puppet Detection, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the indicator assessment.

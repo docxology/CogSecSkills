@@ -60,6 +60,10 @@ outputs:
   type: markdown
   description: explanatory text covering derivation logic, diagnostic distinctions
     among scenarios, and collection priorities
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -72,6 +76,8 @@ references:
   Military Intelligence College.'
 - Johnston, R. (2005). Analytic Culture in the U.S. Intelligence Community. Center
   for the Study of Intelligence, CIA.
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 defensive_boundary: 'Use Indicators Generation only for structured analytic technique
   support: recognize, assess, document, or defend analytic rigor, alternative hypotheses,
   and calibrated judgment. Do not use this skill to force a preferred conclusion,

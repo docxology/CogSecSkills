@@ -462,8 +462,8 @@ def test_manuscript_describes_operational_playbooks():
     assert "cogsecskills playbooks --coverage" in text
     assert "cogsecskills playbooks --skill" in text
     assert "## Playbooks" in text
-    assert "64 playbooks" in text
-    assert "319 ordered steps" in text
+    assert "67 playbooks" in text
+    assert "332 ordered steps" in text
     assert "all 156 implemented skills" in text
     assert "at least two playbooks" in text
     assert "membership depth" in text
@@ -511,9 +511,9 @@ def test_manuscript_describes_skill_readiness_scorecard():
     assert "cogsecskills scorecard --write" in text
     assert "cogsecskills scorecard --check" in text
     assert "156 skills" in text
-    assert "8.94 / 10" in text
-    assert "38 deep" in text
-    assert "118 solid" in text
+    assert "10.00 / 10" in text
+    assert "156 deep" in text
+    assert "0 solid" in text
     assert "not runtime certification" in text
     assert "12_skill_readiness_scorecard.md" in _read(MANUSCRIPT / "README.md")
     assert "sec:skill_scorecard" in _read(MANUSCRIPT / "SYNTAX.md")

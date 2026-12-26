@@ -63,6 +63,10 @@ outputs:
   type: table
   description: A register of each provenance or integrity gap with component, evidence
     status, tamper risk, mitigation status, owner role, and confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - NIST (2022). Cybersecurity Supply Chain Risk Management Practices for Systems and
   Organizations, NIST SP 800-161 Revision 1. National Institute of Standards and Technology.
@@ -70,6 +74,8 @@ references:
   (SLSA) specification, v1.0. https://slsa.dev/spec/v1.0/
 - National Telecommunications and Information Administration (2021). Minimum Elements
   for a Software Bill of Materials (SBOM). U.S. Department of Commerce. https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 when_to_use:
 - An AI system or release adds third-party models, datasets, packages, or build services
   and you need to assess trust.

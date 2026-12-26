@@ -60,6 +60,10 @@ outputs:
   type: list
   description: Ranked checks that would most efficiently discriminate genuine claims
     from deception, with information gaps and uncertainty.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Bennett, B. W., & Waltz, E. (2001). Counterdeception Principles and Applications
   for National Security. Artech House.
@@ -67,6 +71,8 @@ references:
   Intelligence, Central Intelligence Agency.
 - 'U.S. Joint Chiefs of Staff. (2013). Joint Publication 2-0: Joint Intelligence.
   U.S. Department of Defense.'
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 when_to_use:
 - Supplied material looks unusually consistent or convenient and may have been shaped
   by an adversary.

@@ -65,6 +65,10 @@ outputs:
   type: list
   description: A prioritized list of observed indicator domains, missing facts or
     gaps, and bounded follow-up questions for the authorized reviewer.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -77,6 +81,8 @@ references:
   How to Prevent, Detect, and Respond to Information Technology Crimes. Addison-Wesley.'
 - 'U.S. Department of Defense. (2016). DoD Directive 5240.06: Counterintelligence
   Awareness and Reporting for DoD Employees. U.S. Department of Defense.'
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 defensive_boundary: 'Use Insider Report Triage only for defensive insider-risk intake
   and early harm prevention: receive, sort, document, or route concerns to authorized
   programs. Do not use it to adjudicate guilt, discipline a person, or conduct unauthorized

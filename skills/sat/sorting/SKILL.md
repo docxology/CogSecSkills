@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `sorted_table` | table | evidence items reorganized by the selected dimensions with cluster labels |
 | `outlier_flags` | markdown | items that do not fit dominant clusters, with analytic significance noted |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

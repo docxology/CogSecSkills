@@ -14,6 +14,9 @@ Rate each feature-vector pair by severity (High/Medium/Low) based on: exploitati
 ## Step 4 — Prioritize and recommend mitigations (reason, write)
 Rank affordance risks by combined severity and exploitation likelihood given the defined threat actor profile. For each high-severity item, identify whether the mitigation lever is design (change the feature), policy (enforce existing rules), detection (build monitoring), or education (inform users). Produce the risk matrix and narrative findings.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Platform Affordance Risk Assessment, tie each feature-to-vector mapping and every severity rating to concrete evidence from the supplied platform documentation and prior incident reports, citing the specific documented abuse case or articulated exploitation pathway that justifies it, and distinguish design risk from enforcement failure in that evidence.
 - For Platform Affordance Risk Assessment, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the affordance risk matrix.

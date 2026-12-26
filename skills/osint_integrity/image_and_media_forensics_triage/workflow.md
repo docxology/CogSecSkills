@@ -14,6 +14,9 @@ Assess editing artifacts: examine compression consistency across image regions (
 ## Step 4 — Assign triage verdict and disposition (reason, write)
 Assess reuse, editing, and claimed context independently. Justify each confidence rating from the available evidence and name any unresolved checks. A dated earlier appearance can disconfirm a new-event claim while editing or authenticity remains unresolved. Recommend corroboration, escalation for specialist examination, or rejection of the specific claim as supported by the findings. Report no concerns observed only within the checks performed.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - Bind each triage observation to a specific preserved file or derivative, dated source result, or contextual comparison. For unperformed or no-hit checks, state the reason or coverage. Give separate evidence for editing, earlier circulation, and plausibility of the claimed event, location, or date.
 - For Image & Media Forensics Triage, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the triage report.

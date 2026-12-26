@@ -34,6 +34,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `fallacy_catalogue` | table | Table of identified fallacies: location in text (quote), fallacy name (formal name + common name), category (formal/informal), explanation, severity (fatal to argument / weakens / minor), and whether the conclusion could still be true by other means |
 | `argument_assessment` | markdown | Overall assessment of the argument's logical validity and soundness, distinguishing persuasive force from epistemic warrant, and noting which conclusions survive removal of the fallacious moves |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

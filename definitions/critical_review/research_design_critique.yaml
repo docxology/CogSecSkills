@@ -49,6 +49,10 @@ outputs:
   type: markdown
   description: A narrative judgment of whether the study's design justifies the scope
     of its stated conclusions, and what narrower claim the evidence actually supports
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Cook, T.D. & Campbell, D.T. (1979). Quasi-Experimentation: Design and Analysis
   Issues for Field Settings. Houghton Mifflin.'
@@ -113,6 +117,13 @@ workflow_steps:
     state what narrower claim the design does support and what caveats a responsible
     consumer must apply. Flag any threats severe enough to recommend the conclusion
     be withheld or substantially qualified.'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - do not reject a study because its conclusion is inconvenient — assess design quality
   independently of whether you agree with the finding

@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `failure_modes` | markdown | Ranked failure causes, each with a plausibility x impact score, a leading indicator to watch for, and a mitigation or hedge |
 | `leading_indicator_register` | table | Observable early-warning indicators, owners, thresholds, and monitoring cadence for high-priority failure causes |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

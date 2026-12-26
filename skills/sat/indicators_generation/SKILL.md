@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `indicators_matrix` | table | a table of indicators, each showing: the observable sign, which scenario(s) it would support, which it would undermine, its diagnostic weight, and its collection source |
 | `indicators_narrative` | markdown | explanatory text covering derivation logic, diagnostic distinctions among scenarios, and collection priorities |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

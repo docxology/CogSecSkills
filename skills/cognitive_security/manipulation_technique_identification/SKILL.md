@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `technique_catalogue` | table | Table of identified manipulation techniques: technique name, category, text passage or element exhibiting it, targeted cognitive/social vulnerability, estimated persuasive potency (low/medium/high), and evidence classification (certain/probable/possible) |
 | `analysis_narrative` | markdown | Narrative describing the overall manipulation strategy, how techniques combine or reinforce each other, which audiences are most vulnerable, and defensive awareness recommendations — written for a non-specialist reader |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

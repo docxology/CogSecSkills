@@ -61,6 +61,10 @@ outputs:
   description: 'Written interpretation of matrix patterns: which rows dominate, where
     gaps exist, where conflicts occur, and what the overall pattern implies for the
     analytic question'
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

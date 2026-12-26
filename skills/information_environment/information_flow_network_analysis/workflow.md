@@ -14,6 +14,9 @@ Apply community detection (e.g. Louvain modularity) to identify clusters. Map cr
 ## Step 4 — Produce the flow analysis report (write)
 Write the network role map table and the narrative analysis report. Include: propagation timeline, key amplifier and bridge accounts, community-crossing events, structural vulnerability assessment, comparison with known organic vs. coordinated baseline patterns, and cognitive-security implications for monitoring, counter-messaging placement, or defensive response.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Information Flow Network Analysis, anchor every role classification and structural-vulnerability claim to concrete evidence from the supplied propagation edge list and account metadata, citing the specific centrality metric, velocity event, or community-crossing observation that supports it, and flag where missing edges leave the inference underdetermined.
 - For Information Flow Network Analysis, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the network role map.

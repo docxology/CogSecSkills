@@ -66,6 +66,10 @@ outputs:
   type: table
   description: A register of each policy control gap with requirement reference, owner
     role, evidence status, risk level, remediation suggestion, and confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -78,6 +82,8 @@ references:
   technology — Artificial intelligence — Management system. ISO.
 - OECD (2019, amended 2024). Recommendation of the Council on Artificial Intelligence.
   OECD/LEGAL/0449. https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 defensive_boundary: 'Use AI Governance Policy Review only for defensive governance
   assurance: recognize, assess, document, or defend the clarity, enforceability, and
   accountability of an AI policy. Do not use this skill to weaken oversight, draft

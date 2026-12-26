@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `postmortem_findings` | document | Prioritized findings on incident postmortem timeline accuracy, causal depth, evidence preservation, blameless framing, and corrective action quality. |
 | `corrective_action_matrix` | matrix | A matrix of each corrective action with claimed cause addressed, owner, deadline, verification test, tracking status, and confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

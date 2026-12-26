@@ -49,6 +49,10 @@ outputs:
   type: markdown
   description: items that do not fit dominant clusters, with analytic significance
     noted
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

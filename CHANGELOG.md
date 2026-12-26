@@ -14,6 +14,11 @@ follow semantic versioning.
 
 ### Added
 
+- Deepened all 156 skill definitions, then added three closing playbooks, so
+  every skill reaches 10/10 on the readiness scorecard: 4+ references, 5+
+  workflow steps, 3+ outputs, 2+ playbook memberships, and an outgoing handoff.
+  The corpus now contains 67 playbooks, 332 steps, and 242 directed handoff
+  edges (50 cross-group).
 - Added `cogsecskills scorecard` with ten explicit readiness checks, deterministic
   `deep`/`solid`/`core`/`thin` bands, a generated `docs/skill-scorecard.md` and
   `output/data/skill_scorecard.json`, and a composite `check` gate. Deepened 11

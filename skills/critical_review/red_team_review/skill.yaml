@@ -77,6 +77,10 @@ outputs:
   description: adversarial narrative — the strongest case against the artifact, written
     from the opposing perspective and routed through the highest-priority compounding
     chains, followed by mitigations and an explicit go / no-go recommendation
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

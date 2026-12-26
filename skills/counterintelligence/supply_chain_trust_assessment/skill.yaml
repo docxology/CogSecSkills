@@ -66,6 +66,10 @@ outputs:
   type: list
   description: Ranked defensive mitigations such as access minimization, contract
     controls, monitoring, and contingency plans, with residual uncertainty.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -80,6 +84,8 @@ references:
   and concepts. International Organization for Standardization.'
 - National Cyber Security Centre (NCSC). (2018). Supply Chain Security Guidance. UK
   Government. https://www.ncsc.gov.uk/collection/supply-chain-security
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 defensive_boundary: 'Use Supply Chain Trust Assessment only for defensive supply-chain
   risk work: inventory, assess, document, or mitigate supplier trust and access concerns.
   Do not use it for unauthorized intrusion, intrusive auditing, or building leverage

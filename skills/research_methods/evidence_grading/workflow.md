@@ -14,6 +14,9 @@ Assess how directly each item speaks to the analytic question: does it address t
 ## Step 4 — Compute composite weight and summarize (reason, write)
 Combine quality and relevance grades into a composite weight for each item. Aggregate across all items to identify the weight-of-evidence direction, confidence tier, critical gaps (things that would strongly bear on the question but are absent), and any contradictions between high-weight items. Write the graded evidence table and weight-of-evidence summary narrative.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Evidence Grading, attach to every quality grade, relevance grade, and composite weight the concrete evidence behind it — the source's provenance, collection limitations, and how directly it speaks to the question — and record gaps and contradictions as their own rows so a reviewer can reproduce or challenge each grade from the same materials.
 - For Evidence Grading, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the graded evidence table.

@@ -67,6 +67,10 @@ outputs:
   type: table
   description: A checklist of model card sections with status, cited evidence, missing
     items, and confidence for each completeness judgment.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -80,6 +84,8 @@ references:
   Communications of the ACM 64(12), 86–92.
 - NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). National
   Institute of Standards and Technology. https://www.nist.gov/itl/ai-risk-management-framework
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 defensive_boundary: 'Use Model Card Review only for defensive transparency and assurance:
   recognize, assess, document, or defend the completeness and accuracy of model documentation.
   Do not use this skill to market a model, conceal limitations, or certify fitness

@@ -53,6 +53,7 @@ If a request asks Network Analysis to force a preferred conclusion, hide uncerta
 2. **Compute centrality and identify structure** — `reason`
 3. **Resilience and gap analysis** — `reason`
 4. **Report centrality findings and analytic narrative** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

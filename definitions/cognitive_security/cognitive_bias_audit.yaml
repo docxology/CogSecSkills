@@ -57,6 +57,10 @@ outputs:
   type: table
   description: Compact table of top biases sorted by estimated distortion magnitude
     with one-line debiasing action per row, suitable for a quick-read executive summary
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Heuer, R. J. (1999). Psychology of Intelligence Analysis. CIA Center for the Study
   of Intelligence. Chapter 11: Biases in Perception of Cause and Effect.'

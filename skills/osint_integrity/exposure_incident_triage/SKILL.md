@@ -90,3 +90,8 @@ Run the full procedure, including evidence requirements, confidence rubric, priv
 
 - `crowdsourced_and_exposure_triage` — Crowdsourced and Exposure Triage
 - `collection_and_field_verification` — Collection and Field Verification
+- `exposure_and_transparency_closure` — Exposure and Transparency Closure
+
+## Handoffs
+
+- → [Insider Report Triage](../../counterintelligence/insider_report_triage/SKILL.md) — next step in 1 playbook

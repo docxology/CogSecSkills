@@ -64,6 +64,10 @@ outputs:
   type: table
   description: Compact table of top biases sorted by estimated distortion magnitude
     with one-line debiasing action per row, suitable for a quick-read executive summary
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

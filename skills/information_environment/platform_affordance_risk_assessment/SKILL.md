@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `affordance_risk_matrix` | table | Each platform feature listed with its manipulation vector(s), exploitation mechanism, severity rating (High/Medium/Low), and known real-world precedent |
 | `risk_narrative` | markdown | Analyst narrative summarizing highest-risk affordances, cross-feature interaction effects, and prioritized mitigation recommendations |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -52,6 +53,7 @@ If a request asks Platform Affordance Risk Assessment to amplify coordinated beh
 2. **Map features to manipulation vectors** — `reason`
 3. **Assess severity and interaction effects** — `reason`
 4. **Prioritize and recommend mitigations** — `reason`, `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

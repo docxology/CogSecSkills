@@ -50,6 +50,10 @@ outputs:
   description: A narrative synthesis identifying which assumptions most weaken the
     argument, which are most susceptible to adversarial targeting, and what monitoring
     or validation steps should follow
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - 'Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis (2nd ed.). CQ Press. Chapter 5: Key Assumptions Check.'
@@ -57,6 +61,8 @@ references:
   (3rd ed.). CQ Press.
 - Schwenk, C. R. (1988). The cognitive perspective on strategic decision-making. Journal
   of Management Studies, 25(1), 41–55.
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 when_to_use:
 - Before committing to a policy, analytic judgment, or plan that rests on multiple
   premises

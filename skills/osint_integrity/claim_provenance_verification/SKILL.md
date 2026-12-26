@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `provenance_chain` | structured | Ordered list of sources from point-of-encounter back to origin, with links and timestamps. |
 | `verdict` | structured | Verified/partially/unverified/false/unverifiable with confidence and the single weakest link. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

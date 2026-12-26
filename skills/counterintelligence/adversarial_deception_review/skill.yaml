@@ -65,6 +65,10 @@ outputs:
   type: list
   description: Ranked checks that would most efficiently discriminate genuine claims
     from deception, with information gaps and uncertainty.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -77,6 +81,8 @@ references:
   Intelligence, Central Intelligence Agency.
 - 'U.S. Joint Chiefs of Staff. (2013). Joint Publication 2-0: Joint Intelligence.
   U.S. Department of Defense.'
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 defensive_boundary: 'Use Adversarial Deception Review only for defensive counterintelligence:
   test supplied claims for deception indicators, document inconsistencies, and prioritize
   verification so defenders are not misled. Do not use it to fabricate disinformation,

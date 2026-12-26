@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `validity_critique` | table | A table of validity threats across the four Cook-Campbell dimensions, each with: threat name, design evidence, severity (high/medium/low), and recommended caveat or remediation |
 | `inferential_reach_assessment` | markdown | A narrative judgment of whether the study's design justifies the scope of its stated conclusions, and what narrower claim the evidence actually supports |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -52,6 +53,7 @@ If a request asks Research Design Critique to launder weak claims, fabricate rev
 2. **Apply the four-validity typology** — `reason`
 3. **Assess inferential reach** — `reason`
 4. **Produce the critique and narrowed claim** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

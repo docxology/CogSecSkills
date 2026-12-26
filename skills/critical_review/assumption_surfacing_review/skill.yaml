@@ -56,6 +56,10 @@ outputs:
   description: A narrative synthesis identifying which assumptions most weaken the
     argument, which are most susceptible to adversarial targeting, and what monitoring
     or validation steps should follow
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -68,6 +72,8 @@ references:
   (3rd ed.). CQ Press.
 - Schwenk, C. R. (1988). The cognitive perspective on strategic decision-making. Journal
   of Management Studies, 25(1), 41–55.
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 defensive_boundary: 'Use Assumption Surfacing Review only for critical review and
   assurance: recognize, assess, document, or defend evidence quality, implementation
   integrity, and decision accountability. Do not use this skill to launder weak claims,

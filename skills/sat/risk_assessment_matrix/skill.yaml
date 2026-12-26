@@ -88,6 +88,8 @@ references:
   - Guidelines. ISO.
 - International Electrotechnical Commission. (2019). IEC 31010:2019 Risk management
   - Risk assessment techniques. IEC.
+- Heuer, R. J., & Pherson, R. H. (2010). Structured Analytic Techniques for Intelligence
+  Analysis. CQ Press.
 defensive_boundary: 'Use Risk Assessment Matrix only for defensive risk management:
   identify hazards, rate exposure, and choose protective controls. Do not use it to
   map exploitable weaknesses for an adversary or to ration safety without accountability.'

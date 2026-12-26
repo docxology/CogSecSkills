@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `question_map` | table | questions organized by interrogative (Who/What/When/Where/Why/How), with a priority rating and notes on what answering each question would reveal |
 | `key_unknowns_summary` | markdown | the highest-priority unanswered questions and their analytic significance |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

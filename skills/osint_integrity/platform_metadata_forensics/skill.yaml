@@ -80,6 +80,8 @@ references:
 - W3C (2017). Activity Streams 2.0. W3C Recommendation. https://www.w3.org/TR/activitystreams-core/
 - X Developer Platform. API documentation and changelog. https://developer.x.com/en/docs
 - Mastodon (2024). Mastodon API documentation. https://docs.joinmastodon.org/api/
+- 'Golder, S. A., & Macy, M. W. (2014). Digital Footprints: Opportunities and Challenges
+  for Online Social Research. Annual Review of Sociology, 40, 129-152.'
 defensive_boundary: 'Use Platform Metadata Forensics only for defensive OSINT integrity
   work: recognize, assess, document, or defend the interpretation of authorized platform
   metadata. Do not use this skill to access accounts without authorization, deanonymize

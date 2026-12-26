@@ -73,6 +73,10 @@ outputs:
   description: 'Table of observed anomalies: anomaly type, description, diagnostic
     weight (Strong/Moderate/Weak indicator of manipulation), and whether it is definitively
     forensic or requires laboratory confirmation'
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md

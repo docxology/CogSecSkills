@@ -14,6 +14,9 @@ Evaluate the cluster: single isolated techniques may be benign; multiple techniq
 ## Step 4 — Produce recognition report and response guidance (write)
 Write a structured report naming which techniques appeared, the composite risk rating with rationale, the information domains targeted, and specific recommended defensive actions (limit future contact, report to security officer, provide only authorized information, document the interaction).
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Elicitation Attempt Recognition, tie each identified technique and the composite risk rating to concrete evidence quoted from the conversation transcript or behavioral description, noting whether the partner re-probed after deflection, and treat an unsupported intent claim as speculation rather than evidence of elicitation.
 - For Elicitation Attempt Recognition, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the elicitation recognition report.

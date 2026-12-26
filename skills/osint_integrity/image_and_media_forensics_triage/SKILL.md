@@ -37,6 +37,8 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `triage_report` | markdown | Separate reuse, editing, and context findings with check status, confidence, and a recommendation to corroborate, escalate, or reject the specific claim. |
+| `evidence_register` | table | Evidence ledger mapping claims to sources, observations, confidence, and unresolved contradictions. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -52,6 +54,7 @@ If a request asks Image & Media Forensics Triage to dox, deanonymize, harass, by
 2. **Check for earlier appearances within scope** — `web`
 3. **Apply editing and context triage** — `reason`
 4. **Assign triage verdict and disposition** — `reason`, `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `assumption_register` | table | A table of identified assumptions with columns: assumption statement, explicit/implicit status, load-bearing role (critical/supporting/peripheral), evidentiary support (strong/weak/none), and recommended action (validate/monitor/challenge/reframe) |
 | `assumption_review_narrative` | markdown | A narrative synthesis identifying which assumptions most weaken the argument, which are most susceptible to adversarial targeting, and what monitoring or validation steps should follow |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

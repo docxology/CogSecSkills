@@ -14,6 +14,9 @@ For each Partial or Weak dimension, identify the root cause: skill deficit (neve
 ## Step 4 — Produce the gap map and intervention plan (write)
 Compile the scored gap map as a table. For each significant gap, write a targeted intervention matched to its root cause: skill deficits → structured practice; motivation deficits → relevance framing and salience; friction barriers → tool integration; social norm barriers → peer-norm messaging. Sequence interventions from highest-impact gaps to lower. Flag any gaps that require external expertise (e.g., curriculum design specialists or platform policy levers).
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Media Literacy Assessment, tie every dimension score, gap, and recommended intervention to concrete evidence — a behavioral observation, a sample-content response, or prior assessment data — and distinguish evidence of an applied habit from evidence of a memorized checklist before rating any competency.
 - For Media Literacy Assessment, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the competency gap map.

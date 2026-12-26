@@ -67,6 +67,10 @@ outputs:
   type: list
   description: Prioritized steps for protecting the person approached, documenting
     interactions, and reporting through authorized security channels.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -79,6 +83,8 @@ references:
 - Federal Bureau of Investigation. (2024). Counterintelligence. https://www.fbi.gov/investigate/counterintelligence
 - U.S. Department of Defense. (2016). Counterintelligence Awareness and Reporting
   for DoD Employees (DoD Directive 5240.06). U.S. Department of Defense.
+- Prunckun, H. (2019). Counterintelligence Theory and Practice (2nd ed.). Rowman &
+  Littlefield.
 defensive_boundary: 'Use Recruitment Approach Recognition only for defensive counterintelligence:
   recognize, document, and report suspected recruitment attempts so the people approached
   and their organizations can be protected. Do not use it to plan, script, or improve

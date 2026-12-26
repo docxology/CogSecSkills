@@ -54,6 +54,7 @@ If a request asks Epistemic Security Posture Review to increase persuasive impac
 2. **Score posture dimensions** — `reason`
 3. **Identify and rank attack surfaces** — `reason`
 4. **Produce scorecard and roadmap** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

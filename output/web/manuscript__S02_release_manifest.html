@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill
+Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -280,7 +281,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scale",
+  displayOverflow: "scroll",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -367,8 +368,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
-      if (document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,7 +399,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -451,8 +452,7 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
-blockquote { color: inherit; }
+pre.sourceCode code span { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,19 +542,6 @@ figcaption {
   figure img {
     width: 100% !important;
   }
-
-  .table-scroll > table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 4px 5px;
-    font-size: max(12px, 0.85em);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
 }
 
 @media (max-width: 800px) {
@@ -562,13 +549,6 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  /* Keep resized figures proportional when the reading column constrains their width. */
-  figure img:not(table img) {
-    height: auto !important;
   }
 }
 
@@ -580,18 +560,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
-  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
-  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-small, sub, sup {
-  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -628,12 +602,6 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
-  font-style: inherit;
-  font-weight: inherit;
-}
-
-blockquote {
-  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -649,11 +617,7 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  min-width: 0;
-  max-width: none;
+  border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
 }
@@ -673,7 +637,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 0;
+  min-width: 100%;
   width: 100%;
 }
 
@@ -683,11 +647,7 @@ figure {
 }
 
 th, td {
-  min-width: 0;
-  max-width: none;
-  border: 0;
-  box-shadow: inset 0 0 0 1px #bdc3c7;
-  overflow-wrap: anywhere;
+  border: 1px solid #bdc3c7;
   padding: 8px;
   text-align: left;
 }
@@ -706,21 +666,11 @@ th code {
   word-break: normal;
 }
 
-@media (max-width: 600px) {
-  /* Keep inline-code headers inside the narrow mobile table instead of
-     forcing horizontal overflow past the reader viewport. */
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-}
-
 img {
   max-width: 100%;
   height: auto;
-  border: 0;
-  outline: 1px solid #bdc3c7;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -790,14 +740,6 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
-/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
-   it in normal stacking order avoids a negative-z-index paint layer that
-   shifts Chromium's scaled-image resampling phase. */
-mjx-speech {
-  z-index: 0 !important;
-  pointer-events: none;
-}
-
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -806,7 +748,8 @@ mjx-speech {
 .figure img {
   max-width: 100%;
   height: auto;
-  outline: 2px solid #3498db;
+  border: 2px solid #3498db;
+  border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -828,7 +771,7 @@ mjx-speech {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: 'Liberation Sans', sans-serif;
+  font-family: sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -872,9 +815,17 @@ mjx-speech {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="15" id="sec:release_manifest"><span class="header-section-number">15</span> Supplemental Local Release and Render Manifest</h1>
-<p>This manifest records the source and environment identifiers for the manuscript snapshot. It is a release-provenance surface for local review; declared concept and historical archive identifiers do not establish a new version deposit, public package publication, or empirical field validation.</p>
-<h2 data-number="15.1" id="software-and-source-identity"><span class="header-section-number">15.1</span> Software And Source Identity</h2>
+<h1 data-number="15" id="sec:release_manifest"><span
+class="header-section-number">15</span> Supplemental Local Release and
+Render Manifest</h1>
+<p>This manifest records the source and environment identifiers for the
+manuscript snapshot. It is a release-provenance surface for local
+review; declared concept and historical archive identifiers do not
+establish a new version deposit, public package publication, or
+empirical field validation.</p>
+<h2 data-number="15.1" id="software-and-source-identity"><span
+class="header-section-number">15.1</span> Software And Source
+Identity</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -913,15 +864,18 @@ mjx-speech {
 </tr>
 <tr>
 <td>Source revision</td>
-<td>runtime-observed by <code>release-metadata --write</code>; not embedded in committed files</td>
+<td>runtime-observed by <code>release-metadata --write</code>; not
+embedded in committed files</td>
 </tr>
 <tr>
 <td>Software archive</td>
-<td>concept <code>10.5281/zenodo.21513316</code>; v1.8.0 version DOI <code>10.5281/zenodo.23090954</code></td>
+<td>concept <code>10.5281/zenodo.21513316</code>; v1.8.0 version DOI
+<code>10.5281/zenodo.23090954</code></td>
 </tr>
 <tr>
 <td>Historical manuscript archive</td>
-<td>v1.0.0: concept <code>10.5281/zenodo.20804585</code>, version <code>10.5281/zenodo.20804586</code></td>
+<td>v1.0.0: concept <code>10.5281/zenodo.20804585</code>, version
+<code>10.5281/zenodo.20804586</code></td>
 </tr>
 <tr>
 <td>Concept DOI</td>
@@ -929,8 +883,12 @@ mjx-speech {
 </tr>
 </tbody>
 </table></div>
-<p>The revision descriptor and dirty-state are intentionally observed at runtime by <code>release-metadata --write</code> rather than embedded in committed files, so the <code>--check</code> gate remains stable after a release-metadata commit.</p>
-<h2 data-number="15.2" id="environment-and-locking"><span class="header-section-number">15.2</span> Environment And Locking</h2>
+<p>The revision descriptor and dirty-state are intentionally observed at
+runtime by <code>release-metadata --write</code> rather than embedded in
+committed files, so the <code>--check</code> gate remains stable after a
+release-metadata commit.</p>
+<h2 data-number="15.2" id="environment-and-locking"><span
+class="header-section-number">15.2</span> Environment And Locking</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <thead>
 <tr>
@@ -957,7 +915,8 @@ mjx-speech {
 </tr>
 <tr>
 <td>Development gates</td>
-<td><code>pytest</code>, <code>pytest-cov</code>, <code>mypy</code>, <code>ruff</code></td>
+<td><code>pytest</code>, <code>pytest-cov</code>, <code>mypy</code>,
+<code>ruff</code></td>
 </tr>
 <tr>
 <td>Lockfile</td>
@@ -965,7 +924,9 @@ mjx-speech {
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="15.3" id="generated-figure-inventory"><span class="header-section-number">15.3</span> Generated Figure Inventory</h2>
+<h2 data-number="15.3" id="generated-figure-inventory"><span
+class="header-section-number">15.3</span> Generated Figure
+Inventory</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1012,10 +973,40 @@ mjx-speech {
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="15.4" id="verification-gates"><span class="header-section-number">15.4</span> Verification Gates</h2>
-<p>The 2026-12-26 local verification snapshot covers the v1.9.0 source candidate (declared base date 2026-12-24): 156 implemented skills with 157 curated scenario fixtures. The local <code>scenarios --check</code> gate checks their routing and authored answers. The current counts can be reproduced from <code>scenarios --routing</code> and <code>output/data/evaluation_readiness.json</code>. Local gate results and any render acceptance for this candidate are recorded separately in the repository; its local-render and gate receipt is <code>../release-1.9.0-acceptance.md</code>. The skill readiness snapshot is generated by <code>cogsecskills scorecard --write</code> and checked by <code>scorecard --check</code>; see <code>docs/skill-scorecard.md</code> and <code>output/data/skill_scorecard.json</code>. This manifest does not claim a v1.9.0 archive, version DOI, or public package publication.</p>
-<p>The table below is a historical record of the post-v1.8.0 source checks from 2026-10-18, not a v1.9.0 result. The published v1.8.0 acceptance remains historical in <code>docs/release-1.8.0-acceptance.md</code>; the earlier v1.7.0 review remains in <code>docs/review-2026-10-01.md</code>. Each rendered source snapshot has its own receipt. These maintenance checks do not create a new software release or archive. Results describe the local source/render snapshot. They do not establish a hosted CI result, a fresh run of every supported Python version, live model behavior, or a new archive deposit. The archive DOI fields above are historical source declarations; this local gate sweep does not check their resolution or source/version identity.</p>
-<p>The earlier software record <code>10.5281/zenodo.21520558</code> links to the GitHub v1.7.0 tree and contains its source ZIP, while its public metadata says version <code>1.0.0</code>. That metadata mismatch is preserved here; it is not evidence of a v1.8.0 deposit. The separate historical manuscript archive contains the v1.0.0 PDF and is not the current software concept.</p>
+<h2 data-number="15.4" id="verification-gates"><span
+class="header-section-number">15.4</span> Verification Gates</h2>
+<p>The 2026-12-26 local verification snapshot covers the v1.9.0 source
+candidate (declared base date 2026-12-24): 156 implemented skills with
+157 curated scenario fixtures. The local <code>scenarios --check</code>
+gate checks their routing and authored answers. The current counts can
+be reproduced from <code>scenarios --routing</code> and
+<code>output/data/evaluation_readiness.json</code>. Local gate results
+and any render acceptance for this candidate are recorded separately in
+the repository; its local-render and gate receipt is
+<code>../release-1.9.0-acceptance.md</code>. The skill readiness
+snapshot is generated by <code>cogsecskills scorecard --write</code> and
+checked by <code>scorecard --check</code>; see
+<code>docs/skill-scorecard.md</code> and
+<code>output/data/skill_scorecard.json</code>. This manifest does not
+claim a v1.9.0 archive, version DOI, or public package publication.</p>
+<p>The table below is a historical record of the post-v1.8.0 source
+checks from 2026-10-18, not a v1.9.0 result. The published v1.8.0
+acceptance remains historical in
+<code>docs/release-1.8.0-acceptance.md</code>; the earlier v1.7.0 review
+remains in <code>docs/review-2026-10-01.md</code>. Each rendered source
+snapshot has its own receipt. These maintenance checks do not create a
+new software release or archive. Results describe the local
+source/render snapshot. They do not establish a hosted CI result, a
+fresh run of every supported Python version, live model behavior, or a
+new archive deposit. The archive DOI fields above are historical source
+declarations; this local gate sweep does not check their resolution or
+source/version identity.</p>
+<p>The earlier software record <code>10.5281/zenodo.21520558</code>
+links to the GitHub v1.7.0 tree and contains its source ZIP, while its
+public metadata says version <code>1.0.0</code>. That metadata mismatch
+is preserved here; it is not evidence of a v1.8.0 deposit. The separate
+historical manuscript archive contains the v1.0.0 PDF and is not the
+current software concept.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1062,7 +1053,8 @@ mjx-speech {
 </tr>
 <tr>
 <td><code>report</code></td>
-<td><code>registry_total: 156</code>, <code>implemented: 156</code>, <code>on_disk_skills: 156</code>, <code>ok: true</code></td>
+<td><code>registry_total: 156</code>, <code>implemented: 156</code>,
+<code>on_disk_skills: 156</code>, <code>ok: true</code></td>
 </tr>
 <tr>
 <td><code>doctor</code></td>
@@ -1082,23 +1074,33 @@ mjx-speech {
 </tr>
 <tr>
 <td><code>uv run pytest --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99</code></td>
-<td><code>1291 passed</code> in <code>103.27s</code>; total coverage <code>99.54%</code> with branch measurement enabled (Python 3.14.8, macOS)</td>
+<td><code>1291 passed</code> in <code>103.27s</code>; total coverage
+<code>99.54%</code> with branch measurement enabled (Python 3.14.8,
+macOS)</td>
 </tr>
 <tr>
 <td>Template Markdown and pre-render validation</td>
-<td>No issues found; no render-blocking pitfalls or undefined citations</td>
+<td>No issues found; no render-blocking pitfalls or undefined
+citations</td>
 </tr>
 <tr>
 <td>Template PDF/HTML render</td>
-<td>Required: all source sections, seven body figures, and resolved references; the PDF includes the title-page cover; both formats retain all 156 catalogue rows; final receipt accompanies the generated artifacts</td>
+<td>Required: all source sections, seven body figures, and resolved
+references; the PDF includes the title-page cover; both formats retain
+all 156 catalogue rows; final receipt accompanies the generated
+artifacts</td>
 </tr>
 <tr>
 <td>PDF content smoke</td>
-<td>Required: References, Supplemental 156-Skill Catalogue, Reference Density, Harness Contract, Evidence Ladder, Skill Worked Examples, Scenario Readiness, expected answers, Quality Dashboard, Release Manifest, and install cover text</td>
+<td>Required: References, Supplemental 156-Skill Catalogue, Reference
+Density, Harness Contract, Evidence Ladder, Skill Worked Examples,
+Scenario Readiness, expected answers, Quality Dashboard, Release
+Manifest, and install cover text</td>
 </tr>
 <tr>
 <td>PDF render log error scan</td>
-<td>Required: no unresolved-reference, missing-character, missing-file, or package-error findings</td>
+<td>Required: no unresolved-reference, missing-character, missing-file,
+or package-error findings</td>
 </tr>
 </tbody>
 </table></div>

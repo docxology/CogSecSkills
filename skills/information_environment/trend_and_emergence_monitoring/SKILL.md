@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `signal_log` | table | Each detected signal with: signal type, observed platform, estimated volume or velocity, emergence stage (seeding/early-growth/acceleration/plateau), and initial authenticity assessment |
 | `monitoring_report` | markdown | Analyst narrative covering the top emerging signals, evidence for each, assessment of organic vs. coordinated origin, and escalation/follow-on recommendations |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

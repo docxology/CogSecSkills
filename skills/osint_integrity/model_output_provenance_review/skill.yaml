@@ -83,6 +83,8 @@ references:
 - 'Bender, E. M., Gebru, T., McMillan-Major, A. & Shmitchell, S. (2021). On the Dangers
   of Stochastic Parrots: Can Language Models Be Too Big? Proceedings of FAccT 2021.
   https://doi.org/10.1145/3442188.3445922'
+- 'Golder, S. A., & Macy, M. W. (2014). Digital Footprints: Opportunities and Challenges
+  for Online Social Research. Annual Review of Sociology, 40, 129-152.'
 defensive_boundary: 'Use Model Output Provenance Review only for defensive OSINT provenance
   work: recognize, assess, document, or defend readers, editors, and decision-makers
   against unsupported model-generated claims. Do not use this skill to manufacture

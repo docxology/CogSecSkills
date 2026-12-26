@@ -51,6 +51,14 @@ outputs:
   description: A structured report mapping observed indicators to established framework
     categories, an aggregate risk rating with rationale, scope and methodology caveats,
     and recommended next steps for the insider threat program or security officer
+- name: evidence_register
+  type: table
+  description: Evidence ledger mapping claims to sources, observations, confidence,
+    and unresolved contradictions.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - National Insider Threat Task Force (NITTF). (2017). Insider Threat Program Maturity
   Framework. Office of the Director of National Intelligence.
@@ -127,6 +135,13 @@ workflow_steps:
     program authorities (no action, enhanced authorized monitoring, referral to security
     officer, initiation of security interview). Note any information gaps that limit
     the assessment.'
+- verbs:
+  - reason
+  - write
+  title: Surface uncertainty and next checks
+  text: Label observations, assumptions, and inferences separately; name the competing
+    explanation most likely to overturn the result and the next discriminating check
+    before delivery.
 anti_criteria:
 - Do not treat this review as a determination of guilt, intent, or culpability — it
   is a risk-level referral tool, not an adjudication

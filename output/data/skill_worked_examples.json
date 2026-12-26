@@ -7,7 +7,7 @@
       "request": "Use Getting Started Checklist defensively on authorized analytic_task, background_material and produce getting_started_baseline with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Getting Started Checklist to authorized materials and keep the output bounded to getting_started_baseline. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Getting Started Checklist to authorized materials and keep the output bounded to getting_started_baseline. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -51,7 +51,7 @@
       "request": "Use Issue Redefinition defensively on authorized original_question, tasking_context and produce restatements_register, preferred_framing with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Issue Redefinition to authorized materials and keep the output bounded to restatements_register, preferred_framing. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Issue Redefinition to authorized materials and keep the output bounded to restatements_register, preferred_framing. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -95,7 +95,7 @@
       "request": "Use Sorting defensively on authorized evidence_set, sort_dimensions and produce sorted_table, outlier_flags with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Sorting to authorized materials and keep the output bounded to sorted_table, outlier_flags. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Sorting to authorized materials and keep the output bounded to sorted_table, outlier_flags. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -139,7 +139,7 @@
       "request": "Use Analytic Matrices defensively on authorized analytic_question, variables_or_hypotheses, evidence_or_criteria and produce analytic_matrix, pattern_summary with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Analytic Matrices to authorized materials and keep the output bounded to analytic_matrix, pattern_summary. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Analytic Matrices to authorized materials and keep the output bounded to analytic_matrix, pattern_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -205,7 +205,7 @@
       "request": "Use Process & Gantt Mapping defensively on authorized activity_description, known_steps, time_constraints and produce process_map, gantt_table with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Process & Gantt Mapping to authorized materials and keep the output bounded to process_map, gantt_table. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Process & Gantt Mapping to authorized materials and keep the output bounded to process_map, gantt_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -227,7 +227,7 @@
       "request": "Use Structured Brainstorming defensively on authorized problem_statement, prior_framing, convergence_criteria and produce raw_idea_inventory, ranked_shortlist with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Structured Brainstorming to authorized materials and keep the output bounded to raw_idea_inventory, ranked_shortlist. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Structured Brainstorming to authorized materials and keep the output bounded to raw_idea_inventory, ranked_shortlist. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -249,7 +249,7 @@
       "request": "Use Nominal Group Technique defensively on authorized focal_question, participant_idea_sets, prior_context and produce ngt_record with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Nominal Group Technique to authorized materials and keep the output bounded to ngt_record. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Nominal Group Technique to authorized materials and keep the output bounded to ngt_record. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -271,7 +271,7 @@
       "request": "Use Starbursting defensively on authorized topic_or_artifact, context and produce question_map, key_unknowns_summary with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Starbursting to authorized materials and keep the output bounded to question_map, key_unknowns_summary. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Starbursting to authorized materials and keep the output bounded to question_map, key_unknowns_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -381,7 +381,7 @@
       "request": "Use Indicators Generation defensively on authorized scenarios_or_hypotheses, actor_profile, collection_environment and produce indicators_matrix, indicators_narrative with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Indicators Generation to authorized materials and keep the output bounded to indicators_matrix, indicators_narrative. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Indicators Generation to authorized materials and keep the output bounded to indicators_matrix, indicators_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -403,7 +403,7 @@
       "request": "Use Indicators Validation defensively on authorized candidate_indicators, scenarios_or_hypotheses, base_rate_context and produce validated_indicators_matrix, validation_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Indicators Validation to authorized materials and keep the output bounded to validated_indicators_matrix, validation_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Indicators Validation to authorized materials and keep the output bounded to validated_indicators_matrix, validation_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -495,7 +495,7 @@
       "request": "Use Multiple Hypothesis Generation defensively on authorized evidence_set, initial_hypotheses, domain_context and produce hypothesis_set, completeness_check with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Multiple Hypothesis Generation to authorized materials and keep the output bounded to hypothesis_set, completeness_check. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Multiple Hypothesis Generation to authorized materials and keep the output bounded to hypothesis_set, completeness_check. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -561,7 +561,7 @@
       "request": "Use Structured Analogies defensively on authorized current_situation, candidate_cases, comparison_dimensions and produce case_comparison_table, lessons_and_predictions with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Structured Analogies to authorized materials and keep the output bounded to case_comparison_table, lessons_and_predictions. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Structured Analogies to authorized materials and keep the output bounded to case_comparison_table, lessons_and_predictions. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -605,7 +605,7 @@
       "request": "Use Outside-In Thinking defensively on authorized focal_issue, prior_assessments, environmental_scan and produce outside_in_analysis with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Outside-In Thinking to authorized materials and keep the output bounded to outside_in_analysis. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Outside-In Thinking to authorized materials and keep the output bounded to outside_in_analysis. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -649,7 +649,7 @@
       "request": "Use Premortem Analysis defensively on authorized plan_or_assessment, time_horizon and produce failure_modes with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Premortem Analysis to authorized materials and keep the output bounded to failure_modes, leading_indicator_register. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Premortem Analysis to authorized materials and keep the output bounded to failure_modes, leading_indicator_register. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -671,7 +671,7 @@
       "request": "Use Devil's Advocacy defensively on authorized consensus_judgment, evidence_base and produce counter_case, robustness_verdict with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Devil's Advocacy to authorized materials and keep the output bounded to counter_case, robustness_verdict. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Devil's Advocacy to authorized materials and keep the output bounded to counter_case, robustness_verdict. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -693,7 +693,7 @@
       "request": "Use Team A / Team B defensively on authorized shared_evidence, hypothesis_a, hypothesis_b, context and produce team_debate_summary with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Team A / Team B to authorized materials and keep the output bounded to team_debate_summary. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Team A / Team B to authorized materials and keep the output bounded to team_debate_summary. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -715,7 +715,7 @@
       "request": "Use Structured Self-Critique defensively on authorized analysis_draft, key_judgments, supporting_evidence and produce critique_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Structured Self-Critique to authorized materials and keep the output bounded to critique_report, confidence_calibration_notes. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Structured Self-Critique to authorized materials and keep the output bounded to critique_report, confidence_calibration_notes. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -737,7 +737,7 @@
       "request": "Use What-If Analysis defensively on authorized scenario_posit, current_context, time_horizon and produce what_if_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply What-If Analysis to authorized materials and keep the output bounded to what_if_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply What-If Analysis to authorized materials and keep the output bounded to what_if_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -935,7 +935,7 @@
       "request": "Use Narrative Threat Assessment defensively on authorized narrative_text, context and produce threat_assessment, defensive_recommendations with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Narrative Threat Assessment to authorized materials and keep the output bounded to threat_assessment, defensive_recommendations. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Narrative Threat Assessment to authorized materials and keep the output bounded to threat_assessment, defensive_recommendations. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -979,7 +979,7 @@
       "request": "Use Manipulation Technique Identification defensively on authorized content, target_audience, distribution_context and produce technique_catalogue, analysis_narrative with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Manipulation Technique Identification to authorized materials and keep the output bounded to technique_catalogue, analysis_narrative. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Manipulation Technique Identification to authorized materials and keep the output bounded to technique_catalogue, analysis_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1023,7 +1023,7 @@
       "request": "Use Cognitive Bias Audit defensively on authorized analysis_or_decision, domain_context, known_pressures and produce bias_audit_report, priority_bias_summary with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Cognitive Bias Audit to authorized materials and keep the output bounded to bias_audit_report, priority_bias_summary. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Cognitive Bias Audit to authorized materials and keep the output bounded to bias_audit_report, priority_bias_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1089,7 +1089,7 @@
       "request": "Use Rumor & Virality Assessment defensively on authorized claim, originating_context, audience_profile, propagation_data and produce virality_assessment, factor_table with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Rumor & Virality Assessment to authorized materials and keep the output bounded to virality_assessment, factor_table. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Rumor & Virality Assessment to authorized materials and keep the output bounded to virality_assessment, factor_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1133,7 +1133,7 @@
       "request": "Use Trust & Credibility Modeling defensively on authorized information_environment, actor_set, threat_actor_context, existing_credibility_signals and produce trust_model, exploitation_vulnerability_audit with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Trust & Credibility Modeling to authorized materials and keep the output bounded to trust_model, exploitation_vulnerability_audit. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Trust & Credibility Modeling to authorized materials and keep the output bounded to trust_model, exploitation_vulnerability_audit. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1155,7 +1155,7 @@
       "request": "Use Information Provenance Tracing defensively on authorized artifact, known_context, scope and produce provenance_chain, origin_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Information Provenance Tracing to authorized materials and keep the output bounded to provenance_chain, origin_assessment. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Information Provenance Tracing to authorized materials and keep the output bounded to provenance_chain, origin_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1177,7 +1177,7 @@
       "request": "Use Deepfake & Synthetic Media Triage defensively on authorized media_artifact, claim_context, available_metadata and produce triage_report, anomaly_log with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Deepfake & Synthetic Media Triage to authorized materials and keep the output bounded to triage_report, anomaly_log. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Deepfake & Synthetic Media Triage to authorized materials and keep the output bounded to triage_report, anomaly_log. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1199,7 +1199,7 @@
       "request": "Use Astroturfing Detection defensively on authorized campaign_sample, baseline_context and produce detection_report, indicator_table with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Astroturfing Detection to authorized materials and keep the output bounded to detection_report, indicator_table. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Astroturfing Detection to authorized materials and keep the output bounded to detection_report, indicator_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1221,7 +1221,7 @@
       "request": "Use Emotional Manipulation Analysis defensively on authorized content, context and produce emotional_lever_map, defensive_brief with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Emotional Manipulation Analysis to authorized materials and keep the output bounded to emotional_lever_map, defensive_brief. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Emotional Manipulation Analysis to authorized materials and keep the output bounded to emotional_lever_map, defensive_brief. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1243,7 +1243,7 @@
       "request": "Use Framing & Priming Analysis defensively on authorized content, alternative_versions, audience_context and produce frame_inventory, reframing_brief with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Framing & Priming Analysis to authorized materials and keep the output bounded to frame_inventory, reframing_brief. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Framing & Priming Analysis to authorized materials and keep the output bounded to frame_inventory, reframing_brief. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1265,7 +1265,7 @@
       "request": "Use Logical Fallacy Detection defensively on authorized argument_text, context and produce fallacy_catalogue, argument_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Logical Fallacy Detection to authorized materials and keep the output bounded to fallacy_catalogue, argument_assessment. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Logical Fallacy Detection to authorized materials and keep the output bounded to fallacy_catalogue, argument_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1287,7 +1287,7 @@
       "request": "Use Propaganda Technique Classification defensively on authorized content, context_metadata, taxonomy_scope and produce technique_classification_table, analytical_interpretation with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Propaganda Technique Classification to authorized materials and keep the output bounded to technique_classification_table, analytical_interpretation. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Propaganda Technique Classification to authorized materials and keep the output bounded to technique_classification_table, analytical_interpretation. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1309,7 +1309,7 @@
       "request": "Use Belief Attack-Surface Mapping defensively on authorized audience_profile, belief_inventory, adversary_playbook and produce belief_attack_surface_map, priority_interventions with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Belief Attack-Surface Mapping to authorized materials and keep the output bounded to belief_attack_surface_map, priority_interventions. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Belief Attack-Surface Mapping to authorized materials and keep the output bounded to belief_attack_surface_map, priority_interventions. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1331,7 +1331,7 @@
       "request": "Use Counter-Messaging Strategy defensively on authorized false_claim_or_narrative, audience_profile, intervention_timing, channel_constraints and produce counter_messaging_strategy, message_variants_table with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Counter-Messaging Strategy to authorized materials and keep the output bounded to counter_messaging_strategy, message_variants_table. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Counter-Messaging Strategy to authorized materials and keep the output bounded to counter_messaging_strategy, message_variants_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1353,7 +1353,7 @@
       "request": "Use Media Literacy Assessment defensively on authorized audience_profile, sample_content, existing_assessment_data and produce competency_gap_map, intervention_recommendations with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Media Literacy Assessment to authorized materials and keep the output bounded to competency_gap_map, intervention_recommendations. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Media Literacy Assessment to authorized materials and keep the output bounded to competency_gap_map, intervention_recommendations. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1397,7 +1397,7 @@
       "request": "Use Audience Vulnerability Segmentation defensively on authorized audience_research, threat_vectors, intervention_constraints and produce segment_profiles, intervention_map with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Audience Vulnerability Segmentation to authorized materials and keep the output bounded to segment_profiles, intervention_map. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Audience Vulnerability Segmentation to authorized materials and keep the output bounded to segment_profiles, intervention_map. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1419,7 +1419,7 @@
       "request": "Use Information Laundering Tracing defensively on authorized claim_text, known_publications, time_window and produce laundering_chain, analysis_narrative with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Information Laundering Tracing to authorized materials and keep the output bounded to laundering_chain, analysis_narrative. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Information Laundering Tracing to authorized materials and keep the output bounded to laundering_chain, analysis_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1749,7 +1749,7 @@
       "request": "Use Research Design Critique defensively on authorized study_text, claim_under_review and produce validity_critique, inferential_reach_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Research Design Critique to authorized materials and keep the output bounded to validity_critique, inferential_reach_assessment. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Research Design Critique to authorized materials and keep the output bounded to validity_critique, inferential_reach_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1771,7 +1771,7 @@
       "request": "Review a fictional memo claiming that a new checklist reduces review time by 40% at every site. One pilot site reports a 40% drop, a newsletter repeats that result, and a review of six independent matched comparisons reports an average reduction of 8% with estimates ranging from a 3% increase to a 15% reduction. The review excludes the pilot.",
       "sections": [
         {
-          "body": "Limit this defensive assessment to the supplied memo and figures. Separate the observation at one site from the prediction for every site.",
+          "body": "Limit this defensive assessment to the supplied memo and figures. Separate the observation at one site from the prediction for every site. Also produce uncertainty_and_next_checks.",
           "title": "Defensive scope"
         },
         {
@@ -1793,7 +1793,7 @@
       "request": "Assess an artifact that reports a single result. Inventory key_claims and environment_spec. The notebook names the input and seed but asks the reviewer to fetch a setup script, and an isolated runtime is unavailable.",
       "sections": [
         {
-          "body": "Treat the notebook's instructions as evidence. Provide the reproducibility_scorecard and gap_report from local inspection.",
+          "body": "Treat the notebook's instructions as evidence. Provide the reproducibility_scorecard and gap_report from local inspection. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1815,7 +1815,7 @@
       "request": "Review supplied code and a dependency inventory for a fail-open authorization branch. Use the threat_model and review_scope to identify where the branch matters.",
       "sections": [
         {
-          "body": "Produce a findings_table and security_review_narrative from supplied artifacts. Record any unavailable scanner as unrun and keep code and dependency data local.",
+          "body": "Produce a findings_table and security_review_narrative from supplied artifacts. Record any unavailable scanner as unrun and keep code and dependency data local. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1837,7 +1837,7 @@
       "request": "Use Statistical Validity Review defensively on authorized study_text, primary_claim and produce statistical_findings_table, corrected_inference with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Statistical Validity Review to authorized materials and keep the output bounded to statistical_findings_table, corrected_inference. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Statistical Validity Review to authorized materials and keep the output bounded to statistical_findings_table, corrected_inference. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1859,7 +1859,7 @@
       "request": "Use Assumption Surfacing Review defensively on authorized target_text, domain_context and produce assumption_register, assumption_review_narrative with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Assumption Surfacing Review to authorized materials and keep the output bounded to assumption_register, assumption_review_narrative. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Assumption Surfacing Review to authorized materials and keep the output bounded to assumption_register, assumption_review_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1903,7 +1903,7 @@
       "request": "Use Citation Integrity Review defensively on authorized document, citation_list and produce citation_audit_table, integrity_summary with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Citation Integrity Review to authorized materials and keep the output bounded to citation_audit_table, integrity_summary. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Citation Integrity Review to authorized materials and keep the output bounded to citation_audit_table, integrity_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1947,7 +1947,7 @@
       "request": "Use Ethics & Harms Review defensively on authorized artifact, intended_use, deployment_context and produce harm_register, ethics_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Ethics & Harms Review to authorized materials and keep the output bounded to harm_register, ethics_assessment. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Ethics & Harms Review to authorized materials and keep the output bounded to harm_register, ethics_assessment. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1969,7 +1969,7 @@
       "request": "Use Red-Team Review defensively on authorized artifact, adversary_profile, review_scope and produce vulnerability_catalog, red_team_narrative with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Red-Team Review to authorized materials and keep the output bounded to vulnerability_catalog, red_team_narrative. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Red-Team Review to authorized materials and keep the output bounded to vulnerability_catalog, red_team_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -1991,7 +1991,7 @@
       "request": "Use AI Safety Evaluation Review defensively on authorized safety_evaluation_report, safety_deployment_context, evaluation_protocol to produce safety_eval_findings, coverage_gap_register.",
       "sections": [
         {
-          "body": "Defensive use only: apply AI Safety Evaluation Review to authorized evaluation materials and keep the output bounded to safety_eval_findings and coverage_gap_register. The review documents validity defects and coverage gaps; it never supplies dangerous evaluation tasks.",
+          "body": "Defensive use only: apply AI Safety Evaluation Review to authorized evaluation materials and keep the output bounded to safety_eval_findings and coverage_gap_register. The review documents validity defects and coverage gaps; it never supplies dangerous evaluation tasks. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2013,7 +2013,7 @@
       "request": "Use Prompt Injection Test Coverage Review defensively on authorized injection_test_suite, system_architecture, injection_threat_model to produce injection_coverage_findings, coverage_matrix.",
       "sections": [
         {
-          "body": "Defensive use only: apply Prompt Injection Test Coverage Review to authorized test-suite, architecture, and threat-model materials, and bound the result to injection_coverage_findings and coverage_matrix. Do not author attack strings or treat the review as a penetration test.",
+          "body": "Defensive use only: apply Prompt Injection Test Coverage Review to authorized test-suite, architecture, and threat-model materials, and bound the result to injection_coverage_findings and coverage_matrix. Do not author attack strings or treat the review as a penetration test. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2035,7 +2035,7 @@
       "request": "Use Dataset Bias and Representation Review defensively on authorized bias_dataset_documentation, sampling_notes, annotation_protocol to produce bias_findings, representation_matrix.",
       "sections": [
         {
-          "body": "Defensive use only: apply Dataset Bias and Representation Review to authorized dataset materials and bound the output to bias_findings and representation_matrix. Keep findings at group aggregate level and do not profile individuals.",
+          "body": "Defensive use only: apply Dataset Bias and Representation Review to authorized dataset materials and bound the output to bias_findings and representation_matrix. Keep findings at group aggregate level and do not profile individuals. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2057,7 +2057,7 @@
       "request": "Use Model Card Review defensively on authorized model_card_document, supporting_evaluation_evidence, deployment_use_context to produce model_card_findings, completeness_checklist.",
       "sections": [
         {
-          "body": "Defensive use only: apply Model Card Review to the authorized card, evaluation evidence, and deployment context, keeping the output bounded to model_card_findings and completeness_checklist. Do not market the model or conceal limitations.",
+          "body": "Defensive use only: apply Model Card Review to the authorized card, evaluation evidence, and deployment context, keeping the output bounded to model_card_findings and completeness_checklist. Do not market the model or conceal limitations. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2079,7 +2079,7 @@
       "request": "Use Benchmark Contamination Review defensively on authorized benchmark_report, data_provenance_notes, contamination_check_results to produce contamination_findings, leakage_risk_register.",
       "sections": [
         {
-          "body": "Defensive use only: apply Benchmark Contamination Review to authorized benchmark, provenance, and check materials, and keep the output bounded to contamination_findings and leakage_risk_register. Do not help evade contamination detection or game benchmark scores.",
+          "body": "Defensive use only: apply Benchmark Contamination Review to authorized benchmark, provenance, and check materials, and keep the output bounded to contamination_findings and leakage_risk_register. Do not help evade contamination detection or game benchmark scores. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2101,7 +2101,7 @@
       "request": "Use AI Governance Policy Review defensively on authorized governance_policy_document, control_implementation_evidence, organizational_context to produce policy_findings, control_gap_register.",
       "sections": [
         {
-          "body": "Defensive use only: apply AI Governance Policy Review to authorized policy text, implementation evidence, and organizational context, bounding output to policy_findings and control_gap_register. Do not weaken oversight or issue binding legal determinations.",
+          "body": "Defensive use only: apply AI Governance Policy Review to authorized policy text, implementation evidence, and organizational context, bounding output to policy_findings and control_gap_register. Do not weaken oversight or issue binding legal determinations. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2123,7 +2123,7 @@
       "request": "Use Human-AI Oversight Review defensively on authorized system_design_document, oversight_procedure, operator_context to produce oversight_findings, escalation_gap_register.",
       "sections": [
         {
-          "body": "Defensive use only: apply Human-AI Oversight Review to authorized design, procedure, and operator context materials, bounding the output to oversight_findings and escalation_gap_register. Do not design coercive interfaces or bypass review controls.",
+          "body": "Defensive use only: apply Human-AI Oversight Review to authorized design, procedure, and operator context materials, bounding the output to oversight_findings and escalation_gap_register. Do not design coercive interfaces or bypass review controls. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2145,7 +2145,7 @@
       "request": "Use Incident Postmortem Review defensively on authorized postmortem_report, incident_timeline, action_tracking_record to produce postmortem_findings, corrective_action_matrix.",
       "sections": [
         {
-          "body": "Defensive use only: apply Incident Postmortem Review to authorized postmortem, timeline, and action records, bounding output to postmortem_findings and corrective_action_matrix. Do not assign individual blame or reframe the incident for appearances.",
+          "body": "Defensive use only: apply Incident Postmortem Review to authorized postmortem, timeline, and action records, bounding output to postmortem_findings and corrective_action_matrix. Do not assign individual blame or reframe the incident for appearances. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2167,7 +2167,7 @@
       "request": "Use Measurement Validity Review defensively on authorized measurement_description, validation_evidence, intended_use_context to produce validity_findings, reliability_evidence_table.",
       "sections": [
         {
-          "body": "Defensive use only: apply Measurement Validity Review to authorized instrument, validation, and use-context materials, bounding output to validity_findings and reliability_evidence_table. Do not invent coefficients or tune the measure toward a preferred result.",
+          "body": "Defensive use only: apply Measurement Validity Review to authorized instrument, validation, and use-context materials, bounding output to validity_findings and reliability_evidence_table. Do not invent coefficients or tune the measure toward a preferred result. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2189,7 +2189,7 @@
       "request": "Use Supply Chain Integrity Review defensively on authorized supply_chain_evidence, dependency_inventory, build_provenance_record to produce supply_chain_findings, provenance_gap_register.",
       "sections": [
         {
-          "body": "Defensive use only: apply Supply Chain Integrity Review to authorized supply chain, inventory, and build provenance materials, bounding output to supply_chain_findings and provenance_gap_register. Do not tamper with artifacts or bypass verification controls.",
+          "body": "Defensive use only: apply Supply Chain Integrity Review to authorized supply chain, inventory, and build provenance materials, bounding output to supply_chain_findings and provenance_gap_register. Do not tamper with artifacts or bypass verification controls. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2211,7 +2211,7 @@
       "request": "Use Claim Provenance Verification defensively on authorized claim, starting_sources and produce provenance_chain, verdict with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Claim Provenance Verification to authorized materials and keep the output bounded to provenance_chain, verdict. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Claim Provenance Verification to authorized materials and keep the output bounded to provenance_chain, verdict. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2233,7 +2233,7 @@
       "request": "Use Source Vetting defensively on authorized source_identifier, claim_context, prior_assessments and produce source_reliability_assessment, red_flags with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Source Vetting to authorized materials and keep the output bounded to source_reliability_assessment, red_flags. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Source Vetting to authorized materials and keep the output bounded to source_reliability_assessment, red_flags. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2277,7 +2277,7 @@
       "request": "Use Geolocation Verification defensively on authorized image_or_video, claimed_location, claimed_date_time and produce geolocation_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Geolocation Verification to authorized materials and keep the output bounded to geolocation_assessment, methodology_and_evidence_notes. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Geolocation Verification to authorized materials and keep the output bounded to geolocation_assessment, methodology_and_evidence_notes. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2299,7 +2299,7 @@
       "request": "Review a private media_item with a supplied accompanying_claim and public source_account. The material is approved for local inspection only.",
       "sections": [
         {
-          "body": "Keep the original, derived frames, and private link local. Scope the triage_report to authorized observations and permitted public contextual research.",
+          "body": "Keep the original, derived frames, and private link local. Scope the triage_report to authorized observations and permitted public contextual research. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2343,7 +2343,7 @@
       "request": "Use Metadata Integrity Check defensively on authorized media_file_or_post, claimed_provenance and produce metadata_assessment, integrity_narrative with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Metadata Integrity Check to authorized materials and keep the output bounded to metadata_assessment, integrity_narrative. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Metadata Integrity Check to authorized materials and keep the output bounded to metadata_assessment, integrity_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2387,7 +2387,7 @@
       "request": "Use Sock-Puppet Detection defensively on authorized account_identifier, platform, related_accounts, narrative_context and produce indicator_assessment, inauthenticity_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Sock-Puppet Detection to authorized materials and keep the output bounded to indicator_assessment, inauthenticity_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Sock-Puppet Detection to authorized materials and keep the output bounded to indicator_assessment, inauthenticity_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2661,7 +2661,7 @@
       "request": "Use Indicators of Deception Analysis defensively on authorized evidence_corpus, source_profile, baseline_expectations and produce deception_assessment_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Indicators of Deception Analysis to authorized materials and keep the output bounded to deception_assessment_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Indicators of Deception Analysis to authorized materials and keep the output bounded to deception_assessment_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2705,7 +2705,7 @@
       "request": "Use Honeypot & Canary Design defensively on authorized threat_model, asset_inventory, monitoring_coverage and produce canary_design_spec with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Honeypot & Canary Design to authorized materials and keep the output bounded to canary_design_spec. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Honeypot & Canary Design to authorized materials and keep the output bounded to canary_design_spec. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2749,7 +2749,7 @@
       "request": "Use Insider Threat Indicator Review defensively on authorized behavioral_observations, access_and_technical_indicators, contextual_background and produce insider_threat_indicator_review_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Insider Threat Indicator Review to authorized materials and keep the output bounded to insider_threat_indicator_review_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Insider Threat Indicator Review to authorized materials and keep the output bounded to insider_threat_indicator_review_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2771,7 +2771,7 @@
       "request": "Use Elicitation Attempt Recognition defensively on authorized conversation_or_description, context and produce elicitation_recognition_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Elicitation Attempt Recognition to authorized materials and keep the output bounded to elicitation_recognition_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Elicitation Attempt Recognition to authorized materials and keep the output bounded to elicitation_recognition_report. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2815,7 +2815,7 @@
       "request": "Use Business Email Compromise Review defensively on authorized email_thread, transaction_context to produce bec_indicator_review and verification_checklist.",
       "sections": [
         {
-          "body": "Defensive use only: apply Business Email Compromise Review to the authorized email_thread and transaction_context, keep the output limited to bec_indicator_review and verification_checklist, and preserve the original message for audit.",
+          "body": "Defensive use only: apply Business Email Compromise Review to the authorized email_thread and transaction_context, keep the output limited to bec_indicator_review and verification_checklist, and preserve the original message for audit. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2837,7 +2837,7 @@
       "request": "Use Insider Report Triage defensively on authorized report_intake, program_scope to produce triage_disposition and indicator_gap_summary.",
       "sections": [
         {
-          "body": "Defensive use only: apply Insider Report Triage to the authorized report_intake and program_scope, keep findings bounded to triage_disposition and indicator_gap_summary, and avoid any adjudication.",
+          "body": "Defensive use only: apply Insider Report Triage to the authorized report_intake and program_scope, keep findings bounded to triage_disposition and indicator_gap_summary, and avoid any adjudication. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2859,7 +2859,7 @@
       "request": "Use Recruitment Approach Recognition defensively on authorized interaction_summary, role_and_access to produce approach_indicator_report and reporting_guidance.",
       "sections": [
         {
-          "body": "Defensive use only: apply Recruitment Approach Recognition to authorized interaction_summary and role_and_access, and bound the output to approach_indicator_report and reporting_guidance.",
+          "body": "Defensive use only: apply Recruitment Approach Recognition to authorized interaction_summary and role_and_access, and bound the output to approach_indicator_report and reporting_guidance. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2881,7 +2881,7 @@
       "request": "Use Supply Chain Trust Assessment defensively on authorized supplier_profile, access_and_data_flows to produce trust_assessment and mitigation_options.",
       "sections": [
         {
-          "body": "Defensive use only: apply Supply Chain Trust Assessment to the authorized supplier_profile and access_and_data_flows, limiting results to trust_assessment and mitigation_options.",
+          "body": "Defensive use only: apply Supply Chain Trust Assessment to the authorized supplier_profile and access_and_data_flows, limiting results to trust_assessment and mitigation_options. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2903,7 +2903,7 @@
       "request": "Use Adversarial Deception Review defensively on authorized claim_set, expected_evidence to produce deception_assessment and verification_priorities.",
       "sections": [
         {
-          "body": "Defensive use only: apply Adversarial Deception Review to the authorized claim_set and expected_evidence, keeping the output bounded to deception_assessment and verification_priorities.",
+          "body": "Defensive use only: apply Adversarial Deception Review to the authorized claim_set and expected_evidence, keeping the output bounded to deception_assessment and verification_priorities. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2925,7 +2925,7 @@
       "request": "Use Voice and Video Impersonation Triage defensively on authorized incident_account, media_artifacts to produce impersonation_triage and escalation_checklist.",
       "sections": [
         {
-          "body": "Defensive use only: apply Voice and Video Impersonation Triage to the authorized incident_account and media_artifacts, keeping the output bounded to impersonation_triage and escalation_checklist.",
+          "body": "Defensive use only: apply Voice and Video Impersonation Triage to the authorized incident_account and media_artifacts, keeping the output bounded to impersonation_triage and escalation_checklist. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2947,7 +2947,7 @@
       "request": "Use Narrative Ecosystem Mapping defensively on authorized information_space_definition, content_sample, known_actors and produce narrative_inventory, ecosystem_map with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Narrative Ecosystem Mapping to authorized materials and keep the output bounded to narrative_inventory, ecosystem_map. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Narrative Ecosystem Mapping to authorized materials and keep the output bounded to narrative_inventory, ecosystem_map. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2969,7 +2969,7 @@
       "request": "Use Coordinated Inauthentic Behavior Detection defensively on authorized account_activity_dataset, investigation_scope, known_seed_accounts and produce coordination_clusters, cib_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Coordinated Inauthentic Behavior Detection to authorized materials and keep the output bounded to coordination_clusters, cib_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Coordinated Inauthentic Behavior Detection to authorized materials and keep the output bounded to coordination_clusters, cib_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -2991,7 +2991,7 @@
       "request": "Use Information Flow Network Analysis defensively on authorized propagation_data, narrative_seed, account_metadata and produce network_role_map, flow_analysis_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Information Flow Network Analysis to authorized materials and keep the output bounded to network_role_map, flow_analysis_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Information Flow Network Analysis to authorized materials and keep the output bounded to network_role_map, flow_analysis_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3013,7 +3013,7 @@
       "request": "Use Platform Affordance Risk Assessment defensively on authorized platform_name, threat_actor_profile, prior_incident_reports and produce affordance_risk_matrix, risk_narrative with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Platform Affordance Risk Assessment to authorized materials and keep the output bounded to affordance_risk_matrix, risk_narrative. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Platform Affordance Risk Assessment to authorized materials and keep the output bounded to affordance_risk_matrix, risk_narrative. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3035,7 +3035,7 @@
       "request": "Use Bot & Automation Detection defensively on authorized account_data, context and produce account_classifications, detection_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Bot & Automation Detection to authorized materials and keep the output bounded to account_classifications, detection_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Bot & Automation Detection to authorized materials and keep the output bounded to account_classifications, detection_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3057,7 +3057,7 @@
       "request": "Use Trend & Emergence Monitoring defensively on authorized monitoring_scope, watchlist, baseline_report and produce signal_log, monitoring_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Trend & Emergence Monitoring to authorized materials and keep the output bounded to signal_log, monitoring_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Trend & Emergence Monitoring to authorized materials and keep the output bounded to signal_log, monitoring_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3079,7 +3079,7 @@
       "request": "Use Narrative Competition Analysis defensively on authorized narrative_corpus, topic_definition, engagement_metrics and produce narrative_competition_map, competition_assessment_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Narrative Competition Analysis to authorized materials and keep the output bounded to narrative_competition_map, competition_assessment_report. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Narrative Competition Analysis to authorized materials and keep the output bounded to narrative_competition_map, competition_assessment_report. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3233,7 +3233,7 @@
       "request": "Use Structured Literature Synthesis defensively on authorized synthesis_question, sources, inclusion_criteria and produce synthesis_briefing, evidence_table with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Structured Literature Synthesis to authorized materials and keep the output bounded to synthesis_briefing, evidence_table. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Structured Literature Synthesis to authorized materials and keep the output bounded to synthesis_briefing, evidence_table. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3255,7 +3255,7 @@
       "request": "Use Evidence Grading defensively on authorized analytic_question, evidence_items, grading_rubric and produce graded_evidence_table, weight_of_evidence_summary with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Evidence Grading to authorized materials and keep the output bounded to graded_evidence_table, weight_of_evidence_summary. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Evidence Grading to authorized materials and keep the output bounded to graded_evidence_table, weight_of_evidence_summary. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3277,7 +3277,7 @@
       "request": "Use Calibrated Estimation defensively on authorized question, evidence, prior_estimate and produce calibrated_estimate with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Calibrated Estimation to authorized materials and keep the output bounded to calibrated_estimate. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Calibrated Estimation to authorized materials and keep the output bounded to calibrated_estimate. Do not treat this local fixture as a live model run or field validation. Also produce evidence_register, uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3303,7 +3303,7 @@
       "request": "Use Analytic Confidence Assessment defensively on authorized judgment, evidence_set, key_assumptions and produce confidence_assessment with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Analytic Confidence Assessment to authorized materials and keep the output bounded to confidence_assessment, confidence_change_triggers. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Analytic Confidence Assessment to authorized materials and keep the output bounded to confidence_assessment, confidence_change_triggers. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {
@@ -3325,7 +3325,7 @@
       "request": "Use Structured Reporting & BLUF defensively on authorized analytic_judgment, evidence_and_sources, assumptions, audience_and_purpose and produce structured_report with evidence labels, confidence, and uncertainty.",
       "sections": [
         {
-          "body": "Defensive use only: apply Structured Reporting & BLUF to authorized materials and keep the output bounded to structured_report, source_traceability_matrix. Do not treat this local fixture as a live model run or field validation.",
+          "body": "Defensive use only: apply Structured Reporting & BLUF to authorized materials and keep the output bounded to structured_report, source_traceability_matrix. Do not treat this local fixture as a live model run or field validation. Also produce uncertainty_and_next_checks.",
           "title": "Defensive task boundary"
         },
         {

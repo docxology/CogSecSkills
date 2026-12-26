@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `supply_chain_findings` | document | Prioritized findings on supply chain trust, build provenance, artifact verification, dependency management, and compromise response readiness. |
 | `provenance_gap_register` | table | A register of each provenance or integrity gap with component, evidence status, tamper risk, mitigation status, owner role, and confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

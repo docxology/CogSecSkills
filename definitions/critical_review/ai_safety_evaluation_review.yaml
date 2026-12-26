@@ -64,6 +64,10 @@ outputs:
   description: A register of uncovered risk domains, unelicited capability or deployment
     contexts, missing controls, and reporting gaps, each with severity and next verification
     step.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Shevlane, T., Farquhar, S., Garfinkel, B., et al. (2023). Model Evaluation for Extreme
   Risks. arXiv:2305.15324. https://arxiv.org/abs/2305.15324
@@ -71,6 +75,8 @@ references:
   AI 100-1. National Institute of Standards and Technology. https://www.nist.gov/itl/ai-risk-management-framework
 - Liang, P., Bommasani, R., Lee, T., et al. (2022). Holistic Evaluation of Language
   Models (HELM). arXiv:2211.09110. https://arxiv.org/abs/2211.09110
+- 'Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University
+  Press.'
 when_to_use:
 - A vendor, lab, or internal team presents a safety evaluation report and you need
   to test whether its conclusions follow from its methods.

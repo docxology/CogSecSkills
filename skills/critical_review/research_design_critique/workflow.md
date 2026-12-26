@@ -14,6 +14,9 @@ Compare the study's stated conclusions to what the design can actually support. 
 ## Step 4 — Produce the critique and narrowed claim (write)
 Write the validity-threat table with columns: dimension, threat name, evidence from study, severity. Then write the inferential reach assessment as a narrative: state what narrower claim the design does support and what caveats a responsible consumer must apply. Flag any threats severe enough to recommend the conclusion be withheld or substantially qualified.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Research Design Critique, bind each validity threat and severity rating to concrete evidence quoted from the study's design and report the narrowest defensible claim that evidence actually supports, distinguishing a merely theoretical threat from one for which the study shows positive evidence of bias.
 - For Research Design Critique, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the validity critique.

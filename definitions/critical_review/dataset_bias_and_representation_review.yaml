@@ -62,6 +62,10 @@ outputs:
   type: matrix
   description: Rows for groups, domains, or segments, columns for expected share,
     observed share, label coverage, known omissions, and coverage confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Gebru, T., Morgenstern, J., Vecchione, B., Wortman Vaughan, J., Wallach, H., Daumé
   III, H., & Crawford, K. (2021). Datasheets for Datasets. Communications of the ACM,

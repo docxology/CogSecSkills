@@ -53,6 +53,7 @@ If a request asks Resilience Metrics Design to increase persuasive impact, explo
 2. **Map resilience dimensions and candidate indicators** — `reason`
 3. **Select, validate, and tier the indicator set** — `reason`
 4. **Author the indicator schema, measurement protocol, and implementation guidance** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

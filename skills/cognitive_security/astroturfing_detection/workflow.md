@@ -14,6 +14,9 @@ Before concluding CIB, rule out organic explanations: viral sharing by real user
 ## Step 4 — Score, tier, and compile report (reason, write)
 Assign each identified cluster a confidence tier (high = multiple independent behavioral indicators; medium = 1-2 indicators with plausible alternatives; low = circumstantial). Write the detection report with: the indicators found per cluster, alternative explanations considered and ruled out, confidence tier, and recommended next steps (platform reporting, additional OSINT, informing relevant stakeholders).
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Astroturfing Detection, bind every flagged cluster and every indicator-table entry to concrete evidence — a specific account record, a timestamp, a content hash, or a cross-platform observation — name the organic explanation it rules out, and label any cluster resting on inference alone as provisional rather than confirmed coordinated inauthentic behavior.
 - For Astroturfing Detection, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the detection report.

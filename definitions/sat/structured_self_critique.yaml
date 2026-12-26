@@ -52,6 +52,10 @@ outputs:
   type: markdown
   description: Claim-by-claim comparison of certainty language against the evidence
     quality and explicit likelihood tiers
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis. 2nd ed. CQ Press. Chapter 8.

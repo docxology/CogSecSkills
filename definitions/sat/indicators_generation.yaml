@@ -53,6 +53,10 @@ outputs:
   type: markdown
   description: explanatory text covering derivation logic, diagnostic distinctions
     among scenarios, and collection priorities
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Heuer, R. J., Jr., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis (2nd ed.). CQ Press/SAGE. Chapter 8, 'Indicators Generation'.
@@ -60,6 +64,8 @@ references:
   Military Intelligence College.'
 - Johnston, R. (2005). Analytic Culture in the U.S. Intelligence Community. Center
   for the Study of Intelligence, CIA.
+- 'US Government. (2009). A Tradecraft Primer: Structured Analytic Techniques for
+  Improving Intelligence Analysis. Center for the Study of Intelligence.'
 when_to_use:
 - when analysts need to monitor for a specific scenario or adversarial course of action
   in advance

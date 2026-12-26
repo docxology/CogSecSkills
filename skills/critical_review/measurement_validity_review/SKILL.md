@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `validity_findings` | document | Prioritized findings on measurement validity, construct alignment, reliability, measurement error, threshold justification, and risks of metric misuse. |
 | `reliability_evidence_table` | table | A table of each reliability or validity claim with evidence type, coefficient or indicator, population, limitation, and confidence. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

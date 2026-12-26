@@ -62,6 +62,10 @@ outputs:
   type: table
   description: A table of each reliability or validity claim with evidence type, coefficient
     or indicator, population, limitation, and confidence.
+- name: uncertainty_and_next_checks
+  type: markdown
+  description: Uncertainty register listing unresolved assumptions, competing explanations,
+    and the next discriminating check.
 references:
 - Cronbach, L. J., & Meehl, P. E. (1955). Construct Validity in Psychological Tests.
   Psychological Bulletin, 52(4), 281–302.

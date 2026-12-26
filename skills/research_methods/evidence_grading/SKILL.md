@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `graded_evidence_table` | table | table with one row per evidence item, columns for quality grade, relevance grade, composite weight, and a brief justification note for each grade |
 | `weight_of_evidence_summary` | markdown | narrative summary of where the body of evidence points, which grades dominate, and what gaps or contradictions exist |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Evidence Grading to cherry-pick sources, fabricate citations, 
 2. **Grade quality for each item** — `reason`
 3. **Grade relevance for each item** — `reason`
 4. **Compute composite weight and summarize** — `reason`, `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

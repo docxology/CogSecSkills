@@ -1603,3 +1603,74 @@ playbooks:
         action: Produce calibrated probability estimates with reference classes.
       - skill: research_methods.probabilistic_forecasting_evaluation
         action: Evaluate probability forecasts with proper scoring, calibration, and sharpness.
+
+  - id: assurance_and_release_review
+    title: Assurance and Release Review
+    group: critical_review
+    summary: Close the assurance loop from reproducibility checks through red-team review to a calibrated report.
+    triggers:
+      - release assurance review
+      - final quality assurance
+      - assurance closure
+      - release readiness review
+    tags:
+      - assurance
+      - reproducibility
+      - release
+    steps:
+      - skill: critical_review.reproducibility_assessment
+        action: Check whether the claimed result can be regenerated and where provenance fails.
+      - skill: critical_review.prompt_injection_test_coverage_review
+        action: Confirm that prompt-injection and adversarial-input tests cover the identified entry points.
+      - skill: critical_review.red_team_review
+        action: Stress the artifact for failure modes, overclaims, and plausible counterarguments.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: Deliver the bottom-line-up-front judgment with explicit confidence and caveats.
+
+  - id: forecast_and_capability_closure
+    title: Forecast and Capability Closure
+    group: research_methods
+    summary: Combine market evidence and capability assessment, then test the resulting judgment before release.
+    triggers:
+      - forecast closure
+      - capability and intent review
+      - prediction evidence closure
+      - calibrated judgment closure
+    tags:
+      - forecasting
+      - capability
+      - report
+    steps:
+      - skill: research_methods.prediction_market_evidence_appraisal
+        action: Appraise market evidence for contract clarity, liquidity, and resolution risk.
+      - skill: sat.capability_and_intent_assessment
+        action: Separate observable capacity from apparent willingness to act.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: Write the key judgment and confidence up front, followed by supporting evidence.
+      - skill: sat.structured_self_critique
+        action: Apply the self-critique checklist to the draft before release.
+      - skill: critical_review.red_team_review
+        action: Adversarially challenge the final judgment and its weakest evidence link.
+
+  - id: exposure_and_transparency_closure
+    title: Exposure and Transparency Closure
+    group: osint_integrity
+    summary: Close an exposure, insider-report, or transparency-review episode with an auditable final report.
+    triggers:
+      - exposure incident closure
+      - transparency review closure
+      - incident reporting closure
+      - public exposure review
+    tags:
+      - incident
+      - transparency
+      - closure
+    steps:
+      - skill: osint_integrity.exposure_incident_triage
+        action: Triage the exposed material and record the immediate harm, scope, and containment needs.
+      - skill: counterintelligence.insider_report_triage
+        action: Route the report into an authorized disposition with severity and investigative handoff.
+      - skill: information_environment.transparency_report_review
+        action: Test the transparency reporting against expected disclosures and omissions.
+      - skill: research_methods.structured_reporting_and_bluf
+        action: Produce the closing report with a clear recommendation and evidence trail.

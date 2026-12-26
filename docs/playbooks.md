@@ -41,7 +41,7 @@ with its 1-based step positions. Each rendered `SKILL.md` also has a
 `## Playbooks` section listing those memberships, and a `## Handoffs` section
 listing deterministic next-step targets from adjacent playbook steps, so a skill
 loaded alone still points back to the workflows and the skills that commonly
-follow it. The handoff graph currently has 232 directed edges across 147 skills,
+follow it. The handoff graph currently has 242 directed edges across all 156 skills,
 including 42 cross-group edges; use `cogsecskills brief` to assemble route
 candidates, playbooks, and handoffs for one request (see [`briefs.md`](briefs.md)).
 

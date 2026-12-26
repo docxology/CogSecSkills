@@ -14,6 +14,9 @@ From the dimension scores, enumerate exploitable attack surfaces. For each, desc
 ## Step 4 — Produce scorecard and roadmap (write)
 Write the posture scorecard as a structured table. Write the attack surface narrative for the top-ranked vulnerabilities. Write the remediation roadmap: for each vulnerability, specify the structural fix, expected posture gain, implementation complexity (low/medium/high), and recommended owner. Sequence recommendations by urgency and dependency.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Epistemic Security Posture Review, bind every dimension score, named attack surface, and remediation item to concrete evidence from a specific organizational document, a stated practice, a stakeholder answer, or a prior incident; where evidence is absent, mark the gap explicitly rather than assume baseline competence.
 - For Epistemic Security Posture Review, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the posture scorecard.

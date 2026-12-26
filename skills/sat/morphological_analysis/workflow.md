@@ -14,6 +14,9 @@ For each surviving combination, assess: (a) current evidential support (supporte
 ## Step 4 — Report findings (write)
 Produce the morphological box as a table, the scenario inventory as an annotated list, and priority findings calling out the most-likely scenario, the most-dangerous scenario, and any collection gap that prevents disambiguation of high-consequence cells.
 
+## Step 5 — Surface uncertainty and next checks (reason, write)
+Label observations, assumptions, and inferences separately; name the competing explanation most likely to overturn the result and the next discriminating check before delivery.
+
 ## Evidence requirements
 - For Morphological Analysis, tie each parameter, each enumerated value, and every pruning decision to concrete evidence from the problem statement and known constraints, recording the ruling-out reason per excluded cell; a combination removed without evidential justification is an unexamined possibility and must be reinstated or its exclusion explicitly defended.
 - For Morphological Analysis, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the morphological box.

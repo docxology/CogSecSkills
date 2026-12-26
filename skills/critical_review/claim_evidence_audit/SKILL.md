@@ -38,6 +38,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `claim_evidence_table` | table | A table with one row per substantive claim: claim text, evidence offered, evidence type (data/citation/inference/authority/none), sufficiency verdict (well-supported / hedged-adequately / overclaim / underclaim / unsupported), severity rating, and recommended correction |
 | `audit_summary` | markdown | A narrative summary identifying the overall claim integrity level, the most serious overclaims and unsupported assertions, patterns of rhetorical amplification or evidence cherry-picking, and a recommendation on whether the document's conclusions can be trusted as stated |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

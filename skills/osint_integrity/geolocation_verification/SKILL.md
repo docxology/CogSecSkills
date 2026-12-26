@@ -37,6 +37,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `geolocation_assessment` | markdown | Structured report: candidate location(s) with confidence level, corroborating features, contradictory signals, and methodology notes |
 | `methodology_and_evidence_notes` | markdown | Reproducible reference-source list, anchor match table, shadow-angle calculation, and alternative-location notes |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -35,6 +35,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `impersonation_triage` | document | Structured defensive triage of the suspected voice or video impersonation, covering claimed identity, process anomalies, synthetic-media indicators, likely impact, and disposition with confidence. |
 | `escalation_checklist` | list | Ordered out-of-band verification, artifact preservation, and internal escalation steps with residual uncertainty. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

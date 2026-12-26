@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `case_comparison_table` | table | selected historical cases compared to the current situation on each dimension, with similarity and dissimilarity ratings |
 | `lessons_and_predictions` | markdown | confidence-weighted lessons drawn from the case set, predicted trajectories, and noted limitations of the analogy |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -40,6 +40,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `findings_table` | table | A table of security findings: finding ID, defect category, location (file/line), severity (critical/high/medium/low/informational), description, exploitability assessment, and recommended remediation |
 | `security_review_narrative` | markdown | A narrative report covering the overall security posture of the reviewed code, the most critical findings, patterns of unsafe behavior (especially silent failures and unsafe fallbacks), dependency risk summary, and a prioritized remediation roadmap |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

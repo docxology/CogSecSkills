@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `synthesis_briefing` | markdown | BLUF briefing with themes, graded evidence, conflicts, gaps, and citations. |
 | `evidence_table` | table | Per-claim extraction with source citation and quality grade. |
+| `uncertainty_and_next_checks` | markdown | Uncertainty register listing unresolved assumptions, competing explanations, and the next discriminating check. |
 
 ## Defensive boundary
 

@@ -54,6 +54,7 @@ If a request asks Cognitive Attack Kill Chain to increase persuasive impact, exp
 2. **Map evidence to kill-chain stages** — `reason`
 3. **Identify disruption points and assess feasibility** — `reason`
 4. **Produce kill-chain map, action plan, and uncertainty log** — `write`
+5. **Surface uncertainty and next checks** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 
