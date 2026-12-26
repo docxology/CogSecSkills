@@ -35,7 +35,13 @@ def _patch_healthy(monkeypatch) -> None:
     monkeypatch.setattr(
         checks,
         "playbook_summary",
-        lambda root: {"count": 20, "groups": 7, "steps": 83},
+        lambda root: {
+            "count": 40,
+            "groups": 7,
+            "steps": 175,
+            "skills": 156,
+            "skills_total": 156,
+        },
     )
     monkeypatch.setattr(checks, "check_scenarios", lambda root: [])
     monkeypatch.setattr(
@@ -81,6 +87,8 @@ def test_run_library_checks_all_pass(tmp_path, monkeypatch):
         "catalogue",
         "manuscript-assets",
     ]
+    playbooks = gates[names.index("playbooks")]
+    assert "156/156 skills covered" in playbooks["detail"]
     scenarios = gates[names.index("scenarios")]
     assert "157 scenarios" in scenarios["detail"]
 

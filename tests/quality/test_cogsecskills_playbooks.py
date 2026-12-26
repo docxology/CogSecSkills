@@ -11,6 +11,7 @@ from cogsecskills.quality.playbooks import (
     load_playbooks,
     match_playbooks,
     playbook_by_id,
+    playbook_coverage,
     playbook_summary,
     playbooks_for_query,
     render_playbook_text,
@@ -89,7 +90,13 @@ def test_load_search_and_summary(tmp_path):
         "analysis_sprint",
     ]
     assert check_playbooks(tmp_path) == []
-    assert playbook_summary(tmp_path) == {"count": 2, "groups": 2, "steps": 6}
+    assert playbook_summary(tmp_path) == {
+        "count": 2,
+        "groups": 2,
+        "steps": 6,
+        "skills": 4,
+        "skills_total": 4,
+    }
     assert playbook_by_id("verify_claim", tmp_path).title == "Verify a Claim"
     assert "verify_claim" in render_playbook_text(playbooks[0])
     matches = match_playbooks("verify a claim", root=tmp_path)
@@ -117,6 +124,31 @@ def test_check_playbooks_reports_invalid_structure(tmp_path):
     assert "lowercase letters" in findings
     assert "unknown group" in findings
     assert "unknown skill" in findings
+
+
+def test_playbook_coverage_reports_uncovered_skills(tmp_path):
+    _write_library(tmp_path)
+    coverage = playbook_coverage(tmp_path)
+    assert coverage["total"] == 4
+    assert coverage["covered"] == 4
+    assert coverage["missing"] == []
+    assert coverage["by_group"]["sat"] == {
+        "total": 1,
+        "covered": 1,
+        "missing": [],
+    }
+
+    path = tmp_path / "registry" / "playbooks.yaml"
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document["playbooks"] = document["playbooks"][:1]
+    path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
+
+    coverage = playbook_coverage(tmp_path)
+    assert coverage["covered"] == 3
+    assert coverage["missing"] == ["sat.ach"]
+    assert coverage["by_group"]["sat"]["missing"] == ["sat.ach"]
+    findings = check_playbooks(tmp_path)
+    assert any("uncovered implemented skills: sat.ach" in item for item in findings)
 
 
 def test_cli_playbooks_list_show_query_json_and_errors(tmp_path, capsys):
@@ -156,6 +188,28 @@ def test_cli_playbooks_list_show_query_json_and_errors(tmp_path, capsys):
 
     assert cli.main(["--root", str(tmp_path), "playbooks", "--id", "missing"]) == 1
     assert "unknown playbook id" in capsys.readouterr().err
+
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--coverage"]) == 0
+    out = capsys.readouterr().out
+    assert "playbook coverage: 4/4 implemented skills" in out
+    assert "sat" in out
+
+    assert (
+        cli.main(
+            [
+                "--root",
+                str(tmp_path),
+                "playbooks",
+                "--coverage",
+                "--format",
+                "json",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["covered"] == 4
+    assert payload["total"] == 4
 
     assert cli.main(["--root", str(tmp_path), "playbooks", "no match here"]) == 1
     assert "no playbook matches" in capsys.readouterr().out
@@ -208,8 +262,8 @@ def test_cli_playbooks_check_text_json_and_failure(tmp_path, capsys):
 
     path = tmp_path / "registry" / "playbooks.yaml"
     path.write_text("playbooks: []\n", encoding="utf-8")
-    assert cli.main(["--root", str(tmp_path), "playbooks", "--check"]) == 0
-    capsys.readouterr()
+    assert cli.main(["--root", str(tmp_path), "playbooks", "--check"]) == 1
+    assert "uncovered implemented skills" in capsys.readouterr().out
     _, findings = __import__(
         "cogsecskills.quality.playbooks", fromlist=["_collect_playbooks"]
     )._collect_playbooks(tmp_path)

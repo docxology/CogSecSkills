@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypedDict
 
 import yaml
 
@@ -22,6 +23,23 @@ MAX_PLAYBOOK_STEPS = 6
 MIN_PLAYBOOK_STEPS = 3
 _PLAYBOOK_ID = re.compile(r"^[a-z][a-z0-9_]+$")
 _TOKEN = re.compile(r"[a-z0-9_]+")
+
+
+class GroupCoverage(TypedDict):
+    """Coverage counters for one skill group."""
+
+    total: int
+    covered: int
+    missing: list[str]
+
+
+class PlaybookCoverage(TypedDict):
+    """Skill coverage achieved by the operational playbook registry."""
+
+    total: int
+    covered: int
+    missing: list[str]
+    by_group: dict[str, GroupCoverage]
 
 
 @dataclass(frozen=True)
@@ -231,16 +249,51 @@ def check_playbooks(root: Path | None = None) -> list[str]:
                 issues.append(
                     f"playbook {playbook.id}: step {index} unknown skill {skill!r}"
                 )
+    if skills:
+        used = {step["skill"] for playbook in playbooks for step in playbook.steps}
+        missing = sorted(skills - used)
+        if missing:
+            issues.append("uncovered implemented skills: " + ", ".join(missing))
     return sorted(set(issues))
+
+
+def playbook_coverage(root: Path | None = None) -> PlaybookCoverage:
+    """Return how many implemented skills appear in at least one playbook."""
+    playbooks = load_playbooks(root)
+    _, skills = _registry_groups_and_skills(root)
+    used = {step["skill"] for playbook in playbooks for step in playbook.steps}
+    covered = len(used & skills)
+    missing = sorted(skills - used)
+    by_group: dict[str, GroupCoverage] = {}
+    for group in sorted({skill.split(".", 1)[0] for skill in skills}):
+        group_skills = sorted(
+            skill for skill in skills if skill.split(".", 1)[0] == group
+        )
+        group_missing = [skill for skill in group_skills if skill not in used]
+        by_group[group] = {
+            "total": len(group_skills),
+            "covered": len(group_skills) - len(group_missing),
+            "missing": group_missing,
+        }
+    return {
+        "total": len(skills),
+        "covered": covered,
+        "missing": missing,
+        "by_group": by_group,
+    }
 
 
 def playbook_summary(root: Path | None = None) -> dict[str, object]:
     playbooks = load_playbooks(root)
     groups = sorted({playbook.group for playbook in playbooks})
+    _, skills = _registry_groups_and_skills(root)
+    used = {step["skill"] for playbook in playbooks for step in playbook.steps}
     return {
         "count": len(playbooks),
         "groups": len(groups),
         "steps": sum(len(playbook.steps) for playbook in playbooks),
+        "skills": len(used & skills),
+        "skills_total": len(skills),
     }
 
 

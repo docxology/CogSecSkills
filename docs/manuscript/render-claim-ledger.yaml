@@ -20,3 +20,6 @@ claims:
   - {claim_id: osint_integrity_search_verbs, value: 12, artifact_path: output/data/quality_dashboard.json}
   - {claim_id: research_methods_search_verbs, value: 8, artifact_path: output/data/quality_dashboard.json}
   - {claim_id: offline_scenario_count, value: 157, artifact_path: output/data/evaluation_readiness.json}
+  - {claim_id: operational_playbook_count, value: 40, artifact_path: registry/playbooks.yaml}
+  - {claim_id: operational_playbook_steps, value: 175, artifact_path: registry/playbooks.yaml}
+  - {claim_id: operational_playbook_skill_coverage, value: 156, artifact_path: registry/playbooks.yaml}

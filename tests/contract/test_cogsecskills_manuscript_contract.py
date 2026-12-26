@@ -459,6 +459,10 @@ def test_manuscript_describes_operational_playbooks():
     assert "registry/playbooks.yaml" in text
     assert "cogsecskills playbooks --check" in text
     assert "cogsecskills playbooks --id" in text
+    assert "cogsecskills playbooks --coverage" in text
+    assert "40 playbooks" in text
+    assert "175 ordered steps" in text
+    assert "all 156 implemented skills" in text
     assert "lexical" in text
     assert "not a learned recommender" in text
     assert "defensive boundary" in text

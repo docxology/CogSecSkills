@@ -11,7 +11,7 @@ Usage::
     python -m cogsecskills report
     python -m cogsecskills route "free text need" [--group G] [--limit N] [--details]
     python -m cogsecskills plan "free text need" [--group G] [--limit N] [--related-limit N] [--format F]
-    python -m cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--format F]
+    python -m cogsecskills playbooks [query] [--group G] [--id ID] [--limit N] [--check|--coverage] [--format F]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
     python -m cogsecskills related <skill-id> [--limit N] [--format F]
     python -m cogsecskills check
@@ -93,6 +93,7 @@ from cogsecskills.quality.playbooks import (
     check_playbooks,
     match_playbooks,
     playbook_by_id,
+    playbook_coverage,
     playbook_summary,
     playbooks_for_query,
     render_playbook_text,
@@ -438,8 +439,26 @@ def _cmd_playbooks(args: argparse.Namespace) -> int:
         print(
             "playbook registry is current: "
             f"{summary['count']} playbooks across {summary['groups']} groups; "
-            f"{summary['steps']} steps"
+            f"{summary['steps']} steps; "
+            f"{summary['skills']}/{summary['skills_total']} skills covered"
         )
+        return 0
+    if getattr(args, "coverage", False):
+        coverage = playbook_coverage(args.root)
+        if args.format == "json":
+            print(json.dumps(coverage, indent=2))
+            return 0
+        print(
+            f"playbook coverage: {coverage['covered']}/{coverage['total']} "
+            "implemented skills"
+        )
+        for group, stats in sorted(coverage["by_group"].items()):
+            print(
+                f"  {group:24} {stats['covered']:3}/{stats['total']:3}  "
+                f"missing {len(stats['missing'])}"
+            )
+        if coverage["missing"]:
+            print("missing: " + ", ".join(coverage["missing"]))
         return 0
     playbook_id = getattr(args, "playbook_id", None)
     if playbook_id:
@@ -1074,6 +1093,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--check",
         action="store_true",
         help="validate the playbook registry against the library",
+    )
+    p_playbooks.add_argument(
+        "--coverage",
+        action="store_true",
+        help="report implemented-skill coverage across playbooks",
     )
     p_playbooks.add_argument(
         "--format",

@@ -4,9 +4,14 @@ Individual skills operate at the granularity of one analytic or defensive
 method. Real work often proceeds as a chain: verify a claim before drafting a
 response, test assumptions before comparing hypotheses, or review a model
 release across documentation, data, evaluation, and governance. The library
-therefore includes a compact authored layer of operational playbooks: deterministic,
+therefore includes an authored layer of operational playbooks: deterministic,
 inspectable sequences of existing skills for recurring defensive tasks. This
 layer adds navigation and sequencing, not new skill substance.
+
+The current registry contains 40 playbooks whose 175 ordered steps reference
+all 156 implemented skills at least once. Coverage is distributed across every
+taxonomy group, so each implemented skill is reachable both through direct
+search and through at least one authored multi-step workflow.
 
 ## Playbook Records and Validation
 
@@ -21,7 +26,8 @@ definition and rendered entry point.
 
 The `cogsecskills playbooks --check` gate verifies that the playbook file is
 well formed, ids are unique and syntactically bounded, every playbook group
-matches the registry, and every step resolves to a registered implemented skill.
+matches the registry, every step resolves to a registered implemented skill,
+and every implemented skill is covered by at least one playbook.
 The composite `cogsecskills check` command includes this gate alongside the
 existing skill, scenario, example, evaluation, dashboard, and manuscript gates.
 A playbook that points at a missing or planned skill is therefore a detectable
@@ -37,6 +43,9 @@ The CLI exposes the authored sequences through one deterministic surface:
 - `cogsecskills playbooks --id <playbook-id>` prints the full ordered steps and
   actions for one playbook; `--format json` returns the same structure for an
   agent workflow.
+- `cogsecskills playbooks --coverage` reports implemented-skill coverage by
+  group and lists any missing skill ids; `--format json` emits the structured
+  coverage payload.
 
 Playbook matching is a lexical navigation heuristic, not a learned recommender
 or an empirical workflow-performance claim. The ranking is reproducible
@@ -55,14 +64,16 @@ uncertainty, privacy, and anti-criteria requirements described for the
 referenced skill. If the evidence for a step is thin, the reader should stop and
 report the gap rather than treating the playbook as an oracle.
 
-Playbooks cover a cross-section of the library: claim verification, election
+Playbooks cover the full implemented library: claim verification, election
 rumor response, prompt-injection auditing, synthetic-media triage, provenance
 investigation, structured analysis, model and benchmark review, evidence
 synthesis, incident postmortem, supply-chain and insider-risk review, platform
 amplification, narrative ecosystem mapping, health claim review, election
-observation, and public AI trust review. The sequences are curated to exercise
-handoffs across groups without changing the skills' individual authority or
-content contracts.
+observation, public AI trust review, and group-complete coverage of cognitive
+security, counterintelligence, critical review, information environment, OSINT
+integrity, research methods, and structured analytic techniques. The sequences
+are curated to exercise handoffs across groups without changing the skills'
+individual authority or content contracts.
 
 ## Provenance and Boundaries
 

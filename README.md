@@ -48,8 +48,10 @@ To connect an agent harness, point it at `skills/<group>/<slug>/SKILL.md`, run
 Each rendered `SKILL.md` is self-contained: it carries inputs/outputs tables, a
 numbered procedure outline, minimum quality gate, anti-criteria, and a
 deterministic `Related skills` section linking up to four related entries.
-For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 20
-operational sequences over those skills; see [`docs/playbooks.md`](docs/playbooks.md).
+For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 40
+operational sequences over those skills, covering the full 156-skill library;
+see [`docs/playbooks.md`](docs/playbooks.md). Use `playbooks --coverage` to see
+per-group coverage.
 The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).
@@ -202,6 +204,7 @@ uv run python -m cogsecskills search "competing hypotheses" --group sat
 uv run python -m cogsecskills route "verify a viral claim before sharing it" --details
 uv run python -m cogsecskills plan "verify a viral claim before sharing it" --related-limit 3
 uv run python -m cogsecskills playbooks "verify a viral claim"
+uv run python -m cogsecskills playbooks --coverage
 uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
 
 # Install native skills for Claude Code, Codex, or Hermes (dry-run first; refuses collisions)
