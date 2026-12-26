@@ -12,6 +12,8 @@ follow semantic versioning.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-24
+
 ### Security
 
 - Added opt-in live-run limits for retained output, inherited environment

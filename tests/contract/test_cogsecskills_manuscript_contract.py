@@ -177,7 +177,7 @@ def test_references_section_is_not_an_author_reminder():
 
 def test_reproducibility_paths_are_portable():
     text = _read(MANUSCRIPT / "05_reproducibility.md")
-    assert "/Users/4d/" not in text
+    assert (str(Path.home()) + "/") not in text
     assert "${PROJECT_ROOT}" in text
     assert "${TEMPLATE_ROOT}" in text
     assert "python -m cogsecskills definitions --write" in text
