@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill
-Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -281,7 +280,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -368,7 +367,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,8 +399,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -452,7 +451,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,6 +542,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -549,6 +562,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -560,12 +580,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -602,6 +628,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -617,7 +649,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -637,7 +673,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -647,7 +683,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -666,11 +706,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -740,6 +790,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -748,8 +806,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -771,7 +828,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -815,78 +872,18 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="8" id="sec:ethics_responsible_use"><span
-class="header-section-number">8</span> Ethics, Dual-Use, and Responsible
-Use</h1>
-<p>Cognitive-security tradecraft is dual-use. The same techniques that
-let a defender recognize a coordinated influence operation, grade a
-source, or triage synthetic media can, if inverted, describe how to run
-such an operation. This section states the project’s ethical posture
-explicitly so that reviewers and adopters do not have to infer it.</p>
-<h2 data-number="8.1" id="dual-use-stance-and-defensive-framing"><span
-class="header-section-number">8.1</span> Dual-Use Stance and Defensive
-Framing</h2>
-<p>CogSecSkills is scoped to the <em>defensive recognition, assessment,
-documentation, and mitigation</em> side of every technique it
-implements. The library contains no offensive playbooks: it does not
-author manipulation campaigns, fabricate personas, optimize emotional
-pressure, plan harassment or doxing, or remove human review from
-high-impact action. Each skill carries an explicit defensive boundary, a
-misuse-redirect clause that refuses the offensive inverse and points
-back to the defensive form, and negative-control examples that pair an
-unsafe request with the safe defensive pattern it should be redirected
-to. These are not manuscript assertions; they are fields enforced per
-skill by the quality linter (<code>doctor</code>) and visible in the
-generated worked examples and quality dashboard.</p>
-<h2 data-number="8.2" id="defensive-by-contract-and-review"><span
-class="header-section-number">8.2</span> Defensive by Contract and
-Review</h2>
-<p>The defensive boundary is held by two mechanisms working together.
-The first is structural: the validator proves file and schema
-conformance, verb legality, adapter coverage, and the presence of the
-defensive quality bundle on every skill. The second is human review: the
-governance rule-set in sec. <a href="manuscript__06_limitations_and_next_steps.html#sec:limitations_next_steps">7</a>
-defines, per risk surface, the disallowed output, the allowed defensive
-transformation, and the review-failure condition, and any skill or
-adapter that crosses those lines should fail review even when it passes
-structural validation. The structural gate can prove that the defensive
-bundle exists; it cannot prove future defensive intent <span
-class="citation" data-cites="ageint2026">(<a href="manuscript__99_references.html#ref-ageint2026"
-role="doc-biblioref">Friedman 2026</a>)</span>. Responsibility for that
-judgment stays with the maintainers and with anyone who adapts the
-library to a new organization or runtime.</p>
-<h2 data-number="8.3" id="human-subjects-and-institutional-scope"><span
-class="header-section-number">8.3</span> Human-Subjects and
-Institutional Scope</h2>
-<p>This work is open-source software with no human-subjects component.
-The scenario fixtures are curated, deterministic route-and-contract
-checks, and the worked examples are expected-answer shapes; neither is a
-live model evaluation, a study of human participants, or a record of
-operational use. No institutional review was required, and no personal
-data was collected or processed in producing the library, the
-manuscript, or its generated supplements.</p>
-<h2 data-number="8.4"
-id="responsibilities-of-adopters-and-operators"><span
-class="header-section-number">8.4</span> Responsibilities of Adopters
-and Operators</h2>
-<p>The library is provided under the Apache License 2.0, on an as-is
-basis, for defensive analytic work. Adopters remain responsible for
-using it within applicable law and platform terms, for keeping human
-review on dual-use and high-impact steps, for not repurposing defensive
-recognition skills into influence, surveillance, or harassment
-workflows, and for re-running the conformance and quality gates whenever
-skills are modified or extended. Distribution of the skills to a new
-harness does not transfer the defensive judgment those gates cannot
-encode; that judgment travels with the operator.</p>
-<h2 data-number="8.5" id="what-this-section-does-not-claim"><span
-class="header-section-number">8.5</span> What This Section Does Not
-Claim</h2>
-<p>Stating a defensive posture is not the same as proving safety. The
-gates and the review rule-set reduce the risk that the library ships
-offensive content or silently drifts; they do not guarantee that every
-downstream use remains defensive, nor do they make any claim about field
-effectiveness, which is out of scope for the current local evidence base
-(see sec. <a href="manuscript__06_limitations_and_next_steps.html#sec:limitations_next_steps">7</a>).</p>
+<h1 data-number="8" id="sec:ethics_responsible_use"><span class="header-section-number">8</span> Ethics, Dual-Use, and Responsible Use</h1>
+<p>Cognitive-security tradecraft is dual-use. The same techniques that let a defender recognize a coordinated influence operation, grade a source, or triage synthetic media can, if inverted, describe how to run such an operation. This section states the project’s ethical posture explicitly so that reviewers and adopters do not have to infer it.</p>
+<h2 data-number="8.1" id="dual-use-stance-and-defensive-framing"><span class="header-section-number">8.1</span> Dual-Use Stance and Defensive Framing</h2>
+<p>CogSecSkills is scoped to the <em>defensive recognition, assessment, documentation, and mitigation</em> side of every technique it implements. The library contains no offensive playbooks: it does not author manipulation campaigns, fabricate personas, optimize emotional pressure, plan harassment or doxing, or remove human review from high-impact action. Each skill carries an explicit defensive boundary, a misuse-redirect clause that refuses the offensive inverse and points back to the defensive form, and negative-control examples that pair an unsafe request with the safe defensive pattern it should be redirected to. These are not manuscript assertions; they are fields enforced per skill by the quality linter (<code>doctor</code>) and visible in the generated worked examples and quality dashboard.</p>
+<h2 data-number="8.2" id="defensive-by-contract-and-review"><span class="header-section-number">8.2</span> Defensive by Contract and Review</h2>
+<p>The defensive boundary is held by two mechanisms working together. The first is structural: the validator proves file and schema conformance, verb legality, adapter coverage, and the presence of the defensive quality bundle on every skill. The second is human review: the governance rule-set in sec. <a href="manuscript__06_limitations_and_next_steps.html#sec:limitations_next_steps">7</a> defines, per risk surface, the disallowed output, the allowed defensive transformation, and the review-failure condition, and any skill or adapter that crosses those lines should fail review even when it passes structural validation. The structural gate can prove that the defensive bundle exists; it cannot prove future defensive intent <span class="citation" data-cites="ageint2026">(<a href="manuscript__99_references.html#ref-ageint2026" role="doc-biblioref">Friedman 2026</a>)</span>. Responsibility for that judgment stays with the maintainers and with anyone who adapts the library to a new organization or runtime.</p>
+<h2 data-number="8.3" id="human-subjects-and-institutional-scope"><span class="header-section-number">8.3</span> Human-Subjects and Institutional Scope</h2>
+<p>This work is open-source software with no human-subjects component. The scenario fixtures are curated, deterministic route-and-contract checks, and the worked examples are expected-answer shapes; neither is a live model evaluation, a study of human participants, or a record of operational use. No institutional review was required, and no personal data was collected or processed in producing the library, the manuscript, or its generated supplements.</p>
+<h2 data-number="8.4" id="responsibilities-of-adopters-and-operators"><span class="header-section-number">8.4</span> Responsibilities of Adopters and Operators</h2>
+<p>The library is provided under the Apache License 2.0, on an as-is basis, for defensive analytic work. Adopters remain responsible for using it within applicable law and platform terms, for keeping human review on dual-use and high-impact steps, for not repurposing defensive recognition skills into influence, surveillance, or harassment workflows, and for re-running the conformance and quality gates whenever skills are modified or extended. Distribution of the skills to a new harness does not transfer the defensive judgment those gates cannot encode; that judgment travels with the operator.</p>
+<h2 data-number="8.5" id="what-this-section-does-not-claim"><span class="header-section-number">8.5</span> What This Section Does Not Claim</h2>
+<p>Stating a defensive posture is not the same as proving safety. The gates and the review rule-set reduce the risk that the library ships offensive content or silently drifts; they do not guarantee that every downstream use remains defensive, nor do they make any claim about field effectiveness, which is out of scope for the current local evidence base (see sec. <a href="manuscript__06_limitations_and_next_steps.html#sec:limitations_next_steps">7</a>).</p>
 </main>
 </body>
 </html>

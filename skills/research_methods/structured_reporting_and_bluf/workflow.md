@@ -14,6 +14,9 @@ Review each claim in the draft body. Every factual assertion must link to a cite
 ## Step 4 — Produce the final structured report (write)
 Write the final report with clearly labeled sections: BLUF, Key Evidence (graded if available), Key Assumptions, Argument, Caveats and Countervailing Evidence, and Implications for the decision audience. Use standardized confidence language throughout. Include a one-line 'What Would Change This Assessment' note at the end.
 
+## Step 5 — Run an audience and traceability review (read, reason)
+Read the report as the decision audience. Confirm that the BLUF is self-sufficient, each body claim has a source or explicit assumption tag, and the caveats state what would change the judgment. Remove detail that does not serve the decision context.
+
 ## Evidence requirements
 - For Structured Reporting & BLUF, ensure every claim in the body is backed by concrete evidence — a cited source or an explicitly stated assumption — so that unlabeled inferences become visible, and verify the BLUF, caveats, and 'what would change this assessment' note all rest on that same traceable evidence rather than unsupported assertion.
 - For Structured Reporting & BLUF, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the structured report.

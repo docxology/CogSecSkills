@@ -14,6 +14,9 @@ Compare at least three independent features against reference data. Check whethe
 ## Step 4 — Produce assessment report (write)
 Write a structured geolocation assessment stating the conclusion first, then listing each anchor feature, its reference source, and its match/mismatch result. Include the shadow-angle verdict, the confidence tier with rationale, and any alternative candidate locations that were considered and ruled out. Record methodology so a second analyst can reproduce it independently.
 
+## Step 5 — Record reproducibility checks and alternative candidates (reason, write)
+Log the exact reference imagery, feature comparison table, and sun-angle inputs used. For any ruled-out candidate location, record the feature that ruled it out so another analyst can audit the search path.
+
 ## Evidence requirements
 - For Geolocation Verification, bind the location fix and every anchor in the assessment to concrete evidence — the specific reference imagery showing the matched terrain, building, or sign, and the sun-angle computation for the claimed date and time — and document each source so a second analyst can reproduce the result, because an undocumented match is an unreproducible assertion, not verified geolocation.
 - For Geolocation Verification, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the geolocation assessment.

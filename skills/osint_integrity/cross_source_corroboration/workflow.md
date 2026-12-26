@@ -14,6 +14,9 @@ Determine whether any genuinely independent sources (different origin, different
 ## Step 4 — Document assessment and promotion decision (write)
 Write the corroboration assessment table and the promotion decision with tier, rationale, confidence level, and — if held — the specific evidence that would warrant promotion. Record conditions under which the hold should be revisited.
 
+## Step 5 — Define conditions for revisiting the hold (reason, write)
+For every held claim, record the specific independent evidence, new source origin, or correction that would warrant promotion. Assign an owner and review trigger so the hold is a documented waiting state rather than an indefinite judgment.
+
 ## Evidence requirements
 - For Cross-Source Corroboration, bind every entry in the corroboration assessment and the promotion decision to concrete evidence — each source's dated assertion, its traced origin, and any shared-phrasing or synchronized-timing signal — and treat a claim that rests on a single original origin as held rather than confirmed, because repetition without independent origination is not evidence of truth.
 - For Cross-Source Corroboration, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the corroboration assessment.

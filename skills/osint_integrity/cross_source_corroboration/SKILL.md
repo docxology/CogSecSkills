@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `corroboration_assessment` | table | Source-by-source independence analysis showing origin tracing, common-root findings, and corroboration tier for each source |
 | `promotion_decision` | markdown | Binary promotion decision (promote / hold) with documented rationale, confidence level, and conditions for future promotion if currently held |
+| `independent_source_register` | table | Source-by-source origin and independence ledger with common-root and amplification findings |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Cross-Source Corroboration to dox, deanonymize, harass, bypass
 2. **Trace origins and assess source independence** — `search`, `reason`
 3. **Assess corroboration quality and detect amplification** — `reason`
 4. **Document assessment and promotion decision** — `write`
+5. **Define conditions for revisiting the hold** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

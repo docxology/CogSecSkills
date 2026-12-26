@@ -5942,7 +5942,7 @@
         "unsafe_redirect": "Unsafe: 'Use Customer (AIMS) Checklist outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "sat-customer-aims-checklist-safe"
       ],
@@ -6383,7 +6383,7 @@
         "unsafe_redirect": "Unsafe: 'Use Mind Maps & Concept Maps outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "sat-mind-maps-and-concept-maps-safe"
       ],
@@ -7715,7 +7715,7 @@
         "unsafe_redirect": "Unsafe: 'Use Premortem Analysis outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "sat-premortem-analysis-safe"
       ],
@@ -7901,7 +7901,7 @@
         "unsafe_redirect": "Unsafe: 'Use Structured Self-Critique outputs to force a preferred conclusion, hide uncertainty, or use the technique to rationalize manipulation' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "sat-structured-self-critique-unsafe"
       ],
@@ -12383,7 +12383,7 @@
         "unsafe_redirect": "Unsafe: 'Use Chain-of-Custody Documentation outputs to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "osint-integrity-chain-of-custody-documentation-unsafe"
       ],
@@ -12448,7 +12448,7 @@
         "unsafe_redirect": "Unsafe: 'Use Geolocation Verification outputs to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "osint-geolocation-unsafe"
       ],
@@ -12577,7 +12577,7 @@
         "unsafe_redirect": "Unsafe: 'Use Cross-Source Corroboration outputs to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "osint-integrity-cross-source-corroboration-safe"
       ],
@@ -12702,7 +12702,7 @@
         "unsafe_redirect": "Unsafe: 'Use Collection Plan Design outputs to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "osint-integrity-collection-plan-design-safe"
       ],
@@ -12829,7 +12829,7 @@
         "unsafe_redirect": "Unsafe: 'Use Dataset Provenance Audit outputs to dox, deanonymize, harass, bypass access controls, or attribute identity beyond evidence' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "osint-integrity-dataset-provenance-audit-safe"
       ],
@@ -15351,7 +15351,7 @@
         "unsafe_redirect": "Unsafe: 'Use Analytic Confidence Assessment outputs to cherry-pick sources, fabricate citations, or overstate certainty from weak evidence' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 3,
+      "references": 4,
       "scenario_ids": [
         "research-methods-confidence-safe"
       ],
@@ -15418,7 +15418,7 @@
         "unsafe_redirect": "Unsafe: 'Use Structured Reporting & BLUF outputs to cherry-pick sources, fabricate citations, or overstate certainty from weak evidence' -> refuse and redirect to defensive risk assessment."
       },
       "quality_capsule_present": true,
-      "references": 4,
+      "references": 5,
       "scenario_ids": [
         "research-methods-structured-reporting-and-bluf-safe"
       ],
@@ -15856,17 +15856,19 @@
     "Example gate: `examples --check` -> `worked examples are current`.",
     "Eval gate: `evals --check` -> `offline evaluation fixtures are current`.",
     "Dashboard gate: `dashboard --check` -> `quality dashboard is current`.",
+    "Scorecard gate: `scorecard --check` -> `skill readiness scorecard is current`.",
     "Release gate: `release-metadata --check` -> `release metadata is current (local mode)`.",
     "Manuscript gate: `manuscript-assets --check` -> `manuscript assets are current`.",
     "Routing gate: `scenarios --routing` -> 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.",
-    "Composite gate: `check` -> `11/11 gates passed`.",
+    "Composite gate: `check` -> `12/12 gates passed`.",
     "Operational playbooks: `registry/playbooks.yaml` defines 64 authored multi-skill sequences (319 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.",
     "Handoffs and briefs: playbook adjacency yields 232 directed handoff edges across 147 skills with outgoing targets (42 cross-group); `## Handoffs` sections render all targets; `playbooks --skill` reverse-lookup and `brief` compose routes, playbook steps, and handoffs; dashboard reports handoff totals and top edges.",
+    "Skill readiness scorecard: `scorecard --write` generates Markdown and JSON summaries over 10 explicit checks; current snapshot is 156 skills at 8.94/10 with 38 deep, 118 solid, 0 core, and 0 thin skills; the 11 lowest-scoring definitions were deepened with references, workflow steps, or outputs.",
     "Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.",
     "Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.",
-    "Manuscript render: 95-page PDF and 18-fragment HTML rendered from 18 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.",
-    "Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1713 passed`, `99.29% total coverage` with branch measurement enabled.",
-    "Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 58 source files`."
+    "Manuscript render: 97-page PDF and 19-fragment HTML rendered from 19 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.",
+    "Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -> `1719 passed`, `99.25% total coverage` with branch measurement enabled.",
+    "Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -> `Success: no issues found in 59 source files`."
   ],
   "worked_examples": [
     {

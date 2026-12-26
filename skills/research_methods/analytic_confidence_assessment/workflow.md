@@ -14,6 +14,9 @@ Combine dimension scores using a conservative rule: overall confidence cannot ex
 ## Step 4 — Write confidence statement (write)
 Produce the confidence assessment: state the tier, provide a one-paragraph justification citing each dimension score, list the two or three conditions that would raise or lower confidence, and note any cognitive biases (availability, anchoring) that may have inflated the initial estimate.
 
+## Step 5 — Document calibration triggers and bias checks (reason, write)
+State the specific observations or source changes that would raise or lower the tier, and record which availability, anchoring, or confirmation cues were considered. Keep the trigger list actionable so a later reader can tell when the confidence label should change.
+
 ## Evidence requirements
 - For Analytic Confidence Assessment, bind each sub-dimension score and the overall tier to concrete evidence — a specific source with its reliability history, an observed corroboration or contradiction, or a named load-bearing assumption — so a second analyst can reproduce the same tier from the same inputs rather than accept an impressionistic rating.
 - For Analytic Confidence Assessment, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the confidence assessment.

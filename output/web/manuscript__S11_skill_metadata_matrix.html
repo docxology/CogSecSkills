@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill
-Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -281,7 +280,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -368,7 +367,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,8 +399,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -452,7 +451,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,6 +542,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -549,6 +562,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -560,12 +580,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -602,6 +628,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -617,7 +649,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -637,7 +673,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -647,7 +683,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -666,11 +706,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -740,6 +790,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -748,8 +806,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -771,7 +828,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -816,14 +873,9 @@ mjx-container[display="true"] {
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <!-- Generated by `python -m cogsecskills manuscript-assets --write`; do not edit by hand. -->
-<h1 data-number="16" id="sec:supplemental_skill_metadata_matrix"><span
-class="header-section-number">16</span> Supplemental Skill Metadata and
-Figure Matrix</h1>
-<p>This generated matrix view summarizes group sizes, tool-verb
-coverage, AGEINT crosswalks, and harness adapter coverage across the
-same skill rows used in the supplemental catalogue.</p>
-<h2 data-number="16.1" id="group-counts"><span
-class="header-section-number">16.1</span> Group Counts</h2>
+<h1 data-number="17" id="sec:supplemental_skill_metadata_matrix"><span class="header-section-number">17</span> Supplemental Skill Metadata and Figure Matrix</h1>
+<p>This generated matrix view summarizes group sizes, tool-verb coverage, AGEINT crosswalks, and harness adapter coverage across the same skill rows used in the supplemental catalogue.</p>
+<h2 data-number="17.1" id="group-counts"><span class="header-section-number">17.1</span> Group Counts</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 30%" />
@@ -875,8 +927,7 @@ class="header-section-number">16.1</span> Group Counts</h2>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="16.2" id="tool-verb-usage-by-group"><span
-class="header-section-number">16.2</span> Tool Verb Usage By Group</h2>
+<h2 data-number="17.2" id="tool-verb-usage-by-group"><span class="header-section-number">17.2</span> Tool Verb Usage By Group</h2>
 \begingroup
 <p>\endgroup</p>
 <div style="overflow-x:auto">
@@ -893,8 +944,7 @@ class="header-section-number">16.2</span> Tool Verb Usage By Group</h2>
 <tr><th scope="row" style="font-weight:normal;text-align:left;vertical-align:top;background:transparent;color:#1d2933"><code style="white-space:normal;overflow-wrap:anywhere">research_methods</code></th><td style="vertical-align:top">11</td><td style="vertical-align:top">8</td><td style="vertical-align:top">11</td><td style="vertical-align:top">0</td><td style="vertical-align:top">11</td><td style="vertical-align:top">1</td><td style="vertical-align:top">0</td><td style="vertical-align:top">0</td></tr>
 </tbody></table></div>
 </div>
-<h2 data-number="16.3" id="ageint-crosswalk"><span
-class="header-section-number">16.3</span> AGEINT Crosswalk</h2>
+<h2 data-number="17.3" id="ageint-crosswalk"><span class="header-section-number">17.3</span> AGEINT Crosswalk</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <thead>
 <tr>
@@ -941,8 +991,7 @@ class="header-section-number">16.3</span> AGEINT Crosswalk</h2>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="16.4" id="harness-coverage"><span
-class="header-section-number">16.4</span> Harness Coverage</h2>
+<h2 data-number="17.4" id="harness-coverage"><span class="header-section-number">17.4</span> Harness Coverage</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <thead>
 <tr>
@@ -965,8 +1014,7 @@ class="header-section-number">16.4</span> Harness Coverage</h2>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="16.5" id="quality-capsule-coverage"><span
-class="header-section-number">16.5</span> Quality Capsule Coverage</h2>
+<h2 data-number="17.5" id="quality-capsule-coverage"><span class="header-section-number">17.5</span> Quality Capsule Coverage</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 42%" />
@@ -975,21 +1023,17 @@ class="header-section-number">16.5</span> Quality Capsule Coverage</h2>
 <thead>
 <tr>
 <th>Capsule field set</th>
-<th style="text-align: right;">Skills with complete generated
-capsule</th>
+<th style="text-align: right;">Skills with complete generated capsule</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>boundary + evidence + confidence + unsafe redirect + safe defensive
-pattern</td>
+<td>boundary + evidence + confidence + unsafe redirect + safe defensive pattern</td>
 <td style="text-align: right;">156</td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="16.6" id="generated-figure-inventory-1"><span
-class="header-section-number">16.6</span> Generated Figure
-Inventory</h2>
+<h2 data-number="17.6" id="generated-figure-inventory-1"><span class="header-section-number">17.6</span> Generated Figure Inventory</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1008,8 +1052,7 @@ Inventory</h2>
 </tr>
 <tr>
 <td><code>../../output/figures/cogsecskills_skill_grid.png</code></td>
-<td>Can the reader scan all registry skills as one compact library
-surface?</td>
+<td>Can the reader scan all registry skills as one compact library surface?</td>
 </tr>
 <tr>
 <td><code>../../output/figures/cogsecskills_verb_heatmap.png</code></td>
@@ -1021,13 +1064,11 @@ surface?</td>
 </tr>
 <tr>
 <td><code>../../output/figures/cogsecskills_plan_build_teach_flow.png</code></td>
-<td>How do plan, build, teach, validation, and manuscript generation fit
-together?</td>
+<td>How do plan, build, teach, validation, and manuscript generation fit together?</td>
 </tr>
 <tr>
 <td><code>../../output/figures/cogsecskills_reference_density.png</code></td>
-<td>Which groups carry the deepest declared source-reference backing per
-skill?</td>
+<td>Which groups carry the deepest declared source-reference backing per skill?</td>
 </tr>
 <tr>
 <td><code>../../output/figures/cogsecskills_harness_contract.png</code></td>
@@ -1035,8 +1076,7 @@ skill?</td>
 </tr>
 <tr>
 <td><code>../../output/figures/cogsecskills_cover_installation.png</code></td>
-<td>How does a reader install CogSecSkills from GitHub into an agent
-harness?</td>
+<td>How does a reader install CogSecSkills from GitHub into an agent harness?</td>
 </tr>
 </tbody>
 </table></div>

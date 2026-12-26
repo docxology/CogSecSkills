@@ -14,6 +14,9 @@ Reconstruct the transformation chain from original collection to the dataset in 
 ## Step 4 — Produce the audit report and use recommendation (write)
 Write the structured provenance audit report covering all findings. State the use/no-use recommendation with specific conditions: if usable, list the limitation disclosures that must accompany any product; if not usable, state what would make it acceptable or what alternative sources should be sought.
 
+## Step 5 — Specify downstream disclosures and re-audit triggers (write, reason)
+Translate audit findings into limitation disclosures for downstream users. Name the changes in ownership, transformations, or collection scope that would require a re-audit before reuse.
+
 ## Evidence requirements
 - For Dataset Provenance Audit, tie every finding in the audit report and each integrity-check result to concrete evidence — the original source publication, the license text, the computed hash and schema-conformance output, and the documented sampling frame — and where documentation is absent, record that absence as a disclosed limitation rather than presenting unverified provenance as established.
 - For Dataset Provenance Audit, label observations, derived features, assumptions, inferences, contradictions, and missing inputs separately before writing the provenance audit report.

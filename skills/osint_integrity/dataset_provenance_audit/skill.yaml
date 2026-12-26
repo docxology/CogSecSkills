@@ -68,6 +68,10 @@ outputs:
   type: table
   description: 'Row-level results of automated integrity checks: hash status, schema
     conformance, duplicate rates, and sampling coverage'
+- name: limitation_disclosures
+  type: markdown
+  description: Plain-language limitations that must accompany any analytic product
+    using the dataset
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -80,6 +84,8 @@ references:
   of FAccT.
 - 'EUROPOL (2020). Internet Organised Crime Threat Assessment: Open Source Intelligence.
   Europol.'
+- ISO/IEC 25012:2008. Software engineering — Software product Quality Requirements
+  and Evaluation (SQuaRE) — Data quality model. International Organization for Standardization.
 defensive_boundary: 'Use Dataset Provenance Audit only for OSINT integrity and source-verification
   defense: recognize, assess, document, or defend source provenance, privacy, chain
   of custody, and public-source accountability. Do not use this skill to dox, deanonymize,

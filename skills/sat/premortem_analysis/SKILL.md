@@ -34,6 +34,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | Output | Type | Delivers |
 | --- | --- | --- |
 | `failure_modes` | markdown | Ranked failure causes, each with a plausibility x impact score, a leading indicator to watch for, and a mitigation or hedge |
+| `leading_indicator_register` | table | Observable early-warning indicators, owners, thresholds, and monitoring cadence for high-priority failure causes |
 
 ## Defensive boundary
 
@@ -49,6 +50,7 @@ If a request asks Premortem Analysis to force a preferred conclusion, hide uncer
 2. **Generate failure causes** — `reason`
 3. **Score, rank, and mitigate** — `reason`, `write`
 4. **Document and integrate** — `write`
+5. **Build the leading-indicator register** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

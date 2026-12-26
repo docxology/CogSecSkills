@@ -19,4 +19,4 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 
 ## Output contract
 
-Return the `skill.yaml` outputs (corroboration_assessment, promotion_decision) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.
+Return the `skill.yaml` outputs (corroboration_assessment, promotion_decision, independent_source_register) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.

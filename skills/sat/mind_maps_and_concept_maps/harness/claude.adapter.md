@@ -18,4 +18,4 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 
 ## Output contract
 
-Return the `skill.yaml` outputs (concept_graph, gap_and_conflict_report) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.
+Return the `skill.yaml` outputs (concept_graph, gap_and_conflict_report, assumption_and_evidence_flags) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.

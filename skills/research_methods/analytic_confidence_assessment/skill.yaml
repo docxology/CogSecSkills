@@ -55,6 +55,10 @@ outputs:
   description: structured report stating the confidence level (high/moderate/low)
     with separate sub-scores for source quality, corroboration, and assumption load,
     plus a plain-language justification
+- name: confidence_change_triggers
+  type: markdown
+  description: Explicit evidence conditions that would raise or lower the confidence
+    tier
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -67,6 +71,8 @@ references:
   Analysis (2nd ed.). CQ Press.
 - 'Tetlock, P. E., & Gardner, D. (2015). Superforecasting: The Art and Science of
   Prediction. Crown.'
+- 'National Research Council (2011). Intelligence Analysis for Tomorrow: Advances
+  from the Behavioral and Social Sciences. National Academies Press.'
 defensive_boundary: 'Use Analytic Confidence Assessment only for research-methods
   and synthesis integrity: recognize, assess, document, or defend reproducibility,
   calibrated confidence, and transparent synthesis. Do not use this skill to cherry-pick

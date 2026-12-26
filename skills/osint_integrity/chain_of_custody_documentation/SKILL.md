@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `custody_log` | table | Structured table of each evidence item with collector, timestamp, tool, hash, and handling events |
 | `integrity_summary` | markdown | Narrative assessment of chain completeness, any gaps or anomalies, and recommendations for remediation |
+| `hash_manifest` | table | Per-artifact SHA-256 manifest that allows third-party verification of collection-time integrity |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Chain-of-Custody Documentation to dox, deanonymize, harass, by
 2. **Compute and record hashes** — `exec`
 3. **Identify gaps and anomalies** — `reason`
 4. **Produce custody log and integrity summary** — `write`
+5. **Document gap remediation decisions** — `reason`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

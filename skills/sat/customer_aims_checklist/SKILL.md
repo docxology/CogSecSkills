@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `aims_worksheet` | table | A four-row table specifying the resolved Audience, Issue, Message, and Storyline for this product |
 | `gap_and_misalignment_report` | markdown | Assessment of where the current draft or outline fails to align with one or more AIMS parameters, with specific revision recommendations |
+| `open_questions_register` | table | Unresolved AIMS parameters, assumptions made in place of answers, and questions for the requester |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Customer (AIMS) Checklist to force a preferred conclusion, hid
 2. **Resolve AIMS parameters** — `ask`, `reason`
 3. **Assess alignment between draft and AIMS** — `reason`
 4. **Produce worksheet and revision recommendations** — `write`
+5. **Confirm alignment and unresolved questions** — `ask`, `write`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

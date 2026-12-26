@@ -62,6 +62,10 @@ outputs:
   type: markdown
   description: Binary promotion decision (promote / hold) with documented rationale,
     confidence level, and conditions for future promotion if currently held
+- name: independent_source_register
+  type: table
+  description: Source-by-source origin and independence ledger with common-root and
+    amplification findings
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -74,6 +78,8 @@ references:
   Draft News.
 - 'Wardle, C. & Derakhshan, H. (2017). Information Disorder: Toward an Interdisciplinary
   Framework. Council of Europe.'
+- 'UNESCO (2019). Journalism, ''Fake News'' & Disinformation: Handbook for Journalism
+  Education and Training. UNESCO.'
 defensive_boundary: 'Use Cross-Source Corroboration only for OSINT integrity and source-verification
   defense: recognize, assess, document, or defend source provenance, privacy, chain
   of custody, and public-source accountability. Do not use this skill to dox, deanonymize,

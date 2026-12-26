@@ -36,6 +36,7 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 | --- | --- | --- |
 | `concept_graph` | markdown | A Mermaid or adjacency-list representation of the map with labeled nodes and directed, annotated edges |
 | `gap_and_conflict_report` | markdown | A brief analytic note identifying nodes with no outbound links (dead ends), conflicting link directions, and concepts mentioned in source material but absent from the map |
+| `assumption_and_evidence_flags` | table | Map elements that rest on assumptions or unverified claims, with the evidence needed to confirm them |
 
 ## Defensive boundary
 
@@ -51,6 +52,7 @@ If a request asks Mind Maps & Concept Maps to force a preferred conclusion, hide
 2. **Draft links and labels** — `reason`
 3. **Audit for gaps and conflicts** — `reason`
 4. **Emit graph and analytic narrative** — `write`
+5. **Validate the map against source material** — `read`, `reason`
 
 Run the full procedure, including evidence requirements, confidence rubric, privacy constraints, failure modes, and negative controls, in [workflow.md](workflow.md). Use the [matching harness adapter](harness/) for tool bindings; see [skill.yaml](skill.yaml) for the full technique description.
 

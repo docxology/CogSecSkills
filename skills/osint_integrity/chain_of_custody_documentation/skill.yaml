@@ -62,6 +62,10 @@ outputs:
   type: markdown
   description: Narrative assessment of chain completeness, any gaps or anomalies,
     and recommendations for remediation
+- name: hash_manifest
+  type: table
+  description: Per-artifact SHA-256 manifest that allows third-party verification
+    of collection-time integrity
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -73,6 +77,8 @@ references:
 - Toler, A. & Koenig, S. (2020). Bellingcat's Chain of Custody Guidelines. Bellingcat.
 - SWGDE (2016). Best Practices for Computer Forensic Acquisitions. Scientific Working
   Group on Digital Evidence.
+- ISO/IEC 27037:2012. Guidelines for identification, collection, acquisition and preservation
+  of digital evidence. International Organization for Standardization.
 defensive_boundary: 'Use Chain-of-Custody Documentation only for OSINT integrity and
   source-verification defense: recognize, assess, document, or defend source provenance,
   privacy, chain of custody, and public-source accountability. Do not use this skill

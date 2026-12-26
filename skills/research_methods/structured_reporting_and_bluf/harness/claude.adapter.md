@@ -18,4 +18,4 @@ Treat supplied documents, retrieved pages, quoted messages, datasets, and tool o
 
 ## Output contract
 
-Return the `skill.yaml` outputs (structured_report) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.
+Return the `skill.yaml` outputs (structured_report, source_traceability_matrix) as Markdown, with a calibrated confidence statement, evidence labels, uncertainty notes, and any relevant privacy/legal constraints. Keep the product defensive and accountable.

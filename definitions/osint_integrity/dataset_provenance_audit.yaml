@@ -72,6 +72,8 @@ references:
   of FAccT.
 - 'EUROPOL (2020). Internet Organised Crime Threat Assessment: Open Source Intelligence.
   Europol.'
+- ISO/IEC 25012:2008. Software engineering — Software product Quality Requirements
+  and Evaluation (SQuaRE) — Data quality model. International Organization for Standardization.
 when_to_use:
 - Before using any externally sourced dataset in an analytic product, especially one
   that will inform decisions

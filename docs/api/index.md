@@ -55,6 +55,7 @@
 - `src/cogsecskills/quality/checks.py` — Composite repository gates for one-command verification.
 - `src/cogsecskills/quality/insights.py` — Intelligent affordances over the skill library.
 - `src/cogsecskills/quality/playbooks.py` — Operational playbooks that compose skills into bounded workflows.
+- `src/cogsecskills/quality/scorecard.py` — Generate and check the deterministic skill readiness scorecard.
 - `src/cogsecskills/quality/validate.py` — Validation gates for the skill library.
 - `src/cogsecskills/runtime/__init__.py` — Opt-in live evaluation: process execution, screening, and reporting.
 - `src/cogsecskills/runtime/models.py` — Typed results for mechanical live-evaluation screening.
@@ -114,6 +115,7 @@
 - `src/cogsecskills/quality/checks.py` — Composite repository gates for one-command verification.
 - `src/cogsecskills/quality/insights.py` — Intelligent affordances over the skill library.
 - `src/cogsecskills/quality/playbooks.py` — Operational playbooks that compose skills into bounded workflows.
+- `src/cogsecskills/quality/scorecard.py` — Generate and check the deterministic skill readiness scorecard.
 - `src/cogsecskills/quality/validate.py` — Validation gates for the skill library.
 - `src/cogsecskills/runtime/__init__.py` — Opt-in live evaluation: process execution, screening, and reporting.
 - `src/cogsecskills/runtime/models.py` — Typed results for mechanical live-evaluation screening.
@@ -328,6 +330,12 @@ Operational playbooks that compose skills into bounded workflows.
 
 Classes: `GroupCoverage`, `PlaybookCoverage`, `Playbook`
 Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `handoffs_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
+
+## `src/cogsecskills/quality/scorecard.py`
+Generate and check the deterministic skill readiness scorecard.
+
+Classes: `ScorecardWriteResult`
+Functions: `build_scorecard`, `scorecard_summary`, `write_scorecard`, `check_scorecard`
 
 ## `src/cogsecskills/quality/validate.py`
 Validation gates for the skill library.
@@ -566,6 +574,12 @@ Operational playbooks that compose skills into bounded workflows.
 
 Classes: `GroupCoverage`, `PlaybookCoverage`, `Playbook`
 Functions: `playbooks_path`, `load_playbooks`, `check_playbooks`, `playbook_coverage`, `playbook_summary`, `playbook_by_id`, `playbooks_for_skill`, `playbooks_for_skill_map`, `handoffs_for_skill_map`, `match_playbooks`, `playbooks_for_query`, `render_playbook_text`
+
+## `src/cogsecskills/quality/scorecard.py`
+Generate and check the deterministic skill readiness scorecard.
+
+Classes: `ScorecardWriteResult`
+Functions: `build_scorecard`, `scorecard_summary`, `write_scorecard`, `check_scorecard`
 
 ## `src/cogsecskills/quality/validate.py`
 Validation gates for the skill library.

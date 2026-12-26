@@ -61,6 +61,10 @@ outputs:
   description: A brief analytic note identifying nodes with no outbound links (dead
     ends), conflicting link directions, and concepts mentioned in source material
     but absent from the map
+- name: assumption_and_evidence_flags
+  type: table
+  description: Map elements that rest on assumptions or unverified claims, with the
+    evidence needed to confirm them
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -72,6 +76,9 @@ references:
 - Buzan, T., & Buzan, B. (1996). The Mind Map Book. BBC Books.
 - Heuer, R. J., & Pherson, R. H. (2014). Structured Analytic Techniques for Intelligence
   Analysis, 2nd ed. CQ Press. Chapter 6.
+- Eppler, M. J. (2006). A Comparison between Concept Maps, Mind Maps, Conceptual Diagrams,
+  and Visual Metaphors as Complementary Tools for Knowledge Construction and Sharing.
+  Information Visualization, 5(3), 202-210.
 defensive_boundary: 'Use Mind Maps & Concept Maps only for structured analytic technique
   support: recognize, assess, document, or defend analytic rigor, alternative hypotheses,
   and calibrated judgment. Do not use this skill to force a preferred conclusion,

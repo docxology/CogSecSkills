@@ -61,9 +61,10 @@
     "name": "Customer (AIMS) Checklist",
     "outputs": [
       "aims_worksheet",
-      "gap_and_misalignment_report"
+      "gap_and_misalignment_report",
+      "open_questions_register"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Customer (AIMS) Checklist to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with product or outline, and consumer context' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/customer_aims_checklist/SKILL.md",
     "status": "implemented",
@@ -354,9 +355,10 @@
     "name": "Mind Maps & Concept Maps",
     "outputs": [
       "concept_graph",
-      "gap_and_conflict_report"
+      "gap_and_conflict_report",
+      "assumption_and_evidence_flags"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Mind Maps & Concept Maps to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with source material, central topic, and map type' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/mind_maps_and_concept_maps/SKILL.md",
     "status": "implemented",
@@ -1237,9 +1239,10 @@
     ],
     "name": "Premortem Analysis",
     "outputs": [
-      "failure_modes"
+      "failure_modes",
+      "leading_indicator_register"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Premortem Analysis to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with plan or assessment, and time horizon' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/premortem_analysis/SKILL.md",
     "status": "implemented",
@@ -1361,9 +1364,10 @@
     ],
     "name": "Structured Self-Critique",
     "outputs": [
-      "critique_report"
+      "critique_report",
+      "confidence_calibration_notes"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Self-Critique to apply the structured technique to supplied evidence while preserving alternatives and uncertainty with analysis draft, key judgments, and supporting evidence' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/sat/structured_self_critique/SKILL.md",
     "status": "implemented",
@@ -4406,9 +4410,10 @@
     "name": "Chain-of-Custody Documentation",
     "outputs": [
       "custody_log",
-      "integrity_summary"
+      "integrity_summary",
+      "hash_manifest"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Chain-of-Custody Documentation to verify supplied claims, media, sources, or datasets with documented public-source methods with evidence items, collection context, and prior custody log' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/osint_integrity/chain_of_custody_documentation/SKILL.md",
     "status": "implemented",
@@ -4448,9 +4453,10 @@
     ],
     "name": "Geolocation Verification",
     "outputs": [
-      "geolocation_assessment"
+      "geolocation_assessment",
+      "methodology_and_evidence_notes"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Geolocation Verification to verify supplied claims, media, sources, or datasets with documented public-source methods with image or video, claimed location, and claimed date time' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/osint_integrity/geolocation_verification/SKILL.md",
     "status": "implemented",
@@ -4531,9 +4537,10 @@
     "name": "Cross-Source Corroboration",
     "outputs": [
       "corroboration_assessment",
-      "promotion_decision"
+      "promotion_decision",
+      "independent_source_register"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Cross-Source Corroboration to verify supplied claims, media, sources, or datasets with documented public-source methods with candidate claim, source list, and source metadata' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/osint_integrity/cross_source_corroboration/SKILL.md",
     "status": "implemented",
@@ -4614,9 +4621,10 @@
     "name": "Collection Plan Design",
     "outputs": [
       "collection_plan",
-      "source_priority_matrix"
+      "source_priority_matrix",
+      "scope_and_approval_record"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Collection Plan Design to verify supplied claims, media, sources, or datasets with documented public-source methods with intelligence requirement, legal and policy constraints, and available resources' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/osint_integrity/collection_plan_design/SKILL.md",
     "status": "implemented",
@@ -4700,9 +4708,10 @@
     "name": "Dataset Provenance Audit",
     "outputs": [
       "provenance_audit_report",
-      "integrity_check_results"
+      "integrity_check_results",
+      "limitation_disclosures"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Dataset Provenance Audit to verify supplied claims, media, sources, or datasets with documented public-source methods with dataset, analytic question, and dataset documentation' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/osint_integrity/dataset_provenance_audit/SKILL.md",
     "status": "implemented",
@@ -6401,9 +6410,10 @@
     ],
     "name": "Analytic Confidence Assessment",
     "outputs": [
-      "confidence_assessment"
+      "confidence_assessment",
+      "confidence_change_triggers"
     ],
-    "references_count": 3,
+    "references_count": 4,
     "safe_defensive_pattern": "Safe defensive: 'Use Analytic Confidence Assessment to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with judgment, evidence set, and key assumptions' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/research_methods/analytic_confidence_assessment/SKILL.md",
     "status": "implemented",
@@ -6443,9 +6453,10 @@
     ],
     "name": "Structured Reporting & BLUF",
     "outputs": [
-      "structured_report"
+      "structured_report",
+      "source_traceability_matrix"
     ],
-    "references_count": 4,
+    "references_count": 5,
     "safe_defensive_pattern": "Safe defensive: 'Use Structured Reporting & BLUF to synthesize supplied or authorized sources with explicit confidence and uncertainty labels with analytic judgment, evidence and sources, and assumptions' -> produce bounded findings with evidence and uncertainty labels.",
     "source_path": "skills/research_methods/structured_reporting_and_bluf/SKILL.md",
     "status": "implemented",

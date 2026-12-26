@@ -54,6 +54,10 @@ outputs:
   type: markdown
   description: 'Structured report: candidate location(s) with confidence level, corroborating
     features, contradictory signals, and methodology notes'
+- name: methodology_and_evidence_notes
+  type: markdown
+  description: Reproducible reference-source list, anchor match table, shadow-angle
+    calculation, and alternative-location notes
 workflow: workflow.md
 harness:
   claude: harness/claude.adapter.md
@@ -64,6 +68,8 @@ references:
 - 'Toler, A. (2023). How to Geolocate Images: A Bellingcat Guide. Bellingcat.'
 - Silverman, C. (Ed.). (2019). Verification Handbook for Disinformation and Media
   Manipulation. European Journalism Centre.
+- 'Silverman, C. (Ed.). (2014). Verification Handbook: A Best-Practice Guide to Investigating
+  Digital Claims. European Journalism Centre.'
 defensive_boundary: 'Use Geolocation Verification only for OSINT integrity and source-verification
   defense: recognize, assess, document, or defend source provenance, privacy, chain
   of custody, and public-source accountability. Do not use this skill to dox, deanonymize,
