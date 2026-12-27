@@ -64,7 +64,7 @@ quality, model behavior, or field effectiveness.
 `output/data/skill_scorecard.json` and the reader-facing
 `docs/skill-scorecard.md`. `cogsecskills scorecard --check` fails if either
 file is missing or stale, and the composite `check` gate includes the
-scorecard alongside the other eleven drift gates. The scorecard reads the same
+scorecard alongside the other twelve drift gates. The scorecard reads the same
 canonical definitions, scenarios, examples, playbooks, and handoff adjacency
 used by the rest of the manuscript.
 

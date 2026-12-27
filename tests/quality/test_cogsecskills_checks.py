@@ -67,6 +67,17 @@ def _patch_healthy(monkeypatch) -> None:
             "bands": {"deep": 32, "solid": 113, "core": 11, "thin": 0},
         },
     )
+    monkeypatch.setattr(checks, "check_graph", lambda root: [])
+    monkeypatch.setattr(
+        checks,
+        "graph_summary",
+        lambda root: {
+            "skills": 156,
+            "edges": 242,
+            "cross_group_edges": 50,
+            "group_edges": 32,
+        },
+    )
     monkeypatch.setattr(checks, "check_release_metadata", lambda root: [])
     monkeypatch.setattr(checks, "check_assets", lambda root: [])
     monkeypatch.setattr(checks, "catalogue_findings", lambda root: [])
@@ -77,10 +88,10 @@ def test_run_library_checks_all_pass(tmp_path, monkeypatch):
     report = run_library_checks(tmp_path)
     assert report.ok
     assert report.failed == ()
-    assert report.passed_count == 12
+    assert report.passed_count == 13
     payload = report.to_dict()
     assert payload["ok"] is True
-    assert payload["passed"] == 12
+    assert payload["passed"] == 13
     assert payload["failed"] == 0
     gates = payload["gates"]
     assert isinstance(gates, list)
@@ -95,6 +106,7 @@ def test_run_library_checks_all_pass(tmp_path, monkeypatch):
         "evals",
         "dashboard",
         "scorecard",
+        "graph",
         "release-metadata",
         "catalogue",
         "manuscript-assets",
@@ -105,6 +117,9 @@ def test_run_library_checks_all_pass(tmp_path, monkeypatch):
     assert "157 scenarios" in scenarios["detail"]
     scorecard = gates[names.index("scorecard")]
     assert "156 skills scored" in scorecard["detail"]
+    graph = gates[names.index("graph")]
+    assert "242 handoff edges" in graph["detail"]
+    assert "50 cross-group" in graph["detail"]
 
 
 def test_run_library_checks_aggregates_failures_and_exceptions(tmp_path, monkeypatch):
@@ -138,6 +153,7 @@ def test_run_library_checks_aggregates_failures_and_exceptions(tmp_path, monkeyp
     monkeypatch.setattr(checks, "check_evals", lambda root: ["bad eval"])
     monkeypatch.setattr(checks, "check_dashboard", lambda root: ["bad dashboard"])
     monkeypatch.setattr(checks, "check_scorecard", lambda root: ["bad scorecard"])
+    monkeypatch.setattr(checks, "check_graph", lambda root: ["bad graph"])
     monkeypatch.setattr(checks, "check_release_metadata", lambda root: ["bad release"])
     monkeypatch.setattr(checks, "check_assets", lambda root: ["bad assets"])
     monkeypatch.setattr(checks, "catalogue_findings", lambda root: ["stale catalogue"])
@@ -155,6 +171,7 @@ def test_run_library_checks_aggregates_failures_and_exceptions(tmp_path, monkeyp
         "evals",
         "dashboard",
         "scorecard",
+        "graph",
         "release-metadata",
         "catalogue",
         "manuscript-assets",
@@ -164,8 +181,10 @@ def test_run_library_checks_aggregates_failures_and_exceptions(tmp_path, monkeyp
     assert failed["definitions"].detail == "1 finding(s)"
     assert failed["playbooks"].detail == "1 finding(s)"
     assert "examples gate failed: kaboom" in failed["examples"].detail
+    assert failed["graph"].detail == "1 finding(s)"
+    assert failed["graph"].findings == ("bad graph",)
     payload = report.to_dict()
-    assert payload["failed"] == 12
+    assert payload["failed"] == 13
     assert payload["passed"] == 0
 
 

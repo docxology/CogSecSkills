@@ -19,9 +19,12 @@ or verification statements.
 | `output/data/skill_worked_examples.json` | Generated machine-readable worked-example snapshot. |
 | `docs/quality-dashboard.md` / `docs/quality-dashboard.html` | Generated Markdown and static HTML dashboard over all 156 skills, quality capsules, scenario coverage, worked-example coverage, harnesses, references, claim-boundary status, playbook/handoff metrics, and verified-state rows. |
 | `docs/briefs.md` | Command and boundary notes for `cogsecskills brief` and the deterministic playbook handoff graph. |
+| `docs/bundles.md` | Command, manifest, determinism, and preflight notes for portable skill bundles. |
+| `docs/skill-graph.md` | Generated handoff graph summary, group Mermaid view, group edge table, and top skill handoffs. |
 | `docs/skill-scorecard.md` | Generated 10-check readiness scorecard over definition depth, coverage, playbooks, and handoffs. |
 | `output/data/quality_dashboard.json` | Generated machine-readable dashboard snapshot used for drift review. |
 | `output/data/skill_scorecard.json` | Generated machine-readable readiness scorecard snapshot used for drift review. |
+| `output/data/skill_graph.json` | Generated machine-readable handoff graph nodes, edges, degrees, and group counts used for drift review. |
 | `docs/claim-boundaries.md` | Reader-facing statement of what local gates prove and do not prove. |
 | `docs/connector-boundaries.md` | Optional OSINT/web connector boundaries before any live connector is wired. |
 | `docs/analyst-output-review.md` | Lightweight rubric for future analyst-output review fixtures. |

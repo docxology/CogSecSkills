@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-source-context-v2",
-  "binding_sha256": "238f9c47b80149e77d8ae82bf3d3777217d6f3db411275c55022bf3b18951a61",
+  "binding_sha256": "2ad160fd82699a5c8113c76e5e108ebbf4b3720603190ecca95abf074fee38bb",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "61657740e23fc039a8059c31984966f5c0c2c7c39c35155c199b2d5034b6538c",
-  "combined_size_bytes": 887365,
+  "combined_sha256": "4ad8e5a0025497862e402a71d0e70ade258730af66f43b72206fc52a7d75c4b3",
+  "combined_size_bytes": 890121,
   "input_root_kind": "source",
   "ordered_inputs": [
     {
@@ -39,8 +39,8 @@
     {
       "ordinal": 6,
       "path": "docs/manuscript/05_reproducibility.md",
-      "sha256": "9f311559495d87c10512c52beb833c41c724e1ba45583566408ea983028bf12e",
-      "size_bytes": 6294
+      "sha256": "e74c04dfa94cc18d213610225a7efcdca011c6a14425f4830058d4162734d982",
+      "size_bytes": 6382
     },
     {
       "ordinal": 7,
@@ -63,8 +63,8 @@
     {
       "ordinal": 10,
       "path": "docs/manuscript/09_ergonomics_and_discovery.md",
-      "sha256": "b063a48dbce8357ab5cec4d4e57eb2df7efc59f4e4efb0816cc74cd49360cde7",
-      "size_bytes": 17162
+      "sha256": "19e8d0606b10cf85411e812d92988151c70725cb929600cbfcad7e6bb1972d1f",
+      "size_bytes": 19077
     },
     {
       "ordinal": 11,
@@ -75,26 +75,26 @@
     {
       "ordinal": 12,
       "path": "docs/manuscript/11_handoffs_and_briefs.md",
-      "sha256": "1cb838cd3af9c0c3e20de1d27dc6511468940f151cc203c623bfc4f438639496",
-      "size_bytes": 3341
+      "sha256": "4c3727680bb89a402fc4f7dfc01cea37f74e61c16dd8b9b29e4cc2b91b71e09e",
+      "size_bytes": 3560
     },
     {
       "ordinal": 13,
       "path": "docs/manuscript/12_skill_readiness_scorecard.md",
-      "sha256": "9f7bfe330987b8df895a7824d7715efa401277d54dd59e64a5a3292ba52da75e",
+      "sha256": "62cb49f5410d9d8bcb16bb5e174d9df8a4b6a4f5c02dc019ea4a6eeb8c63f9a2",
       "size_bytes": 3576
     },
     {
       "ordinal": 14,
       "path": "docs/manuscript/S01_source_surface.md",
-      "sha256": "354037002eab2eb77bbfbefd10e2901a2a2f0bf0c09b29c2238ac1cb9e17c1d0",
-      "size_bytes": 4363
+      "sha256": "df2368c816927acae8b48ac3863eb4a77e20ec57057260aac6a21ea107809053",
+      "size_bytes": 4731
     },
     {
       "ordinal": 15,
       "path": "docs/manuscript/S02_release_manifest.md",
-      "sha256": "0211b4395b91dde42b0092d6a484e3710bef2234ebac4fe56b95795d8d8927be",
-      "size_bytes": 6163
+      "sha256": "5b26cfb389be92f0102ce3ccc51007351bf0d55016d7af7c908ef2dfd46eea4f",
+      "size_bytes": 6329
     },
     {
       "ordinal": 16,
@@ -121,7 +121,7 @@
       "size_bytes": 204
     }
   ],
-  "ordered_inputs_sha256": "676a8b7537adc3e6a3bf145cf8df28099162afec7abf90c45d051b1bc80a8a8e",
+  "ordered_inputs_sha256": "81a013f51e25aff1e0185797f20c0a9723a543fd38372d56a0e4869413121b49",
   "project": "working/CogSecSkills",
   "schema_version": "template-manuscript-composition-v1"
 }

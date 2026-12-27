@@ -283,6 +283,7 @@ def test_release_checklist_and_review_protocol_name_required_gates():
         "evals --check",
         "dashboard --check",
         "scorecard --check",
+        "graph --check",
         "release-metadata --check",
         "manuscript-assets --check",
         "uv run mypy",

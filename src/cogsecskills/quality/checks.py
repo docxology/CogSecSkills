@@ -24,6 +24,7 @@ from cogsecskills.artifacts.scenarios import (
 from cogsecskills.authoring.definitions import check_definitions
 from cogsecskills.core.config import load_config
 from cogsecskills.core.locate import resolve_root
+from cogsecskills.quality.graph import check_graph, graph_summary
 from cogsecskills.quality.insights import (
     doctor,
     render_catalogue_markdown,
@@ -188,6 +189,18 @@ def run_library_checks(root: Path | None = None) -> ChecksReport:
         )
         return _outcome("scorecard", True, detail)
 
+    def _graph() -> GateResult:
+        findings = tuple(check_graph(base))
+        if findings:
+            return _outcome("graph", False, _drift_detail(findings), findings)
+        summary = graph_summary(base)
+        detail = (
+            f"{summary['skills']} skills; {summary['edges']} handoff edges; "
+            f"{summary['cross_group_edges']} cross-group; "
+            f"{summary['group_edges']} group-level edges"
+        )
+        return _outcome("graph", True, detail)
+
     def _catalogue() -> GateResult:
         findings = tuple(catalogue_findings(base))
         return _outcome("catalogue", not findings, _drift_detail(findings), findings)
@@ -214,6 +227,7 @@ def run_library_checks(root: Path | None = None) -> ChecksReport:
         ("evals", _evals),
         ("dashboard", _dashboard),
         ("scorecard", _scorecard),
+        ("graph", _graph),
         ("release-metadata", _release_metadata),
         ("catalogue", _catalogue),
         ("manuscript-assets", _manuscript_assets),

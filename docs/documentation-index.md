@@ -78,6 +78,8 @@ This index lists every Markdown document tracked under `docs/` in this repositor
 | [audit/TEST-10-coverage-gaps-negative-path-tests-missing-registry-config.md](audit/TEST-10-coverage-gaps-negative-path-tests-missing-registry-config.md) | TEST-10: Coverage gaps: negative-path tests missing for registry/config edge interactions exercised only via happy path in live conformance |
 | [audit-remediation-20261018.md](audit-remediation-20261018.md) | Audit remediation, 2026-10-18 |
 | [authoring-skills.md](authoring-skills.md) | Authoring skills |
+| [briefs.md](briefs.md) | Handoffs and Operational Briefs |
+| [bundles.md](bundles.md) | Portable Skill Bundles |
 | [catalogue.md](catalogue.md) | CogSecSkills — Skill Catalogue |
 | [claim-boundaries.md](claim-boundaries.md) | What The Gates Prove |
 | [claude-code-skills.md](claude-code-skills.md) | Installing CogSecSkills As Native Claude Code Skills |
@@ -131,6 +133,7 @@ This index lists every Markdown document tracked under `docs/` in this repositor
 | [repository-standard.md](repository-standard.md) | docxology public-repository standard (v0.1.0) |
 | [review-2026-10-01.md](review-2026-10-01.md) | Repository review and local acceptance — 2026-10-01 |
 | [skill-contract.md](skill-contract.md) | The Skill Conformance Contract |
+| [skill-graph.md](skill-graph.md) | CogSecSkills Skill Handoff Graph |
 | [skill-scorecard.md](skill-scorecard.md) | CogSecSkills Skill Readiness Scorecard |
 | [skill-worked-examples.md](skill-worked-examples.md) | CogSecSkills Skill Worked Examples |
 | [static-evidence-verification.md](static-evidence-verification.md) | Static evidence verification |

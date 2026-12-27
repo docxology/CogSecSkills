@@ -6,6 +6,19 @@ follow semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Added `cogsecskills graph` for deterministic handoff-graph inspection and
+  rendering (text, JSON, Mermaid, DOT), `--group` and `--skill` views, and
+  generated `docs/skill-graph.md` / `output/data/skill_graph.json` artifacts
+  checked by the composite gate.
+- Added `cogsecskills bundle` for deterministic portable zip bundles with
+  `bundle.json` per-file SHA-256 manifests, sorted `skills/<group>/<slug>/`
+  layout, fixed zip metadata, `--dry-run`, `--force`, preflight refusal for
+  symlinks and missing entries, and text/JSON output.
+- Expanded the composite `check` command to thirteen gates by adding
+  `graph --check`; updated docs, verification guidance, and contract tests.
+
 ## [1.10.0] - 2026-12-26
 
 ### Added

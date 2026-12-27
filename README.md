@@ -37,11 +37,15 @@ uv run python -m cogsecskills brief "verify a viral claim before sharing it" --l
 uv run python -m cogsecskills playbooks "verify a viral claim"
 uv run python -m cogsecskills show sat.analysis_of_competing_hypotheses --markdown
 uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
+uv run python -m cogsecskills graph --group sat
 uv run python -m cogsecskills check   # all validation and drift gates
 
 # Install native skills for Claude Code, Codex, or Hermes (preflight first)
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all
+
+# Package rendered skills as a deterministic portable zip for offline sharing
+uv run python -m cogsecskills bundle --dest cogsecskills-bundle.zip --all --dry-run
 ```
 
 To connect an agent harness, point it at `skills/<group>/<slug>/SKILL.md`, run
@@ -52,13 +56,15 @@ numbered procedure outline, minimum quality gate, anti-criteria, a deterministic
 section listing the authored operational sequences that include the skill, and
 a `Handoffs` section giving deterministic next-step handoff targets derived from
 playbook adjacency.
-For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 64
+For recurring multi-step tasks, `cogsecskills playbooks` lists and ranks 67
 operational sequences over those skills, covering the full 156-skill library
 with at least two playbook memberships per skill; see
 [`docs/playbooks.md`](docs/playbooks.md). Use `playbooks --coverage` to see
 per-group coverage, membership depth, cross-group sequencing, and the `Handoff`
 graph; `cogsecskills brief` composes route candidates, matching playbooks, and
-next-step handoffs for one request. See [`docs/briefs.md`](docs/briefs.md).
+next-step handoffs for one request; `cogsecskills graph` renders the same
+242-edge handoff graph in text, JSON, Mermaid, or Graphviz DOT form. See
+[`docs/briefs.md`](docs/briefs.md) and [`docs/skill-graph.md`](docs/skill-graph.md).
 The full command reference is in [Usage](#usage); harness details are in
 [`docs/harness-installation.md`](docs/harness-installation.md) and
 [`docs/harness-cookbook.md`](docs/harness-cookbook.md).
@@ -70,6 +76,12 @@ before writing. It refuses to overwrite an existing folder, file, or symlink.
 Select all skills with `--all`, one group with `--group GROUP`, or individual
 ids with repeated `--skill ID`; use `--dry-run` to preview the plan and
 `--format json` for machine-readable output.
+
+`cogsecskills bundle --dest FILE.zip` packages rendered skill folders into a
+deterministic offline zip containing `bundle.json` (per-file SHA-256 hashes),
+`README.md`, and sorted `skills/<group>/<slug>/` paths. It refuses symlinked
+sources, missing `SKILL.md`, and existing destinations unless `--force` is
+given; see [`docs/bundles.md`](docs/bundles.md).
 
 For discoverable Codex access to all 156 techniques, install the optional
 [Codex gateway](docs/harness-installation.md#discoverable-codex-gateway).
@@ -167,6 +179,9 @@ with Markdown, static HTML, and JSON views.
 readiness scorecard over definition depth, scenario and worked-example
 coverage, playbook participation, and handoff reach, with Markdown and JSON
 views.
+`python -m cogsecskills graph --write` generates a deterministic Markdown and
+JSON handoff graph over playbook adjacency, including group-level and top
+skill-level edge tables.
 `python -m cogsecskills release-metadata --write` generates the local release
 claim matrix and metadata snapshot without publishing, tagging, or archiving.
 Exact git revision, branch, and dirty-state values are observed at command
@@ -224,6 +239,8 @@ uv run python -m cogsecskills playbooks "verify a viral claim"
 uv run python -m cogsecskills playbooks --coverage
 uv run python -m cogsecskills playbooks --skill osint_integrity.claim_provenance_verification
 uv run python -m cogsecskills related sat.analysis_of_competing_hypotheses
+uv run python -m cogsecskills graph --group sat --format mermaid
+uv run python -m cogsecskills graph --skill sat.analysis_of_competing_hypotheses --format dot
 
 # Install native skills for Claude Code, Codex, or Hermes (dry-run first; refuses collisions)
 uv run python -m cogsecskills install --harness claude --dest .claude/skills --all --dry-run
@@ -248,6 +265,7 @@ uv run python -m cogsecskills examples --check
 uv run python -m cogsecskills evals --check
 uv run python -m cogsecskills dashboard --check
 uv run python -m cogsecskills scorecard --check
+uv run python -m cogsecskills graph --check
 uv run python -m cogsecskills release-metadata --check
 uv run python -m cogsecskills catalogue --check
 uv run python -m cogsecskills manuscript-assets --check
@@ -270,6 +288,7 @@ uv run python -m cogsecskills examples --write
 uv run python -m cogsecskills evals --write
 uv run python -m cogsecskills dashboard --write
 uv run python -m cogsecskills scorecard --write
+uv run python -m cogsecskills graph --write
 uv run python -m cogsecskills release-metadata --write
 
 # Regenerate manuscript supplements and figures from the live library
@@ -314,6 +333,8 @@ For the generated quality dashboard, see
 [`docs/quality-dashboard.md`](docs/quality-dashboard.md) and
 [`docs/quality-dashboard.html`](docs/quality-dashboard.html). For the generated
 skill readiness scorecard, see [`docs/skill-scorecard.md`](docs/skill-scorecard.md).
+For the generated skill handoff graph, see [`docs/skill-graph.md`](docs/skill-graph.md).
+For portable skill bundles, see [`docs/bundles.md`](docs/bundles.md).
 Visual style rules
 for generated figures, the cover image, dashboard pages, and manuscript tables
 live in [`DESIGN.md`](docs/DESIGN.md).
