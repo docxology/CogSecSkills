@@ -15,6 +15,8 @@ Usage::
     python -m cogsecskills playbooks [query] [--group G] [--id ID] [--skill SKILL_ID] [--limit N] [--check|--coverage] [--format F]
     python -m cogsecskills search "free text query" [--group G] [--limit N]
     python -m cogsecskills related <skill-id> [--limit N] [--format F]
+    python -m cogsecskills graph [--group G | --skill ID] [--format text|json|mermaid|dot]
+    python -m cogsecskills graph --write|--check
     python -m cogsecskills check
     python -m cogsecskills catalogue --markdown [--output docs/catalogue.md]
     python -m cogsecskills doctor
@@ -30,6 +32,7 @@ Usage::
     python -m cogsecskills author <definition.(json|yaml)>
     python -m cogsecskills author-batch [--keep-defs]
     python -m cogsecskills install --harness {claude,codex,hermes} --dest DIR (--all | --group GROUP | --skill ID [--skill ID ...]) [--dry-run] [--format F]
+    python -m cogsecskills bundle --dest FILE.zip (--all | --group GROUP | --skill ID [--skill ID ...]) [--dry-run] [--force] [--format F]
     python -m cogsecskills eval-live --harness H [--scenario ID] [--mode M]
     python -m cogsecskills export
     python -m cogsecskills stats
@@ -63,6 +66,7 @@ from cogsecskills.authoring.author import (
     load_definition_file,
     render_definition,
 )
+from cogsecskills.authoring.bundle import create_bundle, render_bundle_text
 from cogsecskills.authoring.definitions import (
     check_definitions,
     load_definitions,
@@ -87,6 +91,15 @@ from cogsecskills.quality.briefs import (
     render_brief_text,
 )
 from cogsecskills.quality.checks import run_library_checks
+from cogsecskills.quality.graph import (
+    build_graph,
+    check_graph,
+    render_graph_dot,
+    render_graph_mermaid,
+    render_graph_text,
+    select_graph,
+    write_graph,
+)
 from cogsecskills.quality.insights import (
     DEFAULT_ROUTE_LIMIT,
     DEFAULT_SEARCH_LIMIT,
@@ -449,6 +462,58 @@ def _cmd_brief(args: argparse.Namespace) -> int:
     print(render_brief_text(brief))
     if not brief["seeds"] and not brief["playbooks"]:
         return 1
+    return 0
+
+
+def _cmd_graph(args: argparse.Namespace) -> int:
+    if args.write:
+        result = write_graph(args.root)
+        print(
+            "wrote skill handoff graph: "
+            f"{result['skills']} skills, {result['edges']} edges, "
+            f"{result['cross_group_edges']} cross-group, "
+            f"{result['markdown']}, {result['data']}"
+        )
+        return 0
+    if args.check:
+        findings = check_graph(args.root)
+        if findings:
+            for finding in findings:
+                print(f"GRAPH  {finding}")
+            print(f"\n{len(findings)} graph issue(s)")
+            return 1
+        print("skill handoff graph is current")
+        return 0
+    view = select_graph(
+        build_graph(args.root),
+        group=getattr(args, "group", None),
+        skill=getattr(args, "skill", None),
+    )
+    if args.format == "json":
+        print(json.dumps(view, indent=2))
+    elif args.format == "mermaid":
+        print(render_graph_mermaid(view))
+    elif args.format == "dot":
+        print(render_graph_dot(view))
+    else:
+        print(render_graph_text(view))
+    return 0
+
+
+def _cmd_bundle(args: argparse.Namespace) -> int:
+    result = create_bundle(
+        args.dest,
+        root=args.root,
+        all_skills=args.all,
+        group=args.group,
+        skill_ids=args.skills,
+        dry_run=args.dry_run,
+        overwrite=args.force,
+    )
+    if args.format == "json":
+        print(json.dumps(result.to_dict(), indent=2))
+    else:
+        print(render_bundle_text(result))
     return 0
 
 
@@ -1145,6 +1210,51 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_install.set_defaults(func=_cmd_install)
 
+    p_bundle = sub.add_parser(
+        "bundle",
+        help="package rendered skills into a deterministic portable zip bundle",
+    )
+    p_bundle.add_argument(
+        "--dest",
+        required=True,
+        type=Path,
+        help="destination zip file path",
+    )
+    bundle_selector = p_bundle.add_mutually_exclusive_group(required=True)
+    bundle_selector.add_argument(
+        "--all",
+        action="store_true",
+        help="bundle every implemented on-disk skill",
+    )
+    bundle_selector.add_argument(
+        "--group",
+        help="bundle every implemented skill in one group",
+    )
+    bundle_selector.add_argument(
+        "--skill",
+        action="append",
+        dest="skills",
+        metavar="ID",
+        help="skill id to bundle (repeatable)",
+    )
+    p_bundle.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="preflight and report the bundle plan without writing a zip",
+    )
+    p_bundle.add_argument(
+        "--force",
+        action="store_true",
+        help="replace an existing destination zip file",
+    )
+    p_bundle.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_bundle.set_defaults(func=_cmd_bundle)
+
     p_route = sub.add_parser("route", help="rank skills matching a free-text need")
     p_route.add_argument("query")
     p_route.add_argument(
@@ -1273,6 +1383,34 @@ def build_parser() -> argparse.ArgumentParser:
         help="output format (default: text)",
     )
     p_related.set_defaults(func=_cmd_related)
+
+    p_graph = sub.add_parser(
+        "graph",
+        help="inspect or render the deterministic skill handoff graph",
+    )
+    graph_mode = p_graph.add_mutually_exclusive_group()
+    graph_mode.add_argument(
+        "--write",
+        action="store_true",
+        help="write generated graph Markdown and JSON artifacts",
+    )
+    graph_mode.add_argument(
+        "--check",
+        action="store_true",
+        help="fail if generated graph files are missing or stale",
+    )
+    graph_scope = p_graph.add_mutually_exclusive_group()
+    graph_scope.add_argument("--group", help="show edges involving one group")
+    graph_scope.add_argument(
+        "--skill", help="show one skill's incoming and outgoing edges"
+    )
+    p_graph.add_argument(
+        "--format",
+        choices=("text", "json", "mermaid", "dot"),
+        default="text",
+        help="output format (default: text)",
+    )
+    p_graph.set_defaults(func=_cmd_graph)
 
     p_check = sub.add_parser(
         "check", help="run every repository validation and generated-file gate"
