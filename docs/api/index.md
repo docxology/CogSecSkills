@@ -31,6 +31,7 @@
 - `src/cogsecskills/artifacts/text_outputs.py` — Shared deterministic text artifact writing and drift diagnostics.
 - `src/cogsecskills/authoring/__init__.py` — cogsecskills.authoring subpackage.
 - `src/cogsecskills/authoring/author.py` — Deterministic authoring: render a full skill folder from a structured definition.
+- `src/cogsecskills/authoring/bundle.py` — Create deterministic portable zip bundles of rendered skills.
 - `src/cogsecskills/authoring/definitions.py` — Canonical skill-definition source layer.
 - `src/cogsecskills/authoring/install.py` — Install rendered skills into a harness-native skill directory.
 - `src/cogsecskills/authoring/relations.py` — Deterministic cross-skill relation scoring for rendered SKILL.md navigation.
@@ -53,6 +54,7 @@
 - `src/cogsecskills/quality/__init__.py` — cogsecskills.quality subpackage.
 - `src/cogsecskills/quality/briefs.py` — Assemble deterministic operational briefs from routes, playbooks, and handoffs.
 - `src/cogsecskills/quality/checks.py` — Composite repository gates for one-command verification.
+- `src/cogsecskills/quality/graph.py` — Inspect and render the deterministic skill handoff graph.
 - `src/cogsecskills/quality/insights.py` — Intelligent affordances over the skill library.
 - `src/cogsecskills/quality/playbooks.py` — Operational playbooks that compose skills into bounded workflows.
 - `src/cogsecskills/quality/scorecard.py` — Generate and check the deterministic skill readiness scorecard.
@@ -91,6 +93,7 @@
 - `src/cogsecskills/artifacts/text_outputs.py` — Shared deterministic text artifact writing and drift diagnostics.
 - `src/cogsecskills/authoring/__init__.py` — cogsecskills.authoring subpackage.
 - `src/cogsecskills/authoring/author.py` — Deterministic authoring: render a full skill folder from a structured definition.
+- `src/cogsecskills/authoring/bundle.py` — Create deterministic portable zip bundles of rendered skills.
 - `src/cogsecskills/authoring/definitions.py` — Canonical skill-definition source layer.
 - `src/cogsecskills/authoring/install.py` — Install rendered skills into a harness-native skill directory.
 - `src/cogsecskills/authoring/relations.py` — Deterministic cross-skill relation scoring for rendered SKILL.md navigation.
@@ -113,6 +116,7 @@
 - `src/cogsecskills/quality/__init__.py` — cogsecskills.quality subpackage.
 - `src/cogsecskills/quality/briefs.py` — Assemble deterministic operational briefs from routes, playbooks, and handoffs.
 - `src/cogsecskills/quality/checks.py` — Composite repository gates for one-command verification.
+- `src/cogsecskills/quality/graph.py` — Inspect and render the deterministic skill handoff graph.
 - `src/cogsecskills/quality/insights.py` — Intelligent affordances over the skill library.
 - `src/cogsecskills/quality/playbooks.py` — Operational playbooks that compose skills into bounded workflows.
 - `src/cogsecskills/quality/scorecard.py` — Generate and check the deterministic skill readiness scorecard.
@@ -212,6 +216,12 @@ Deterministic authoring: render a full skill folder from a structured definition
 
 Classes: `AuthorError`
 Functions: `load_definition_file`, `default_quality_fields`, `quality_fields`, `render_definition`, `rendered_definition_files`, `promote_to_implemented`, `author_batch`
+
+## `src/cogsecskills/authoring/bundle.py`
+Create deterministic portable zip bundles of rendered skills.
+
+Classes: `BundleSkill`, `BundleResult`
+Functions: `create_bundle`, `render_bundle_text`
 
 ## `src/cogsecskills/authoring/definitions.py`
 Canonical skill-definition source layer.
@@ -318,6 +328,12 @@ Composite repository gates for one-command verification.
 
 Classes: `GateResult`, `ChecksReport`
 Functions: `catalogue_findings`, `run_library_checks`
+
+## `src/cogsecskills/quality/graph.py`
+Inspect and render the deterministic skill handoff graph.
+
+Classes: `GraphWriteResult`
+Functions: `build_graph`, `graph_summary`, `select_graph`, `render_graph_text`, `render_graph_mermaid`, `render_graph_dot`, `write_graph`, `check_graph`
 
 ## `src/cogsecskills/quality/insights.py`
 Intelligent affordances over the skill library.
@@ -457,6 +473,12 @@ Deterministic authoring: render a full skill folder from a structured definition
 Classes: `AuthorError`
 Functions: `load_definition_file`, `default_quality_fields`, `quality_fields`, `render_definition`, `rendered_definition_files`, `promote_to_implemented`, `author_batch`
 
+## `src/cogsecskills/authoring/bundle.py`
+Create deterministic portable zip bundles of rendered skills.
+
+Classes: `BundleSkill`, `BundleResult`
+Functions: `create_bundle`, `render_bundle_text`
+
 ## `src/cogsecskills/authoring/definitions.py`
 Canonical skill-definition source layer.
 
@@ -562,6 +584,12 @@ Composite repository gates for one-command verification.
 
 Classes: `GateResult`, `ChecksReport`
 Functions: `catalogue_findings`, `run_library_checks`
+
+## `src/cogsecskills/quality/graph.py`
+Inspect and render the deterministic skill handoff graph.
+
+Classes: `GraphWriteResult`
+Functions: `build_graph`, `graph_summary`, `select_graph`, `render_graph_text`, `render_graph_mermaid`, `render_graph_dot`, `write_graph`, `check_graph`
 
 ## `src/cogsecskills/quality/insights.py`
 Intelligent affordances over the skill library.
