@@ -24,6 +24,7 @@ uv run --no-sync pytest -n auto --cov=cogsecskills --cov-report=term-missing --c
 | Library doctor | `uv run python -m cogsecskills doctor` |
 | Manuscript assets check | `uv run python -m cogsecskills manuscript-assets --check` |
 | Skill readiness scorecard | `uv run python -m cogsecskills scorecard --check` |
+| Skill handoff graph | `uv run python -m cogsecskills graph --check` |
 | Lint and types (CI) | `uv run --no-sync ruff check src tests scripts && uv run --no-sync mypy` |
 
 ## Public-repository standard checks

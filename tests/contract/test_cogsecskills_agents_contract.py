@@ -77,6 +77,7 @@ def test_agents_hierarchy_exists_and_names_local_boundaries():
         ),
         "docs/AGENTS.md": (
             "quality-dashboard.md is generated",
+            "skill-graph.md is generated",
             "skill-worked-examples.md is generated",
             "default adapters",
             "configured structural adapters",
@@ -139,6 +140,8 @@ def test_cli_surface_keeps_documented_gate_commands():
         "examples",
         "dashboard",
         "scorecard",
+        "graph",
+        "bundle",
         "manuscript-assets",
         "scaffold",
         "author",

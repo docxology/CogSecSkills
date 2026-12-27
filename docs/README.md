@@ -11,9 +11,11 @@ The complete documentation map. Start with whichever row matches what you need.
 | **Understand the design** | [`architecture.md`](architecture.md) — three artifacts, runner modules, harness model, authoring pipeline |
 | **Install into an agent harness** | [`harness-installation.md`](harness-installation.md) — clone, validate, route, and bind `SKILL.md`/`workflow.md`/`harness/<adapter>.md` |
 | **Install as native skills for Claude Code, Codex, or Hermes** | [`claude-code-skills.md`](claude-code-skills.md), [`harness-installation.md`](harness-installation.md), and `cogsecskills install --harness {claude,codex,hermes} --dest DIR` — flatten rendered skills with preflight collision refusal and `SKILL.md` name rewriting; preview with `--dry-run` |
-| **Discover, inspect, or check from the CLI** | [`cli.md`](cli.md) — `search`, `route --group --details`, `plan`, `playbooks`, `show --markdown`, `related --limit`, `check`, and native `install` (`--all`, `--group`, `--skill`) |
-| **Run a multi-step defensive workflow** | [`playbooks.md`](playbooks.md) — 64 authored sequences over existing skills covering all 156 implemented skills in two or more playbooks, with step handoffs, membership depth, cross-group coverage, `playbooks --coverage`, `playbooks --skill`, and embedded `## Playbooks` sections |
+| **Discover, inspect, or check from the CLI** | [`cli.md`](cli.md) — `search`, `route --group --details`, `plan`, `playbooks`, `show --markdown`, `related --limit`, `graph`, `bundle`, `check`, and native `install` (`--all`, `--group`, `--skill`) |
+| **Run a multi-step defensive workflow** | [`playbooks.md`](playbooks.md) — 67 authored sequences over existing skills covering all 156 implemented skills in two or more playbooks, with step handoffs, membership depth, cross-group coverage, `playbooks --coverage`, `playbooks --skill`, and embedded `## Playbooks` sections |
 | **Compose one working brief** | [`briefs.md`](briefs.md) — `cogsecskills brief` combines route candidates, matching playbooks, and deterministic next-step handoffs; explains the 242-edge handoff graph and `## Handoffs` sections |
+| **Inspect the handoff graph** | [`skill-graph.md`](skill-graph.md) — generated graph summary, Mermaid diagram, group edges, and top skill handoffs (regenerate: `cogsecskills graph --write`) |
+| **Share a portable skill bundle** | [`bundles.md`](bundles.md) — deterministic zip packaging with `bundle.json` file hashes, preflight refusal, and `--dry-run` |
 | **Use harness-specific snippets** | [`harness-cookbook.md`](harness-cookbook.md) — Codex, Claude, Hermes, and custom-harness handoff patterns |
 | **See sample harness transcripts** | [`../examples/harness-smoke-transcripts.md`](../examples/harness-smoke-transcripts.md) — local non-secret transcript fixtures |
 | **See one worked example per group** | [`../examples/group-worked-examples.md`](../examples/group-worked-examples.md) — defensive output shapes across all seven groups |
@@ -90,6 +92,7 @@ python -m cogsecskills examples --check  # prove generated worked examples are c
 python -m cogsecskills evals --check  # prove offline output-review fixtures are current
 python -m cogsecskills dashboard --check  # prove the generated quality dashboard is current
 python -m cogsecskills scorecard --check  # prove the generated skill readiness scorecard is current
+python -m cogsecskills graph --check  # prove the generated skill handoff graph is current
 python -m cogsecskills release-metadata --check  # prove local release metadata is current
 python -m cogsecskills catalogue --check  # prove the generated catalogue is current
 python -m cogsecskills manuscript-assets --check  # prove generated manuscript assets are current
