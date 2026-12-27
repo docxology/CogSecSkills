@@ -440,6 +440,10 @@ def test_manuscript_describes_ergonomics_discovery_and_entry_point_contract():
     assert "shared non-generic tags" in text
     assert "same-group fallback" in text
     assert "dry run" in text and "preflight" in text
+    assert "python -m cogsecskills graph" in text
+    assert "python -m cogsecskills bundle" in text
+    assert "docs/skill-graph.md" in text
+    assert "bundle.json" in text
     assert "not empirical validation" in text
     assert "does not establish field effectiveness" in text
     assert "09_ergonomics_and_discovery.md" in _read(MANUSCRIPT / "README.md")
@@ -490,6 +494,7 @@ def test_manuscript_describes_handoffs_and_briefs():
     assert "## Handoffs" in text
     assert "cogsecskills playbooks --skill" in text
     assert "cogsecskills brief" in text
+    assert "cogsecskills graph" in text
     assert "--playbook-limit" in text
     assert "deterministic" in text
     assert "not a dependency graph" in text

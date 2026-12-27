@@ -17,7 +17,10 @@ count, then by target skill identifier.
 
 The current registry has **242** directed handoff edges. All **156** implemented
 skills have at least one outgoing handoff target; **50** edges cross taxonomy
-groups. Same-skill adjacent steps are intentionally ignored.
+groups. Same-skill adjacent steps are intentionally ignored. The same graph is
+queryable with `cogsecskills graph` in text, JSON, Mermaid, or Graphviz DOT
+form; `graph --write` generates `docs/skill-graph.md` and
+`output/data/skill_graph.json`, and `graph --check` detects drift.
 
 Every rendered `SKILL.md` embeds its derived handoff targets in a generated
 `## Handoffs` section, for example:

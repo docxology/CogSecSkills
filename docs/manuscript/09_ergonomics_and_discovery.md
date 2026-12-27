@@ -13,6 +13,7 @@ Two CLI commands cover complementary discovery needs. `search` is keyword-orient
 | `python -m cogsecskills plan <query>` | Turn a need into a shortlist with immediate related handoffs | Route ranking plus the deterministic related-skill graph |
 | `python -m cogsecskills related <skill_id>` | Follow deterministic neighboring skills for handoff | Explicit ids, shared non-generic tags/triggers, then same-group fallback |
 | `python -m cogsecskills brief <query>` | Compose route candidates, matching playbooks, and next-step handoffs for one need | Route ranking plus playbook matching and playbook-adjacency handoffs |
+| `python -m cogsecskills graph [--group G \| --skill ID] [--format text\|json\|mermaid\|dot]` | Inspect the playbook-adjacency handoff graph or render a selected view | Deterministic directed edges from adjacent playbook steps |
 
 `search` scores matches across the skill id, name, triggers, tags, summary and description, declared references, and group, with id and name weighted most strongly. A verbatim phrase match adds a bonus so an exact phrase outranks incidental token overlap. The command accepts `--group` to restrict results to one taxonomy group, `--limit` to cap the returned hits, and `--format json` for a machine-readable payload carrying the query, count, and per-match id, name, group, score, matched fields, summary, and skill path. In text mode, each result shows its score, id, name, matched fields, and declared entry-point path.
 
@@ -50,9 +51,31 @@ Candidate selection is explicit and reproducible. Relationships are drawn, in or
 
 The handoff graph is a metadata-derived navigation aid, not a recommendation engine, dependency graph, or empirical map of conceptual similarity. A rendered link asserts only that the two skills share a declared reference, a non-generic metadata tag or trigger/name token, or group membership under the deterministic rule. It does not assert that the related skill is authoritative, that following it is necessary, or that its use is authorized in a given deployment. Following a related-skill link does not widen the defensive boundary or tool permissions of the originating skill.
 
+## Handoff Graph Inspection and Portable Bundles
+
+`python -m cogsecskills graph` exposes the playbook-adjacency handoff graph as a
+deterministic inspection surface. With no filter it prints a summary and
+group-level edges; `--group` scopes the report to edges involving one taxonomy
+group, `--skill` shows one skill's incoming and outgoing handoffs, and
+`--format text|json|mermaid|dot` selects a reader or machine rendering. The
+same producer writes `docs/skill-graph.md` and `output/data/skill_graph.json`
+under `graph --write`, and `graph --check` fails if either file is missing or
+stale. The graph is authored sequencing navigation over playbook adjacency, not
+a dependency proof, causal claim, or empirical effectiveness measure.
+
+`python -m cogsecskills bundle` packages a selected set of rendered skill
+folders into a deterministic offline zip for sharing, review, or custom harness
+import. The archive contains `bundle.json` with selection metadata and per-file
+SHA-256 hashes, a short `README.md`, and sorted `skills/<group>/<slug>/` paths
+with fixed zip metadata. It requires exactly one of `--all`, `--group`, or
+repeated `--skill`; `--dry-run` reports the plan without writing, `--force`
+replaces an existing regular file, and preflight refuses symlinked sources,
+missing `SKILL.md`, and unsupported entries. A bundle is a portable packaging
+artifact, not an install into a harness and not a release archive.
+
 ## Composite Verification with `check`
 
-`python -m cogsecskills check` runs the repository's local gates in a fixed order and reports each result independently. The composite covers structural validation, quality lint, definition and rendered-tree synchronization, operational-playbook resolution, scenario readiness, worked examples, offline evaluations, dashboard freshness, release metadata consistency, catalogue freshness, and manuscript asset synchronization. A failure in one gate does not hide the outcome of the others, so a reader can distinguish a broken skill contract from a stale generated file.
+`python -m cogsecskills check` runs the repository's local gates in a fixed order and reports each result independently. The composite covers structural validation, quality lint, definition and rendered-tree synchronization, operational-playbook resolution, scenario readiness, worked examples, offline evaluations, dashboard freshness, readiness-scorecard freshness, handoff-graph freshness, release metadata consistency, catalogue freshness, and manuscript asset synchronization. A failure in one gate does not hide the outcome of the others, so a reader can distinguish a broken skill contract from a stale generated file.
 
 | Gate | What the composite verifies |
 | --- | --- |
@@ -64,6 +87,8 @@ The handoff graph is a metadata-derived navigation aid, not a recommendation eng
 | `examples` | Authored local worked examples are complete, bounded, and synchronized with generated views. |
 | `evals` | Offline output-review fixtures and generated evaluation payloads are current and bounded. |
 | `dashboard` | Generated quality dashboard Markdown, HTML, and JSON match their deterministic producer. |
+| `scorecard` | Generated readiness-scorecard Markdown and JSON match the deterministic ten-check producer. |
+| `graph` | Generated handoff-graph Markdown and JSON match deterministic playbook adjacency. |
 | `release-metadata` | Release metadata records and generated claim projections are internally consistent. |
 | `catalogue` | The committed Markdown catalogue matches the generated registry view. |
 | `manuscript-assets` | Generated manuscript supplements, data exports, and figures are present and current. |
