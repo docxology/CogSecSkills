@@ -230,18 +230,20 @@
 <li>Eval gate: `evals --check` -&gt; `offline evaluation fixtures are current`.</li>
 <li>Dashboard gate: `dashboard --check` -&gt; `quality dashboard is current`.</li>
 <li>Scorecard gate: `scorecard --check` -&gt; `skill readiness scorecard is current`.</li>
+<li>Graph gate: `graph --check` -&gt; `skill handoff graph is current`.</li>
 <li>Release gate: `release-metadata --check` -&gt; `release metadata is current (local mode)`.</li>
 <li>Manuscript gate: `manuscript-assets --check` -&gt; `manuscript assets are current`.</li>
 <li>Routing gate: `scenarios --routing` -&gt; 156 distinct skills with authored scenarios. Each expected target appears among the first five suggestions.</li>
-<li>Composite gate: `check` -&gt; `12/12 gates passed`.</li>
+<li>Composite gate: `check` -&gt; `13/13 gates passed`.</li>
 <li>Operational playbooks: `registry/playbooks.yaml` defines 67 authored multi-skill sequences (332 steps) across all 7 groups and references all 156 implemented skills at least twice; `playbooks` lists, searches, or prints one sequence with `--id`, `--skill` finds playbook memberships, `--coverage` reports per-group coverage, membership depth, and cross-group counts, the `playbooks` gate enforces group, skill, and two-membership depth, and every rendered `SKILL.md` carries a generated `## Playbooks` section.</li>
 <li>Handoffs and briefs: playbook adjacency yields 242 directed handoff edges across all 156 skills (50 cross-group); `## Handoffs` sections render all targets; `playbooks --skill` reverse-lookup and `brief` compose routes, playbook steps, and handoffs; dashboard reports handoff totals and top edges.</li>
+<li>Handoff graph and bundles: `graph --write` generates `docs/skill-graph.md` and `output/data/skill_graph.json` with 156 skills, 242 directed edges, 50 cross-group edges, 32 group-level edges, and 265 total handoff weight; `graph --check` is the thirteenth composite gate. `bundle` packages selected rendered skills into deterministic zips with `bundle.json` per-file SHA-256 manifests, fixed zip metadata, `--dry-run`, `--force`, and preflight refusal for symlinks, existing destinations, missing `SKILL.md`, and unsupported entries.</li>
 <li>Skill readiness scorecard: `scorecard --write` generates Markdown and JSON summaries over 10 explicit checks; all 156 skills now score 10/10 (156 deep, 0 solid, 0 core, 0 thin): every definition has at least 4 references, 5 workflow steps, 3 outputs, 2 inputs, and 5 triggers, and all six non-definition readiness checks pass for every skill.</li>
 <li>Related skills and install contracts: all 156 `SKILL.md` files include deterministic related-skill links; `related` and `route --group` are exposed in the CLI and gateway; native install supports Claude Code, Codex, and Hermes with collision preflight and dry-run.</li>
 <li>Planning discovery: `plan` composes route ranking with bounded related handoffs; `related --limit` bounds the relation list; the Codex gateway exposes `plan`.</li>
-<li>Manuscript render: 97-page PDF and 19-fragment HTML rendered from 19 source files; template validation all 9 checks passed; PDF text contains 156/156 skill names and HTML contains 156/156 exact skill identifiers.</li>
-<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1719 passed`, `99.24% total coverage` with branch measurement enabled.</li>
-<li>Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -&gt; `Success: no issues found in 59 source files`.</li>
+<li>Manuscript render: 98-page PDF and 19-fragment HTML rendered from 19 source files; template validation all 9 checks passed; HTML contains 156/156 exact skill identifiers and PDF text contains all 156 skill names (one typographic apostrophe variant).</li>
+<li>Test gate: `pytest -n 4 --cov=cogsecskills --cov-report=term-missing --cov-fail-under=99` -&gt; `1728 passed`, `99.27% total coverage` with branch measurement enabled.</li>
+<li>Lint and type gate: `ruff check src/cogsecskills tests` + `ruff format --check src/cogsecskills tests` clean; `mypy` -&gt; `Success: no issues found in 61 source files`.</li>
         </ul>
       </section>
     </div>

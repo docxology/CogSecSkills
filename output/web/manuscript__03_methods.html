@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A reproducible skills-system manuscript for defensive analytic tradecraft" />
-  <title>CogSecSkills: Multiharness Cognitive Security Skill
-Library</title>
+  <title>CogSecSkills: Multiharness Cognitive Security Skill Library</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -281,7 +280,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -368,7 +367,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -399,8 +399,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -452,7 +451,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -479,7 +479,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -542,6 +542,19 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: max(12px, 0.85em);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
 }
 
 @media (max-width: 800px) {
@@ -549,6 +562,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -560,12 +580,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -602,6 +628,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -617,7 +649,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -637,7 +673,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -647,7 +683,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -666,11 +706,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -740,6 +790,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -748,8 +806,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -771,7 +828,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -815,191 +872,44 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="4" id="sec:methods"><span
-class="header-section-number">4</span> Source-Owned Skill Authoring and
-Manuscript Generation</h1>
-<h2 data-number="4.1"
-id="registry-to-definition-to-skill-construction"><span
-class="header-section-number">4.1</span> Registry-to-Definition-to-Skill
-Construction</h2>
-<p>The manuscript is generated and maintained from the same project
-surfaces that the CLI validates. The registry is loaded first so the
-catalogue order, group membership, status, and AGEINT topic remain the
-plan of record. Canonical definitions under <code>definitions/</code>
-own the skill substance; <code>definitions --write</code> renders those
-definitions into on-disk <code>skill.yaml</code>, <code>SKILL.md</code>,
-<code>workflow.md</code>, and harness adapters. The manuscript asset
-generator then joins the registry and rendered typed skill
-specifications by skill id and emits supplemental Markdown, compact JSON
-and CSV exports, body figures, and a title-page cover image that
-explains installation into an agent harness. This source-first approach
-follows the reproducibility principle that outputs should retain enough
-workflow, version, and source context to be regenerated and inspected
-<span class="citation"
-data-cites="sandve2013reproducible wilkinson2016fair">(<a
-href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al.
-2013</a>; <a href="manuscript__99_references.html#ref-wilkinson2016fair" role="doc-biblioref"><span
-class="nocase">Wilkinson et al.</span> 2016</a>)</span>.</p>
-<p>This source-first method prevents the manuscript from becoming a
-parallel catalogue. If skill substance changes,
-<code>cogsecskills definitions --check</code> proves the rendered skill
-tree still matches canonical YAML. If a skill name, trigger, tool verb,
-input, output, reference count, harness adapter, or source path changes,
-<code>cogsecskills manuscript-assets --check</code> detects drift in the
-generated manuscript inputs.</p>
-<p>The rendered <code>SKILL.md</code> is treated as a self-contained
-entry point rather than a stub. It carries the source-authority
-boundary, applicability, promised products, input and output tables,
-defensive boundary, misuse redirect, numbered procedure outline, minimum
-quality gate, anti-criteria, key discipline, and harness links, while
-the full procedure detail remains in <code>workflow.md</code>. Its
-closing <code>Related skills</code> section is derived
-deterministically, without a model or embedding lookup: the renderer
-collects explicit skill-id references that resolve to implemented
-skills, shared non-generic tags, and shared trigger or name tokens,
-falls back to other skills in the same taxonomy group when no textual
-signal exists, excludes the skill itself, ignores unresolved ids, caps
-the list at four links, and breaks ties deterministically. Regenerating
-the tree therefore reproduces the same entry point. These links are
-metadata-derived navigation aids; they do not assert conceptual
-similarity, dependency, or authorization to apply a linked skill.</p>
-<h2 data-number="4.2" id="registry-to-adapter-authoring-pipeline"><span
-class="header-section-number">4.2</span> Registry-to-Adapter Authoring
-Pipeline</h2>
+<h1 data-number="4" id="sec:methods"><span class="header-section-number">4</span> Source-Owned Skill Authoring and Manuscript Generation</h1>
+<h2 data-number="4.1" id="registry-to-definition-to-skill-construction"><span class="header-section-number">4.1</span> Registry-to-Definition-to-Skill Construction</h2>
+<p>The manuscript is generated and maintained from the same project surfaces that the CLI validates. The registry is loaded first so the catalogue order, group membership, status, and AGEINT topic remain the plan of record. Canonical definitions under <code>definitions/</code> own the skill substance; <code>definitions --write</code> renders those definitions into on-disk <code>skill.yaml</code>, <code>SKILL.md</code>, <code>workflow.md</code>, and harness adapters. The manuscript asset generator then joins the registry and rendered typed skill specifications by skill id and emits supplemental Markdown, compact JSON and CSV exports, body figures, and a title-page cover image that explains installation into an agent harness. This source-first approach follows the reproducibility principle that outputs should retain enough workflow, version, and source context to be regenerated and inspected <span class="citation" data-cites="sandve2013reproducible wilkinson2016fair">(<a href="manuscript__99_references.html#ref-sandve2013reproducible" role="doc-biblioref">Sandve et al. 2013</a>; <a href="manuscript__99_references.html#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span> 2016</a>)</span>.</p>
+<p>This source-first method prevents the manuscript from becoming a parallel catalogue. If skill substance changes, <code>cogsecskills definitions --check</code> proves the rendered skill tree still matches canonical YAML. If a skill name, trigger, tool verb, input, output, reference count, harness adapter, or source path changes, <code>cogsecskills manuscript-assets --check</code> detects drift in the generated manuscript inputs.</p>
+<p>The rendered <code>SKILL.md</code> is treated as a self-contained entry point rather than a stub. It carries the source-authority boundary, applicability, promised products, input and output tables, defensive boundary, misuse redirect, numbered procedure outline, minimum quality gate, anti-criteria, key discipline, and harness links, while the full procedure detail remains in <code>workflow.md</code>. Its closing <code>Related skills</code> section is derived deterministically, without a model or embedding lookup: the renderer collects explicit skill-id references that resolve to implemented skills, shared non-generic tags, and shared trigger or name tokens, falls back to other skills in the same taxonomy group when no textual signal exists, excludes the skill itself, ignores unresolved ids, caps the list at four links, and breaks ties deterministically. Regenerating the tree therefore reproduces the same entry point. These links are metadata-derived navigation aids; they do not assert conceptual similarity, dependency, or authorization to apply a linked skill.</p>
+<h2 data-number="4.2" id="registry-to-adapter-authoring-pipeline"><span class="header-section-number">4.2</span> Registry-to-Adapter Authoring Pipeline</h2>
 <p>Skill implementation follows a conservative pipeline:</p>
 <ol type="1">
-<li>A row in <code>registry/skills.yaml</code> declares the intended
-skill area and group.</li>
-<li>A canonical definition under
-<code>definitions/&lt;group&gt;/&lt;slug&gt;.yaml</code> declares the
-tool plan, triggers, inputs, outputs, workflow steps, defensive
-boundary, evidence discipline, uncertainty rules, failure modes, and
-negative controls.</li>
-<li><code>definitions --write</code> renders a skill directory under
-<code>skills/&lt;group&gt;/&lt;slug&gt;/</code> with
-<code>skill.yaml</code>, <code>SKILL.md</code>,
-<code>workflow.md</code>, and one adapter per configured harness.</li>
-<li><code>skill.yaml</code> carries the generated neutral verbs,
-triggers, inputs, outputs, references, and AGEINT topic.</li>
-<li>The validator checks that registry rows and implemented folders
-agree, that each adapter exists, and that tool verbs stay within the
-closed vocabulary.</li>
-<li>The doctor command applies quality linting for thin, generic,
-incomplete, or unsafe skill content, including missing safe defensive
-negative controls and weak evidence or uncertainty labeling.</li>
-<li>Tests exercise parsing, validation, definition drift, authoring,
-routing, reporting, configuration, and manuscript asset generation.</li>
+<li>A row in <code>registry/skills.yaml</code> declares the intended skill area and group.</li>
+<li>A canonical definition under <code>definitions/&lt;group&gt;/&lt;slug&gt;.yaml</code> declares the tool plan, triggers, inputs, outputs, workflow steps, defensive boundary, evidence discipline, uncertainty rules, failure modes, and negative controls.</li>
+<li><code>definitions --write</code> renders a skill directory under <code>skills/&lt;group&gt;/&lt;slug&gt;/</code> with <code>skill.yaml</code>, <code>SKILL.md</code>, <code>workflow.md</code>, and one adapter per configured harness.</li>
+<li><code>skill.yaml</code> carries the generated neutral verbs, triggers, inputs, outputs, references, and AGEINT topic.</li>
+<li>The validator checks that registry rows and implemented folders agree, that each adapter exists, and that tool verbs stay within the closed vocabulary.</li>
+<li>The doctor command applies quality linting for thin, generic, incomplete, or unsafe skill content, including missing safe defensive negative controls and weak evidence or uncertainty labeling.</li>
+<li>Tests exercise parsing, validation, definition drift, authoring, routing, reporting, configuration, and manuscript asset generation.</li>
 </ol>
-<p>The optional harness profile registry sits beside the skill registry
-but has a different function.
-<code>registry/harness_profiles.yaml</code> records documented external
-profiles such as <code>gemini_cli</code>, <code>github_copilot</code>,
-<code>devin_local</code>, <code>devin_cascade</code>,
-<code>cursor</code>, <code>cline</code>, <code>aider</code>,
-<code>continue</code>, <code>jetbrains_ai</code>,
-<code>openai_agents_sdk</code>, <code>langgraph</code>,
-<code>microsoft_agent_framework</code>, <code>autogen</code>,
-<code>crewai</code>, <code>pydantic_ai</code>, <code>mcp_host</code>,
-and <code>perplexity_research</code>. These are documented external
-profiles, not validation targets. A profile becomes one of the
-configured structural adapters only when its id is added to
-<code>cogsecskills.yaml</code>, the skill tree is regenerated, and the
-adapter files pass validation. The default adapters remain
-<code>claude</code>, <code>codex</code>, and <code>hermes</code>.
-Profile classes are deliberately separated: instruction-file products,
-IDE rule systems, terminal pair-programming tools, SDK frameworks, MCP
-hosts, and research companions require different integration reviews
-even when they share the same neutral skill files.</p>
-<h2 data-number="4.3"
-id="generated-supplement-and-figure-pipeline"><span
-class="header-section-number">4.3</span> Generated Supplement and Figure
-Pipeline</h2>
-<p><code>src/cogsecskills/artifacts/manuscript_assets/__init__.py</code>
-is the producer for the generated manuscript layer. Its outputs are
-intentionally committed as manuscript source inputs because they support
-review and PDF rendering, but they remain generated. The command
-writes:</p>
+<p>The optional harness profile registry sits beside the skill registry but has a different function. <code>registry/harness_profiles.yaml</code> records documented external profiles such as <code>gemini_cli</code>, <code>github_copilot</code>, <code>devin_local</code>, <code>devin_cascade</code>, <code>cursor</code>, <code>cline</code>, <code>aider</code>, <code>continue</code>, <code>jetbrains_ai</code>, <code>openai_agents_sdk</code>, <code>langgraph</code>, <code>microsoft_agent_framework</code>, <code>autogen</code>, <code>crewai</code>, <code>pydantic_ai</code>, <code>mcp_host</code>, and <code>perplexity_research</code>. These are documented external profiles, not validation targets. A profile becomes one of the configured structural adapters only when its id is added to <code>cogsecskills.yaml</code>, the skill tree is regenerated, and the adapter files pass validation. The default adapters remain <code>claude</code>, <code>codex</code>, and <code>hermes</code>. Profile classes are deliberately separated: instruction-file products, IDE rule systems, terminal pair-programming tools, SDK frameworks, MCP hosts, and research companions require different integration reviews even when they share the same neutral skill files.</p>
+<h2 data-number="4.3" id="generated-supplement-and-figure-pipeline"><span class="header-section-number">4.3</span> Generated Supplement and Figure Pipeline</h2>
+<p><code>src/cogsecskills/artifacts/manuscript_assets/__init__.py</code> is the producer for the generated manuscript layer. Its outputs are intentionally committed as manuscript source inputs because they support review and PDF rendering, but they remain generated. The command writes:</p>
 <ul>
-<li><code>docs/manuscript/S10_skill_catalogue.md</code>, a grouped
-catalogue of all skills with functionality, “Use when” text, verbs,
-inputs, outputs, AGEINT topic, reference count, and source path;</li>
-<li><code>docs/manuscript/S11_skill_metadata_matrix.md</code>, a compact
-matrix view of group counts, verb usage, AGEINT crosswalks, harness
-coverage, and figure inventory;</li>
-<li><code>output/data/skill_catalogue.json</code> and
-<code>output/data/skill_catalogue.csv</code>, machine-readable exports
-of the same rows;</li>
-<li>deterministic PNG figures under <code>output/figures/</code>,
-including manuscript body figures and the configured title-page
-installation cover.</li>
+<li><code>docs/manuscript/S10_skill_catalogue.md</code>, a grouped catalogue of all skills with functionality, “Use when” text, verbs, inputs, outputs, AGEINT topic, reference count, and source path;</li>
+<li><code>docs/manuscript/S11_skill_metadata_matrix.md</code>, a compact matrix view of group counts, verb usage, AGEINT crosswalks, harness coverage, and figure inventory;</li>
+<li><code>output/data/skill_catalogue.json</code> and <code>output/data/skill_catalogue.csv</code>, machine-readable exports of the same rows;</li>
+<li>deterministic PNG figures under <code>output/figures/</code>, including manuscript body figures and the configured title-page installation cover.</li>
 </ul>
-<p>The generator treats static PNGs as the right output form because the
-manuscript is rendered to PDF and static web artifacts. Plot code uses
-explicit color maps for the seven real registry groups, direct labels
-where they reduce lookup, and subtitles that state the data scope. The
-chart data are not manually curated: counts, reference totals, harness
-coverage, AGEINT topics, verb matrices, and the install-cover skill
-counts are derived from the same <code>SkillRow</code> records used by
-the generated catalogue.</p>
-<h2 data-number="4.4" id="figure-question-and-claim-contract"><span
-class="header-section-number">4.4</span> Figure Question and Claim
-Contract</h2>
-<p>Each figure has a narrow analytical question. Taxonomy counts compare
-group size; the skill grid maps all 156 registry entries to one compact
-atlas; the verb heatmap counts closed-set tool verbs by group; the
-AGEINT crosswalk connects groups to teaching topics; the
-Plan/Build/Teach flow shows the source-to-render path; Reference Density
-compares declared source-reference backing; Harness Contract checks
-adapter coverage across the configured harness set, whose default is
-Claude, Codex, and Hermes; and the cover installation visual answers how
-a reader clones the public repository, validates it, and binds skills
-into an agent harness. These figures are descriptive views of the
-library metadata and installation contract. They do not measure field
-performance, adversary coverage, or user outcomes.</p>
-<p>Reference Density is defined here as declared references per
-implemented skill within a taxonomy group. For group <code>g</code> in
-set <code>G</code>,</p>
+<p>The generator treats static PNGs as the right output form because the manuscript is rendered to PDF and static web artifacts. Plot code uses explicit color maps for the seven real registry groups, direct labels where they reduce lookup, and subtitles that state the data scope. The chart data are not manually curated: counts, reference totals, harness coverage, AGEINT topics, verb matrices, and the install-cover skill counts are derived from the same <code>SkillRow</code> records used by the generated catalogue.</p>
+<h2 data-number="4.4" id="figure-question-and-claim-contract"><span class="header-section-number">4.4</span> Figure Question and Claim Contract</h2>
+<p>Each figure has a narrow analytical question. Taxonomy counts compare group size; the skill grid maps all 156 registry entries to one compact atlas; the verb heatmap counts closed-set tool verbs by group; the AGEINT crosswalk connects groups to teaching topics; the Plan/Build/Teach flow shows the source-to-render path; Reference Density compares declared source-reference backing; Harness Contract checks adapter coverage across the configured harness set, whose default is Claude, Codex, and Hermes; and the cover installation visual answers how a reader clones the public repository, validates it, and binds skills into an agent harness. These figures are descriptive views of the library metadata and installation contract. They do not measure field performance, adversary coverage, or user outcomes.</p>
+<p>Reference Density is defined here as declared references per implemented skill within a taxonomy group. For group <code>g</code> in set <code>G</code>,</p>
 <p><span class="math display">\[\begin{equation}
 \label{eq:reference-density}
 d_g := \frac{R_g}{N_g},
 \end{equation}\]</span></p>
-<p>where <code>R_g</code> is the total count of declared per-skill
-<code>refs</code> entries for implemented skills in <code>g</code>, and
-<code>N_g</code> is the number of implemented skills in <code>g</code>.
-The metric is metadata density, not evidence quality, empirical
-validity, or a proxy for operational effectiveness.</p>
-<h2 data-number="4.5" id="local-verification-gates"><span
-class="header-section-number">4.5</span> Local Verification Gates</h2>
-<p>The local gate sequence is designed to catch different failure
-classes: <code>definitions --check</code> catches canonical-definition
-and rendered-skill drift, <code>validate</code> catches structural
-contract drift, <code>report</code> summarizes implementation status,
-<code>doctor</code> catches weak, generic, or incomplete skill content,
-<code>pytest</code> catches regression bugs,
-<code>manuscript-assets --check</code> catches generated-manuscript
-drift, and the sibling template renderer catches Markdown and PDF
-integration failures.</p>
-<p>The stricter quality checks are deliberately local and textual. They
-require each canonical definition to include a defensive boundary,
-misuse redirect, evidence discipline, confidence rubric, uncertainty
-handling, privacy/legal constraints, failure modes, and negative
-controls. For sensitive skills, a generic safety sentence is
-insufficient: the negative controls must include an unsafe request
-redirected away from abuse, a safe defensive request pattern, wording
-specific to the skill, and no reused individual negative-control entry
-across the corpus. The same specificity pressure now applies to
-confidence rubrics, evidence requirements, and privacy/legal
-constraints: exact reused entries and group-only boilerplate fail the
-definition and doctor gates. Evidence requirements must distinguish
-evidence from inference, and uncertainty handling must preserve unknowns
-and credible alternatives. These checks raise the floor for the 156
-rendered skills without claiming that the text has been
-field-validated.</p>
-<p>The figure tests intentionally cover the inventory and palette
-contract as well as file existence. A missing generated PNG is easy to
-detect, but a stale palette can be more subtle: if the registry adds or
-renames a group, the visual system must be updated deliberately rather
-than silently falling back to an unrelated color.</p>
+<p>where <code>R_g</code> is the total count of declared per-skill <code>refs</code> entries for implemented skills in <code>g</code>, and <code>N_g</code> is the number of implemented skills in <code>g</code>. The metric is metadata density, not evidence quality, empirical validity, or a proxy for operational effectiveness.</p>
+<h2 data-number="4.5" id="local-verification-gates"><span class="header-section-number">4.5</span> Local Verification Gates</h2>
+<p>The local gate sequence is designed to catch different failure classes: <code>definitions --check</code> catches canonical-definition and rendered-skill drift, <code>validate</code> catches structural contract drift, <code>report</code> summarizes implementation status, <code>doctor</code> catches weak, generic, or incomplete skill content, <code>pytest</code> catches regression bugs, <code>manuscript-assets --check</code> catches generated-manuscript drift, and the sibling template renderer catches Markdown and PDF integration failures.</p>
+<p>The stricter quality checks are deliberately local and textual. They require each canonical definition to include a defensive boundary, misuse redirect, evidence discipline, confidence rubric, uncertainty handling, privacy/legal constraints, failure modes, and negative controls. For sensitive skills, a generic safety sentence is insufficient: the negative controls must include an unsafe request redirected away from abuse, a safe defensive request pattern, wording specific to the skill, and no reused individual negative-control entry across the corpus. The same specificity pressure now applies to confidence rubrics, evidence requirements, and privacy/legal constraints: exact reused entries and group-only boilerplate fail the definition and doctor gates. Evidence requirements must distinguish evidence from inference, and uncertainty handling must preserve unknowns and credible alternatives. These checks raise the floor for the 156 rendered skills without claiming that the text has been field-validated.</p>
+<p>The figure tests intentionally cover the inventory and palette contract as well as file existence. A missing generated PNG is easy to detect, but a stale palette can be more subtle: if the registry adds or renames a group, the visual system must be updated deliberately rather than silently falling back to an unrelated color.</p>
 </main>
 </body>
 </html>
