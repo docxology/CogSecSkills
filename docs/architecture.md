@@ -132,14 +132,16 @@ mirror the data flow above and form a clean dependency DAG (`core` ← `authorin
 - **`authoring/`** — produce skills from canonical definitions: `author.py` and
   `definitions.py` (generate and render, including the self-contained `SKILL.md`
   entry point and its deterministic related-skill relation map), `scaffold.py`
-  (skeletons), and `install.py` (flatten rendered folders into a native Claude
+  (skeletons), `install.py` (flatten rendered folders into a native Claude
   Code destination, preflight every target, refuse existing paths, and rewrite
-  each `SKILL.md` frontmatter `name`).
+  each `SKILL.md` frontmatter `name`), and `bundle.py` (deterministic portable
+  zip bundles with manifest hashes and preflight refusal).
 - **`quality/`** — prove conformance: `validate.py` (the contract gate),
   `insights.py` (route/stats/catalogue/doctor quality lint), and
   `playbooks.py` (operational skill sequences, handoff adjacency, and their
   validation gate), `briefs.py` (deterministic request-scoped brief assembly),
-  and `scorecard.py` (ten-check readiness scorecard and drift gate).
+  `scorecard.py` (ten-check readiness scorecard and drift gate), and `graph.py`
+  (handoff graph views, Mermaid/DOT rendering, and generated graph drift gate).
 - **`artifacts/`** — generated views over the library: `scenarios.py`
   (defensive-readiness), `examples.py`, `evals.py`, `dashboard.py`,
   `release_metadata.py`, and the `manuscript_assets/` package (split into
@@ -167,12 +169,14 @@ Each module in detail:
 | playbook relation map (`quality/playbooks.py`) | Reverse membership from `registry/playbooks.yaml` to each skill. Feeds `## Playbooks` sections and `playbooks --skill`; memberships are navigation aids, not dependency evidence. |
 | [`definitions.py`](../src/cogsecskills/authoring/definitions.py) | The canonical definition layer. `definitions --write` renders all 156 skills from `definitions/<group>/<slug>.yaml`; `definitions --check` proves the YAML definitions and rendered skill files have not drifted. |
 | [`install.py`](../src/cogsecskills/authoring/install.py) | Native harness install for Claude Code, Codex, and Hermes. Flattens `skills/<group>/<slug>/` into `cogsec-<group>-<slug>/` under `--dest`, rewrites each `SKILL.md` frontmatter `name` to the kebab folder name, preflights every destination before writing, and refuses existing folders, files, or symlinks. Supports `--harness {claude,codex,hermes}`, `--all`, `--group`, repeated `--skill`, `--dry-run`, and text/JSON output. |
+| `bundle.py` | Deterministic portable zip packaging for selected rendered skills. Writes `bundle.json` with selection and per-file SHA-256, `README.md`, and sorted `skills/<group>/<slug>/` folders with fixed zip metadata; preflights symlinks, existing destinations, missing `SKILL.md`, and unsupported entries. |
 | [`config.py`](../src/cogsecskills/core/config.py) | Configuration. Optional `cogsecskills.yaml` overrides the harness set and `doctor` quality thresholds; everything has a default, so the file is never required. A present-but-malformed config raises rather than silently falling back. |
 | [`locate.py`](../src/cogsecskills/core/locate.py) | Project-root discovery. First finds `registry/skills.yaml` above the current directory; then checks module ancestors for the same registry. Installed wheels can discover a library from its checkout. Pass `--root` when working from an unrelated directory or inspecting an incomplete checkout. |
 | [`quality_constants.py`](../src/cogsecskills/core/quality_constants.py) | Shared quality-policy constants (field names, generic-phrase lists, sensitive groups/terms, normalization helper) used by both `insights.py` and `definitions.py`. Prevents drift between the two quality-check modules. |
 | [`text_utils.py`](../src/cogsecskills/core/text_utils.py) | Shared text utilities (`clean_cell`, `as_text`) used by `evals.py`, `examples.py`, and `rows.py`. Prevents drift between the three artifact generators. |
  | [`insights.py`](../src/cogsecskills/quality/insights.py) | Affordances over the catalogue: `route_query` (rank skills for a free-text need), `library_stats` (counts by group/status/verb), `render_catalogue_markdown` (navigable index), `doctor` (quality lint vs configurable thresholds — depth, not conformance). |
 | [`playbooks.py`](../src/cogsecskills/quality/playbooks.py) | Authored multi-skill sequences in `registry/playbooks.yaml`. Loads and validates steps against implemented skills, computes deterministic handoff adjacency, performs lexical matching, and renders step plans for the `playbooks` command and `check` gate. |
+| [`graph.py`](../src/cogsecskills/quality/graph.py) | Deterministic skill handoff graph derived from playbook adjacency. Provides overview, group, and single-skill views in text, JSON, Mermaid, and Graphviz DOT, plus `graph --write`/`--check` for `docs/skill-graph.md` and `output/data/skill_graph.json`. |
 | [`briefs.py`](../src/cogsecskills/quality/briefs.py) | Composes route candidates, matching playbooks, and next-step handoffs into one deterministic request-scoped brief for the `brief` command. |
 | [`scenarios.py`](../src/cogsecskills/artifacts/scenarios.py) | Deterministic defensive-readiness checks. Loads curated safe-use and unsafe-redirect fixtures, confirms route matches, output terms, quality metadata, and refusal/redirect markers without calling external model runtimes. |
 | [`manuscript_assets.py`](../src/cogsecskills/artifacts/manuscript_assets/__init__.py) | Generated manuscript layer. Joins registry entries to live skill specs and writes `S10_skill_catalogue.md`, `S11_skill_metadata_matrix.md`, data exports, and eight figures under `output/figures/`; `check_assets` detects drift. |

@@ -2,12 +2,12 @@
 
 The `cogsecskills` command-line interface is a thin orchestrator over the
 library API. It catalogues, validates, routes, scaffolds, authors, installs,
-reports on, and generates manuscript assets from the skill library. Business logic lives
-in the `core/`, `authoring/`, `quality/`, `artifacts/`, and `runtime/` packages,
-with `runtime_eval.py` as the runtime facade. Artifact owners include definitions,
-scenarios, examples, evals, dashboard, scorecard, release metadata, and the
-`artifacts/manuscript_assets/` package. The CLI parses arguments, calls those
-owners, and prints results.
+bundles, reports on, and generates manuscript assets from the skill library.
+Business logic lives in the `core/`, `authoring/`, `quality/`, `artifacts/`,
+and `runtime/` packages, with `runtime_eval.py` as the runtime facade. Artifact
+owners include definitions, scenarios, examples, evals, dashboard, scorecard,
+handoff graph, release metadata, and the `artifacts/manuscript_assets/` package.
+The CLI parses arguments, calls those owners, and prints results.
 
 ## Invocation
 
@@ -52,7 +52,7 @@ A subcommand is required; running `cogsecskills` with no command is an error.
 | Code | Meaning |
 | --- | --- |
 | `0` | Success (or, for `validate`, zero errors). |
-| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks`/`brief` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `playbooks --check`, `scenarios --check`, `examples --check`, `dashboard --check`, `scorecard --check`, or `manuscript-assets --check` found drift, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
+| `1` | Invalid source/configuration or command-specific failure: `validate`/`doctor` found errors (and `doctor` also fails on quality findings), text-mode `route`/`search`/`plan`/`playbooks`/`brief` found no match, `related` or `playbooks --id` got an unknown id, `show` got an unknown id or missing implemented spec, `check` had any failed gate, `definitions --check`, `playbooks --check`, `scenarios --check`, `examples --check`, `dashboard --check`, `scorecard --check`, `graph --check`, or `manuscript-assets --check` found drift, `bundle` rejected a selector or destination or found a symlinked source, `author-batch` had at least one failed definition, or `install` rejected a selector, destination collision, or symlinked path. |
 | `2` | Command-line usage error reported by argparse (including a negative `--limit`). |
 
 ### Config awareness
@@ -606,6 +606,55 @@ Scores use ten explicit checks: `>= 4 references`, `>= 5 workflow steps`,
 example, `>= 2` playbook memberships, an outgoing handoff target, and a
 complete quality capsule. Bands are `deep` (10/10), `solid` (8–9), `core` (7),
 and `thin` (6 or fewer).
+
+---
+
+### `graph` — inspect, render, or check the skill handoff graph
+
+Read the deterministic handoff graph derived from adjacent, different-skill
+steps in `registry/playbooks.yaml`, or generate its committed Markdown and JSON
+views. Graph output is navigation only; it is not a dependency proof, causal
+claim, or field-effectiveness evidence.
+
+```
+cogsecskills graph [--group G | --skill ID] [--format text|json|mermaid|dot]
+cogsecskills graph --write | --check
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `--group G` | Show group-level and skill-level edges involving group `G`. |
+| `--skill ID` | Show one skill's outgoing and incoming edges. |
+| `--format text` | Human-readable summary or filtered view (default). |
+| `--format json` | Machine-readable graph payload for the selected view. |
+| `--format mermaid` | Mermaid `flowchart LR` rendering of the selected view. |
+| `--format dot` | Graphviz DOT rendering of the selected view. |
+| `--write` | Write `docs/skill-graph.md` and `output/data/skill_graph.json`. |
+| `--check` | Fail if either generated graph file is missing or stale. |
+
+`--group` and `--skill` are mutually exclusive. Unknown ids/groups exit `1` with
+a `cogsecskills graph: ...` message. Overview output summarizes 156 skills, 242
+directed handoff edges, 50 cross-group edges, 32 group-level edges, and 265
+total handoff weight; the generated document contains the full group edge table
+and the first 40 skill handoffs, while the JSON file carries every node and
+edge.
+
+```bash
+cogsecskills graph
+cogsecskills graph --group sat --format mermaid
+cogsecskills graph --skill sat.analysis_of_competing_hypotheses --format dot
+cogsecskills graph --write
+cogsecskills graph --check
+```
+
+```
+wrote skill handoff graph: 156 skills, 242 edges, 50 cross-group, docs/skill-graph.md, output/data/skill_graph.json
+skill handoff graph is current
+```
+
+`graph --write` is a generated-file owner; do not hand-edit
+`docs/skill-graph.md` or `output/data/skill_graph.json`. The composite `check`
+gate runs `graph --check` alongside the other generated-file checks.
 
 ---
 
@@ -1244,6 +1293,50 @@ rejected selector or group, unknown skill id, collision, or symlinked path, and
  # Install the whole library into Claude Code
  cogsecskills install --harness claude --dest .claude/skills --all
  ```
+
+---
+
+### `bundle` — package rendered skills into a deterministic portable zip
+
+Package selected rendered skill folders into an offline zip with a
+`bundle.json` manifest and a short `README.md`. A bundle does not install into a
+harness and does not modify the source tree. See
+[bundles.md](bundles.md) for the archive schema and verification details.
+
+```
+cogsecskills bundle --dest FILE.zip
+                      (--all | --group GROUP | --skill ID [--skill ID ...])
+                      [--dry-run] [--force] [--format text|json]
+```
+
+| Argument / flag | Meaning |
+| --- | --- |
+| `--dest FILE.zip` | Required destination path. Parent directories are created after preflight. |
+| `--all` | Bundle every implemented skill. |
+| `--group GROUP` | Bundle every implemented skill in one group. |
+| `--skill ID` | Bundle one skill id, repeatable and deduplicated. |
+| `--dry-run` | Preflight and report counts without creating directories or a zip. |
+| `--force` | Replace an existing regular destination file. |
+| `--format text` | Human-readable summary (default). |
+| `--format json` | Machine-readable payload with archive bytes and SHA-256. |
+
+Exactly one selector form is required. Bundle preflights source folders and
+destination safety: it refuses symlinked sources or destination paths, an
+existing destination file without `--force`, a directory or non-regular
+destination, missing rendered `SKILL.md` files, and unsupported filesystem
+entries. Failures exit `1` with `cogsecskills bundle: ...` on stderr and write
+nothing.
+
+```bash
+cogsecskills bundle --dest sat-skills.zip --group sat --dry-run
+cogsecskills bundle --dest sat-skills.zip --group sat
+cogsecskills bundle --dest claim.zip \
+  --skill osint_integrity.claim_provenance_verification --format json
+```
+
+Text mode reports `planned` or `bundled` skill/file/archive-entry counts,
+destination, bytes, and SHA-256. JSON mode reports `dest`, `dry_run`, `count`,
+`skill_files`, `files`, `bytes`, `sha256`, and per-skill metadata.
 
 ---
 
