@@ -41,6 +41,7 @@ uv run python -m cogsecskills examples --check
 uv run python -m cogsecskills evals --check
 uv run python -m cogsecskills dashboard --check
 uv run python -m cogsecskills scorecard --check
+uv run python -m cogsecskills graph --check
 uv run python -m cogsecskills release-metadata --check
 uv run python -m cogsecskills manuscript-assets --check
 
@@ -76,17 +77,21 @@ uv run python -m cogsecskills playbooks "verify a viral claim"
 uv run python -m cogsecskills playbooks --id verify_viral_claim
 uv run python -m cogsecskills playbooks --coverage
 uv run python -m cogsecskills playbooks --skill osint_integrity.claim_provenance_verification
+uv run python -m cogsecskills graph --group sat
+uv run python -m cogsecskills graph --skill osint_integrity.claim_provenance_verification
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification
 uv run python -m cogsecskills show osint_integrity.claim_provenance_verification --markdown
 ```
 
 The search command matches skill names, triggers, tags, and metadata. The route
 command suggests candidate skills, and `--details` adds summary, path, and
-trigger detail. `playbooks` ranks the 64 authored multi-skill sequences in
+trigger detail. `playbooks` ranks the 67 authored multi-skill sequences in
 `registry/playbooks.yaml`; `--id` shows the ordered steps with a concrete action
 for each skill handoff, `--skill` finds the playbooks that include one skill,
 and `--coverage` reports implemented-skill coverage, minimum membership depth,
-and cross-group playbook counts. By default `show` prints the harness-neutral
+and cross-group playbook counts. `graph` renders the 242-edge handoff graph in
+text, JSON, Mermaid, or Graphviz DOT form (`--group` or `--skill` scope the
+view). By default `show` prints the harness-neutral
 JSON
 contract; `show --markdown` prints the rendered `SKILL.md` entry point instead,
 including its inputs/outputs tables, procedure outline, quality gate,
@@ -121,6 +126,27 @@ For personal installs use `$HOME/.claude/skills`, `$HOME/.codex/skills`, or
 [`docs/claude-code-skills.md`](docs/claude-code-skills.md) and
 [`docs/harness-installation.md`](docs/harness-installation.md) for discovery
 locations and verification.
+
+## Share Portable Skill Bundles
+
+Use `bundle` to package rendered skill folders into a deterministic offline zip
+for review or custom harness import. It is not an install command and does not
+modify the source tree.
+
+```bash
+# Preview counts and preflight without writing
+uv run python -m cogsecskills bundle --dest sat-skills.zip --group sat --dry-run
+
+# Create a group or explicit-skill bundle
+uv run python -m cogsecskills bundle --dest sat-skills.zip --group sat
+uv run python -m cogsecskills bundle --dest claim-review.zip \
+  --skill osint_integrity.claim_provenance_verification --format json
+```
+
+The archive contains `bundle.json` (selection and per-file SHA-256 hashes),
+`README.md`, and sorted `skills/<group>/<slug>/` paths. Existing destination
+files require `--force`; symlinked sources and missing `SKILL.md` files are
+refused. See [`docs/bundles.md`](docs/bundles.md).
 
 ## Bind A Skill Into An Agent Harness
 
@@ -157,6 +183,7 @@ uv run python -m cogsecskills examples --check
 uv run python -m cogsecskills evals --check
 uv run python -m cogsecskills dashboard --check
 uv run python -m cogsecskills scorecard --check
+uv run python -m cogsecskills graph --check
 uv run python -m cogsecskills release-metadata --check
 uv run python -m cogsecskills manuscript-assets --check
 ```
