@@ -272,8 +272,27 @@ def test_doi_detection_accepts_bounded_declared_forms(value):
     assert _has_doi({"doi": value})
 
 
-def test_release_report_bounds_doi_to_a_metadata_declaration():
-    payload = _metadata_payload(PROJECT_ROOT)
+def test_release_report_bounds_doi_to_a_metadata_declaration(tmp_path):
+    config = read_yaml(PROJECT_ROOT / "docs/manuscript/config.yaml")
+    if config["publication"]["release_status"] == "unreleased":
+        current = _metadata_payload(PROJECT_ROOT)
+        assert current["archive"]["status"] == "unavailable"
+        assert not current["archive"]["doi_present"]
+        claim = next(
+            item
+            for item in current["claim_matrix"]
+            if item["claim"] == "Public archive DOI"
+        )
+        assert claim["evidence"] == (
+            "No top-level DOI for this source in CITATION.cff or CodeMeta"
+        )
+    for name in ("pyproject.toml", "codemeta.json", "LICENSE"):
+        shutil.copyfile(PROJECT_ROOT / name, tmp_path / name)
+    # A published citation must still register as a DOI declaration.
+    shutil.copyfile(
+        PROJECT_ROOT / "docs/releases/v1.10.0/CITATION.cff", tmp_path / "CITATION.cff"
+    )
+    payload = _metadata_payload(tmp_path)
     assert payload["archive"]["status"] == "declared"
     assert payload["archive"]["resolution_checked"] is False
     archive_claim = next(

@@ -88,10 +88,12 @@ For discoverable Codex access to all 156 techniques, install the optional
 
 ## Read it / cite it
 
-- **Manuscript:** [`CogSecSkills.pdf`](CogSecSkills.pdf) and
-  [HTML](output/web/index.html). The manuscript's
-  [release manifest](docs/manuscript/S02_release_manifest.md) records the released
-  **v1.10.0** (2026-12-26). Its local render and gate receipt is
+- **Development source:** `2026.12.30` is unreleased. The
+  [source manifest](docs/manuscript/S02_release_manifest.md) distinguishes the
+  current draft from retained reader files and prior publications.
+- **Retained manuscript:** [`CogSecSkills.pdf`](CogSecSkills.pdf) and
+  [HTML](output/web/index.html). For **v1.10.0** (2026-12-26), use the
+  [published citation](docs/releases/v1.10.0/CITATION.cff). Its local render and gate receipt is
   [`docs/release-1.10.0-acceptance.md`](docs/release-1.10.0-acceptance.md) and its
   [publication receipt](docs/release-1.10.0-publication.md) records the GitHub
   release, exact source, hosted CI, and archive record.
@@ -115,7 +117,7 @@ For discoverable Codex access to all 156 techniques, install the optional
   The separate historical v1.0.0 manuscript archive has concept
   [10.5281/zenodo.20804585](https://doi.org/10.5281/zenodo.20804585), version
   [10.5281/zenodo.20804586](https://doi.org/10.5281/zenodo.20804586).
-  Citation metadata is in [`CITATION.cff`](CITATION.cff). The tag and retained
+  Development metadata is in [`CITATION.cff`](CITATION.cff). The tag and retained
   manuscript carry the software concept DOI; the version DOI was assigned
   after publication and is recorded by a separate citation follow-up on main.
   Local source gates and live archive verification remain separate evidence.

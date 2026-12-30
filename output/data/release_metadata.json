@@ -1,8 +1,8 @@
 {
   "archive": {
-    "doi_present": true,
+    "doi_present": false,
     "resolution_checked": false,
-    "status": "declared"
+    "status": "unavailable"
   },
   "claim_matrix": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "claim": "Public archive DOI",
-      "evidence": "CITATION.cff and/or CodeMeta contain a DOI declaration",
-      "status": "declared in metadata; external archive not checked"
+      "evidence": "No top-level DOI for this source in CITATION.cff or CodeMeta",
+      "status": "unavailable until a valid DOI is declared"
     },
     {
       "claim": "Live runtime certification or field validation",
@@ -72,8 +72,8 @@
     "pyproject": "https://github.com/docxology/CogSecSkills"
   },
   "version": {
-    "citation_cff": "1.10.0",
-    "codemeta": "1.10.0",
-    "pyproject": "1.10.0"
+    "citation_cff": "2026.12.30",
+    "codemeta": "2026.12.30",
+    "pyproject": "2026.12.30"
   }
 }

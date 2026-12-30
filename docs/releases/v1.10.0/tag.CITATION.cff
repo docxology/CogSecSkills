@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+title: "CogSecSkills: Multiharness Agentic Skills for Cognitive Security"
+abstract: >-
+  A defensive, educational, harness-neutral library of 156 agentic tool-use
+  skills for Cognitive Security and analytic tradecraft — Structured Analytic
+  Techniques, source verification, deception detection, and critical review —
+  with configured structural adapters for Claude Code, Codex, and Hermes, a
+  registry, an AGEINT educational upstream, and machine-checkable conformance.
+type: software
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    affiliation: Active Inference Institute
+    orcid: https://orcid.org/0000-0001-6232-9096
+repository-code: https://github.com/docxology/CogSecSkills
+license: Apache-2.0
+doi: 10.5281/zenodo.21513316
+version: "1.10.0"
+date-released: '2026-12-26'
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21513316
+    description: Software concept DOI (all archived software versions)
+  - type: doi
+    value: 10.5281/zenodo.23090954
+    description: Published software version DOI (v1.8.0; GitHub tag v1.8.0)
+  - type: doi
+    value: 10.5281/zenodo.20804586
+    description: Historical manuscript archive DOI (v1.0.0)
+keywords:
+  - cognitive security
+  - structured analytic techniques
+  - agentic AI
+  - intelligence analysis
+  - OSINT
+  - counterintelligence
+  - multiharness skills

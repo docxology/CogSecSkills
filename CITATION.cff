@@ -1,5 +1,7 @@
 cff-version: 1.2.0
-message: If you use this software, please cite it using the metadata from this file.
+message: >-
+  This development version is unreleased. For v1.10.0, cite the published
+  software using docs/releases/v1.10.0/CITATION.cff.
 title: "CogSecSkills: Multiharness Agentic Skills for Cognitive Security"
 abstract: >-
   A defensive, educational, harness-neutral library of 156 agentic tool-use
@@ -15,22 +17,7 @@ authors:
     orcid: https://orcid.org/0000-0001-6232-9096
 repository-code: https://github.com/docxology/CogSecSkills
 license: Apache-2.0
-doi: 10.5281/zenodo.21513316
-version: "1.10.0"
-date-released: '2026-12-26'
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.21513316
-    description: Software concept DOI (all archived software versions)
-  - type: doi
-    value: 10.5281/zenodo.25669339
-    description: Published software version DOI (v1.10.0; GitHub tag v1.10.0)
-  - type: doi
-    value: 10.5281/zenodo.23090954
-    description: Published software version DOI (v1.8.0; GitHub tag v1.8.0)
-  - type: doi
-    value: 10.5281/zenodo.20804586
-    description: Historical manuscript archive DOI (v1.0.0)
+version: "2026.12.30"
 keywords:
   - cognitive security
   - structured analytic techniques

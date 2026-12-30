@@ -1,10 +1,17 @@
 # Changelog
 
 All notable changes to CogSecSkills are documented here. The format is loosely
-based on [Keep a Changelog](https://keepachangelog.com/), and the project aims to
-follow semantic versioning.
+based on [Keep a Changelog](https://keepachangelog.com/). New development uses
+calendar versioning. Published versions retain their original identifiers.
 
 ## [Unreleased]
+
+## [2026.12.30] (planned)
+
+### Changed
+
+- Track the development version separately from published software citations
+  and the earlier manuscript archive.
 
 ### Added
 
@@ -18,6 +25,13 @@ follow semantic versioning.
   symlinks and missing entries, and text/JSON output.
 - Expanded the composite `check` command to thirteen gates by adding
   `graph --check`; updated docs, verification guidance, and contract tests.
+
+### Fixed
+
+- Generate figure descriptions from the current skill counts and list all
+  thirteen local checks in the reproducibility chapter.
+- Document `brief` in the gateway command list and link the installation guide
+  to that list.
 
 ## [1.10.0] - 2026-12-26
 

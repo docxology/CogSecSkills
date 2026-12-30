@@ -6,8 +6,8 @@
 paper:
   title: "CogSecSkills: Multiharness Cognitive Security Skill Library"
   subtitle: "A reproducible skills-system manuscript for defensive analytic tradecraft"
-  version: "1.10.0"
-  date: "2026-12-26"
+  version: "2026.12.30"
+  date: "2026-12-30"
   cover:
     image: "../../figures/cogsecskills_cover_installation.png"
     alt: "Install CogSecSkills from github.com/docxology/CogSecSkills, validate the library, and bind default or configured agent harness adapters."
@@ -20,8 +20,9 @@ authors:
     corresponding: true
 
 publication:
-  doi: "10.5281/zenodo.21513316"
-  version_doi: "10.5281/zenodo.23090954"
+  release_status: "unreleased"
+  # Software series only. No version DOI has been assigned to this draft.
+  concept_doi: "10.5281/zenodo.21513316"
   # Separate historical manuscript archive; not the software release chain.
   prior_archive:
     version: "1.0.0"
