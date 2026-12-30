@@ -233,9 +233,11 @@ Invoke `$cogsecskills` or ask for an applicable analytic technique. If discovery
 misses the skill, check that the symlink points to the available checkout.
 
 Prepare the standard checkout-local environment once by running
-`uv sync --locked` from the checkout. The gateway uses that `.venv` offline,
-accepts `route`, `list`, and `show`, and limits each runner invocation to
-30 seconds. A missing interpreter or runtime dependency prompts explicit setup.
+`uv sync --locked` from the checkout. The gateway uses that `.venv` offline
+and limits each runner invocation to 30 seconds. A missing interpreter or
+runtime dependency prompts explicit setup. See the
+[gateway guide](../integrations/codex/cogsecskills/SKILL.md) for all
+supported commands, including `brief`.
 
 A direct smoke check works from any directory:
 

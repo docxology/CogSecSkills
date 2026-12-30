@@ -77,4 +77,4 @@ __all__ = [
     "validate_skill",
 ]
 
-__version__ = "1.10.0"
+__version__ = "2026.12.30"

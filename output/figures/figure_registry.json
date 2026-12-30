@@ -9,15 +9,15 @@
   {
     "label": "fig:taxonomy-counts",
     "filename": "cogsecskills_taxonomy_counts.png",
-    "caption": "Ranked group-count chart for the 100 implemented skills.",
-    "alt_text": "Ranked group-count chart for the 100 implemented skills.",
+    "caption": "Ranked group-count chart for the 156 implemented skills.",
+    "alt_text": "Ranked group-count chart for the 156 implemented skills.",
     "generated_by": "cogsecskills manuscript-assets --write"
   },
   {
     "label": "fig:skill-grid",
     "filename": "cogsecskills_skill_grid.png",
-    "caption": "Full-library atlas showing all 100 registry skills in source order with taxonomy colors, boundaries, and source-order spans.",
-    "alt_text": "Full-library atlas showing all 100 registry skills in source order with taxonomy colors, boundaries, and source-order spans.",
+    "caption": "Full-library atlas showing all 156 registry skills in source order with taxonomy colors, boundaries, and source-order spans.",
+    "alt_text": "Full-library atlas showing all 156 registry skills in source order with taxonomy colors, boundaries, and source-order spans.",
     "generated_by": "cogsecskills manuscript-assets --write"
   },
   {

@@ -203,7 +203,8 @@ def _publication_doi(root: Path | None = None) -> str:
     publication = data.get("publication")
     if not isinstance(publication, Mapping):
         return ""
-    return normalize_doi(publication.get("doi"))
+    # Older manuscript configs used "doi" for the software series.
+    return normalize_doi(publication.get("concept_doi", publication.get("doi")))
 
 
 def _group_short(group_id: str) -> str:

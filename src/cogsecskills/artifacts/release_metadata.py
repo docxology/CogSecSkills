@@ -208,7 +208,7 @@ def _metadata_payload(root: Path | None = None, *, mode: ReleaseMode = "local") 
                 "evidence": (
                     "CITATION.cff and/or CodeMeta contain a DOI declaration"
                     if doi_present
-                    else "CITATION.cff and CodeMeta contain no valid DOI declaration"
+                    else "No top-level DOI for this source in CITATION.cff or CodeMeta"
                 ),
             },
             {

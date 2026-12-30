@@ -84,6 +84,19 @@ def test_catalogue_metadata_can_wrap_between_identifier_words():
     assert aims.evidence_discipline in catalogue
 
 
+def test_catalogue_wraps_long_identifiers_without_changing_their_text():
+    rows = collect_skill_rows(Path(__file__).resolve().parents[2])
+    catalogue = render_skill_catalogue(rows)
+    cells = re.findall(r"^\\texttt\{(.+?)\}\\newline ", catalogue, re.MULTILINE)
+    assert len(cells) == len(rows)
+    assert any(
+        r"counterint\allowbreak{}elligence.\allowbreak{}" in cell for cell in cells
+    )
+    assert any(r"reproducib\allowbreak{}ility" in cell for cell in cells)
+    ids = [cell.replace(r"\allowbreak{}", "").replace(r"\_", "_") for cell in cells]
+    assert sorted(ids) == sorted(row.id for row in rows)
+
+
 def test_figure_inventory_paths_resolve_from_manuscript_source():
     root = Path(__file__).resolve().parents[2]
     manuscript = root / "docs" / "manuscript"

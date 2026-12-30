@@ -196,7 +196,10 @@ def test_manuscript_config_exposes_repository_and_license_metadata():
     from cogsecskills import __version__
 
     assert config["paper"]["version"] == __version__
-    assert re.fullmatch(r"10\.5281/zenodo\.\d+", config["publication"]["doi"])
+    publication = config["publication"]
+    assert re.fullmatch(r"10\.5281/zenodo\.\d+", publication["concept_doi"])
+    if publication["release_status"] == "unreleased":
+        assert "doi" not in publication and "version_doi" not in publication
     if config["publication"].get("version_doi"):
         assert re.fullmatch(
             r"10\.5281/zenodo\.\d+", config["publication"]["version_doi"]
@@ -272,13 +275,37 @@ def test_release_manifest_records_provenance_surfaces():
     assert "Source revision" in text
     assert "Verification Gates" in text
     publication = yaml.safe_load(_read(MANUSCRIPT / "config.yaml"))["publication"]
-    assert publication["doi"] in text
+    assert publication["concept_doi"] in text
     assert publication["prior_archive"]["version_doi"] in text
     assert publication["prior_archive"]["concept_doi"] in text
-    assert publication["doi"] != publication["prior_archive"]["concept_doi"]
+    assert publication["concept_doi"] != publication["prior_archive"]["concept_doi"]
     cff = yaml.safe_load(_read(PROJECT_ROOT / "CITATION.cff"))
     codemeta = json.loads(_read(PROJECT_ROOT / "codemeta.json"))
-    assert cff["doi"] == codemeta["identifier"] == publication["doi"]
+    assert codemeta["isPartOf"]["identifier"] == publication["concept_doi"]
+    config = yaml.safe_load(_read(MANUSCRIPT / "config.yaml"))
+    version = config["paper"]["version"]
+    assert version == cff["version"] == codemeta["version"]
+    assert f"`{version}`" in text
+    zenodo = json.loads(_read(PROJECT_ROOT / ".zenodo.json"))
+    assert zenodo["version"] == version
+    if publication["release_status"] == "unreleased":
+        assert {"publication_date", "doi"}.isdisjoint(zenodo)
+        assert {"doi", "date-released", "identifiers"}.isdisjoint(cff)
+        assert {"identifier", "datePublished"}.isdisjoint(codemeta)
+        assert f"## [{version}] (planned)" in _read(PROJECT_ROOT / "CHANGELOG.md")
+    records = PROJECT_ROOT / "docs/releases/v1.10.0"
+    archived = json.loads(_read(records / "zenodo.json"))
+    assert archived["version"] == "1.10.0"
+    assert archived["publication_date"] == "2026-12-26"
+    tag = yaml.safe_load(_read(records / "tag.CITATION.cff"))
+    published = yaml.safe_load(_read(records / "CITATION.cff"))
+    assert tag["doi"] == published["doi"] == publication["concept_doi"]
+    assert tag["version"] == published["version"] == "1.10.0"
+    assert tag["date-released"] == published["date-released"] == "2026-12-26"
+    previous = {row["value"] for row in tag["identifiers"]}
+    later = {row["value"] for row in published["identifiers"]}
+    assert previous < later and later - previous == {"10.5281/zenodo.25669339"}
+    assert all(doi in text for doi in later)
     assert "Software archive" in text
     assert "Historical manuscript archive" in text
     if publication.get("version_doi"):

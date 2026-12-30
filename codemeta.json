@@ -15,8 +15,12 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/CogSecSkills",
-  "dateModified": "2026-12-26",
-  "identifier": "10.5281/zenodo.21513316",
+  "dateModified": "2026-12-30",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "CogSecSkills software releases",
+    "identifier": "10.5281/zenodo.21513316"
+  },
   "description": "Multiharness agentic tool-use skills for Cognitive Security and analytic tradecraft",
   "keywords": [
     "cognitive security",
@@ -30,5 +34,5 @@
   "license": "https://spdx.org/licenses/Apache-2.0",
   "name": "CogSecSkills",
   "programmingLanguage": "Python",
-  "version": "1.10.0"
+  "version": "2026.12.30"
 }

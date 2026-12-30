@@ -96,6 +96,19 @@ def test_gateway_plan_combines_route_and_related(tmp_path):
     assert payload["seeds"][0]["related"][0]["path"].endswith("/SKILL.md")
 
 
+def test_gateway_guide_lists_the_commands_in_help(tmp_path):
+    script = ROOT / GATEWAY_PATH
+    result = run_gateway(script, tmp_path, "--help")
+    assert result.returncode == 0, result.stderr
+    usage = re.search(r"\{([^}]+)\}", result.stdout)
+    assert usage is not None
+
+    guide = (script.parent.parent / "SKILL.md").read_text(encoding="utf-8")
+    commands = re.search(r"The gateway supports only ([^.]+)\.", guide)
+    assert commands is not None
+    assert set(re.findall(r"`([^`]+)`", commands[1])) == set(usage[1].split(","))
+
+
 def test_gateway_brief_composes_route_playbook_and_handoff(tmp_path):
     script = ROOT / GATEWAY_PATH
     result = run_gateway(script, tmp_path, "brief", SKILL_ID, "--format", "json")
@@ -106,7 +119,6 @@ def test_gateway_brief_composes_route_playbook_and_handoff(tmp_path):
 
 
 def test_gateway_empty_route_and_browse(tmp_path):
-
     script = ROOT / GATEWAY_PATH
     query = "and the of"
     route = run_gateway(script, tmp_path, "route", query, "--format", "json")

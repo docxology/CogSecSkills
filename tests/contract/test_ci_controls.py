@@ -76,9 +76,12 @@ def test_missing_dependency_metadata_fails_even_when_installed(tmp_path):
 
     import pytest
 
+    from packaging.version import Version
+
     from tests.contract.check_wheel import check_wheel
 
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    project["version"] = str(Version(project["version"]))
     path = tmp_path / "example.whl"
     header = "".join(
         f"{field}: {project[field]}\n"
@@ -87,4 +90,36 @@ def test_missing_dependency_metadata_fails_even_when_installed(tmp_path):
     with ZipFile(path, "w") as wheel:
         wheel.writestr("example.dist-info/METADATA", header)
     with pytest.raises(ValueError, match="missing runtime dependency"):
+        check_wheel(path)
+
+
+def test_wheel_metadata_uses_the_exact_pep440_calver():
+    import pytest
+
+    from tests.contract.check_wheel import _wheel_version
+
+    assert _wheel_version("2027.01.02") == "2027.1.2"
+    assert _wheel_version("2027.01.02.0") == "2027.1.2.0"
+    assert _wheel_version("2027.12.20") == "2027.12.20"
+    assert _wheel_version("1.10.0") == "1.10.0"
+    for invalid in ("invalid", "2027.1.2", "2027.02.29", "2027.01.02.x", "v2027.01.02"):
+        with pytest.raises(ValueError):
+            _wheel_version(invalid)
+
+
+def test_wheel_metadata_rejects_a_different_version(tmp_path):
+    from zipfile import ZipFile
+
+    import pytest
+
+    from tests.contract.check_wheel import check_wheel
+
+    path = tmp_path / "other.whl"
+    with ZipFile(path, "w") as wheel:
+        wheel.writestr(
+            "example.dist-info/METADATA", "Name: cogsecskills\nVersion: 0.0.0\n"
+        )
+    with pytest.raises(
+        ValueError, match="metadata differs from pyproject.toml for version"
+    ):
         check_wheel(path)

@@ -376,6 +376,7 @@ def test_publication_doi_malformed_config(tmp_path):
         "publication:\n  doi: 42\n",
         "publication:\n  doi: null\n",
         "publication:\n  doi: not-a-doi\n",
+        "publication:\n  concept_doi: invalid\n  doi: 10.5281/zenodo.12345\n",
         "publication:\n  doi: 10.5281/zenodo.12345 trailing words\n",
         "publication:\n  version_doi: 10.5281/zenodo.12345\n",
     ],
@@ -390,7 +391,7 @@ def test_publication_doi_omits_malformed_or_nonconcept_metadata(tmp_path, source
 def test_publication_doi_reads_the_actual_canonical_config():
     config = PROJECT_ROOT / "docs/manuscript/config.yaml"
     metadata = yaml.safe_load(config.read_text(encoding="utf-8"))
-    expected = metadata["publication"]["doi"]
+    expected = metadata["publication"]["concept_doi"]
     assert expected
     assert _publication_doi(PROJECT_ROOT) == expected
 

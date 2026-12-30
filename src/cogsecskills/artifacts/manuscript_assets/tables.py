@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import asdict
@@ -69,6 +70,20 @@ def _latex_breakable_path(value: object) -> str:
         .replace(r"\_", r"\_\allowbreak{}")
         .replace("→", r"→\allowbreak{}")
     )
+
+
+def _latex_skill_id(identifier: str) -> str:
+    """Allow long words to wrap in the narrow Skill column without hyphens."""
+    escaped = _latex_escape(identifier)
+    wrapped = re.sub(
+        r"([A-Za-z0-9]{10})(?=[A-Za-z0-9]{5,})",
+        r"\1\\allowbreak{}",
+        escaped,
+    )
+    if wrapped == escaped:
+        return escaped
+    # Nested braces disable Template's automatic punctuation breaks.
+    return wrapped.replace(".", r".\allowbreak{}").replace(r"\_", r"\_\allowbreak{}")
 
 
 def render_skill_catalogue(rows: list[SkillRow]) -> str:
@@ -146,7 +161,7 @@ def render_skill_catalogue(rows: list[SkillRow]) -> str:
                 )
             )
             skill = (
-                rf"\texttt{{{_latex_escape(row.id)}}}"
+                rf"\texttt{{{_latex_skill_id(row.id)}}}"
                 + r"\newline "
                 + _latex_escape(row.name)
             )
@@ -328,6 +343,48 @@ def _rows_as_csv(rows: list[SkillRow]) -> str:
     return stream.getvalue()
 
 
+def _figure_registry(rows: list[SkillRow]) -> str:
+    """Keep Template alt text aligned with the skill counts used for figures."""
+    implemented = sum(row.status == "implemented" for row in rows)
+    captions = {
+        "plan-build-teach-flow": (
+            "Source-to-render flow for the Plan, Build, and Teach surfaces."
+        ),
+        "taxonomy-counts": (
+            f"Ranked group-count chart for the {implemented} implemented skills."
+        ),
+        "skill-grid": (
+            f"Full-library atlas showing all {len(rows)} registry skills in source "
+            "order with taxonomy colors, boundaries, and source-order spans."
+        ),
+        "verb-heatmap": "Group-by-tool-verb heatmap over the closed neutral verb vocabulary.",
+        "ageint-network": "Group-to-AGEINT-topic crosswalk with count-weighted links.",
+        "reference-density": "Declared references per implemented skill by taxonomy group.",
+        "harness-contract": (
+            "Adapter coverage scorecard for the configured harness set, defaulting "
+            "to Claude, Codex, and Hermes."
+        ),
+    }
+    names = {
+        Path(figure.filename).stem.removeprefix("cogsecskills_").replace("_", "-"): (
+            figure.filename
+        )
+        for figure in FIGURES
+        if not figure.mirrored
+    }
+    entries = [
+        {
+            "label": f"fig:{key}",
+            "filename": names[key],
+            "caption": caption,
+            "alt_text": caption,
+            "generated_by": "cogsecskills manuscript-assets --write",
+        }
+        for key, caption in captions.items()
+    ]
+    return json.dumps(entries, indent=2) + "\n"
+
+
 def _expected_texts(root: Path | None = None) -> dict[Path, str]:
     rows = collect_skill_rows(root)
     return {
@@ -335,4 +392,5 @@ def _expected_texts(root: Path | None = None) -> dict[Path, str]:
         MATRIX_PATH: render_metadata_matrix(rows),
         DATA_JSON_PATH: _rows_as_json(rows),
         DATA_CSV_PATH: _rows_as_csv(rows),
+        Path("output/figures/figure_registry.json"): _figure_registry(rows),
     }

@@ -29,7 +29,7 @@ Requirement words: **MUST** = required (checker failure if absent),
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
 | `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
-| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
+| `CHANGELOG.md` | MUST | Keep a Changelog format; a numbered heading identifies the package version (section 7), with `Unreleased` (SHOULD) |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
@@ -114,7 +114,9 @@ Additional rules:
   1. `pyproject.toml` → `[project].version`
   2. package `__version__` (`src/<package>/__init__.py`)
   3. `CITATION.cff` → `version`
-  4. newest released `CHANGELOG.md` heading
+  4. newest numbered `CHANGELOG.md` heading for the package
+- A planned heading can identify development without assigning a release date.
+  For a release, the newest released heading MUST match the released version.
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
   section.
 - Releases SHOULD add `docs/releases/v<version>.md` and record validation

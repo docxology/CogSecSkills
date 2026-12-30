@@ -182,3 +182,10 @@ uv run --no-sync pytest --cov=cogsecskills --cov-report=term-missing --cov-fail-
 ```
 
 While iterating, name a single package (e.g. `uv run --no-sync pytest tests/contract`).
+
+## Maintenance
+
+- Never put secrets in tracked files.
+- Do not force-push or move existing tags.
+- Do not bypass failing validation checks. Fix the failure and rerun the checks.
+- Never edit generated artifacts by hand. Regenerate them from their sources.

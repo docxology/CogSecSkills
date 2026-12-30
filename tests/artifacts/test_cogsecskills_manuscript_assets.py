@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import struct
 from pathlib import Path
 
@@ -242,6 +243,22 @@ def test_check_assets_detects_missing_and_stale_files(tmp_path):
 
     write_assets(tmp_path)
     assert check_assets(tmp_path) == []
+
+    registry = tmp_path / "output/figures/figure_registry.json"
+    original = registry.read_text(encoding="utf-8")
+    entries = {entry["label"]: entry for entry in json.loads(original)}
+    assert {entry["filename"] for entry in entries.values()} == {
+        figure.filename for figure in FIGURES if not figure.mirrored
+    }
+    assert "2 implemented skills" in entries["fig:taxonomy-counts"]["alt_text"]
+    assert "2 registry skills" in entries["fig:skill-grid"]["alt_text"]
+    registry.write_text(
+        original.replace("2 registry", "100 registry"), encoding="utf-8"
+    )
+    assert check_assets(tmp_path) == [
+        "stale generated file: output/figures/figure_registry.json"
+    ]
+    registry.write_text(original, encoding="utf-8")
 
     path = tmp_path / CATALOGUE_PATH
     path.write_text(
