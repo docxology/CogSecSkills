@@ -1,0 +1,4 @@
+'RamanujanBound.Pigeon.related_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.related_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.related' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.from_equal' depends on axioms: [propext, Classical.choice, Quot.sound]

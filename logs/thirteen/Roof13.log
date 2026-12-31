@@ -1,0 +1,53 @@
+Roof13.lean:56:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.IsWeightedConeMassSumCost.single`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Roof13.lean:59:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.IsWeightedConeMassSumCost.zero`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Roof13.lean:61:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.IsWeightedConeMassSumCost.add`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Roof13.lean:64:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.IsWeightedConeMassSumCost.mul`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Roof13.lean:72:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.IsWeightedConeMassSumCost.comp`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Roof13.lean:75:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.IsWeightedConeMassSumCost.nonneg`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Roof13.lean:78:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.IsWeightedConeMassSumCost.up_le`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Roof13.lean:174:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Descent.Bounds.le`:
+  [IsTriangulated D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTriangulated D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'RamanujanBound.Descent.exists_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Descent.IsWeightedConeMassSumCost.of_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Descent.Bounds.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Descent.Bounds.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Descent.descent' depends on axioms: [propext, Classical.choice, Quot.sound]

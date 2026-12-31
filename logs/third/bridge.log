@@ -1,0 +1,3 @@
+'Audit.flip_tensor' depends on axioms: [propext, Quot.sound]
+'Audit.ordered_pair' depends on axioms: [propext, Quot.sound]
+'Audit.nonzero_completed' does not depend on any axioms

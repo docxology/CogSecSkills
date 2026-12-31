@@ -1,0 +1,4 @@
+'Border.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Border.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Border.obstruction' depends on axioms: [propext, Quot.sound]
+'Border.no_exact' depends on axioms: [propext, Quot.sound]

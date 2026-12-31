@@ -1,0 +1,21 @@
+module,local_closure,distance,shortest_header_path
+Averaging.GridLifts,642,2,Averaging.Main > Averaging.LiftClasses > Averaging.GridLifts
+Averaging.GenericFibre.Main,198,3,Averaging.Main > Averaging.LiftClasses > Averaging.GridLifts > Averaging.GenericFibre.Main
+Lifting.Main,593,3,Averaging.Main > Averaging.LiftClasses > Averaging.GridLifts > Lifting.Main
+Lifting.DeFinetti,178,10,Averaging.Main > Averaging.LiftClasses > Averaging.GridLifts > Lifting.Main > Lifting.Weights > Lifting.SpecialFibreLength > Pairing.TorsionFunctor.Main > Lifting.Quotient > Lifting.Lattice > Lifting.FlatFamily > Lifting.DeFinetti
+Lifting.GenericFibre,178,3,Averaging.Main > Averaging.LiftClasses > Averaging.GridLifts > Lifting.GenericFibre
+Lifting.FlatLimitIntersection,162,5,Averaging.Main > Averaging.LiftClasses > Averaging.GridLifts > Lifting.Main > Lifting.Weights > Lifting.FlatLimitIntersection
+Averaging.LinkedCubes.LocalDiagrams,236,7,Averaging.Main > Averaging.LiftClasses > Averaging.ModuleCube > Averaging.RoofCube > Averaging.LinkedCubes.Main > Averaging.LinkedCubes.DiagramGrid > Averaging.LinkedCubes.DiagramCubes > Averaging.LinkedCubes.LocalDiagrams
+Pigeonhole.Main,231,7,Averaging.Main > Averaging.LiftClasses > Averaging.ModuleCube > Averaging.RoofCube > Averaging.FaceClosure > Averaging.CubeFaces > Averaging.LinkedCubes.Defs > Pigeonhole.Main
+Pigeonhole.GeneralRanks,227,9,Averaging.Main > Averaging.LiftClasses > Averaging.ModuleCube > Averaging.RoofCube > Averaging.FaceClosure > Averaging.CubeFaces > Averaging.LinkedCubes.Defs > Pigeonhole.Main > Pigeonhole.Cells > Pigeonhole.GeneralRanks
+Pigeonhole.RandomBijectionVariance,1,17,Averaging.Main > Averaging.LiftClasses > Averaging.ModuleCube > Averaging.RoofCube > Averaging.FaceClosure > Averaging.CubeFaces > Averaging.LinkedCubes.Defs > Pigeonhole.Main > Pigeonhole.Cells > Pigeonhole.GeneralRanks > Pigeonhole.EqualRanks > Pigeonhole.LetterMeans > Pigeonhole.SubspaceToMap > Pigeonhole.RankOnePacking > Pigeonhole.HallSubspaces > Pigeonhole.SlotChoice > Pigeonhole.SlotInequality > Pigeonhole.RandomBijectionVariance
+Pigeonhole.BlockWidth,47,16,Averaging.Main > Averaging.LiftClasses > Averaging.ModuleCube > Averaging.RoofCube > Averaging.FaceClosure > Averaging.CubeFaces > Averaging.LinkedCubes.Defs > Pigeonhole.Main > Pigeonhole.Cells > Pigeonhole.GeneralRanks > Pigeonhole.EqualRanks > Pigeonhole.LetterMeans > Pigeonhole.SubspaceToMap > Pigeonhole.RankOnePacking > Pigeonhole.HallSubspaces > Pigeonhole.SlotChoice > Pigeonhole.BlockWidth
+HardFields.Main,1153,1,Averaging.Main > HardFields.Main
+HardFields.WireCrossingDiagonalArgument.Main,84,2,Averaging.Main > HardFields.Main > HardFields.WireCrossingDiagonalArgument.Main
+HardFields.FarMatrices.Main,21,2,Averaging.Main > HardFields.Main > HardFields.FarMatrices.Main
+HardFields.Witness.Main,114,2,Averaging.Main > HardFields.Main > HardFields.Witness.Main
+HardFields.Witness.ZariskiClosure,1,4,Averaging.Main > HardFields.Main > HardFields.Witness.Main > HardFields.Witness.RankComplexityCost > HardFields.Witness.ZariskiClosure
+HardFields.Flags,1133,2,Averaging.Main > HardFields.Main > HardFields.Flags
+Descent.CutContinuity,98,6,Averaging.Main > Averaging.LiftClasses > Averaging.CornerDescent > Descent.FibreMultiple > Descent.LargeModules > Descent.ProductOfLines > Descent.CutContinuity
+Descent.GenericCuts,13,8,Averaging.Main > Averaging.LiftClasses > Averaging.CornerDescent > Descent.FibreMultiple > Descent.LargeModules > Descent.ProductOfLines > Descent.CutContinuity > Descent.DiagramMassCost > Descent.GenericCuts
+Stability.Rank,10,9,Averaging.Main > Averaging.LiftClasses > Averaging.CornerDescent > Descent.Main > Module.Main > Module.Defs > Stability.Straightening.Main > Stability.Straightening.ExactFunctorBounds > Stability.Mass > Stability.Rank

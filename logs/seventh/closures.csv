@@ -1,0 +1,15 @@
+module,closure,ramanujan,automorphic,results,has_ramanujan_main,has_everyplace_theorem
+GaussianModel.Ramanujan.Main,6563,1118,0,0,1,0
+GaussianModel.Ramanujan.Automorphic.EveryRank,70,43,0,0,0,0
+GaussianModel.Ramanujan.Automorphic.Tempered,39,22,0,0,0,0
+GaussianModel.Ramanujan.GramIntersectionMatrix.Main,2140,984,0,0,0,0
+GaussianModel.Ramanujan.HodgeSign.Main,2083,927,0,0,0,0
+GaussianModel.Ramanujan.BaseChange.Main,203,143,0,0,0,0
+GaussianModel.Ramanujan.BaseChange.KuznetsovComparison.Main,136,81,0,0,0,0
+GaussianModel.Ramanujan.BaseChange.SpectralTheory.Main,86,62,0,0,0,0
+GaussianModel.Ramanujan.BaseChange.FundamentalLemma.Main,54,38,0,0,0,0
+GaussianModel.Ramanujan.BaseChange.ConstantTerm.Main,153,93,0,0,0,0
+GaussianModel.RankTwo.Main,5413,0,0,0,0,0
+AutomorphicForms.GeneralLinear.EveryPlace.UnramifiedToEveryPlaceProof,5473,5,5425,0,0,0
+AutomorphicForms.GeneralLinear.EveryPlace.Theorem,12000,1129,5426,0,1,1
+Results.Main,128001,1138,7839,1717,1,1

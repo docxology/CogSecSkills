@@ -1,0 +1,5 @@
+'Hard.fit' depends on axioms: [propext]
+'Hard.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.minor' depends on axioms: [propext, Classical.choice, Quot.sound]

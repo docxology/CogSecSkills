@@ -1,0 +1,3 @@
+{'all': 2304, 'terms': 3724900, 'repeated_divisor': 881, 'bad_scaling_detected': 881, 'prime_relation': 720, 'character_cases': 1440, 'missing_character_detected': 136, 'unramified_repeated': 106, 'ramified_repeated': 42}
+m=n=2 [((1, 0), 1), ((1, 1), 1), ((1, 2), 1), ((1, 3), 1), ((2, 0), 3), ((2, 1), 1), ((4, 0), 1)]
+all exact comparisons passed

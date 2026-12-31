@@ -1,0 +1,6 @@
+'GrowthAudit.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthAudit.lowerPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthAudit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthAudit.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthAudit.noEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthAudit.productGuard' depends on axioms: [propext, Classical.choice, Quot.sound]

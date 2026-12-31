@@ -1,0 +1,12 @@
+root,closure,averaging,imports_averages
+HardFields.Main,1153,0,0
+Lifting.Main,593,5,0
+Averaging.LinkedCubes.Main,242,9,0
+Averaging.DescentVariety.Main,84,15,0
+Descent.Main,184,1,0
+Averaging.LiftClasses,750,65,0
+Averaging.GenericFibre,559,7,0
+Averaging.Main,1766,68,1
+HodgeSign.Main,2083,68,1
+GramIntersectionMatrix.Main,2140,68,1
+Main,6563,68,1

@@ -1,0 +1,7 @@
+'Guards.shiftCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guards.gammaCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guards.withoutExtraZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guards.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guards.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guards.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guards.right' depends on axioms: [propext, Classical.choice, Quot.sound]

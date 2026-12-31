@@ -1,0 +1,5 @@
+n,corners,changed,single_corner_cost_fails,single_iso_cost_fails,oblique
+1,8,2,0,2,0
+2,256,174,0,114,0
+3,32768,30014,0,12986,0
+4,2000,1969,0,645,1900

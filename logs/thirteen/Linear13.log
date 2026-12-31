@@ -1,0 +1,12 @@
+Linear13.lean:100:0: warning: automatically included section variable(s) unused in theorem `RamanujanBound.Pigeon.related_equal`:
+  [Rescale F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Rescale F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'RamanujanBound.Pigeon.related_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.related_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.related' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.from_linear_perms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.isoError_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.equal_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]

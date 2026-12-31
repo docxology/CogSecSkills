@@ -1,0 +1,8 @@
+'OperatorCheck.map_pow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCheck.map_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCheck.quotient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCheck.quotient_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCheck.exists_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCheck.rational_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCheck.nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorCheck.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,18 @@
+Matching12.lean:316:35: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Matching12.lean:316:48: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RamanujanBound.Pigeon.Means.exists_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.Means.exists_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.Means.exists_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.of_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Pigeon.degree_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]

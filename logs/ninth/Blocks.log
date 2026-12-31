@@ -1,0 +1,12 @@
+home/ninth/Blocks.lean:41:17: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_sub, sub_mul, mul_one, one_mul, mul, map_sub, hl, ← add_assoc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Blocks.prod_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.sum_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.eval_prod_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

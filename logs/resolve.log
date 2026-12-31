@@ -1,0 +1,2 @@
+second pass 195
+Counter({('other', 'whitespace', 1): 4376, ('hole', 'whitespace', 1): 428, ('other', 'whitespace', 2): 211, ('other', 'anonymous instance', 1): 115, ('hole', 'anonymous instance', 1): 53, ('hole', 'whitespace', 2): 20, ('hole', 'instance where syntax', 1): 9, ('other', 'anonymous instance', 2): 9, ('hole', 'alternative proof syntax', 1): 3, ('other', 'namespace qualification', 1): 3, ('hole', 'alternative proof syntax', 2): 2, ('hole', 'anonymous instance', 2): 1})

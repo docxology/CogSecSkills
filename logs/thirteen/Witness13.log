@@ -1,0 +1,6 @@
+'RamanujanBound.HardFields.Witness.exists_additive_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.exists_rankFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.IsRankFun.exists_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.hasWitness_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.le_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.IsFar.hasWitness' depends on axioms: [propext, Classical.choice, Quot.sound]

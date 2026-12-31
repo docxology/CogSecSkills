@@ -1,0 +1,4 @@
+'HeightAudit.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightAudit.stableUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightAudit.upperStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightAudit.steep' depends on axioms: [propext, Classical.choice, Quot.sound]

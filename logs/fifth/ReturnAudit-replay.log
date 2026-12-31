@@ -1,0 +1,4 @@
+replaying ReturnAudit
+regular exit 0
+replaying ReturnAudit with --fresh
+fresh exit 0

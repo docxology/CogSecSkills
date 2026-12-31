@@ -1,0 +1,3 @@
+'SignAudit.nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignAudit.param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignAudit.signed' depends on axioms: [propext, Classical.choice, Quot.sound]

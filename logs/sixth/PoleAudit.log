@@ -1,0 +1,4 @@
+'PoleAudit.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleAudit.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleAudit.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleAudit.boundary' does not depend on any axioms

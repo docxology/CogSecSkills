@@ -1,0 +1,56 @@
+'MainClauses.IntegralRep.GammaShifts.eq_of_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaShifts.character_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaShifts.eq_of_exp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaShifts.character_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaShifts.frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaShifts.count_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaShifts.gamma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaShifts.re_shift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.shifts_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.HasOrder.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.HasOrder.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.hasOrder_of_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.hasOrder_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.analyticAt_gamma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.analyticOrderAt_gamma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.poleOrder_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.sum_poleOrder_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.shifts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.prime_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.log_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.term_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.hasDerivAt_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.hasOrder_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.prod_term_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.zeros_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.zeros_progression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.common_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.common_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.eventually_sum_poleOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.eventually_sum_zeroOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.prod_term_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.prod_term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.GammaFactorDivisors.hasOrder_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.divisors' depends on axioms: [propext, Classical.choice, Quot.sound]

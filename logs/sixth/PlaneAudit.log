@@ -1,0 +1,4 @@
+'PlaneAudit.inverse' depends on axioms: [propext, Quot.sound]
+'PlaneAudit.coordinates' depends on axioms: [propext, Quot.sound]
+'PlaneAudit.laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneAudit.strip' depends on axioms: [propext, Classical.choice, Quot.sound]

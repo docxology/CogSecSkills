@@ -1,0 +1,4 @@
+charts 24 [102, 84, 4217, 14613, 13549, 77, 7014, 14026]
+collision 20 [85, 60, 120, 612, 8]
+blocks 8 [28, 4822, 4361, 3786, 461, 275]
+Non-affine control gives 1 <= 0, false as required.

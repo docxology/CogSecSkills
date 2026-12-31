@@ -1,0 +1,16 @@
+'RamanujanBound.Sign.direct_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Loop.direct_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RamanujanBound.Sign.Loop.direct_interval {Γ S : Type} [Group Γ] [MulAction Γ S] {R : S → S → Prop} (L : Loop Γ R)
+  (free : ¬IsOfFinOrder L.γ) {m : S → S → ℝ} (symm : ∀ (s t : S), m s t = m t s)
+  (supp : ∀ (s t : S), m s t ≠ 0 → s = t ∨ R s t) (inv : ∀ (s t : S), m (L.γ • s) (L.γ • t) = m s t)
+  (ne : ∀ (j : ℤ), m (L.z j) (L.z (j + 1)) ≠ 0) :
+  ∃ μ₀,
+    ∀ᶠ (μ : ℝ) in nhds μ₀,
+      ∃ θ,
+        ‖θ‖ = 1 ∧
+          θ ≠ 1 ∧
+            ∃ v,
+              v ≠ 0 ∧
+                ∀ (M : Type) [inst : AddCommGroup M] [inst_1 : Module ℂ M] (g : Γ → M),
+                  (∀ (k : ℤ), g (L.γ ^ k) = θ ^ k • g 1) →
+                    ∀ (j : Fin L.b), ∑ c, ∑ᶠ (δ : Γ), (↑(m (δ • L.z ↑↑c) (L.z ↑↑j)) * v c) • g δ = (↑μ * v j) • g 1

@@ -1,0 +1,28 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+d13f23b723b8a846827a245b89c10fc7d3f11612
+before-deps lake --no-cache build +ForMathlib.CircleGroupPreliminaries:deps
+✔ [2/3] Built ForMathlib.Preliminaries (737ms)
+Build completed successfully (3 jobs).
+exit 0
+before-target lake --no-cache build +ForMathlib.CircleGroupPreliminaries:olean
+error: ForMathlib/CircleGroupPreliminaries.lean:6:0: object file '/workspace/gln-review/deps/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/Circle.olean' of module Mathlib.MeasureTheory
+Some required targets logged failures:
+- ForMathlib.CircleGroupPreliminaries
+error: build failed
+exit 1
+before-schedule lake --no-cache --no-build build +ForMathlib.CircleGroupPreliminaries:deps
+All targets up-to-date (3 jobs).
+exit 0
+after-schedule lake --no-cache --no-build build +ForMathlib.CircleGroupPreliminaries:deps
+- Mathlib.Tactic.Measurability.Init
+- Mathlib.GroupTheory.GroupAction.IterateAct
+- Mathlib.Order.SetDissipate
+- Mathlib.Data.Set.MemPartition
+exit 3
+after-build timeout 40s lake --no-cache build +ForMathlib.CircleGroupPreliminaries:deps
+✔ [1311/1335] Built Mathlib.Algebra.GroupWithZero.Action.Prod (1.8s)
+✔ [1312/1335] Built Mathlib.GroupTheory.GroupAction.DomAct.Basic (3.6s)
+✔ [1313/1335] Built Mathlib.Algebra.Module.Pi (1.8s)
+✔ [1314/1335] Built Mathlib.Algebra.Module.Prod (1.6s)
+exit 124

@@ -1,0 +1,72 @@
+checking lake build +Demo.CheckNormal:olean
+✔ [2/4] Built Demo.ExampleDependency (261ms)
+✔ [3/4] Built Demo.Normal (249ms)
+✔ [4/4] Built Demo.CheckNormal (254ms)
+Build completed successfully (4 jobs).
+expected 0 actual 0
+checking lake build +Demo.CheckLate:olean
+✔ [2/4] Built ForMathlib.Preliminaries (474ms)
+✔ [3/4] Built Demo.Late (1.3s)
+✔ [4/4] Built Demo.CheckLate (467ms)
+Build completed successfully (4 jobs).
+expected 0 actual 0
+checking lake env leanchecker --verbose Demo.CheckLate
+replaying Demo.CheckLate
+expected 0 actual 0
+120c6419c97fd4360476233f77a4c9f62418163b4f6bbd4482400ea50ae83858  .lake/build/lib/lean/Demo/CheckLate.olean
+7e3ffd9681d5a113f020259723618a589641217ff22687367109ced42e7faf56  .lake/build/lib/lean/Demo/ExampleDependency.olean
+b1ce2282d96d7b2b5f59d77c08fd0e32233cea0d68473300fcfa3437083e4f0e  .lake/build/lib/lean/Demo/ExampleDependency.olean.private
+262d560770b4fd660a1a52b05c72f260a4c1e33d5aa451ce4a131b09872afbdf  .lake/build/lib/lean/Demo/ExampleDependency.olean.server
+1c8ed8b16b91b27af5c2ee1489621b5091be4e8a09dc4fbc767cf4a0d578da61  Demo/ExampleDependency.lean
+Modify the example input only
+checking lake build +Demo.ExampleDependency:olean
+✔ [2/2] Built Demo.ExampleDependency (376ms)
+Build completed successfully (2 jobs).
+expected 0 actual 0
+checking lake build +Demo.CheckLate:olean
+Build completed successfully (4 jobs).
+expected 0 actual 0
+120c6419c97fd4360476233f77a4c9f62418163b4f6bbd4482400ea50ae83858  .lake/build/lib/lean/Demo/CheckLate.olean
+7e3ffd9681d5a113f020259723618a589641217ff22687367109ced42e7faf56  .lake/build/lib/lean/Demo/ExampleDependency.olean
+62be106399c3715886e8b03f35e86d1085939c36c63e1446a402e6b3469fd1eb  .lake/build/lib/lean/Demo/ExampleDependency.olean.private
+262d560770b4fd660a1a52b05c72f260a4c1e33d5aa451ce4a131b09872afbdf  .lake/build/lib/lean/Demo/ExampleDependency.olean.server
+cbe484be59c29b81569420f6be6bfbc75bd834c21ca00279d41d122a648721cf  Demo/ExampleDependency.lean
+checking lake env lean Demo/CheckLate.lean
+Demo/CheckLate.lean:2:0: error: Not a definitional equality: the left-hand side
+  sampleValue
+Demo/CheckLate.lean:2:42: error: Type mismatch
+  sampleValue = 7
+expected 1 actual 1
+checking lake env leanchecker --verbose Demo.CheckLate
+leanchecker found a problem in Demo.CheckLate
+replaying Demo.CheckLate
+uncaught exception: while replaying declaration 'observedLate':
+(kernel) declaration type mismatch, 'observedLate' has type
+  Eq sampleValue sampleValue
+  Eq sampleValue 7
+expected 1 actual 1
+checking lake build +Demo.CheckNormal:olean
+error: Demo/CheckNormal.lean:2:0: Not a definitional equality: the left-hand side
+  sampleValue
+error: Demo/CheckNormal.lean:2:44: Type mismatch
+  sampleValue = 7
+error: build failed
+expected 1 actual 1
+Use the ordinary import and repeat on the updated dependency
+checking lake build +Demo.CheckLate:olean
+✔ [3/4] Built Demo.Late (485ms)
+error: Demo/CheckLate.lean:2:0: Not a definitional equality: the left-hand side
+  sampleValue
+error: Demo/CheckLate.lean:2:42: Type mismatch
+  sampleValue = 7
+error: build failed
+expected 1 actual 1
+checking lake build +Demo.CheckLate:olean
+✔ [2/4] Built Demo.ExampleDependency (261ms)
+✔ [4/4] Built Demo.CheckLate (263ms)
+Build completed successfully (4 jobs).
+expected 0 actual 0
+checking lake env leanchecker --verbose Demo.CheckLate
+replaying Demo.CheckLate
+expected 0 actual 0
+regression checks completed

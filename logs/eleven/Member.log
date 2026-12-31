@@ -1,0 +1,4 @@
+'MainClauses.ArithmeticGeometry.Growth.Data.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.ArithmeticGeometry.Growth.cpow_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.ArithmeticGeometry.Growth.prod_gammaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.ArithmeticGeometry.Growth.member' depends on axioms: [propext, Classical.choice, Quot.sound]

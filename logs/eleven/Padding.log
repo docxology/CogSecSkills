@@ -1,0 +1,7 @@
+'Pole.finiteOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.pad_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.unitL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.unit_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.different' depends on axioms: [propext, Classical.choice, Quot.sound]

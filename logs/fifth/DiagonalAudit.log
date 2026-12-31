@@ -1,0 +1,3 @@
+'DiagonalAudit.noDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiagonalAudit.budget' depends on axioms: [propext]
+'DiagonalAudit.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]

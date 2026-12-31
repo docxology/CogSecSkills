@@ -1,0 +1,62 @@
+'MainClauses.IntegralRep.EulerProductModification.zerosOnLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.ZerosOnLine.isL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.ZerosOnLine.analyticAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.line_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.ZerosOnLine.of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.order_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.ZerosOnLine.mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.ZerosOnLine.mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.isPartialLWithoutPole_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.isPartialLWithoutPole_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.sub_ne_zero_of_lt_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.exists_isPartialLWithoutPole_of_weight_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.differentiable_inv_factorOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.factorOf_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.eventually_factorOf_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.hasProd_mulIndicator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.hasProd_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.hasProd_remove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.eq_zero_of_order_div_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.EulerProductModification.order_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainClauses.IntegralRep.finite_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainClauses.IntegralRep.any_set' depends on axioms: [propext, Classical.choice, Quot.sound]

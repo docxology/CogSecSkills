@@ -1,0 +1,56 @@
+start,kind,qualified_name,line,expression
+81,def,SymplecticTransfer.normalizedHaar,82,Classical.epsilon fun μ : Measure H => μ.IsHaarMeasure ∧ μ B = 1
+84,def,SymplecticTransfer.normalizedAddHaar,85,Classical.epsilon fun μ : Measure H => μ.IsAddHaarMeasure ∧ μ B = 1
+184,def,SymplecticTransfer.unif,184,def unif : (Fv F v)ˣ := Classical.epsilon fun x => ‖x.val‖ = (qv v)⁻¹
+293,def,SymplecticTransfer.Jn,294,"Classical.epsilon fun g => ∀ i j, g.val i j = if j = i.rev then 1 else 0"
+696,def,AutomorphicRepresentationsGL.Cusp.loc,696,def Cusp.loc (π : Cusp K ι) (v : Pl K) : AutomorphicComparison.Rp (AutomorphicComparison.GLv ι v) := Classical.epsilon (π.IsLoc v)
+838,def,AutomorphicRepresentationsGL.Cusp.parR,839,Classical.epsilon (HasRealParameter (jR w) π.1)
+841,def,AutomorphicRepresentationsGL.Cusp.parC,841,def Cusp.parC (π : Cusp K (Fin n)) (w : CP K) : Multiset (ℤ × ℂ) := Classical.epsilon (HasComplexParameter (jC w) π.1)
+906,def,AutomorphicRepresentationsGL.centralCharacterNegOne,907,Classical.epsilon fun c : ℂ => ρ.π (GeneralLinearGroup.scalar ι (-1)) = c • 1
+924,def,AutomorphicRepresentationsGL.toGL,925,Classical.epsilon fun g => g.val = M
+1129,def,WeilDeligneTheory.deg,1129,def deg (k : Fld) (P : Ideal Zb) (g : G) : ℤ := Classical.epsilon (IsDeg k P g)
+1131,def,WeilDeligneTheory.Phi,1131,def Phi (k : Fld) (P : Ideal Zb) : G := (Classical.epsilon (IsFrob k P))⁻¹
+1178,def,WeilDeligneTheory.boundedConstituents,1179,Classical.epsilon fun M => (M.map fun a => a.1).sum = θ
+1181,def,WeilDeligneTheory.dec,1182,Classical.epsilon fun M => (M.map fun a => a.1.1 * nrm k P a.2).sum = θ
+1261,def,WeilDeligneTheory.wd,1262,Classical.epsilon (IsAttachedWeilDeligne k P r)
+1334,def,WeilDeligneTheory.localArtinMap₂,1334,def localArtinMap₂ (x : Pt) : x.Kˣ →* Ab x.D := Classical.epsilon (IsPhiL x)
+1336,def,WeilDeligneTheory.weilReciprocityMap,1336,def weilReciprocityMap (x : Pt) : x.W →* x.Kˣ := Classical.epsilon fun r =>
+1349,def,WeilDeligneTheory.tate,1351,((χ (Classical.epsilon fun π : x.Kˣ => x.Unif π) : ℂ) * x.q) ^ nPsi x ψ * (dx.real x.O : ℝ)
+1374,def,WeilDeligneTheory.deligneEpsilon,1374,def deligneEpsilon : EpsFun := Classical.epsilon IsEps
+1380,def,WeilDeligneTheory.psi,1380,def psi (x : Pt) : AddChar x.K Circle := Classical.epsilon (IsStd x)
+1382,def,WeilDeligneTheory.sd,1382,def sd (x : Pt) (ψ : AddChar x.K Circle) : Measure x.K := Classical.epsilon fun dx =>
+1428,def,WeilDeligneTheory.globalArtinMap₂,1428,def globalArtinMap₂ (k : Fld) [NumberField k] : IdeleGroup₄ k →* Ab (Gal k) := Classical.epsilon (IsPhiG k)
+1430,def,WeilDeligneTheory.hecke,1431,"Classical.epsilon fun μ => ∀ (a : IdeleGroup₄ k) (g : Gal k), globalArtinMap₂ k a = toAb g → μ a = (χ g)⁻¹"
+1490,def,WeilDeligneTheory.mv,1490,def mv (x y : Pt) : G := Classical.epsilon fun s => s ∈ Gal x.k ∧ y.P = s • x.P
+1597,def,AutomorphicRepresentationsGL.rec',1597,"def rec' : ∀ x : Pt, RecFun x := Classical.epsilon IsRecs"
+1640,def,AutomorphicRepresentationsGL.Hecke.loc,1641,"Classical.epsilon fun c => ∀ x, c x = χ.χ (localIdeleEmbedding₂ v x)"
+2024,def,PadicHodge.logT,2024,def logT (e : Fl p) : Acris p := Classical.epsilon (IsLog e)
+2027,def,PadicHodge.pb,2027,def pb : Fl p := Classical.epsilon fun x => x.untilt = p
+2029,def,PadicHodge.kummerCocycle₃,2029,def kummerCocycle₃ (g : Γ p) : Fl p := Classical.epsilon fun e => σF g (pb p) = e * pb p
+5296,def,PadicHodge.ep,5296,def ep : Fl p := Classical.epsilon fun e => (e ^ p).untilt = 1 ∧ e.untilt ≠ 1
+6003,def,AutomorphicTensorProduct.below,6003,def below (f : k →+* k') (w : Pl k') : Pl k := Classical.epsilon fun v =>
+6036,def,AutomorphicTensorProduct.sat,6036,"def sat {v : Pl k} (ρ : Rp (GLv (Fin n) v)) : Multiset ℂ := Classical.epsilon fun t => ∃ α, HeckeM ρ α ∧ t = ms α"
+6226,def,RamanujanSelberg.satR,6226,"def satR (π : Cusp K (Fin n)) (v : Pl K) : Multiset ℂ := Classical.epsilon fun t => ∃ α, HeckeM (π.loc v) α ∧ t = ms α"
+11948,def,GaussianFoundations.Flag.joint,11948,def joint : Measure (ℝ × ℝ) := Classical.epsilon (IsJoint y z)
+13389,def,GaussianFoundations.Curve.drift,13389,def drift (X Y : L.Sub ι) (a : ℝ) : ℝ := Classical.epsilon fun d =>
+14412,def,GaussianFoundations.Motives.Charts.flag,14413,"@Classical.epsilon _ ⟨0⟩ fun z => ∃ (γ : Gate I (Fin ℓ)) (T : Finset I),"
+16978,def,GaussianFoundations.Curve.κ,16978,"def κ : L.Place → Measure Z := Classical.epsilon fun κ => Measurable κ ∧ (∀ v, Zeros.RadonOn {1}ᶜ (κ v)) ∧ ∀ᵐ v, c.IsLocal v (κ v)"
+17343,def,GaussianFoundations.Motives.average,17344,"Classical.epsilon fun Y => ∀ t, Bdl (Y t) ∧ ∀ X, Bdl X → markedDeg D w s m X - s * t * rk X ≤ markedDeg D w s m (Y t) - s * t * rk (Y t)"
+18531,def,MainClauses.IntegralRep.Rep.localPolynomial,18531,def localPolynomial (ρ : Rep K ℓ n) (v : Place K) : (PadicAlgCl ℓ)[X] := Classical.epsilon (ρ.IsLocalPolynomial v)
+19793,def,GeneralLinearForms.MainStatements₂.CuspidalRep.roots,19793,"def roots : Multiset ℂ := Classical.epsilon fun β => ∀ c : π.Component v, IsLFactor β c.coefficients"
+19797,def,GeneralLinearForms.MainStatements₂.CuspidalRep.rootNumber,19797,"def rootNumber : ℂ := Classical.epsilon fun w => ∀ c : π.Component v, IsEpsilon (π.roots v) (π.conductor v) w c.coefficients"
+19799,def,GeneralLinearForms.MainStatements₂.CuspidalRep.exponents,19799,"def exponents (τ : K →+* ℂ) : Multiset ℂ := Classical.epsilon fun l => ∃ φ ∈ π.forms, RamanujanSelberg.HasInfinitesimalCharacter τ φ l"
+19859,def,GeneralLinearForms.MainStatements₂.ofRoots,19859,def ofRoots (a : Pl K → Multiset ℂ) : Isobaric K := Classical.epsilon fun P : Isobaric K => P.roots =ᶠ[cofinite] a
+20092,def,GeneralLinearForms.MainStatements₂.mean,20093,"∫ τ : J, F τ ∂Classical.epsilon fun ν : Measure J => ν.IsMulLeftInvariant ∧ IsProbabilityMeasure ν"
+25709,def,MainClauses.ArithmeticGeometry.Chow.primeTrace,25709,def primeTrace (d : ℕ) (z : Z ⟶ Spec (.of κ)) : H ℓ Z (2 * d) →ₗ[ℚ_[ℓ]] H ℓ (Space κ d) (2 * d) := Classical.epsilon (IsTrace z)
+25721,def,MainClauses.ArithmeticGeometry.Chow.gysin,25721,def gysin (d : ℕ) (f : X ⟶ Spec (.of κ)) (b : Z ⟶ X) (i : ℕ) : H ℓ Z i →ₗ[ℚ_[ℓ]] H ℓ X i := Classical.epsilon (IsGysin d f b)
+25801,def,MainClauses.ArithmeticGeometry.Chow.oneInt,25801,"def oneInt : EtaleCohomologyTheory.IntegralAdicCohomology ℓ X 0 := Classical.epsilon fun x => ∀ n, level x n = DerivedArrowOver.id _"
+25932,def,MainClauses.ArithmeticGeometry.Chow.integral,25933,"Classical.epsilon fun t => ∀ x, trace ℓ d z x = t x • prod d fun _ => h.h d"
+25938,def,MainClauses.ArithmeticGeometry.Chow.push,25938,def push (e d : ℕ) (y : Y ⟶ Spec (.of κ)) (b : Z ⟶ Y) (i i' : ℕ) : H ℓ Z i →ₗ[ℚ_[ℓ]] H ℓ Y i' := Classical.epsilon (IsPush h e d y b)
+26150,def,MainClauses.ArithmeticGeometry.ProperChow.trace,26150,def trace (d : ℕ) (z : Z ⟶ Spec (.of κ)) : H ℓ Z (2 * d) →ₗ[ℚ_[ℓ]] H ℓ (Space κ d) (2 * d) := Classical.epsilon (IsTrace z)
+26156,def,MainClauses.ArithmeticGeometry.ProperChow.gysin,26156,def gysin (d : ℕ) (f : X ⟶ Spec (.of κ)) (b : Z ⟶ X) (i : ℕ) : H ℓ Z i →ₗ[ℚ_[ℓ]] H ℓ X i := Classical.epsilon (IsGysin d f b)
+26160,def,MainClauses.ArithmeticGeometry.ProperChow.integral,26161,"Classical.epsilon fun t => ∀ x, trace ℓ d z x = t x • prod d fun _ => h.h d"
+26166,def,MainClauses.ArithmeticGeometry.ProperChow.push,26166,def push (e d : ℕ) (y : Y ⟶ Spec (.of κ)) (b : Z ⟶ Y) (i i' : ℕ) : H ℓ Z i →ₗ[ℚ_[ℓ]] H ℓ Y i' := Classical.epsilon (IsPush h e d y b)
+27636,def,ShtukaTheory.AlgebraicPrime.frob,27636,def frob (v : AlgebraicPrime) : GalQ := Classical.epsilon v.IsFrob
+27841,def,ShtukaTheory.complete,27841,"def complete (q : Setoid Ω) : Fin 2 → Setoid Ω := ![q, Classical.epsilon fun r => IsChart ![q, r]]"
+28265,def,ShtukaTheory.GalRep.frame,28265,"def frame : Set GalQ := ⋃ j, V.cls V.expo (Classical.epsilon (V.IsFrame V.expo) j)"

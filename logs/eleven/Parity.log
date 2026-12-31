@@ -1,0 +1,3 @@
+'Parity.at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.oddAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.even_reject' depends on axioms: [propext, Classical.choice, Quot.sound]

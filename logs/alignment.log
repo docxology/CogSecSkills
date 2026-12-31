@@ -1,0 +1,92 @@
+specification blocks Counter({'other': 4714, 'hole': 516})
+key lengths [22, 23, 24]
+matches Counter({('other', 'unique'): 4376, ('hole', 'unique'): 428, ('other', 'multiple'): 211, ('other', 'none'): 127, ('hole', 'none'): 68, ('hole', 'multiple'): 20})
+inspect 412 0 instance instNumberFieldSubtypeOmMemIntermediateFieldRatK (F : TotallyRealSubfield) : NumberField F.K :=
+inspect 446 0 instance instFactPrimeL (ι : PrimeWithPadicComplexIso) : Fact ι.l.Prime :=
+inspect 694 0 instance instNonemptyRp {H : Type} [Group H] : Nonempty (AutomorphicComparison.Rp H) :=
+inspect 1083 5 lemma Gal_anti {k k' : Fld} (h : k ≤ k') : Gal k' ≤ Gal k :=
+inspect 1294 0 instance instNumberFieldSubtypeQbMemFldK (x : Pt) : NumberField x.k :=
+inspect 1827 2 theorem compMap_of (x : R) : compMap I J f h (algebraMap R _ x) = algebraMap S _ (f x) :=
+inspect 1846 2 theorem isometry_gal (g : Γ p) : Isometry g :=
+inspect 1853 2 theorem norm_σC (g : Γ p) (x : ℂ_[p]) : ‖σC g x‖ = ‖x‖ :=
+inspect 1862 2 theorem p_ne_zero : (p : ℂ_[p]) ≠ 0 :=
+inspect 1864 0 instance instFactNotIsUnitPadicComplexIntegers₃Cast : Fact ¬ IsUnit (p : PadicComplexIntegers₃ p) :=
+inspect 1866 0 instance instIsAdicCompletePadicComplexIntegers₃SpanSingletonSetCast : IsAdicComplete (span {(p : PadicCo
+inspect 1897 2 theorem θ_σA (g : Γ p) (x : Ainf p) : θ p (σA g x) = σO g (θ p x) :=
+inspect 1927 0 instance instAwayAinfCastAinfP : IsLocalization.Away (p : Ainf p) (AinfP p) :=
+inspect 1952 0 instance instIsLocalizationAcrisMuMonBcris : IsLocalization (muMon p) (Bcris p) :=
+inspect 2006 2 theorem σF_injective (g : Γ p) : Function.Injective (σF g) :=
+inspect 2008 0 theorem good_σ (g : Γ p) : Good (σA g) :=
+inspect 2012 0 theorem good_φ : Good (φA (p := p)) :=
+inspect 2052 2 instance instIsLocalizationBdRpDeRhamSubmonoidBdR : IsLocalization (deRhamSubmonoid p) (BdR p) :=
+inspect 2172 0 instance instIsGaloisRatOm : IsGalois ℚ Om :=
+inspect 2744 0 instance instFactNotIsUnitAlgClosureIntegersCastOfIsFractionRingOfCharPResidueField (p : ℕ) (O K : Type) 
+inspect 2886 0 instance instCompleteSpaceCompletedAlgebraicClosure : CompleteSpace (CompletedAlgebraicClosure O K) :=
+inspect 2894 0 instance instCharZeroCompletedAlgebraicClosure : CharZero (CompletedAlgebraicClosure O K) :=
+inspect 2896 0 instance instIsUltrametricDistCompletedAlgebraicClosure : IsUltrametricDist (CompletedAlgebraicClosure O 
+inspect 2898 0 instance instIsAlgClosedCompletedAlgebraicClosure : IsAlgClosed (CompletedAlgebraicClosure O K) :=
+inspect 2908 0 theorem isC : IsC p (AlgClosureIntegers O K) (CompletedAlgebraicClosure O K) :=
+inspect 2912 0 instance instIsActGalKAlgClosureIntegersCompletedAlgebraicClosure : IsAct (GalK K) (AlgClosureIntegers O 
+inspect 3124 0 instance instAwayWittVectorCastB0 : IsLocalization.Away (p : WittVector p S) (B0 p hv ρ) :=
+inspect 3151 0 instance instIsDomainGaussNormCompletionRing : IsDomain (GaussNormCompletionRing p hv ρ) :=
+inspect 3732 0 instance instAwayBmaxTwoPiIBcris : IsLocalization.Away (twoPiI ℓ) (Bcris ℓ) :=
+inspect 3736 0 instance instIsScalarTowerPadicBmaxBcris : IsScalarTower ℚ_[ℓ] (Bmax ℓ) (Bcris ℓ) :=
+inspect 4425 2 theorem ev_int (x : FiniteAdeles₄ K) : ∀ᶠ v in cofinite, ‖ev v x‖ ≤ 1 :=
+inspect 4514 0 instance instFactCharCusp : Fact CharCusp :=
+inspect 4603 2 lemma q_ne : (x.q : ℂ) ≠ 0 :=
+inspect 4630 0 theorem weil : T.Weil :=
+inspect 5073 0 instance instIsDomainFl : IsDomain (Fl p) :=
+inspect 5078 0 instance instCharPCfl : CharP (Cfl p) p :=
+inspect 5167 0 instance instAwayAinfWithCoefficientsCastRP : IsLocalization.Away (p : AinfWithCoefficients p A) (RP p A)
+inspect 5186 0 instance instAwayAmaxWithCoefficientsCastBmaxPlusWithCoefficients : IsLocalization.Away (p : AmaxWithCoef
+inspect 5519 0 instance instIsDomainBdRPlus : IsDomain (BdRPlus p) :=
+inspect 5679 0 instance instAwayBmaxPlusWithCoefficientsTBBmaxInvertT : IsLocalization.Away (tB p A) (BmaxInvertT p A) :
+inspect 6410 0 instance instIsMaximalZbP : v.P.IsMaximal :=
+inspect 6712 0 instance instEtaleEh (V : X.Etale) : Etale (eh V) :=
+inspect 6738 0 instance instPreservesFiniteLimitsEtaleBcE (f : X ⟶ Y) : PreservesFiniteLimits (bcE f) :=
+inspect 6740 0 instance instIsContinuousEtaleBcESmallEtaleTopology (f : X ⟶ Y) : (bcE f).IsContinuous Y.smallEtaleTopolo
+inspect 6751 0 instance instIsRightAdjointSheafEtaleSmallEtaleTopologyModuleCatSheafPushforwardContinuousBcE (f : X ⟶ Y)
+inspect 6758 0 instance instAdditiveShPush (f : X ⟶ Y) : (push Λ f).Additive :=
+inspect 6760 0 instance instLinearShPush (f : X ⟶ Y) : (push Λ f).Linear Λ :=
+inspect 6762 0 instance instAdditiveShPb (f : X ⟶ Y) : (pb Λ f).Additive :=
+inspect 6764 0 instance instLinearShPb (f : X ⟶ Y) : (pb Λ f).Linear Λ :=
+inspect 6766 0 instance instPreservesFiniteColimitsShPb (f : X ⟶ Y) : PreservesFiniteColimits (pb Λ f) :=
+inspect 6768 0 instance instPreservesFiniteLimitsShPb (f : X ⟶ Y) : PreservesFiniteLimits (pb Λ f) :=
+inspect 7018 0 instance instIsContinuousEtaleEtMapSmallEtaleTopology : (etMap u).IsContinuous U.smallEtaleTopology X.sma
+inspect 7044 0 instance instIsRightAdjointSheafEtaleSmallEtaleTopologyModuleCatSheafPushforwardContinuousEtMap : ((etMap
+inspect 7289 0 instance instPreservesFiniteLimitsShPush (c : X ⟶ Y) : PreservesFiniteLimits (push Λ c) :=
+inspect 7324 0 instance instPreservesFiniteColimitsShRestrictScalarsSheaf (X : SmallScheme₂) : PreservesFiniteColimits (
+inspect 7326 0 instance instPreservesFiniteLimitsShRestrictScalarsSheaf (X : SmallScheme₂) : PreservesFiniteLimits (rest
+inspect 7328 0 instance instAdditiveShRestrictScalarsSheaf (X : SmallScheme₂) : (restrictScalarsSheaf σ X).Additive :=
+inspect 8012 0 instance instNumberFieldF (x : LF) : NumberField x.F :=
+inspect 10240 0 instance instAddSubgroupClassForallM : AddSubgroupClass (L.Sub ι) (ι → L.M) :=
+inspect 10365 0 instance (priority := 50) instTopologicalLattice_gaussianModel : TopologicalLattice α :=
+inspect 10713 0 instance instIsTopologicalGroupCarrier : IsTopologicalGroup Z :=
+inspect 10759 0 instance instBorelSpaceCarrier : BorelSpace Z :=
+inspect 11936 0 instance instIsFiniteMeasureRealLaw : IsFiniteMeasure y.law :=
+inspect 11993 0 instance instIsFiniteMeasureProdRealJoint : IsFiniteMeasure (joint y z) :=
+inspect 12842 0 instance instCountableInterFilterPointGeneric : CountableInterFilter c.generic :=
+inspect 12873 0 instance instNeBotPointGeneric : c.generic.NeBot :=
+inspect 13747 2 theorem log_prime_pos (p : Nat.Primes) : 0 < Real.log p :=
+inspect 14590 4 theorem of_zero_one (h : ∀ n i j, a n i j = 0 ∨ a n i j = 1) : Admissible a :=
+inspect 14592 4 theorem neg (h : Admissible a) : Admissible (-a) :=
+inspect 14594 4 theorem add (ha : Admissible a) (hb : Admissible b) : Admissible (a + b) :=
+inspect 14596 2 theorem mul [∀ n, Fintype (κ n)] {b : ∀ n, Matrix (κ n) (μ n) K} (ha : Admissible a) (hb : Admissible b) 
+inspect 14730 0 theorem map : Admissible a → Admissible fun i => (a i).map f :=
+inspect 14958 0 instance instChargedBitModelsWithSwapsExistOfFirstChargedBitModelsExist [h : FirstChargedBitModelsExist] 
+inspect 15033 2 theorem div_inf (U V : L.Div) : φ.div (U ⊓ V) = φ.div U ⊓ φ.div V :=
+inspect 15100 2 theorem mem_symmetries (u) : u ∈ symmetries Θ.code.A :=
+inspect 15194 0 instance instPrimeNumbers : PrimeNumbers :=
+inspect 15894 0 instance instNumberFieldSubtypeQbarMemIntermediateFieldRatBot : NumberField (⊥ : IntermediateField ℚ Qbar
+inspect 16010 3 theorem s_Ra_adelesLocallyCompact : GeneralLinearForms.AdelicAnalysis.AdelesLocallyCompact :=
+inspect 16432 0 instance instRegularDivisors (L : Lin) [World L] [Sheaves L] [Places L] : RegularDivisors L :=
+inspect 16470 0 instance instPurePlaces [MovingDivisors c] : PurePlaces c :=
+inspect 16494 0 instance inst : Fibres c :=
+inspect 16669 0 instance instFirstChargedBitModelsExist : FirstChargedBitModelsExist :=
+inspect 16917 0 instance instCompleteLoc : Complete (Loc v a) :=
+inspect 18161 2 instance factPrime (p : Nat.Primes) : Fact (p : ℕ).Prime :=
+inspect 18396 2 instance factPrime (p : Nat.Primes) : Fact (p : ℕ).Prime :=
+inspect 27606 0 instance instIsAlgClosureRatQbar : IsAlgClosure ℚ Qbar :=
+inspect 27616 0 instance instBorelSpaceGalQ : BorelSpace GalQ :=
+inspect 36505 0 instance instNormalInner : (inner Δ).Normal :=
+placeholder kinds Counter({'theorem': 419, 'instance': 87, 'lemma': 10})

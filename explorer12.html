@@ -1,0 +1,54 @@
+<aside id="viewer" aria-label="Matrix-unit pattern explorer">
+<style>
+#viewer{margin:1em 0;padding:20px;background:#f0f7f5;border-left:4px solid #138372}#viewer h3{margin:0 0 6px}#viewer button,#viewer select{font:inherit;font-size:14px;cursor:pointer;border-radius:4px;background:white;color:#133941;border:1px solid #a1b8b7;padding:6px 10px;margin:3px}#viewer button:hover,#viewer select:hover{outline:1px solid #138372}#pattern{display:grid;align-content:start}#viewer #pattern button{font-size:15px;min-height:36px;margin:2px;padding:4px 0;font-weight:650}#pattern button[aria-pressed=true]{background:#115e58;color:white}#result{font-size:15px}#result strong{display:block;font:600 25px Georgia,serif;margin-bottom:8px;color:#114d4d}#result span{font-size:13px;color:#42545d;display:block;margin:6px 0}.sample{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0}.sample>div:last-child{flex:1;min-width:190px}
+</style>
+<h3>Inspect a pattern</h3>
+<p>Choose a size and toggle matrix units. A dark square marked + includes the letter. An empty square omits it. Indices start at zero.</p>
+<label>Size <select id="side"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<button id="cycle">Eight-cycle</button><button id="parallel">Parallel lines</button><button id="all">All units</button><button id="none">No units</button>
+<div class="sample"><div id="pattern"></div><div id="result" aria-live="polite"></div></div>
+<noscript>JavaScript is disabled. The eight-cycle example and all counts are explained in the text.</noscript>
+</aside>
+<script>
+const records=RECORDS12;
+function perms(a){return a.length?a.flatMap(i=>perms(a.filter(j=>j!==i)).map(t=>[i,...t])):[[]]}
+function build(n){
+ const list=perms(Array.from({length:n},(_,i)=>i)), a=[];
+ for(const r of records.filter(x=>x[0]===n)){
+  for(const f of list)for(const g of list){
+   let m=0;
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(r[1]&(1<<(i*n+j)))m|=1<<(f[i]*n+g[j]);
+   if(!a[m])a[m]=r
+  }
+ }
+ return a
+}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fraction(x,y){let g=gcd(x,y);return y===g?String(x/g):x/g+'/'+y/g}
+function label(r){
+ let [n,m,h,e,d,b,c]=r;
+ let t=e?('ε < '+fraction(e,h*n*n)):'ε < 0';
+ return '<strong>IsFar holds for '+t+'</strong>Normalized rank threshold '+fraction(e,h)+' per copy. The rectangle bound gives '+c+'.<span>Lower certificate uses dimension '+h+' and excess '+e+'. Upper certificate uses '+b+' rank terms across '+d+' copies.</span><span>Representative mask '+m+' in certificates.csv. Valid over infinite fields.</span>'
+}
+function display(){
+ const get=id=>document.getElementById(id),grid=get('pattern'),side=get('side'),cache={};
+ function draw(n,H,index){
+   side.value=n;grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+n+',43px)';
+   if(!cache[n])cache[n]=build(n);
+   get('result').innerHTML=label(cache[n][H]);
+   for(let i=0;i<n*n;i++){
+    let button=document.createElement('button'),on=!(H&(1<<i));
+    button.textContent=on?'+':'·';button.setAttribute('aria-pressed',String(on));
+    button.setAttribute('aria-label','Matrix unit '+Math.floor(i/n)+', '+i%n);
+    button.onclick=()=>draw(n,H^(1<<i),i);grid.append(button)
+   }
+   if(index!==undefined)grid.children[index].focus()
+ }
+ get('cycle').onclick=()=>draw(4,13740);get('parallel').onclick=()=>draw(4,13278);
+ get('all').onclick=()=>draw(+side.value,0);
+ get('none').onclick=()=>draw(+side.value,2**(side.value**2)-1);
+ side.onchange=()=>draw(+side.value,0);
+ draw(4,13740)
+}
+if(typeof document!=='undefined')display()
+</script>

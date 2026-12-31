@@ -1,0 +1,24 @@
+WeilAudit.lean:10:0: warning: automatically included section variable(s) unused in theorem `WeilAudit.heights`:
+  [LinearOrder F]
+  [IsStrictOrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder F] [IsStrictOrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+WeilAudit.lean:17:0: warning: automatically included section variable(s) unused in theorem `WeilAudit.loss`:
+  [IsStrictOrderedRing F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsStrictOrderedRing F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+WeilAudit.lean:20:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WeilAudit.lean:29:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'WeilAudit.heights' depends on axioms: [propext, Quot.sound]
+'WeilAudit.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAudit.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAudit.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAudit.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]

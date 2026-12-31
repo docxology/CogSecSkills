@@ -1,0 +1,5 @@
+'RamanujanBound.Lift.Audit.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Lift.Audit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Lift.exists_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Lift.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Lift.IsBracket.cons' depends on axioms: [propext, Classical.choice, Quot.sound]

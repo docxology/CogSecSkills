@@ -1,0 +1,21 @@
+module,GLN closure incl self,Orbits.Converse,Orbits.WeilInequality,Orbits.Main,Hecke.WeilInequality,Assembly.RiemannHypothesis
+PlanarCrossing.Main,78,False,False,False,False,False
+Cube.Main,107,False,False,False,False,False
+ChargedBits.Main,69,False,False,False,False,False
+Limit.Main,66,False,False,False,False,False
+Hecke.LFunctions.Continuation,15,False,False,False,False,False
+Hecke.Equidistribution,32,False,False,False,False,False
+Theta.ThetaCode,61,False,False,False,False,False
+Theta.FaithfulCodes,63,False,False,False,False,False
+Theta.Main,154,False,False,False,False,False
+RiemannRoch.Main,103,False,False,False,False,False
+CodesAndCurves.Main,157,False,False,False,False,False
+Graphs.Heights.Main,87,False,False,False,False,False
+Fibres.Main,84,False,False,False,False,False
+Orbits.Bezout,96,False,True,False,False,False
+Orbits.Primes,89,False,False,False,False,False
+Orbits.WeilInequality,9,False,True,False,False,False
+Orbits.Theorems,114,True,True,False,False,False
+Orbits.Main,129,True,True,True,False,False
+Assembly.RiemannHypothesis,586,True,True,True,True,True
+RiemannHypothesisAndCodes,649,True,True,True,True,True

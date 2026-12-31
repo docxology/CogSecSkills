@@ -1,0 +1,6 @@
+'GramExcerpt.esym_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramExcerpt.rest_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramExcerpt.rest_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramExcerpt.esym_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramExcerpt.sum_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GramExcerpt.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

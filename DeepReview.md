@@ -1,0 +1,87 @@
+# GLN · Extended technical and mathematical review
+
+30 December 2026 · [constantterm/gln at 9924a353b78b](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) · Lean 4.34.1 · [CogSecSkills](https://github.com/docxology/CogSecSkills/tree/c4819775ed132d810701e2b60c5d38d9a8c9eff3)
+
+## Verdict
+
+**One major build defect, no confirmed critical defect and no demonstrated major mathematical error.** A required import can fail on an empty cache. A new regression test also shows that Lake can report a successful build of an obsolete proof in a controlled project using that import mechanism. Direct compilation and kernel replay both detect the problem. There is no evidence that the published GLN proofs relied on stale files.
+
+| Severity | Finding | Recommended action |
+|:--|:--|:--|
+| Major for reproducibility | GLN-01 · A dependency is invisible to Lake. Both observed failure modes have this cause. | Declare the import in the header. Test from an empty cache and after a dependency change. |
+| Medium for documentation | GLN-03 · The README gives too little information to repeat the external comparison. | Link the verification record, environment, resource requirements and exact procedure. |
+| Minor | GLN-02 · An unused zero-count helper has an impossible premise. | Retire the helper or refer readers to the restricted version used in the genus proof. |
+| Minor caveat | GLN-04 · Partition completion can return a family that fails the chart property. | Document its domain or expose a version with a proof of the precondition. The distance theorem has the necessary guards. |
+
+Major here means blocking a required verification path or invalidating a central claim. Critical would require evidence of an invalid central result or unsound acceptance. I counted each cause once. The principal remaining uncertainty is how faithfully the formal statements represent the intended mathematics. A kernel pass alone cannot settle that question.
+
+## What was verified
+
+- Lean parsed import headers across 129,497 project files. The solution reaches 129,496, excluding `Challenge.lean`. All 29 headline signatures match after whitespace normalization. The index below links to both versions.
+- I compiled and replayed **16 GLN modules** in three batches. The three additions were `ForMathlib.BasicLemmas`, `ForMathlib.SumInjOnLemmas` and `Results.AllFields.ProperMotives.Defs`. Dependencies determined the sample. None is a headline theorem.
+- The full local build stopped during Mathlib. Both cache endpoints returned HTTP 403. A separate attempt on `ForMathlib.CircleLemmas` timed out after 180 seconds during prerequisites. These incomplete runs give no verdict on the parent or the full project. The local machine had 16 GiB RAM and about 32 GB storage. The published uncompressed solution export alone is 99.7 GB.
+- The [independent verification hosted at MIT](https://math.mit.edu/~drew/gln/) reported six passes, two capacity declines and no rejections. The [revision difference](https://github.com/constantterm/gln/compare/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474...9924a353b78b2920c20fdf585ae0e302d6206451) adds the README only. The local challenge and comparator configuration hashes matched that record. I did not independently run the full comparator or replay the headline proofs.
+
+### Wider comparison of the specification
+
+The text check found candidates for all **516 stub headers** it recognized in the challenge, comprising 419 theorems, 10 lemmas and 87 instances. Of these, 448 matched directly, 54 matched after dropping an instance name, nine used `where` syntax and five used other proof syntax. Of the 516, **23 have multiple sites**. The scan also found candidates for 4,714 other blocks, with 220 ambiguous. Three of the latter needed a namespace qualification check in [Theorems.lean L149–160](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/RationalPoints/Statement/Theorems.lean#L149-L160).
+
+This is a search for discrepancies. Text prefixes do not resolve namespaces, overloaded notation, section variables or elaborated types. The 5,230 segments are distinct from the 3,858 comparator targets. See `logs/alignment-final.csv` for multiplicity, matching rule and first candidate.
+
+## GLN-01 · A successful rebuild can leave an obsolete proof
+
+[CircleGroupPreliminaries.lean L1–6](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/CircleGroupPreliminaries.lean#L1-L6) loads a module through [Preliminaries.lean L10–19](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Preliminaries.lean#L10-L19) during elaboration. Lake recorded only the ordinary header dependency. On the pinned GLN sources, **both attempts** at `lake build +ForMathlib.CircleGroupPreliminaries:olean` failed with a missing `Circle.olean` despite its source being present. There is a ten-edge path from `Results.All` to this module. A different build order or prefilled cache can hide the issue.
+
+**Controlled incremental test.** `recheck.sh` copies the original shim, substitutes a local dependency for Circle and proves `sampleValue = 7` by reflexivity. A second target uses a normal import.
+
+| Step | Observed result |
+|:--|:--|
+| Build both targets with value 7 and replay the late-import proof | Success |
+| Change the dependency to 8 and explicitly rebuild it | Source and `.olean.private` checksums change. The public `.olean` stays the same. |
+| Ask Lake to rebuild the late-import theorem | Exit 0. The theorem artifact is byte-identical. |
+| Compile its source directly, then run `leanchecker` on the saved result | Both exit 1 with type mismatches. |
+| Build the ordinary-import control, then change the late import to an ordinary import | Both reject the outdated claim. |
+| Restore 7 and rebuild with the ordinary import | Build and replay pass. |
+
+The experiment isolates a dependency tracking problem. For GLN itself, [CircleLemmas.lean L3–18](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/CircleLemmas.lean#L3-L18) conditionally supplies two instances, and [Complements.lean L3–7](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Complements.lean#L3-L7) also imports Mathlib directly. That additional dependency can trigger a rebuild. I have not demonstrated a stale result on this real path. The best regression test is to repeat both cases with an ordinary import on the pinned toolchain. The fixture verifies the repair mechanism. A patched full GLN build remains untested.
+
+## GLN-04 · A three-element counterexample
+
+[C27837–27841](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L27837-L27841) asks for a bijection from a set to the product of its quotient sets. The helper `complete` accepts any partition and uses classical choice to pick a second partition. Split three elements as **{0,1} and {2}**. A bijection would require 3 = 2 × the number of classes of the second partition. No such partition exists.
+
+`Witnesses.lean` copies the two definitions and proves `¬IsChart (complete unequal)` in Lean. The unconstrained choice still denotes a value. [C27870](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L27870) uses it in `read`. The important distance bound at [C27897–27898](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L27897-L27898) requires finite nonempty equipartitions. The [chart proof](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/Shtukas/Chart/ReadingPartitions.lean#L79-L97) includes the guard, and [C28073](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L28073) uses cosets of a subgroup, which have equal sizes. This counterexample limits use of the helper on arbitrary inputs. It leaves the guarded theorem intact.
+
+## Independent p-curvature checks
+
+I compared the recurrence in [C35722–35727](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L35722-L35727) with a direct calculation of the polynomial solution condition in [C35775–35779](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L35775-L35779) over prime fields. The question is whether the recurrence vanishes exactly when `q Y′ = A Y` has a full set of polynomial solution columns with nonzero determinant.
+
+| Cases | Systems | Vanishing | Disagreements |
+|:--|--:|--:|--:|
+| Exhaustive affine families | 30,652 | 821 | 0 |
+| Seeded affine families | 4,032 | 7 | 0 |
+| Nonlinear symbolic calculations | 360 | 121 | 0 |
+| **Total** | **35,044** | **949** | **0** |
+
+**Independent test.** Write t = xᵖ. The rational functions over the prime field have basis 1, x, …, xᵖ⁻¹ over the constants Fₚ(t). Compute the kernel of `q d/dx − A` in this basis. A full system of rank r requires nullity r. Horizontal vectors independent over the constants remain independent over Fₚ(x), since differentiating a shortest normalized dependence forces its coefficients to be constant. Polynomial columns follow by clearing denominators with p-th powers. Conversely a polynomial matrix of nonzero determinant supplies r independent horizontal columns.
+
+**Affine tests.** For affine q and A, only the last r columns of the operator can involve t, linearly. Every minor has degree at most r. Its generic rank is therefore the maximum at r+1 distinct values of t. All these tests use p > r. I enumerated all affine coefficients for rank one at p = 2, 3, 5, 7, 11, 13 and rank two at p = 3 with q normalized to 1 or x+c. The seeded sample adds ranks two and three. Across both groups 26,420 systems have noncommuting coefficient matrices. Removing the denominator correction caused 769 disagreements. Reversing multiplication caused 435. Fifteen analytic controls also passed.
+
+**Nonlinear tests.** A second implementation uses symbolic fraction-free elimination over Fₚ[t], including 108 cases with p ≤ r. It checked 120 random systems, 120 constructed from a nonsingular polynomial Y using q = x² det Y and A = x² Y′ adj Y, and 120 with the identity added to the constructed A. All constructed examples passed and all shifted examples lost the full basis. These are test cases, with possible repetitions. They cannot establish the almost-all-primes hypothesis, the characteristic-zero conclusion, or the general geometric theorem.
+
+**Choice of chart.** [C35867–35869](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L35867-L35869) requires just one nonempty affine open. [C36372–36378](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L36372-L36378) supplies model existence and equivalence on every eligible open and basis. [C37725–37728](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37725-L37728) includes both assertions. Reading the existential condition alone misses this independence clause.
+
+## Other possible failures examined
+
+I used CogSecSkills’ Logical Coherence Review alongside Claim-Evidence Audit and Reproducibility Assessment. For each proposed objection I checked the input domain, the exact conclusion and any accompanying existence condition. Except for the isolated Lean witnesses, these are mathematical readings of the statements.
+
+- **Local factors.** As discussed in [issue 118](https://github.com/constantterm/gln/issues/118), [C8225–8230](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8225-L8230) alone imposes no rank branch when m > n or both ranks vanish. `Witnesses.lean` proves the abstract rank logic in both directions. The pair clause [C8251–8252](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8251-L8252) ranges over both orders with m positive. For positive ranks the larger-first ordering activates a branch given the remaining hypotheses. The observation alone does not show missing pair data. I have not independently derived the swapped epsilon formula.
+- **Continuity.** [C19515–19517](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19515-L19517) omits an explicit continuity field for each irreducible summand. In the geometric setting of [C24403–24407](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24403-L24407) and [C19484–19487](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19484-L19487), the parent is continuous and the characteristic polynomials agree at every group element. In characteristic zero, Brauer–Nesbitt identifies the sum with the parent’s semisimplification. Its subquotients are continuous in finite-dimensional coordinates. Compare [BrauerNesbitt.lean L132–142](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AutomorphicForms/IsobaricReciprocity/BrauerNesbitt.lean#L132-L142). A trace-only complement at [C19995–19996](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19995-L19996) need not itself be continuous. Semisimplification preserves the trace and yields a continuous representative when the ambient representation is continuous.
+- **Purity.** [C24164–24167](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24164-L24167) uses infinitely many primes, a weaker standalone condition than purity everywhere. The geometric clauses at [C24284–24288](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24284-L24288) and [C31299–31304](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L31299-L31304) and the positive-rank assertion at [C25628–25637](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L25628-L25637) require separate attention. The weak definition alone does not establish a failure of those stronger conclusions.
+- **Measurability.** [Issue 235](https://github.com/constantterm/gln/issues/235) raises the distinction between the Borel structure on units and the one induced by matrices at [C78–79](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L78-L79). For the number-field adeles, see [LocallyCompact.lean L77–101](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/Proofs/AdelicAnalysis/Adeles/LocallyCompact.lean#L77-L101) and [Defs.lean L47–65](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/RankinSelbergDefinitions/Defs.lean#L47-L65). Units are closed inverse pairs in a product of matrix spaces. In this locally compact second-countable Hausdorff setting they are Polish, and the continuous injection into matrices is a [measurable embedding](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L855-L862). The Borel structures then agree. This argument is specific to these inputs.
+- **Possible empty hypotheses.** The characteristic-zero hard example at [C19039–19042](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19039-L19042), the existence clause at [C18892–18901](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L18892-L18901) and the bundle at [C37753](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37753) address the guard in [C19023–19026](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19023-L19026). For completed L-functions, [C37621](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37621) includes [C9328–9330](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9328-L9330), supplying auxiliary and dual data. Under `Nice`, [C9312–9320](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9312-L9320) then requires entire functions and actual completed products. These checks address the named guards only.
+
+## Evidence and remaining work
+
+The archive contains the earlier review with the derivation of GLN-02, the documentation assessment, the RH projection, Euler product checks, project inventory and raw build logs. Open `GLN-review.html` for that first pass. Its 13-module count predates the three additional modules reported here.
+
+The most informative next verification would use a clean, adequately provisioned machine to build both import variants, replay the whole solution and compare elaborated target types independently. For the mathematical interpretation, a specialist review of the exact local-factor symmetry and reduction models would add more evidence than further finite samples. No changes were submitted upstream.

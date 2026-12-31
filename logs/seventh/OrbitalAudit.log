@@ -1,0 +1,6 @@
+'OrbitalAudit.trace' depends on axioms: [propext]
+'OrbitalAudit.determinant' depends on axioms: [propext, Quot.sound]
+'OrbitalAudit.linearization' depends on axioms: [propext, Quot.sound]
+'OrbitalAudit.singular' depends on axioms: [propext, Quot.sound]
+'OrbitalAudit.defect' depends on axioms: [propext, Quot.sound]
+'OrbitalAudit.twoStep' depends on axioms: [propext, Quot.sound]

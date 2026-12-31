@@ -1,0 +1,10 @@
+late import with unbuilt dependency (expected nonzero): 1
+error: Demo/Late.lean:6:0: object file '/workspace/gln-review/fixture-QQ14F8h8/.lake/build/lib/lean/Demo/ExampleDependency.olean' of module Demo.ExampleDependency does not exist
+normal import with unbuilt dependency
+✔ [2/3] Built Demo.ExampleDependency (405ms)
+✔ [3/3] Built Demo.Normal (358ms)
+Build completed successfully (3 jobs).
+same late import after building dependency
+✔ [3/3] Built Demo.Late (1.8s)
+Build completed successfully (3 jobs).
+control passed

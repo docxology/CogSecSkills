@@ -1,0 +1,6 @@
+'SignBridge.from_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBridge.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBridge.convert_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBridge.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBridge.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignBridge.wave_seq' depends on axioms: [propext, Classical.choice, Quot.sound]

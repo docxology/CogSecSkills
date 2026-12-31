@@ -1,0 +1,2 @@
+blocks 20 vectors, matrix entries per operator, commutator tests, reversals detected: [300, 21554, 31828, 250]
+minimal example {(0,): -3} {(0,): -7}

@@ -1,0 +1,10 @@
+Challenge.lean 7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d MIT hash match True
+comparator.json ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e MIT hash match True
+Results targets 29 whitespace-normalized header matches 29 local-data references 15 in 12
+Lean parser modules 129497 module mode 3465 disagreements in local edge counts 0
+Results.All 129496 local modules 1955 external Mathlib umbrella directly imported by 19963 False
+GaussianModel.Foundations.RiemannHypothesisAndCodes 649 local modules 1 external Mathlib umbrella directly imported by 32 False
+GaussianModel.Foundations.Hecke.Zeta 22 local modules 1 external Mathlib umbrella directly imported by 5 False
+Results.Beyond 2753 local modules 319 external Mathlib umbrella directly imported by 104 False
+Abc and ZilberPink transitive 5183 939
+available for targeted replay 5 sample ['AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand', 'ArtinConjecture.SolubleLayers.Core.Chain', 'ForMathlib.Compatibility02.Tactics', 'ForMathlib.Preliminaries']

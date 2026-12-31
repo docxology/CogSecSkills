@@ -1,0 +1,3 @@
+'Assembly.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly.four_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]

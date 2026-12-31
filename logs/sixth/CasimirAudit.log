@@ -1,0 +1,17 @@
+CasimirAudit.lean:23:0: warning: automatically included section variable(s) unused in theorem `CasimirAudit.pair`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CasimirAudit.lean:30:0: warning: automatically included section variable(s) unused in theorem `CasimirAudit.eliminate`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CasimirAudit.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasimirAudit.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasimirAudit.pair' depends on axioms: [propext, Quot.sound]
+'CasimirAudit.eliminate' depends on axioms: [propext, Quot.sound]
+'CasimirAudit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

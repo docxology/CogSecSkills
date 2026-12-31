@@ -1,0 +1,5 @@
+'FiltrationAudit.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltrationAudit.closedJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltrationAudit.deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltrationAudit.generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiltrationAudit.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]

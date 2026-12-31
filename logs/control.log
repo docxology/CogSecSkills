@@ -1,0 +1,44 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'witness' depends on axioms: [Classical.choice]
+../Controls.lean:7:8: warning: declaration uses `sorry`
+'deliberatelyMissing' depends on axioms: [sorryAx]
+'reflexive' does not depend on any axioms
+✔ [2/2] Built ForMathlib.Preliminaries (957ms)
+Build completed successfully (2 jobs).
+Challenge.lean
+Challenge.lean:1:0: error: object file '/workspace/gln-review/deps/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean' of module Mathlib does not exist
+exit 1
+Results/All.lean
+Results/All.lean:1:0: error: unknown module prefix 'Results'
+
+No directory 'Results' or file 'Results.olean' in the search path entries:
+/workspace/gln-review/deps/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/mathlib/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/build/lib/lean
+/workspace/gln-review/tools/lean-4.34.1-linux/lib/lean
+/workspace/gln-review/tools/lean-4.34.1-linux/lib/lean
+exit 1
+GaussianModel/Foundations/RiemannHypothesisAndCodes.lean
+GaussianModel/Foundations/RiemannHypothesisAndCodes.lean:1:0: error: unknown module prefix 'GaussianModel'
+
+No directory 'GaussianModel' or file 'GaussianModel.olean' in the search path entries:
+/workspace/gln-review/deps/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/packages/mathlib/.lake/build/lib/lean
+/workspace/gln-review/deps/.lake/build/lib/lean
+/workspace/gln-review/tools/lean-4.34.1-linux/lib/lean
+/workspace/gln-review/tools/lean-4.34.1-linux/lib/lean
+exit 1

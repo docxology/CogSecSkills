@@ -1,0 +1,7 @@
+Lean parser modules 129497 module mode 3465 disagreements in local edge counts 0
+Results.All 129496 local modules 1955 external Mathlib umbrella directly imported by 19963 False
+GaussianModel.Foundations.RiemannHypothesisAndCodes 649 local modules 1 external Mathlib umbrella directly imported by 32 False
+GaussianModel.Foundations.Hecke.Zeta 22 local modules 1 external Mathlib umbrella directly imported by 5 False
+Results.Beyond 2753 local modules 319 external Mathlib umbrella directly imported by 104 False
+Abc and ZilberPink transitive 5183 939
+available for targeted replay 16 sample ['AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand', 'ArtinConjecture.SolubleLayers.Core.Chain', 'ForMathlib.Algebra.ProdZpow', 'ForMathlib.AlgebraicTopology.SimpleHomotopy.Vertices.Defs']

@@ -1,0 +1,6 @@
+NumPy 2.3.5 seed 20261230
+exhaustive systems vanishing nonvanishing noncommuting omission reverse [30652   821 29831 22464   762   432]
+sample systems vanishing nonvanishing noncommuting omission reverse [4032    7 4025 3956    7    3]
+all systems vanishing nonvanishing noncommuting omission reverse [34684   828 33856 26420   769   435]
+mutant first counterexamples {1: [2, 1, 0, 1, [[[1]], [[0]]], 1, True], 2: [3, 2, 0, 1, [[[0, 0], [0, 1]], [[0, 0], [1, 0]]], 1, False]}
+15 analytic sanity checks passed

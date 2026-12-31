@@ -1,0 +1,5 @@
+'Joint.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.refine_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.budget' depends on axioms: [propext, Classical.choice, Quot.sound]

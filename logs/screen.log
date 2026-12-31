@@ -1,0 +1,350 @@
+declaration starts 5081 Counter({'choice, limit or totalization': 375, 'reflexive?': 321, 'unused?': 28})
+119 Smooth ξ ξ = ξ}
+125 Admis ξ ξ = ξ) → ξ ∈ W
+132 FSmooth f f = f}
+141 IsQ ν ν ∧ ν E = 1 ∧ ∃ K, IsCompact K ∧ E ⊆ K
+154 CuspRep σ σ ∧ σ ≠ ⊥ ∧   ∀ σ' ≤ σ, ClosedInv Γ 𝒩 μ D σ' → σ' = ⊥ ∨ σ' = σ
+353 ZelevinskySegmentPrecedes k k ∧ k ≤ l.len a.1 ∧   b.2 - ((l.len b.1 : ℝ) - 1) / 2 = a.2 - ((l.len a.1 : ℝ) - 1) /
+362 Laws l.one l.one = l.one   dual_dual : ∀ a, l.dual (l.dual a) = a   dim_dual : ∀ a, l.dim (l.dua
+370 Laws a a = a   supTensor : ∀ φ ψ : l.Par, sup (tenP φ ψ) = tenP (sup φ) (sup ψ)   sup_dual :
+362 Laws l.one l.one = l.one   dual_dual : ∀ a, l.dual (l.dual a) = a   dim_dual : ∀ a, l.dim (l.dua
+461 Iso A A = A * r'.ρ g
+515 Rp.tw g fun g h => by            simp only [Units.val_mul, det_mul, norm_mul, map_mul, Comple
+519 Rp.Sph y y = y
+608 jM a fun a b => ext_ev fun w => ?_     by_cases h : w = v     · subst h; simp [ev_update_s
+895 twC g fun g h => by simp [smul_smul, mul_comm] }
+897 Fixes y y = y
+1355 GoodPsi ψ ψ ∧ ψ ≠ 1
+1858 σO x fun x hx => by     rw [mem_padicComplexInt_iff_norm_le_one₃] at hx ⊢     rwa [norm_σC
+2010 φA_sub x x = x ^ p + p * w := sorry
+2105 Adm W.val W.val = W.val
+2105 Adm W.val W.val = W.val
+2129 HodgeTateSpace a a = a) → ∀ l, γ a • x l = ((1 : Qp p) ⊗ₜ (a : ℂ_[p])) * x l}   zero_mem' := ⟨fun g _ 
+2152 IsWeilDeligneRepOf W.val W.val = W.val) ∧     W.val.map (BstMonodromy.baseChange (Qp p)) = W.val * N.map (alge
+2152 IsWeilDeligneRepOf W.val W.val = W.val) ∧     W.val.map (BstMonodromy.baseChange (Qp p)) = W.val * N.map (alge
+2283 Clozel a a = a) → ∀ v, IsAutC σ (π.loc v) (π.loc v)
+2352 Weil x.W x.W ∧ x.W ≤ x.D   mul : ∀ x : Pt, ∀ a ∈ x.W, ∀ b ∈ x.W, deg x.k x.P (a * b) = deg x.k
+2355 Weil x.q x.q ∧ x.q = Ideal.absNorm x.v.asIdeal   dense : ∀ (x : Pt) (N : Fld), FiniteDimension
+2474 LocInf φ φ ↔ φ = π.parR w) ∧ π.dual.parR w = SymmetricPowerDeduction.Loc.dualP (l := WeilDelig
+2482 LocInf φ φ ↔ φ = π.parC w) ∧ π.dual.parC w = (π.parC w).map (fun a => (-a.1, -a.2)) ∧     (∀ (
+2781 IsDeRham d d = d} = ⊤
+3221 exists_padicToTiltCompletion y y = y → y ∈ q.range := sorry
+3407 Plus x x = x → ∃ k w, p ^ k * x = ι w   zero_nhds : ∀ (h k : ℕ), 0 < h → ∀ᶠ x in nhds 0, φ^[
+3408 Plus x x = x → ∃ w, x = p ^ k * ι w
+3472 exists_pow_mul_eq_of_frobenius_fixed x x = x) : ∃ k w, p ^ k * x = ιb p R C w := sorry
+3475 eventually_eq_pow_mul_of_frobenius_fixed x x = x → ∃ w, x = p ^ k * ιb p R C w := sorry
+3806 weilDeligne d d = d) ∧ ∀ c, (∀ g ∈ H, act g c = c) → c • d = ι c • d}
+3806 weilDeligne c c = c) → c • d = ι c • d}
+3918 Blk i i ∧ i ≤ p.2.val}
+3921 blk i i ∧ i ≤ b.val then x ⟨(a, b), h⟩ else 0
+3969 finitePlaceEmbedding x fun x y => Prod.ext (mul_zero _).symm (by       refine Eq.trans ?_ (RestrictedProduct
+3996 infinitePlaceEmbedding x fun x y => Prod.ext (by rw [map_mul]; exact Pi.single_mul ..) (mul_zero _).symm }
+4011 capelli b b = b then (u + ((n : ℂ) - 1) / 2 - b.val) * f x else 0) φ g
+4856 Hecke.pow x fun x => by simp [a.triv]⟩
+5114 EmertonGeeBreuilKisinModules i i ∧ i ≤ h) →     IsUnif K π → (u.untilt : ℂ_[p]) = π → (e ^ p).untilt = 1 → e.untilt 
+5123 EmertonGeeBreuilKisinModules u u = u → U = 0)
+5250 mσ a fun a h =>   mem_sup_right (show θ p _ = 0 by rw [θ_σA, h, map_zero])⟩
+5466 rationalityField a a = a}
+5606 qD y fun y => (D_unit _).2 (by     rw [RingHom.comp_apply, thetaBdR_padicInt]     simp)
+5765 ex_ell l l = l + ιp (cK g) := sorry
+6142 iI σ fun σ => by   rw [embeddingComponent_mul, (exists_ideleInclusion K (x * y)).choose_sp
+6152 res a fun a => by   rw [MonoidHom.comp_apply, iI_ratI_eq_ratI_map, χ.triv]⟩
+6229 IsUOperatorEigenvalue y y = y) ∧ ∃ ϖ, Unif v ϖ ∧   ∑ᶠ b : Blk n i → 𝓞 K ⧸ v.asIdeal, ρ.π (uni (fun p => algeb
+6308 grad0Equiv i fun i => ?_)
+6354 IsProj i i ∧ i ≫ ProjSpace.π R M = f
+6378 galMap φ φ = φ then pullback.map _ _ _ _ (𝟙 _) (spectrumMap₂ σ) (𝟙 _) (by simp)     (by rw [Ca
+6422 Fr a a = a ^ Nat.card (𝓞 k ⧸ w.asIdeal) ^ r) ∧ z'.1 = spectrumMap₂ σ ≫ z.1
+6644 HasNonnegativeWeights d d = d} = ⊤
+6816 topTerm U fun U m => e_ext (by have := e_w m; exact (Category.comp_id _).symm.trans this))
+7102 extEquiv r fun r x => by                               rw [Ext.smul_hom, ofD_eq_mk, ofD_eq_mk]  
+7420 RestrictScalarsIdentification.chg x fun x y => by simp [Ext.add_comp, Ext.comp_add] } : ConstantSheafCohomology X M i →+ 
+7505 IntegralAdicCohomology.map r fun r x => Subtype.ext (funext fun n => map_smul (u n) _ _) }   else 0
+7680 fixedVectors v v = v}   zero_mem' _ _ := mulVec_zero _   add_mem' h k τ mem := by rw [mulVec_add, h 
+7800 unipotent k k ∧ k ≤ j then x i j else 0   have : N * N = 0 := by     ext i j     refine mul_apply
+8033 W ζ ζ = ζ ^ x.q}
+8079 Iso X.val X.val = X.val * V.N ∧ ∀ w, U.ρ w * X.val = X.val * V.ρ w
+8079 Iso X.val X.val = X.val * V.ρ w
+8079 Iso X.val X.val = X.val * V.N ∧ ∀ w, U.ρ w * X.val = X.val * V.ρ w
+8079 Iso X.val X.val = X.val * V.ρ w
+8097 IsRes X.val X.val = X.val * V.N ∧ ∀ w' w, e.Im w' w → U.ρ w' * X.val = X.val * V.ρ w
+8097 IsRes X.val X.val = X.val * V.ρ w
+8097 IsRes X.val X.val = X.val * V.N ∧ ∀ w' w, e.Im w' w → U.ρ w' * X.val = X.val * V.ρ w
+8097 IsRes X.val X.val = X.val * V.ρ w
+8126 IsArt z z = z) ↔ ∃ b : L, (a x w : x.K) = Algebra.norm x.K b
+8133 Irr a a = a}   irr : π.IsIrreducible
+8248 IsLocalLanglandsCorrespondence X.val X.val = X.val * (r x n σ).N ∧     ∀ w, (r x n τ).ρ w * X.val = (χ (a x w) : ℂ) • (X.v
+8248 IsLocalLanglandsCorrespondence X.val X.val = X.val * (r x n σ).N ∧     ∀ w, (r x n τ).ρ w * X.val = (χ (a x w) : ℂ) • (X.v
+8420 IsArithmeticForm x x = x   pure : ∃ w : ℤ, (∀ e : F →+* ℂ, ∀ x ∈ P.parameterAtEmbedding e, x.2 = -(w : ℂ
+8456 IsCrystalline d d = d} = ⊤
+8612 SmFin φ φ = φ}   smooth : ∀ g, ∃ Φ : (Fin n → Fin n → InfiniteAdeleSpace F) → ℂ, ContDiffOn ℝ
+8661 HasSatakeParameters φ φ = φ) ∧   ∀ ϖ, Unif v ϖ → ∀ i ≤ n, hecke v (blockScalarDiagonal i ϖ) φ - ((√(q v) : 
+8857 Fam.Gal X.val X.val = X.val * (ρ g).val) ∧   ∀ θ : AlgebraicClosure F →+* ℂ, ∃ X : GL (Fin n) ℂ, ∀ 
+8859 Fam.Gal w.1.val w.1.val = w.1.val * θ y) → ∀ z, φ.inf _ w (X.val *ᵥ z) = X.val *ᵥ (ρ g).val *ᵥ z
+8857 Fam.Gal X.val X.val = X.val * (ρ g).val) ∧   ∀ θ : AlgebraicClosure F →+* ℂ, ∃ X : GL (Fin n) ℂ, ∀ 
+8885 Spherical y y = y) ∧   ∀ ϖ, RamanujanSelberg.Unif x.v ϖ → ∀ i ≤ n, ∑ᶠ h ∈ MulAction.orbit (Ramanu
+8912 ParameterTwistCompat X.val X.val = X.val * V.N ∧     ∀ w, U.ρ w * X.val = (χ (WeilDeligneTheory.weilReciprocityM
+8912 ParameterTwistCompat X.val X.val = X.val * V.N ∧     ∀ w, U.ρ w * X.val = (χ (WeilDeligneTheory.weilReciprocityM
+9361 Through z z = z) → V.ρ w = 1
+9622 IsVariety e e ∧ e ≫ Proj.toSpecZero _ ≫ Spec.map (CommRingCat.ofHom (algebraMap R _)) = f
+9811 Datum a a = a}   P : Nat.Primes → Ideal (𝓞 Qb)   max : ∀ p, (P p).IsMaximal ∧ ((p : ℕ) : 𝓞 Qb
+9817 Datum a a = a) → w p σ ∈ U   s : Nat.Primes → SU2 →* Z   s_cont : ∀ p, Continuous (s p)   s_g
+9867 Factor E E = E →   (∀ X : Mat n, E * X = X ↔ ∀ τ, D.Weil ε v p x τ 0 → ρ (D.loc p x τ 1) * X =
+9868 Factor X X = X ↔ ∀ τ, D.Weil ε v p x τ 0 → ρ (D.loc p x τ 1) * X = X) →   ∀ σ (m : ℕ) (c : SU2
+9868 Factor X X = X) →   ∀ σ (m : ℕ) (c : SU2) (t : ℂ), D.Weil ε v p x σ (-(m + 1 : ℕ)) → c.val = !
+9887 Laws a a = a) → ρ g = 1   sep : ∃ (f : Form K) (z : (K →+* ℂ) → ℂ), f.n = 1 ∧ (∀ᶠ v in cofin
+10099 IsSemistable d d = d} = ⊤
+10174 comp h fun h x k => by simp only [← app_natural]
+10211 extend g fun g x k => by classical simp only [Function.extend_def]; split <;> simp
+10571 Sited X X = X   perm_mul {ι : Type} [Finite ι] (g h) (X : L.Sub ι) : perm (g * h) X = perm g 
+10573 Sited s s = s) → perm g X = X
+10573 Sited X X = X
+10580 On s s = s) → perm g X = X   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'
+10580 On X X = X   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'⟩ => ⟨T ∪ T', Se
+10598 instLatticeSubtypeForallPRealMemSubmoduleGroup D fun D E h h' => by simpa [neg_sup] using neg_mem (𝒟.sup_mem (neg_mem h) (neg_mem h'))
+10698 Flow z z = z * real t   dist_real : ∀ s t, dist (real s) (real t) = |s - t|
+10905 Lies s s = s) → move g F = F   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'
+10905 Lies F F = F   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'⟩ => ⟨T ∪ T', Se
+11631 Class.HasSwaps s s = s) → ∀ {ι : Type} [Finite ι] (X : L.Sub ι), ∀ ε > 0,     ∃ (θ : L.M ≃+ L.M) (G : 
+11708 GalExt X X = X   mul_apply {ι : Type} [Finite ι] (g h) {X : Ω.Sub ι} : N X → toFun (g * h) X =
+11711 GalExt X X = X) → g = 1   fixed_iff {ι : Type} [Finite ι] {X : Ω.Sub ι} : K X ↔ N X ∧ ∀ g, toF
+11712 GalExt X X = X
+11756 Acts X X = X   mul_apply {ι : Type} [Finite ι] (u u') {X : L.Sub ι} : F X → toFun (u * u') X
+11759 Acts X X = X
+11764 symmetries X X = X) ∧ ∀ z, τ (A z) = A (z * u)}
+11786 Cover X X = X) → g = 1   fixed {ι : Type} [Finite ι] {X : L.Sub ι} : field X → (∀ g, Z.pos g 
+11787 Cover X X = X) → Θ.field X
+12078 ind s fun s t l => ?_) ((memLp_const 1).indicator measurableSet_Iic) (by simp) fun t => ?_ 
+12130 glb_le Y Y ≤ Y i := sorry
+12316 h0 x x ∧ x ≤ b})
+12345 Best x x ∧ x ≤ b ∧ S.h0 a b (-t) ≤ d x - d a - t * (r x - r a)}
+12473 Sections s s = s) → Γ k (move g F) = perm g (Γ k F)   Γ_inf {ι : Type} [Finite ι] (k) {F G : L.S
+12800 Point X X = X   map_perm {ι : Type} [Finite ι] (g) (X : L.Sub ι) : emb (perm g X) = perm g (e
+13065 PurePlaces S S ∧ S ⊆ U ∧ D.PureOn S   exists_chain {D' D : c.Div} {S : Set Z} : D' ≤ D → IsCompact
+13068 PurePlaces E E ∧ E 0 = D' ∧ E n = D ∧ (∀ a, E a ∈ 𝒟) ∧ (∀ a < n, s a ∈ S) ∧         ∀ k, ∑ a ∈ Fin
+13302 exists_bump t t ∧ t < S.γ ∧ tsupport (S.bump t) ⊆ V := sorry
+13483 GraphBoxes b b ≤ b * max (a - m) 0 + C * b ^ 2   exc_le {ψ φ' φ} {g : Equiv.Perm Site} {k : ℕ} (k'
+13622 IsLFunction s s = s ^ r * Q ^ s * factorAtInfinity a s * (∏ p ∈ N.primesBelow, factorAt a p s) * F 
+14018 Bounds.Lipschitz ε ε = ε / C
+14054 exists_pnorm_eq_pow f f ∧ f ≤ Module.finrank ℚ F ∧ pnorm 𝔭 = p.1 ^ f := sorry
+14176 ofScale a fun a b _ => by simp [h, mul_sub]⟩
+14777 Charges X X = X   gate_mul {ι : Type} [Finite ι] (γ δ) (X : L.Sub ι) : gate (γ * δ) X = gate γ 
+14781 Charges X X = X   on_gate {ι : Type} [Finite ι] {I γ S} {X : L.Sub ι} : IsGate I γ → site '' I 
+14792 Charges x x = x ∘ σ) → gate γ (q ξ t) = q (ξ ∘ σ) t
+14897 FirstWorld s s = s) → (∀ s ∉ I, τ s = s) → index (σ * τ) = index σ * index τ   index_morphism {I :
+14897 FirstWorld s s = s) → index (σ * τ) = index σ * index τ   index_morphism {I : Finset Site} {σ : Pe
+14898 FirstWorld s s = s) → IsMorphism (index σ) 0   index_mat {I : Finset Site} {σ : Perm Site} (s a) :
+14899 FirstWorld s s = s) → index σ * mat s a = mat (σ s) a * index σ   gate : Perm (Site → Bool) → AddM
+14905 FirstWorld s s = s) → Commute (gate γ) (index σ)   q : (Site →₀ ℝ) → Flag (L.Sub Unit)   neutral_q
+14911 FirstWorld s s = s) → ∀ x ∈ q ξ t, (fun i => index σ (x i)) ∈ q ξ t   gate_q {I : Finset Site} {γ}
+14914 FirstWorld s s = s) → (∀ x, γ x = x ∘ σ) →     (∀ s, η s = ξ (σ s)) → ∀ x ∈ q ξ t, (fun i => gate 
+14914 FirstWorld x x = x ∘ σ) →     (∀ s, η s = ξ (σ s)) → ∀ x ∈ q ξ t, (fun i => gate γ (x i)) ∈ q η t
+15931 Motive A A = A * ρ σ
+16087 inside X X ∧ X ≤ A   d X := -ht X   nonempty := ⟨⊥, by simp⟩   sup h k := ⟨Bdl.sup h.1 k.1, su
+16166 Square X X = X   tr_tr {ι : Type} [Finite ι] {X : L.Sub ι} (u z) : Alg X → tr u (tr z X) = tr 
+16168 Square X X = X   tr_perm {ι : Type} [Finite ι] {X : L.Sub ι} (u g) : Alg X → tr u (perm g X) =
+16180 Square X X = X   on_val {X : L.Sub Unit} {S} : Alg X → On S X → ∀ᶠ y in generic, On S (val y X
+16193 Square ψ ψ = ψ ∧ 0 < ψ 1 ∧ ∀ σ, ψ σ ≠ 0 → dist σ 1 ≤ δ   box : ℝ → ℝ → ℝ → ℝ   isEven : Boxes.
+16217 Factor X X = X   perm_Γ {g : Equiv.Perm Site} : (∀ s ∈ sites, g s = s) → ∀ A, perm g (Γ A) = Γ
+16218 Factor s s = s) → ∀ A, perm g (Γ A) = Γ (perm g A)   const_van (J) : C.Const (van J)   on_van 
+16289 Diagonal α α = α   pos : 0 < α 1   E_le : C.E α ≤ δ * mass α
+16648 square t t ∧ t < c.S.γ ∧ ψ = c.S.bump t   genus := 450 * c.S.C₀ ^ 2   exists_bump p := (c.S.ex
+16795 Frobenii σ σ ∧ σ⁻¹ * toFun (p, v) ∈ inertia p   exists_part (p) {U} : IsClopen U → ∃ V : L.Div, 
+16817 Tower Y Y = Y   curve {Z' : Flow} : Onto Z Z' → Z'.Lie → FullCurve D Z'   frob_curve {Z' : Fl
+17175 HasTraces t t ∧ t = (((p : ℝ) ^ (k * S.β) : ℝ) : ℂ) * φ (c.colour (p, v) ^ k)
+17242 Restriction X X = X) ∧ (N.field X → ∀ u, N.act (q u) X = M.act u X)
+17364 lead t fun t => by simp [mul_add]
+17442 Frobenius σ σ ∧ σ⁻¹ * galois (θ (p, v)) ∈ inertia p
+17706 Tower.Curves χ χ ∧ χ ≤ 1 ∧ ∀ z, (Z'.phase z ∈ A → χ z = 1) ∧ (Z'.phase z ∉ U → χ z = 0)   energy_le 
+17881 fixed x x = x}
+18507 IsGood p p ∧ p ≠ ℓ ∧ ¬ (p : ℤ) ∣ discr K ∧ ∀ v', LiesOver v' p → IsUnramifiedAt ρ.toHom v'
+18839 HardFlag x x = x   F : Flag (L.Sub Unit)   const_F (u) : Neutral (F u)   finite : F.IsFinite   l
+18988 PairsSpan y y ∧ y ^ 2 = x ^ 3 - x ∧ P.HasCoords x y}) : Set H)
+19110 AbelianVariety.Centre f f = f ≫ e}
+19127 Pair.Isogenous f f = f ≫ e'.1 → P.φ e = P'.φ e'
+19432 Smooth x x = x}
+19700 fixedDim x x = x}
+19791 Component.coefficients l l = l} ∧ f = fun h => l (c.σ h x)}
+19803 Invariants x x = x}) ∧     (∀ U : OpenSubgroup (GeneralLinearAtPlace v π.n), FiniteDimensional ℂ (
+19804 Invariants x x = x})) ∧     ∃ b : InnerProductSpace.Core ℂ c.V, ∀ h x y, b.inner (c.σ h x) (c.σ h 
+20207 Transfers x x = x → ((l z).left i x).val.trace = L.χ (ε.comp x.toRingHom) (P i) z.val) ∧       ∀ 
+20360 Orders x x = x) ∧ ∀ (y : ℝ) (z : ∀ i, ComplexUnitaryGroup₂ (n i)), (∀ i, (z i).val = expImagin
+20558 IsAdelisation₂ a a ↔ a = two (b (nm v)) (χ (nm v)))   inf (τ : ℚ →+* ℂ) (l) : RamanujanSelberg.HasInfi
+20559 IsAdelisation₂ l l ↔ l = {s, -s}
+20957 shift U fun U => funext₂ fun i x => by simp [mul_smul]
+20957 shift i fun i x => by simp [mul_smul]
+21000 IsClass x x = x → (Q.under (𝓞 K)).asIdeal.absNorm ^ (j * k) = (below (D.em i x) Q).asIdeal.absN
+21008 IsLift b b ↔   b = unitaryMatrixEigenvalues (r G) ∧ ∀ τ : Gal(N/K), ActsAs Q 1 τ → r (Semidire
+21023 Poles x x = x) ∧ ∀ y, (r (z y)).val *ᵥ x = expImaginaryMul₂ u y • x}
+21026 IsValue x x = x → cycleTrace G i x k = L.χ (ε.comp (D.em i x)) (D.P i) (z ^ k)
+21425 Abelianises w w ↔ w ∈ (⁅F.sub i, F.sub i⁆ : Subgroup F.W).topologicalClosure   move : ∀ y, ∀ w ∈ F.
+21436 IsWeil τ τ = τ * σ) → ∀ᶠ Q : Pl N in cofinite, F.ArtinLaw K i Q   transfer (E N : Type) [Field
+21454 Gives b b ↔ b = unitaryMatrixEigenvalues (r w) ∧ ∀ u : F.sub i, F.IsLocal e 1 u → r u = 1
+21498 shift U fun U => funext₂ fun k x => by simp [mul_smul]
+21498 shift k fun k x => by simp [mul_smul]
+21517 IsSatake x x = x →     q (Q.under (𝓞 K)) ^ j = q (below (D.em k x) Q) ^ n → cycle G k x j = powe
+21523 SatakeOf b b ↔ b = (r G).charpoly.roots ∧ ∀ J, IsInertia e J → r J = 1
+21528 Value x x = x → cycle G k x j = L.χ (i.comp (D.em k x)) (D.P k) (z ^ j)
+21556 Free τ τ = τ * σ) → F.ArtinLaw K i Q
+22117 OneRepresentation y y = y   ramanujan : GeneralLinearForms.MainStatements₂.Ramanujan π ∧ TemperedFin {Aut
+22242 IsRationalForm a a = a) ∧ IsDefinedOver ρ (rationalityField ρ)   fields : (⨆ v, rationalityField (Q.lo
+22539 CompatibleSystem.IsMember h h ↔ h = 𝒮.H (σ.toRingHom.comp (e.comp (algebraMap F CharactersWithLocalConditions.Qb)
+22695 Bijection a.val a.val = a.val * r' g) ∧     (∀ A', AutomorphicTensorProduct.Unit A' → (∀ᶠ v in cofini
+22695 Bijection a.val a.val = a.val * r' g) ∧     (∀ A', AutomorphicTensorProduct.Unit A' → (∀ᶠ v in cofini
+22875 IsDualAlong a.val a.val = a.val * (r s⁻¹).valᵀ
+22875 IsDualAlong a.val a.val = a.val * (r s⁻¹).valᵀ
+22965 Galois A' A' = A') ∧   (GalOver k K → ∀ (B : Isob K) (B' : Isob k), AutomorphicTensorProduct.Un
+22967 Galois B B = B → σ = 1))
+22970 Cyclic A A = A → j = 0) ∧   ∀ X : Isob k, AutomorphicTensorProduct.Unit X → A.card = 1 → X.car
+23046 Iso X X = X * τ g
+23165 RankTwo σ' σ' ↔ σ' = σ) ∧ (∀ π, HasParameters π (satake f) ↔ π = cf σ two_pos) ∧     ∀ v : Pl k,
+23245 Same σ σ ∧ σ⁻¹ * D.gal z ∈ U   frob : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopolog
+23611 GlobalFactors T T ↔ T = poles A)
+23647 StrongArtin a a = a * r' g)) ∧     (0 < n → Riemann ε ψ (Multiset.replicate (Module.finrank ℂ (Arti
+24363 LocalGlobal A A ↔ A = {π}) ∧ IsLocalGlobal κ χ b e η π
+24982 IsArtinOf ζ ζ = ζ ^ c → (r σ).val.det = χ c   parity (σ) : IsConjugation σ → (r σ).val = (-1) ^ e
+24994 IsSource ρ' ρ' ↔ ρ' = ρ) ∧     (∀ t, κ = .maass t → ∀ ρ', Tied χ {κ.s, -κ.s} (lift f) ρ' ↔ ρ' = ρ
+24995 IsSource ρ' ρ' ↔ ρ' = ρ) ∧ ∀ φ, IsAdelisation₂ χ a κ.s κ.k f φ → OfLevel N φ → ∃ φ' ∈ ρ.forms, HE
+24997 IsSource A A ↔ A = {AutomorphicTensorProduct.cf P two_pos}) ∧ Newform.IsLocalGlobal κ ψ b e η (A
+25153 Representations t t = t then (a.left i t).val.trace else 0) ∧     ∀ ε, IsAsai r i ε → m = n i ^ d ∧ IsA
+25155 Representations t t = t) → (r a).val.trace = ∏ᶠ t, (a.left i t).val.trace) ∧       (d = 2 → (a.right : 
+25225 Inductions Y Y ↔ Y = Y₀.map (normTwist (k.relfinrank K * x : ℝ))) ∧ Riemann (Y₀.map (normTwist (k.
+25283 CyclicDescent B B = B) ∧ ∀ A : Isob k, (∃ B, IsInduction C.le B A) ↔ twI η A = A
+25283 CyclicDescent A A = A
+25466 Algebraic B' B' ↔ B' = B) ∧ IsNormalised B ∧ AutomorphicTensorProduct.rank B = AutomorphicTensorPr
+25634 Geometric w' w' ↔ w' = w) ∧       (AtEveryPrime R fun Φ _ q => ∀ α, Φ.charpoly.IsRoot α → IsIntegr
+25693 IsProjective e e ∧ e ≫ Space.π R n = z
+25841 TraceMap t t ↔ t = primeTrace ℓ d z) ∧ Function.Bijective (primeTrace ℓ d z))
+25845 Duality G G ↔ G = gysin ℓ d f b i) ∧   ∀ (k : CharactersWithLocalConditions.Fld) (X : Scheme.{0
+26028 Pushforward x x = x) ∧ Nonempty (Hyper ℓ CharactersWithLocalConditions.Qb) ∧ ∀ h : Hyper ℓ Characte
+26032 Pushforward G G ↔ G = push h e d y b i i'
+26847 Duality G G ↔         G = Chow.gysin ℓ d (fibre f) (UnitarySimilitudeShimura.bcMap (algebraMap 
+26908 Duality t t ↔ t = trace ℓ d f) ∧ (Chow.IsPure d f → trace ℓ d f = Chow.trace ℓ d f) ∧   (∀ (h :
+26911 Duality G G ↔ G = gysin ℓ d f b i) ∧ ∀ h : Hyper ℓ CharactersWithLocalConditions.Qb, (∀ i, push
+26912 Duality G G ↔ G = push h e d f b i i')
+27151 Laws y y ↔ y = logT e   epsilon : IsPrimitiveRoot (ep p).untilt p ∧ tC p = logT (ep p ^ p)  
+27158 Laws x x = x   act_mul : ∀ (g h : Γ p) x, σS (g * h) x = σS g (σS h x)   act_phi : ∀ (g : Γ 
+27168 Laws x x = x) ∧ (∀ (g h : Γ p) x, σD (g * h) x = σD g (σD h x)) ∧ ∀ (g : Γ p) a, σD g (W.fZ 
+27173 Crystalline j j ↔ j = (semistableRingToDeRhamRing p).toRingHom   injective : Function.Injective (cr
+27179 Crystalline x x = x ∧ crisToDeRham p x = y) ∧ y ∈ deRhamFiltration p 0 ↔ ∃ a : ℚ_[p], y = W.fZ p (a
+27180 Crystalline x x = x ∧ y - crisToDeRham p x ∈ deRhamFiltration p 0
+27183 Constants y y = y) ↔ ∃ a ∈ K, y = W.fZ p a   semistable : ∀ K : PadicCoeffField p, FiniteDimensio
+27185 Constants x x = x) ↔ ∃ a ∈ unramifiedPart K, semistableRingToDeRhamRing p x = W.fZ p a) ∧     ∀ a
+27193 Regular c c = c) ∧ x = c * y) ∧     ∀ x : Bst p, x ≠ 0 → (∀ g ∈ K.fixingSubgroup, ∃ a : ℚ_[p], 
+27235 Filtration h' h' ↔ h' = h   strict : ∀ i, DeRhamFiltrationTensor p (Qp p) n i =     .span _ {x | ∃ 
+27439 OverNumberFields ε ε ∧ ε ≫ Space.π k m = f) ∧     ∀ (ℓ : ℕ) [Fact ℓ.Prime], (∀ v : HeightOneSpectrum (𝓞 
+27882 System X X = X   map_trans {Ω Ω' Ω''} [Finite Ω] [Nonempty Ω] (e : Ω ≃ Ω') (f : Ω' ≃ Ω'') (X) 
+28350 Noises x x = x   hom_hom {X X' X'' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, AddCommGroup (X
+28564 Good p p ∧ p ∉ K.S
+28578 TheoremC v.p v.p ∧ v.p ≠ p) →   ∀ ω, W.char ω = p → ∀ s > 0, ∀ σ,     (W.red ω 0).flag (horizontal
+28901 Tied σ σ ∧ σ⁻¹ * γ z ∈ GaussianFoundations.Motives.inertia p
+29352 Weights h h ↔ h = Multiset.replicate (n - (π.f.inf τ).count (-1 / 2)) 0 + Multiset.replicate ((
+29578 IsSurfacePresentation f f ∧ f ∘ a = a' ∧ f ∘ b = b' ∧ f ∘ c = c'
+29982 IsTransfer P.d₁ P.d₁ = P.d₁ * g₁.val ∧     g₁.val * P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * 
+29982 IsTransfer g₁.val g₁.val ∧     g₁.val * P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+29983 IsTransfer P.d₂ P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+29982 IsTransfer P.d₁ P.d₁ = P.d₁ * g₁.val ∧     g₁.val * P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * 
+29983 IsTransfer P.d₂ P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+30354 IsDrinfeldPair σ₃ σ₃ = σ₃ * σ₁ →     let x₁₂ := σ₁ ^ 2; let x₂₃ := σ₂ ^ 2; let x₃₄ := σ₃ ^ 2     let x₁
+30515 IsProSurfaceGroup f f ∧ f ∘ a = a' ∧ f ∘ b = b'
+30537 Arc.IsDisc b b ∧ b ≠ 0 ∧     φ.1 y * (b : LaurentSeries 𝕜) = a
+30573 MarkedCurve V V = V → γ = 1
+30609 Family.HasFibre y y = y) ∧     (∀ (γ : P) b, j (γ • b) = γ • j b) ∧     j 𝒞.x = algebraMap X.F _ q.x ∧ 
+30690 IsCurve y y = y) ∧ X.Induces X e (Φ.toFun σ) σ.toRingEquiv
+30858 Spherical y y = y) ↔ ∃ a : ℂ, y = a • e (.inl v)
+30949 Selberg φ φ ∧ φ ∈ Submodule.span ℂ {χ | ∃ π : Rep F n, π.Cuspidal ∧ π.Unitary ∧ ∃ ψ ∈ π.V, χ = 
+31004 Hyperbolic l l ∧ l ≤ |k w| ∧ Even (k w - l) ∧ μ w.1 = l / 2 * (1 - l / 2)) ∧     (μ w.1 = k w / 2 
+31065 IsArtinOf w' w' ↔ w' ≠ w) →     ∀ 𝔞, slash k (f (toPrincipalIdeal (𝓞 F) F t * 𝔞)) (arch (blockScal
+31076 Quarter w' w' ↔ w' ≠ w
+31088 Tie π' π' ↔ π' = π) ∧ (∀ π' : Rep F 2, π'.IsUnitaryCuspidalWithSatake (satake f) ↔ π' = π) ∧
+31089 Tie f.φ f.φ ↔ f.φ ∈ π.V) ∧ ∀ r, HasPolynomials f r ↔ Belongs π r   back (π : Rep F 2) : π.Cus
+31089 Tie f.φ f.φ ↔ f.φ ∈ π.V) ∧ ∀ r, HasPolynomials f r ↔ Belongs π r   back (π : Rep F 2) : π.Cus
+31216 Descent B'' B'' ↔ B'' = B') ∧ ∃ res, IsRestriction (F := F) (K := K) res   kind (A : Sum F) (B : 
+31301 WeightMonodromy w' w' ↔ w' = w) ∧ HasArithmeticTwist ρ w m ∧       At ρ fun Φ _ q => ∀ α, Φ.charpoly.IsR
+31378 IsLanglandsQuotient T T ∧ T '' M = finite σ ∧   ∀ N : Submodule ℂ (GL (Fin n) 𝕜 → ℂ), (N : Set _) ⊂ M → Lan
+31533 Extension.Identification.IsCover y y = y ↔ I.f γ ∈ Y.R
+31616 LObjectEntireness P P ↔         P = ∏ᶠ w, (Q w).comp (.X ^ w.1.asIdeal.inertiaDeg (𝓞 K))   criterion : p 
+31821 Lifts Y' Y' ↔ Y' = Y
+31921 WeilDeligne.IsoOver X.val X.val = X.val * V.N.map i ∧ ∀ w, (V'.ρ w).map i' * X.val = X.val * (V.ρ w).map i
+31921 WeilDeligne.IsoOver X.val X.val = X.val * (V.ρ w).map i
+31921 WeilDeligne.IsoOver X.val X.val = X.val * V.N.map i ∧ ∀ w, (V'.ρ w).map i' * X.val = X.val * (V.ρ w).map i
+31921 WeilDeligne.IsoOver X.val X.val = X.val * (V.ρ w).map i
+31924 WeilDeligne.IsoAfter X.val X.val = X.val * V.N.map i ∧ ∀ w, U.ρ w * X.val = X.val * ((V.ρ w).map i * (u ^ deg w)
+31924 WeilDeligne.IsoAfter X.val X.val = X.val * ((V.ρ w).map i * (u ^ deg w).val)
+31924 WeilDeligne.IsoAfter X.val X.val = X.val * V.N.map i ∧ ∀ w, U.ρ w * X.val = X.val * ((V.ρ w).map i * (u ^ deg w)
+31924 WeilDeligne.IsoAfter X.val X.val = X.val * ((V.ρ w).map i * (u ^ deg w).val)
+31990 WordsFor X.val X.val = X.val * V.N ∧ ∀ w w', w'.val = (M.θ w).val → U.ρ w' * X.val = X.val * V.ρ w
+31990 WordsFor X.val X.val = X.val * V.ρ w
+31990 WordsFor X.val X.val = X.val * V.N ∧ ∀ w w', w'.val = (M.θ w).val → U.ρ w' * X.val = X.val * V.ρ w
+31990 WordsFor X.val X.val = X.val * V.ρ w
+32001 IsCompatible h h ↔ h = Finset.univ.val.map p)) ∧     (under ι e = ComplexEmbedding.conjugate τ → (Fi
+32002 IsCompatible h h ↔ h = Finset.univ.val.map q))   sign (τ b p q) (e : AlgebraicClosure F →+* ℂ) (c : 
+32223 GrandRiemann Y' Y' ↔ Y' = Y) ∧   ∀ (m : ℕ) (r : Lift.L k f →* U m), IsContinuous r → IsContinuous (fu
+32231 ComplexLifts Y' Y' ↔ Y' = Y) ∧     let Is (r₀ : L F k f →* U m) (y : ℝ) := IsContinuous r₀ ∧ ∃ T : GL
+32303 IsLift X.val X.val = X.val * (r g).val) ∧     ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • (ψ.fin v).
+32304 IsLift X.val X.val = X.val * (r g).val   inf (τ) : ∃ X : GL (Fin m) ℂ, ∀ w g, g.val.mulVecLin = ψ.
+32303 IsLift X.val X.val = X.val * (r g).val) ∧     ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • (ψ.fin v).
+32304 IsLift X.val X.val = X.val * (r g).val   inf (τ) : ∃ X : GL (Fin m) ℂ, ∀ w g, g.val.mulVecLin = ψ.
+32379 IsAsai t t = t then 1 else ((ε : ℤ) : ℂ)) * ∏ᶠ t, (a.left i t).val (p t) (q (act a.right⁻¹ t))
+32394 IsFin X.val X.val = X.val * N i t ∧ ∀ w' w, e.Im w' w → ((ψ i).fin u).ρ w' * X.val = X.val * ((l 
+32394 IsFin X.val X.val = X.val * ((l w).left i t).val
+32394 IsFin X.val X.val = X.val * N i t ∧ ∀ w' w, e.Im w' w → ((ψ i).fin u).ρ w' * X.val = X.val * ((l 
+32394 IsFin X.val X.val = X.val * ((l w).left i t).val
+32397 IsInf w.1.val w.1.val = w.1.val * θ y   entry (i) (t : Emb F (E i)) : ∃ X : GL (Fin (n i)) ℂ, ∀ (w'
+32400 IsLiftAt X.val X.val = X.val * (r (l w)).val) ∧   ∀ (c : ℂ) (a : Dual ℂ F E n), (∀ i t, (a i t).val 
+32401 IsLiftAt X.val X.val = X.val * (r ⟨a, 1⟩).val
+32400 IsLiftAt X.val X.val = X.val * (r (l w)).val) ∧   ∀ (c : ℂ) (a : Dual ℂ F E n), (∀ i t, (a i t).val 
+32401 IsLiftAt X.val X.val = X.val * (r ⟨a, 1⟩).val
+32474 Weil map_mul fun (map_mul 𝒲.gal p.2 p.2⁻¹) z).symm.trans (DFunLike.congr_fun ((congrArg 𝒲.gal (mul
+32494 IsInfMap w.1.val w.1.val = w.1.val * θ y   artin (K : Type) [Field K] [NumberField K] [Algebra F K] (t
+32524 IsLiftAt X.val X.val = X.val * (r ⟨(l w).left, μ w⟩).val) ∧   ∀ (z : ℂ) (b : Dual ℂ F E n), (∀ i t, 
+32525 IsLiftAt X.val X.val = X.val * (r ⟨b, 1⟩).val
+32524 IsLiftAt X.val X.val = X.val * (r ⟨(l w).left, μ w⟩).val) ∧   ∀ (z : ℂ) (b : Dual ℂ F E n), (∀ i t, 
+32525 IsLiftAt X.val X.val = X.val * (r ⟨b, 1⟩).val
+32812 Along T T ↔ T = MainClauses.ArithmeticGeometry.poles A)   lift (m) (r : GL (Fin n) ℂ →* GL (F
+33040 Places t t = t → artin t (Θ w) = artin t w
+33149 IsNormalised φ φ = φ
+33475 IsObstruction x x ↔ x = o χ)   onto (x) : ∃ χ, IsFinite rec χ ∧ IsInvariant rec F {χ} ∧ o χ = x   pro
+33487 Descent M' M' ↔ M' = M) ∧ IsInvariant rec M {π} ∧ (orbit rec F π).ncard = Module.finrank F M   a
+33676 IsRationalSum a a = a   field (ρ : Rp (FiniteAdelicGLAwayFrom (K := F) ∅ (rank A))) : IsFinitePart A 
+33678 IsRationalSum a a = a) ∧ IsDefinedOver ρ (rationalityField ρ)   fields (σ : ∀ v : Pl F, Rp (GLv (Fin 
+33692 Choices π.f π.f = π.f ∧ lTwist A = {cf (LocalLanglandsTheory.ConjugatesUnderAutComplex.lTwist π.f
+33692 Choices π.f π.f = π.f ∧ lTwist A = {cf (LocalLanglandsTheory.ConjugatesUnderAutComplex.lTwist π.f
+33755 IsFixedBy X.val X.val = X.val * U.N.map γ ∧ ∀ w, U.ρ w * X.val = X.val * (U.ρ w).map γ
+33755 IsFixedBy X.val X.val = X.val * (U.ρ w).map γ
+33755 IsFixedBy X.val X.val = X.val * U.N.map γ ∧ ∀ w, U.ρ w * X.val = X.val * (U.ρ w).map γ
+33755 IsFixedBy X.val X.val = X.val * (U.ρ w).map γ
+33795 IsRational a a = a, ∀ v, IsFixedBy γ (ψ.fin v), Matching (ι.trans γ) ρ ψ]   models (P : Rep F r) (
+34614 IsTwisted X.val X.val = X.val * (ψ.fin v).N ∧ ∀ w, (χ.fin v).ρ w * X.val = (∏ i, ((η i).fin v).tr w ^
+34614 IsTwisted X.val X.val = X.val * (ψ.fin v).N ∧ ∀ w, (χ.fin v).ρ w * X.val = (∏ i, ((η i).fin v).tr w ^
+34626 IsoTo X.val X.val = X.val * N ∧ ∀ w, U.ρ w * X.val = X.val * ρ w
+34626 IsoTo X.val X.val = X.val * ρ w
+34626 IsoTo X.val X.val = X.val * N ∧ ∀ w, U.ρ w * X.val = X.val * ρ w
+34626 IsoTo X.val X.val = X.val * ρ w
+34659 IsHodge X.val X.val = X.val * diagonal (fun b => (z : ℂ) ^ p b) ∧ (mu z i t).val * X.val = X.val * 
+34659 IsHodge X.val X.val = X.val * diagonal fun b => (z : ℂ) ^ q b) ∧   ∀ (w : W) (z : ℂˣ), w.1.val = z.
+34659 IsHodge X.val X.val = X.val * diagonal (fun b => (z : ℂ) ^ p b) ∧ (mu z i t).val * X.val = X.val * 
+34659 IsHodge X.val X.val = X.val * diagonal fun b => (z : ℂ) ^ q b) ∧   ∀ (w : W) (z : ℂˣ), w.1.val = z.
+34784 Local X.val X.val = X.val * (r g).val) ∧ ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • V.N.map ι) → N
+34784 Local X.val X.val = X.val * (r g).val
+34784 Local X.val X.val = X.val * (r g).val) ∧ ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • V.N.map ι) → N
+34784 Local X.val X.val = X.val * (r g).val
+34847 Attached X.val X.val = X.val * (r (l w)).val) ∧ ∀ z a, IsExp z N a → NormedSpace.exp (z • V.N.map ι)
+34847 Attached X.val X.val = X.val * (r ⟨a, 1⟩).val   grothendieck (v : Pl F) (c) : (ℓ : 𝓞 F) ∉ v.asIdeal 
+34847 Attached X.val X.val = X.val * (r (l w)).val) ∧ ∀ z a, IsExp z N a → NormedSpace.exp (z • V.N.map ι)
+34847 Attached X.val X.val = X.val * (r ⟨a, 1⟩).val   grothendieck (v : Pl F) (c) : (ℓ : 𝓞 F) ∉ v.asIdeal 
+35179 InRange p p ∧ p ≤ min (i : ℤ) d) ∧ max 0 (2 * i - 2 * d : ℤ) ≤ Z.w ∧ Z.w ≤ min (2 * i : ℤ) (2 *
+35179 InRange Z.w Z.w ∧ Z.w ≤ min (2 * i : ℤ) (2 * d) ∧     (IsProper f → Z.w ≤ i) ∧ (Smooth f → U = ⊤ 
+35209 WeightFiltration W' W' ↔ W' = W) ∧       ∀ w T (r : ℕ) (τ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (Padi
+35270 Keeps U U = U
+35296 EquivariantCompactifications j j = j ≫ (b γ).left ∧ Keeps j.opensRange (b γ)
+35827 Model s s ∧ s * a ∈ Algebra.adjoin k (B : Set A)
+35989 ZeroModP p p = p * r
+36084 IsProSurfaceGroup f f ∧ f ∘ a = a' ∧ f ∘ b = b'
+36224 firstCohomology x fun x y => by simp [h.2, mul_add]⟩
+36416 IsProSurfacePresentation f f ∧ f ∘ a = a' ∧ f ∘ b = b' ∧ f ∘ c = c'
+37276 Chevalley B B = B * f i
+37373 HasArthurForm e e = e ∧ s f = f) ∧     ∀ i, g i = u i * (√q : ℝ) ^ d i
+37373 HasArthurForm f f = f) ∧     ∀ i, g i = u i * (√q : ℝ) ^ d i
+37424 Split B B = B * f i
+37538 IsSmooth f f = f}
+37545 HasIwahoriVector f f = f

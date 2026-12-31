@@ -1,0 +1,13 @@
+AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
+ArtinConjecture.SolubleLayers.Core.Chain
+ForMathlib.Algebra.ProdZpow
+ForMathlib.AlgebraicTopology.SimpleHomotopy.Vertices.Defs
+ForMathlib.Combinatorics.LabelPair.Defs
+ForMathlib.Combinatorics.Relabelling
+ForMathlib.Compatibility02.Tactics
+ForMathlib.Preliminaries
+ForMathlib.WithTopLemmas
+GaussianModel.ArthurParameters.BaseChange.Matching
+GaussianModel.ArthurParameters.ChevalleyGroup.ExchangeCondition
+Reciprocity.RegularWeight.GaloisRepresentations.SymmetricPowerProducts.InducedCosetCombinatorics
+Results.AllFields.MackeyObstruction.MultisetPairs

@@ -1,0 +1,3 @@
+'Shift.exists_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.global_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

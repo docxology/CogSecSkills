@@ -1,0 +1,16 @@
+GaussianModel.Foundations.RiemannHypothesisAndCodes 649 89110
+GaussianModel.Foundations.Assembly.RiemannHypothesis 586 82180
+kernel_referenced_gln_modules 533 74861
+spine 167 {'equal': 115, 'edges': 234, 'outside': 3150, 'no anchor': 52}
+Assembly omitted 54 root omitted 116
+extracted modules 2016 mismatches incl manifest and toolchain 0 []
+missing in extraction root 0
+missing in extraction kernel 0
+GaussianFoundations.instFirstChargedBitModelsExist GaussianModel/Foundations/Assembly/RiemannHypothesis.lean
+GaussianFoundations.instCurvesHaveGraphs GaussianModel/Foundations/Assembly/RiemannHypothesis.lean
+GaussianFoundations.RiemannRochFamily.instRiemannRoch GaussianModel/Foundations/RiemannRoch/Main.lean
+GaussianFoundations.TestsBoundedBy.instChargedBitModelsWithSwapsExistOfFirstChargedBitModelsExist GaussianModel/Foundations/ChargedBits/Main.lean
+GaussianFoundations.instHasLimits GaussianModel/Foundations/Limit/Main.lean
+GaussianFoundations.HeckeCharacters₂.zeta GaussianModel/Foundations/Hecke/Zeta.lean
+GaussianFoundations.TestsBoundedBy.instChargedBitModelsExistOfChargedBitModelsWithSwapsExist GaussianModel/Foundations/ChargedBits/Main.lean
+GaussianFoundations.Statement.Hecke.instOne GaussianModel/Foundations/Hecke/LFunctions/Basic.lean

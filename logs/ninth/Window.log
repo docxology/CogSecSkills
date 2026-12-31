@@ -1,0 +1,4 @@
+'Window.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]

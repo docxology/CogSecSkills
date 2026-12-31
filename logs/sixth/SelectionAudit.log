@@ -1,0 +1,3 @@
+'SelectionAudit.selectPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionAudit.singleton' depends on axioms: [propext, Quot.sound]
+'SelectionAudit.moving' depends on axioms: [propext, Classical.choice, Quot.sound]

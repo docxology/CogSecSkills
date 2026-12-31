@@ -1,0 +1,168 @@
+name,file,line,line_test,links_in_subset,outside_subset
+GaussianFoundations.Main.riemann,GaussianModel/Foundations/RiemannHypothesisAndCodes.lean,9,equal,2,0
+GaussianFoundations.Join.weilBound,GaussianModel/Foundations/Assembly/RiemannHypothesis.lean,18,equal,9,0
+GaussianFoundations.WeilBound.zeta,GaussianModel/Foundations/Hecke/Main.lean,18,equal,5,0
+GaussianFoundations.instFirstChargedBitModelsExist,GaussianModel/Foundations/Assembly/RiemannHypothesis.lean,,no anchor,2,0
+GaussianFoundations.Theta.weilBound,GaussianModel/Foundations/Theta/Main.lean,46,equal,2,23
+GaussianFoundations.codesGiveCurves,GaussianModel/Foundations/CodesAndCurves/Main.lean,42,equal,7,18
+GaussianFoundations.instCurvesHaveGraphs,GaussianModel/Foundations/Assembly/RiemannHypothesis.lean,,no anchor,13,7
+GaussianFoundations.codesGiveWeil,GaussianModel/Foundations/Orbits/Main.lean,11,equal,9,16
+GaussianFoundations.RiemannRochFamily.instRiemannRoch,GaussianModel/Foundations/RiemannRoch/Main.lean,,no anchor,2,23
+GaussianFoundations.TestsBoundedBy.instChargedBitModelsWithSwapsExistOfFirstChargedBitModelsExist,GaussianModel/Foundations/ChargedBits/Main.lean,,no anchor,2,23
+GaussianFoundations.instHasLimits,GaussianModel/Foundations/Limit/Main.lean,,no anchor,1,14
+GaussianFoundations.WeilBound.dirichlet,GaussianModel/Foundations/Hecke/Main.lean,16,equal,3,3
+GaussianFoundations.HeckeCharacters₂.zeta,GaussianModel/Foundations/Hecke/Zeta.lean,,no anchor,2,9
+GaussianFoundations.TestsBoundedBy.instChargedBitModelsExistOfChargedBitModelsWithSwapsExist,GaussianModel/Foundations/ChargedBits/Main.lean,,no anchor,0,19
+GaussianFoundations.WeilBound,GaussianModel/Foundations/Hecke/Defs.lean,12,equal,0,10
+GaussianFoundations.Statement.Hecke.instOne,GaussianModel/Foundations/Hecke/LFunctions/Basic.lean,,no anchor,1,2
+GaussianFoundations.Statement.Hecke,GaussianModel/Foundations/Statement/HeckeRiemannHypothesis.lean,6,equal,0,1
+GaussianFoundations.Theta.exists_code_of_level,GaussianModel/Foundations/Theta/Main.lean,33,equal,2,23
+GaussianFoundations.Cube.initialChargedBitModelsExist_of_seedClaim,GaussianModel/Foundations/Cube/Main.lean,8,equal,1,23
+GaussianFoundations.Seed.claim,GaussianModel/Foundations/PlanarCrossing/Main.lean,17,equal,0,15
+GaussianFoundations.Curve.weilInequality,GaussianModel/Foundations/Orbits/Theorems.lean,35,equal,4,21
+GaussianFoundations.Fibres.inst,GaussianModel/Foundations/Fibres/Main.lean,103,equal,1,24
+GaussianFoundations.Curve.instPurePlaces,GaussianModel/Foundations/MovingDivisors/Main.lean,,no anchor,5,20
+GaussianFoundations.Places.instPlaces,GaussianModel/Foundations/Places/Main.lean,,no anchor,6,19
+GaussianFoundations.Boxes.instGraphBoxes,GaussianModel/Foundations/Graphs/Boxes/Main.lean,,no anchor,4,7
+GaussianFoundations.Curve.instMovingDivisors,GaussianModel/Foundations/MovingDivisors/Main.lean,,no anchor,2,6
+GaussianFoundations.Heights.instGraphHeightsOfRegularDivisors,GaussianModel/Foundations/Graphs/Heights/Main.lean,,no anchor,0,25
+GaussianFoundations.Probe.Rich.exists_curve,GaussianModel/Foundations/CodesAndCurves/Points.lean,84,equal,2,23
+GaussianFoundations.instGraphsOfPurePlacesOfFibres,GaussianModel/Foundations/Graphs/Main.lean,,no anchor,4,8
+GaussianFoundations.RiemannRochFamily.Tower.toSections,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,169,equal,7,18
+GaussianFoundations.exists_factor,GaussianModel/Foundations/Limit/Main.lean,143,equal,1,24
+GaussianFoundations.instRegularDivisors,GaussianModel/Foundations/MovingDivisors/RegularDivisors/Main.lean,,no anchor,0,25
+GaussianFoundations.Probe.Rich.solution,GaussianModel/Foundations/CodesAndCurves/Main.lean,31,equal,3,18
+GaussianFoundations.Probe.Rich.linear,GaussianModel/Foundations/CodesAndCurves/Main.lean,16,equal,0,25
+GaussianFoundations.Code.exists_windows,GaussianModel/Foundations/CodesAndCurves/RichCodes.lean,,no anchor,0,25
+GaussianFoundations.Code.Faithful.injective,GaussianModel/Foundations/CodesAndCurves/Translation.lean,176,equal,2,12
+GaussianFoundations.Code.le_ht,GaussianModel/Foundations/CodesAndCurves/Translation.lean,149,equal,2,23
+GaussianFoundations.Code.rk_translate,GaussianModel/Foundations/CodesAndCurves/Translation.lean,130,equal,2,23
+GaussianFoundations.TestsBoundedBy.exists_tensorDegreeStructure_hasSum_le,GaussianModel/Foundations/ChargedBits/HiddenVariables.lean,,no anchor,0,25
+GaussianFoundations.Probe.Windows.rich,GaussianModel/Foundations/CodesAndCurves/RichCodes.lean,,no anchor,0,25
+GaussianFoundations.CurvesHaveGraphs.out,GaussianModel/Foundations/Orbits/Main.lean,,no anchor,1,0
+GaussianFoundations.CurvesHaveGraphs,GaussianModel/Foundations/Orbits/Main.lean,7,equal,1,0
+GaussianFoundations.CurvesHaveGraphs.mk,GaussianModel/Foundations/Orbits/Main.lean,,no anchor,1,0
+GaussianFoundations.TestsBoundedBy.exists_operators,GaussianModel/Foundations/ChargedBits/OperatorRelations.lean,79,equal,0,25
+GaussianFoundations.GraphBoxes,GaussianModel/Foundations/Graphs/Defs.lean,108,equal,0,1
+GaussianFoundations.RiemannRochFamily.exists_stages,GaussianModel/Foundations/RiemannRoch/Stage/Main.lean,111,equal,0,25
+GaussianFoundations.RiemannRochFamily.Tower.exists_resolved,GaussianModel/Foundations/RiemannRoch/Main.lean,68,equal,1,24
+GaussianFoundations.GraphHeights,GaussianModel/Foundations/Graphs/Defs.lean,100,equal,0,1
+GaussianFoundations.TestsBoundedBy.Action.exists_charges,GaussianModel/Foundations/ChargedBits/Main.lean,92,equal,0,25
+GaussianFoundations.Graphs,GaussianModel/Foundations/Graphs/Defs.lean,80,equal,0,1
+GaussianFoundations.World.sheaves,GaussianModel/Foundations/Sheaves/Main.lean,,no anchor,0,8
+GaussianFoundations.Fibres,GaussianModel/Foundations/Fibres/Defs.lean,52,equal,0,1
+GaussianFoundations.EquivariantLimit.exists_equivariantLimit,GaussianModel/Foundations/Limit/LimitModel.lean,78,equal,0,19
+GaussianFoundations.RiemannRochFamily.Tower.Resolved,GaussianModel/Foundations/RiemannRoch/Resolutions.lean,125,equal,0,25
+GaussianFoundations.MovingDivisors,GaussianModel/Foundations/MovingDivisors/Defs.lean,135,equal,0,1
+GaussianFoundations.HeckeCharacters₂.instPrimeFacts,GaussianModel/Foundations/Hecke/Equidistribution.lean,,no anchor,0,25
+GaussianFoundations.WeilBound.residue_eq_zero,GaussianModel/Foundations/Hecke/WeilInequality.lean,129,equal,2,23
+GaussianFoundations.CodesGiveCurves.out,GaussianModel/Foundations/CodesAndCurves/CodesGiveCurves.lean,,no anchor,1,0
+GaussianFoundations.CodesGiveCurves,GaussianModel/Foundations/CodesAndCurves/CodesGiveCurves.lean,9,equal,1,0
+GaussianFoundations.CodesGiveCurves.mk,GaussianModel/Foundations/CodesAndCurves/CodesGiveCurves.lean,,no anchor,1,0
+GaussianFoundations.Curve.Lipschitz,GaussianModel/Foundations/Curve/GenericPoint.lean,106,equal,0,18
+GaussianFoundations.RiemannRoch.out,GaussianModel/Foundations/RiemannRoch/Statement.lean,,no anchor,1,0
+GaussianFoundations.RiemannRoch,GaussianModel/Foundations/RiemannRoch/Statement.lean,53,equal,1,0
+GaussianFoundations.RiemannRoch.mk,GaussianModel/Foundations/RiemannRoch/Statement.lean,,no anchor,1,0
+GaussianFoundations.RiemannRochFamily.Family.Solution.derived,GaussianModel/Foundations/RiemannRoch/Statement.lean,49,equal,1,9
+GaussianFoundations.RiemannRochFamily.Family.Solution.sections,GaussianModel/Foundations/RiemannRoch/Statement.lean,,no anchor,0,3
+GaussianFoundations.RiemannRochFamily.Family.Solution.Λ,GaussianModel/Foundations/RiemannRoch/Statement.lean,,no anchor,0,3
+GaussianFoundations.Theta.exists_code,GaussianModel/Foundations/Theta/Main.lean,16,equal,3,22
+GaussianFoundations.Curve.IsBump.weil,GaussianModel/Foundations/Orbits/Theorems.lean,22,equal,5,20
+GaussianFoundations.Fibres.exists_separates,GaussianModel/Foundations/Fibres/Main.lean,85,equal,0,25
+GaussianFoundations.Fibres.remainders,GaussianModel/Foundations/Fibres/Main.lean,30,equal,1,24
+GaussianFoundations.Boxes.exists_boxes,GaussianModel/Foundations/Graphs/Boxes/Main.lean,49,equal,4,21
+GaussianFoundations.Fibres.width,GaussianModel/Foundations/Fibres/BoundedWidth.lean,146,equal,1,24
+GaussianFoundations.Curve.instMovingDivisors._proof_1,GaussianModel/Foundations/MovingDivisors/Main.lean,,no anchor,2,6
+GaussianFoundations.Places.instPlaces._proof_11,GaussianModel/Foundations/Places/Main.lean,,no anchor,1,24
+GaussianFoundations.Places.instPlaces._proof_12,GaussianModel/Foundations/Places/Main.lean,,no anchor,1,24
+GaussianFoundations.Probe.Rich.lipschitz_curve,GaussianModel/Foundations/CodesAndCurves/Points.lean,79,equal,1,24
+GaussianFoundations.Graphs.nonempty,GaussianModel/Foundations/Graphs/Thickness.lean,8,equal,5,15
+GaussianFoundations.Places.Proof.exists_fibre,GaussianModel/Foundations/Places/Main.lean,91,equal,0,25
+GaussianFoundations.Fibres.corank_points,GaussianModel/Foundations/Fibres/Overlap.lean,155,equal,0,25
+GaussianFoundations.Fibres.overlap_points,GaussianModel/Foundations/Fibres/Overlap.lean,130,equal,0,25
+GaussianFoundations.RiemannRochFamily.Tower.toSections._proof_4,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,,no anchor,2,21
+GaussianFoundations.Heights.IsKernel.ht_le,GaussianModel/Foundations/Graphs/Heights/KernelHeight.lean,89,equal,0,25
+GaussianFoundations.RiemannRochFamily.Tower.toSections._proof_3,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,,no anchor,2,20
+GaussianFoundations.Curve.Div.exists_thin_layer,GaussianModel/Foundations/MovingDivisors/ThinLayers.lean,177,equal,1,24
+GaussianFoundations.RiemannRochFamily.Tower.sections_strict,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,146,equal,2,23
+GaussianFoundations.exists_factor_on,GaussianModel/Foundations/Limit/Main.lean,131,equal,2,23
+GaussianFoundations.RiemannRochFamily.Tower.toSections._proof_1,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,,no anchor,1,24
+GaussianFoundations.Curve.Div.exists_reach,GaussianModel/Foundations/MovingDivisors/ThinLayers.lean,135,equal,1,24
+GaussianFoundations.Probe.Rich.curve,GaussianModel/Foundations/CodesAndCurves/Points.lean,75,equal,1,24
+GaussianFoundations.Curve.exists_pureOn,GaussianModel/Foundations/MovingDivisors/Parts.lean,152,equal,1,24
+GaussianFoundations.Places.Proof.hiddenLength_words,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,265,equal,2,23
+GaussianFoundations.Places.instPlaces._proof_5,GaussianModel/Foundations/Places/Main.lean,,no anchor,1,24
+GaussianFoundations.Curve.Div.eventually_mass_part,GaussianModel/Foundations/MovingDivisors/Parts.lean,129,equal,2,23
+GaussianFoundations.Places.Proof.tail_sorted,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,230,equal,1,24
+GaussianFoundations.Curve.Div.part_eq,GaussianModel/Foundations/MovingDivisors/Parts.lean,120,equal,2,21
+GaussianFoundations.RiemannRochFamily.Tower.sections_move,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,129,equal,1,24
+GaussianFoundations.Places.instPlaces._proof_3,GaussianModel/Foundations/Places/Main.lean,,no anchor,1,24
+GaussianFoundations.RiemannRochFamily.Tower.sections_comap,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,112,equal,3,19
+GaussianFoundations.Cube.InfiniteSiteLimit.exists_initialChargedBitModel_of_fibres,GaussianModel/Foundations/Cube/InfinitelyManySites/Main.lean,181,equal,0,13
+GaussianFoundations.Places.instPlaces._proof_1,GaussianModel/Foundations/Places/Main.lean,,no anchor,1,18
+GaussianFoundations.Places.instPlaces._proof_2,GaussianModel/Foundations/Places/Main.lean,,no anchor,1,18
+GaussianFoundations.Places.instPlaces._proof_4,GaussianModel/Foundations/Places/Main.lean,,no anchor,1,19
+GaussianFoundations.Code.exists_shape,GaussianModel/Foundations/CodesAndCurves/RichCodes.lean,,no anchor,1,24
+GaussianFoundations.RiemannRochFamily.Tower.sections_inf,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,108,equal,2,23
+GaussianFoundations.Code.pos_eq,GaussianModel/Foundations/CodesAndCurves/Translation.lean,174,equal,2,17
+GaussianFoundations.Probe.Rich.derived,GaussianModel/Foundations/CodesAndCurves/Main.lean,25,equal,1,24
+GaussianFoundations.RiemannRochFamily.Tower.sections_widen,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,115,equal,3,22
+GaussianFoundations.Code.eq_mul,GaussianModel/Foundations/CodesAndCurves/Translation.lean,172,equal,1,16
+GaussianFoundations.Code.dist_mul,GaussianModel/Foundations/CodesAndCurves/Translation.lean,136,equal,1,24
+GaussianFoundations.RiemannRochFamily.Tower.strict_sections,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,61,equal,2,23
+GaussianFoundations.Places.Proof.law_words,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,196,equal,1,24
+GaussianFoundations.Probe.Periodic.rk_inf,GaussianModel/Foundations/CodesAndCurves/Translation.lean,90,equal,2,23
+GaussianFoundations.Probe.Periodic.resembles,GaussianModel/Foundations/CodesAndCurves/Translation.lean,43,equal,0,25
+GaussianFoundations.Probe.Rich.limit,GaussianModel/Foundations/CodesAndCurves/RichnessLimit.lean,70,equal,0,25
+GaussianFoundations.Code.periodic,GaussianModel/Foundations/CodesAndCurves/Translation.lean,104,equal,0,25
+GaussianFoundations.Probe.exists_limit,GaussianModel/Foundations/CodesAndCurves/RichnessLimit.lean,48,equal,0,25
+GaussianFoundations.Fibres.separates_K,GaussianModel/Foundations/Fibres/Main.lean,49,equal,1,24
+GaussianFoundations.Boxes.thin,GaussianModel/Foundations/Graphs/Boxes/QuantileSheaves.lean,,no anchor,1,24
+GaussianFoundations.Fibres.width_pure,GaussianModel/Foundations/Fibres/BoundedWidth.lean,125,equal,0,25
+GaussianFoundations.Boxes.Settled.isEven,GaussianModel/Foundations/Graphs/Boxes/QuantileSheaves.lean,,no anchor,4,19
+GaussianFoundations.Curve.IsBump.crossings,GaussianModel/Foundations/Orbits/Bezout.lean,65,equal,1,24
+GaussianFoundations.Boxes.Settled.symmetric,GaussianModel/Foundations/Graphs/Boxes/QuantileSheaves.lean,,no anchor,0,25
+GaussianFoundations.Fibres.overlap_of_family,GaussianModel/Foundations/Fibres/Overlap.lean,93,equal,0,25
+GaussianFoundations.Boxes.Settled.exc_sections_copy_le,GaussianModel/Foundations/Graphs/Boxes/Main.lean,10,equal,1,24
+GaussianFoundations.Curve.exists_orbit,GaussianModel/Foundations/Orbits/Theorems.lean,10,equal,2,23
+GaussianFoundations.Boxes.Settled.rules,GaussianModel/Foundations/Graphs/Boxes/BoxSymmetries.lean,,no anchor,0,25
+GaussianFoundations.RiemannRochFamily.Tower.generation,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,152,equal,1,24
+GaussianFoundations.RiemannRochFamily.Tower.rk_sections,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,133,equal,1,24
+GaussianFoundations.Heights.IsKernel.tendsto,GaussianModel/Foundations/Graphs/Heights/KernelHeight.lean,25,equal,0,25
+GaussianFoundations.Graphs.Isolated.normalised,GaussianModel/Foundations/Graphs/Normalisation.lean,110,equal,0,25
+GaussianFoundations.Curve.Build.nonempty,GaussianModel/Foundations/MovingDivisors/Construction.lean,103,equal,0,25
+GaussianFoundations.Limit.Constant.natural_ext,GaussianModel/Foundations/Limit/Main.lean,110,equal,1,24
+GaussianFoundations.Probe.Rich.curve._proof_6,GaussianModel/Foundations/CodesAndCurves/Points.lean,,no anchor,1,24
+GaussianFoundations.Places.Proof.hiddenLength_sorted_le,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,239,equal,1,24
+GaussianFoundations.Curve.Div.part_le,GaussianModel/Foundations/MovingDivisors/Parts.lean,122,equal,2,23
+GaussianFoundations.Curve.Div.pureOn_part,GaussianModel/Foundations/MovingDivisors/Parts.lean,125,equal,2,23
+GaussianFoundations.Curve.Div.cuts,GaussianModel/Foundations/MovingDivisors/Parts.lean,105,equal,1,24
+GaussianFoundations.RiemannRochFamily.Tower.hasSteps_resolved,GaussianModel/Foundations/RiemannRoch/ResolvedRiemannRoch.lean,,no anchor,1,24
+GaussianFoundations.Places.Proof.sup_inf_laws,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,216,equal,1,24
+GaussianFoundations.Places.Proof.product_laws,GaussianModel/Foundations/Places/Orders/Products.lean,,no anchor,1,24
+GaussianFoundations.RiemannRochFamily.Tower.sections_top,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,106,equal,2,23
+GaussianFoundations.Places.Proof.pow_laws,GaussianModel/Foundations/Places/Orders/Products.lean,,no anchor,0,25
+GaussianFoundations.RiemannRochFamily.Tower.Γ_le_sections,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,,no anchor,2,23
+GaussianFoundations.RiemannRochFamily.Tower.inf_comap_le,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,84,equal,0,25
+GaussianFoundations.RiemannRochFamily.Tower.perm_sections_le,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,123,equal,1,24
+GaussianFoundations.Code.ht_pos,GaussianModel/Foundations/CodesAndCurves/Translation.lean,168,equal,1,23
+GaussianFoundations.RiemannRochFamily.Tower.map_sections_le,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,66,equal,3,22
+GaussianFoundations.Theta.exists_faithful,GaussianModel/Foundations/Theta/FaithfulCodes.lean,103,equal,0,25
+GaussianFoundations.RiemannRochFamily.Tower.sections_mono,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,72,equal,3,22
+GaussianFoundations.Code.rk_eq,GaussianModel/Foundations/CodesAndCurves/Translation.lean,134,equal,2,23
+GaussianFoundations.RiemannRochFamily.Tower.le_sections,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,63,equal,2,23
+GaussianFoundations.Probe.Rich.exists_generic,GaussianModel/Foundations/CodesAndCurves/Points.lean,11,equal,0,25
+GaussianFoundations.RiemannRochFamily.Tower.rising_pieces,GaussianModel/Foundations/RiemannRoch/SheafSections.lean,51,equal,1,24
+GaussianFoundations.Places.Proof.col_wordSum,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,142,equal,1,24
+GaussianFoundations.Probe.Periodic.rk_eq,GaussianModel/Foundations/CodesAndCurves/Translation.lean,87,equal,1,23
+GaussianFoundations.Probe.Periodic.dist_eq,GaussianModel/Foundations/CodesAndCurves/Translation.lean,80,equal,1,24
+GaussianFoundations.Places.Proof.hid_sup_eq_of_sat_eq,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,258,equal,0,25
+GaussianFoundations.Places.Proof.random_law,GaussianModel/Foundations/Places/Orders/WordsAndQuantiles.lean,106,equal,0,25
+GaussianFoundations.Places.instPlaces._proof_9,GaussianModel/Foundations/Places/Main.lean,,no anchor,0,7
+GaussianFoundations.Curve.Point.Fine.cutsOut,GaussianModel/Foundations/Graphs/Heights/Defs.lean,37,equal,0,25
+GaussianFoundations.Places.Proof.tail_inf_comap,GaussianModel/Foundations/Places/Orders/Products.lean,123,equal,0,25
+GaussianFoundations.Probe.tendsto_lenDist,GaussianModel/Foundations/CodesAndCurves/RichnessLimit.lean,29,equal,0,25
+GaussianFoundations.Limit.Constant.instPreModel₂Direct,GaussianModel/Foundations/Limit/DirectLimitSites.lean,,no anchor,0,25
+GaussianFoundations.Graphs.Isolated.graphs,GaussianModel/Foundations/Graphs/CodeModulus.lean,121,equal,1,22
+GaussianFoundations.Places.Proof.smith._proof_9,GaussianModel/Foundations/Places/Orders/SmithSheafOrder.lean,,no anchor,0,25
+GaussianFoundations.Theta.Marks.marksSeparate,GaussianModel/Foundations/Theta/Marks/Main.lean,69,equal,0,25

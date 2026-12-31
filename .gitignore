@@ -1,0 +1,8 @@
+/deps/
+/tools/
+/home/
+/fixture-*/
+/*.pid
+/logs/headers.tsv
+/logs/files.txt
+/logs/cache.log

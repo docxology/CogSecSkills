@@ -1,0 +1,20 @@
+Processor quota and memory limit 400000 100000 17179869184
+Disk usage(total=33770192896, used=12365922304, free=19669508096)
+AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand 5746 1216670
+ArtinConjecture.SolubleLayers.Core.Chain 8151 2495514
+ForMathlib.Algebra.ProdZpow 500 450157
+ForMathlib.AlgebraicTopology.SimpleHomotopy.Vertices.Defs 167 356962
+ForMathlib.Combinatorics.LabelPair.Defs 216 269304
+ForMathlib.Combinatorics.Relabelling 543 409170
+ForMathlib.Compatibility02.Tactics 2286 825530
+ForMathlib.Preliminaries 745 378114
+ForMathlib.WithTopLemmas 589 311774
+GaussianModel.ArthurParameters.BaseChange.Matching 1200 850013
+GaussianModel.ArthurParameters.ChevalleyGroup.ExchangeCondition 1566 468646
+Reciprocity.RegularWeight.GaloisRepresentations.SymmetricPowerProducts.InducedCosetCombinatorics 3677 564444
+Results.AllFields.MackeyObstruction.MultisetPairs 3534 659143
+sample source bytes 28920 build bytes 9255441 mean per sampled module 711957
+remaining bytes per unsampled module before Mathlib finishes 151908
+compiled Mathlib objects 877
+default log built lines 1251
+default log last line ✔ [1272/1284] Built Mathlib.Order.CompleteLattice.Chain (1.5s)

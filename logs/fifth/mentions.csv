@@ -1,0 +1,6 @@
+module,line,text
+GaussianModel.Foundations.Orbits.Converse,11,"def Primes.Riemann (π : Primes Z) : Prop := ∀ g : ℝ → ℝ, Continuous g → HasCompactSupport g → 0 ≤ g →"
+GaussianModel.Foundations.Orbits.Converse,75,"theorem sparse_rest (e : ∫ u, Z.exp u * f u = m) (rh : π.Riemann) {U : Set Γ} (one : ∀ γ ∈ U, 1 ≤ Z.pos (τ γ))"
+GaussianModel.Foundations.Orbits.Converse,129,"theorem Crossings.good (h : Crossings τ f m) (e : ∫ u, Z.exp u * f u = m) (rh : π.Riemann) (i : π.Independent)"
+GaussianModel.Foundations.Orbits.Converse,137,have rest : Sparse (Z.pos <| τ ·) {x | 1 < Z.pos (τ x) ∧ x ∉ Set.range γ} := h.sparse_rest e rh (fun _ m => m.1.le) <| by
+GaussianModel.Foundations.Orbits.Theorems,38,"theorem good_primes (rh : π.Riemann) : Sparse (Z.pos <| π.cls ·) {p | ¬∃ γ : c.Orbit, Good Orbit.period p γ} ∧"

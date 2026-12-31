@@ -1,0 +1,5 @@
+chain step 20151121 equalities 1962571 failed without final correction 2292346
+jet corank 10050 equalities 1788 failed with factor 1 instead of 2 655
+staircase 2154720 equalities 778074 mutation failures {'drop first': 310732, 'drop second': 310732}
+missing additivity gives 4 > 2
+missing matching gives 2 > 0

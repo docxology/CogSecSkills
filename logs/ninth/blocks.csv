@@ -1,0 +1,9 @@
+s,families,covered,excess_multiplicity,outside_hypothesis,missing_matching
+0,1,1,0,0,0
+1,2,1,0,1,1
+2,16,4,1,12,9
+3,512,64,39,448,265
+4,4096,4096,3553,0,0
+5,65,65,63,0,0
+6,65,65,65,0,0
+7,65,65,65,0,0

@@ -1,0 +1,5 @@
+'Pole.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pole.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]

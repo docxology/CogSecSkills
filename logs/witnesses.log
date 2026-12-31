@@ -1,0 +1,3 @@
+'Review.completionFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.reversedUnconstrained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.orderedRejectsFalse' depends on axioms: [propext, Quot.sound]

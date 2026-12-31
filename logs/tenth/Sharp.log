@@ -1,0 +1,3 @@
+'Sharp.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]

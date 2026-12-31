@@ -1,0 +1,6 @@
+'Fourth.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fourth.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fourth.arbitraryAtZero' depends on axioms: [propext]
+'Fourth.awayInvariant' does not depend on any axioms
+'Fourth.unitEntry' depends on axioms: [propext]
+'Fourth.positiveExcludesZero' depends on axioms: [propext, Quot.sound]

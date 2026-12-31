@@ -1,0 +1,31 @@
+✔ [712/717] Built ForMathlib.Combinatorics.LabelPair.Defs (1.9s)
+✔ [788/796] Built ForMathlib.Combinatorics.Relabelling (3.9s)
+✔ [790/796] Built ForMathlib.Algebra.ProdZpow (4.0s)
+✔ [791/796] Built ForMathlib.AlgebraicTopology.SimpleHomotopy.Vertices.Defs (3.0s)
+✔ [793/796] Built GaussianModel.ArthurParameters.BaseChange.Matching (3.4s)
+⚠ [794/796] Built Reciprocity.RegularWeight.GaloisRepresentations.SymmetricPowerProducts.InducedCosetCombinatorics (3.5s)
+warning: Reciprocity/RegularWeight/GaloisRepresentations/SymmetricPowerProducts/InducedCosetCombinatorics.lean:22:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: Reciprocity/RegularWeight/GaloisRepresentations/SymmetricPowerProducts/InducedCosetCombinatorics.lean:63:88: This simp argument is unused:
+  inv_mul_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_inv_rev, inv_inv, mul_assoc, c_inv h, c_cancel h, mul_inv_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Reciprocity/RegularWeight/GaloisRepresentations/SymmetricPowerProducts/InducedCosetCombinatorics.lean:69:67: This simp argument is unused:
+  mul_inv_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_inv_rev, inv_inv, mul_assoc, c_inv h, c_cancel h, inv_mul_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Reciprocity/RegularWeight/GaloisRepresentations/SymmetricPowerProducts/InducedCosetCombinatorics.lean:69:88: This simp argument is unused:
+  inv_mul_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_inv_rev, inv_inv, mul_assoc, c_inv h, c_cancel h, mul_inv_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [795/796] Built GaussianModel.ArthurParameters.ChevalleyGroup.ExchangeCondition (3.5s)
+✔ [796/796] Built Results.AllFields.MackeyObstruction.MultisetPairs (3.6s)
+Build completed successfully (796 jobs).

@@ -1,0 +1,25 @@
+Lean import header ForMathlib.CircleGroupPreliminaries ['Init', 'Init', 'ForMathlib.Preliminaries']
+Lake importArts ['ForMathlib.Preliminaries']
+AbcConjecture.Foundations.JetTheory.Bands.BandFibers.Fiber no path
+GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.PlacesAndLift no path
+GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.TermEstimates no path
+AbcConjecture.Foundations.WittJets.ExactJets.StepFunctionDensity.GeometricGrid no path
+Results.Main 9
+Results.Definitions 14
+Results.Beyond no path
+Results.All 10
+  Results.All
+  Results.Main
+  Reciprocity.FontaineMazur.Conclusions.EveryField
+  Reciprocity.FontaineMazur.Automorphy.NumberFields.Main
+  Reciprocity.FontaineMazur.Automorphy.NumberFields.Signs
+  Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Algebraic
+  Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Signs
+  ForMathlib.NumberTheory.RayClassElements.Signs
+  ForMathlib.Complements
+  ForMathlib.CircleLemmas
+  ForMathlib.CircleGroupPreliminaries
+GaussianModel.Foundations.RiemannHypothesisAndCodes no path
+GaussianModel.Foundations.Hecke.Zeta no path
+ForMathlib.Preliminaries no path
+lean file count 129497

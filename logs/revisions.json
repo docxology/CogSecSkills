@@ -1,0 +1,30 @@
+{
+  "repository_full_name": "constantterm/gln",
+  "base": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "head": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "too_large": null,
+  "base_commit": {
+    "sha": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "url": "https://api.github.com/repos/constantterm/gln/commits/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "html_url": "https://github.com/constantterm/gln/commit/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474"
+  },
+  "merge_base_commit": {
+    "sha": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "url": "https://api.github.com/repos/constantterm/gln/commits/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+    "html_url": "https://github.com/constantterm/gln/commit/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474"
+  },
+  "files": [
+    {
+      "filename": "README.md",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    }
+  ]
+}

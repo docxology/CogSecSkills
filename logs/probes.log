@@ -1,0 +1,15 @@
+blk(1,swap_2,[]): singular as expected when m>n. Outside guarded calls.
+guarded nonsingular blocks over F_2 45
+guarded nonsingular blocks over F_3 558
+partial Weyl permutations through n=64: 2145 involutions
+Selberg n, real, complex [(1, '0', '0'), (2, '1/4', '1'), (3, '1', '4'), (4, '5/2', '10')]
+isolated Euler factors all 2, partial products [2, 4, 16, 256, 65536, 4294967296]
+z=t, D=[0], ord_inf(z)=-1: restricted premise holds, all-place premise fails
+reference AnabelianGeometry/Foundations/FunctionFields/Genus/Main.lean 33 theorem exists_genus_of_places_of_zero_bound (hPl : PlacesDiscreteFiniteDegree) (hZ : ZeroCountLeDegreeOnZeros) : P
+reference AnabelianGeometry/Foundations/FunctionFields/Genus/Statement.lean 16 def ZeroCountLeDegree : Prop :=
+reference AnabelianGeometry/Foundations/FunctionFields/ZeroBound/Main.lean 11 theorem zeroCountLeDegreeOnZeros_holds : ZeroCountLeDegreeOnZeros :=
+reference AnabelianGeometry/Foundations/FunctionFields/ZeroBound/Reduction.lean 15 ZeroCountLeDegreeOnZeros := by
+reference AnabelianGeometry/Foundations/FunctionFields/ZeroBound/RestrictedStatement.lean 11 def ZeroCountLeDegreeOnZeros : Prop :=
+reference AnabelianGeometry/Foundations/Ordinarity/FunctionFields/FinitelyManyZeros.lean 101 theorem zeroCountLeDegreeImplication_holds (q : ℕ) : ZeroCountLeDegreeImplication.{u} q := by
+reference AnabelianGeometry/Foundations/OrdinaryCovers/CartierOperator/Hypotheses.lean 89 def ZeroCountLeDegreeImplication (q : ℕ) : Prop :=
+exact word ZeroCountLeDegree 1

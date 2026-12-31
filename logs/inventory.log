@@ -1,0 +1,13 @@
+Repository 9924a353b78b2920c20fdf585ae0e302d6206451 package pins match 9
+comparator Results.All 3858 distinct 3858 ['propext', 'Quot.sound', 'Classical.choice']
+targets ['AbcConjecture.Foundations.JetTheory.Bands.BandFibers.Fiber', 'GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.PlacesAndLift', 'GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.TermEstimates', 'AbcConjecture.Foundations.WittJets.ExactJets.StepFunctionDensity.GeometricGrid', 'Results.Main', 'Results.Definitions', 'Results.Beyond', 'Results.All']
+source copy differences 0 files 129497 bytes, LF, import lines [1237758691, 18202147, 372468]
+possible missing 0 []
+external 1956 Counter({'Mathlib': 1954, 'Lean': 2})
+challenge tokens Counter({'sorry': 516, 'modifyEnv': 4, 'elab': 1})
+other tokens Counter({'elab': 22, 'modifyEnv': 5, 'opaque': 2, 'setEnv': 1})
+solution 129496 default 129496 solution outside default 0 default outside solution 0 uncovered 1 imports Challenge False
+longest chain 289 roots without local imports 4075
+[['Results.Beyond', 2753, 63, 361455], ['Results.All', 129496, 289, 18164368], ['GaussianModel.Foundations.RiemannHypothesisAndCodes', 649, 33, 89110], ['GaussianModel.Foundations.Hecke.Zeta', 22, 11, 3309], ['ForMathlib.Preliminaries', 1, 1, 21]]
+solution subtotal by source tree Counter({'AnabelianGeometry': 42847, 'GaussianModel': 26908, 'ArtinConjecture': 24666, 'AutomorphicForms': 7839, 'Functoriality': 6318, 'AbcConjecture': 5183, 'Reciprocity': 5016, 'AlgebraicGeometry': 2747, 'AbelianVarieties': 2470, 'Results': 1742, 'Motives': 1235, 'ZilberPink': 939, 'ForMathlib': 767, 'PCurvature': 659, 'PadicHodgeTheory': 160})
+outside default ['Challenge']

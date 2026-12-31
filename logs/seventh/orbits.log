@@ -1,0 +1,4 @@
+rows / cells per side / units / wrong sign detected / reduced character tests / reduced failures
+41 942525 3301 1659 3166 2475
+p=2 k=1 c= 0 trace counts for h=1 [1, 0]
+p=2 k=1 c= 1 trace counts for h=1 [1, 2]

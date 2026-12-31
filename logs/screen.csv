@@ -1,0 +1,725 @@
+kind,line,decl,candidate,excerpt
+"choice, limit or totalization",82,normalizedHaar,Classical.epsilon,Classical.epsilon fun μ : Measure H => μ.IsHaarMeasure ∧ μ B = 1
+"choice, limit or totalization",85,normalizedAddHaar,Classical.epsilon,Classical.epsilon fun μ : Measure H => μ.IsAddHaarMeasure ∧ μ B = 1
+reflexive?,119,Smooth,ξ,ξ = ξ}
+reflexive?,125,Admis,ξ,ξ = ξ) → ξ ∈ W
+reflexive?,132,FSmooth,f,f = f}
+reflexive?,141,IsQ,ν,"ν ∧ ν E = 1 ∧ ∃ K, IsCompact K ∧ E ⊆ K"
+reflexive?,154,CuspRep,σ,"σ ∧ σ ≠ ⊥ ∧   ∀ σ' ≤ σ, ClosedInv Γ 𝒩 μ D σ' → σ' = ⊥ ∨ σ' = σ"
+"choice, limit or totalization",184,unif,Classical.epsilon,Classical.epsilon fun x => ‖x.val‖ = (qv v)⁻¹
+"choice, limit or totalization",294,Jn,Classical.epsilon,"Classical.epsilon fun g => ∀ i j, g.val i j = if j = i.rev then 1 else 0"
+reflexive?,353,ZelevinskySegmentPrecedes,k,k ∧ k ≤ l.len a.1 ∧   b.2 - ((l.len b.1 : ℝ) - 1) / 2 = a.2 - ((l.len a.1 : ℝ) - 1) / 2 + k ∧ l.len a.1 < k + l.len b.1
+reflexive?,362,Laws,l.one,"l.one = l.one   dual_dual : ∀ a, l.dual (l.dual a) = a   dim_dual : ∀ a, l.dim (l.dual a) = l.dim a   dual_tensor₂ : ∀ a b, (l.ten a b)."
+reflexive?,370,Laws,a,"a = a   supTensor : ∀ φ ψ : l.Par, sup (tenP φ ψ) = tenP (sup φ) (sup ψ)   sup_dual : ∀ φ : l.Par, sup (dualP φ) = dualP (sup φ)   L_dif"
+reflexive?,362,Laws,l.one,"l.one = l.one   dual_dual : ∀ a, l.dual (l.dual a) = a   dim_dual : ∀ a, l.dim (l.dual a) = l.dim a   dual_tensor₂ : ∀ a b, (l.ten a b)."
+"choice, limit or totalization",432,placeRamificationIdx,sSup ,sSup {n | (finitePlaceBelow h w).asIdeal.map (RingOfIntegers.mapRingHom (incl h)) ≤ w.asIdeal ^ n}
+reflexive?,461,Iso,A,A = A * r'.ρ g
+unused?,515,Rp.tw,g,"fun g h => by            simp only [Units.val_mul, det_mul, norm_mul, map_mul, Complex.ofReal_mul,              Complex.mul_cpow_ofReal_"
+reflexive?,519,Rp.Sph,y,y = y
+"choice, limit or totalization",587,abI,∏ᶠ,"∏ᶠ v, ‖ev v x.2.val‖"
+unused?,608,jM,a,"fun a b => ext_ev fun w => ?_     by_cases h : w = v     · subst h; simp [ev_update_self, mul_apply]     · simp [ev_update_ne h, mul_app"
+"choice, limit or totalization",696,Cusp.loc,Classical.epsilon,Classical.epsilon (π.IsLoc v)
+"choice, limit or totalization",731,Cusp.cj,.choose,.choose else π
+"choice, limit or totalization",839,Cusp.parR,Classical.epsilon,Classical.epsilon (HasRealParameter (jR w) π.1)
+"choice, limit or totalization",841,Cusp.parC,Classical.epsilon,Classical.epsilon (HasComplexParameter (jC w) π.1)
+unused?,895,twC,g,"fun g h => by simp [smul_smul, mul_comm] }"
+reflexive?,897,Fixes,y,y = y
+"choice, limit or totalization",907,centralCharacterNegOne,Classical.epsilon,Classical.epsilon fun c : ℂ => ρ.π (GeneralLinearGroup.scalar ι (-1)) = c • 1
+"choice, limit or totalization",925,toGL,Classical.epsilon,Classical.epsilon fun g => g.val = M
+"choice, limit or totalization",929,intN,∑',"∑' μ : Fin m → ℤ, ((SymplecticTransfer.δnh v μ ^ 2)⁻¹ : ℝ) *   ∫ k : SymplecticTransfer.IntegralGLSubgroup v (Fin m), f (SymplecticTrans"
+"choice, limit or totalization",933,selfDualVolume₂,sSup ,"sSup {r : ℝ | ∃ x : Fv K v, ‖x‖ = r ∧ ∀ y, ‖y‖ ≤ r → ψ y = 1}) ^ (-1 / 2 : ℝ)"
+"choice, limit or totalization",1129,deg,Classical.epsilon,Classical.epsilon (IsDeg k P g)
+"choice, limit or totalization",1131,Phi,Classical.epsilon,Classical.epsilon (IsFrob k P))⁻¹
+"choice, limit or totalization",1179,boundedConstituents,Classical.epsilon,Classical.epsilon fun M => (M.map fun a => a.1).sum = θ
+"choice, limit or totalization",1182,dec,Classical.epsilon,Classical.epsilon fun M => (M.map fun a => a.1.1 * nrm k P a.2).sum = θ
+"choice, limit or totalization",1187,induceCharacter,∑ᶠ,"∑ᶠ x : H ⧸ H'.subgroupOf H, θ ((x.out⁻¹ * g * x.out : H) : G)"
+"choice, limit or totalization",1235,inv,⨅ ,"⨅ σ : WW k P, ⨅ _ : (σ : G) ∈ LocalInertiaGroup k P, LinearMap.ker (V.ρ σ - 1).mulVecLin"
+"choice, limit or totalization",1235,inv,⨅ ,"⨅ _ : (σ : G) ∈ LocalInertiaGroup k P, LinearMap.ker (V.ρ σ - 1).mulVecLin"
+"choice, limit or totalization",1262,wd,Classical.epsilon,Classical.epsilon (IsAttachedWeilDeligne k P r)
+"choice, limit or totalization",1312,nm,.choose,.choose.toAlgebra; Algebra.norm x.K b) else 0
+"choice, limit or totalization",1315,tr,.choose,.choose.toAlgebra; Algebra.trace x.K y.K b) else 0
+"choice, limit or totalization",1334,localArtinMap₂,Classical.epsilon,Classical.epsilon (IsPhiL x)
+"choice, limit or totalization",1336,weilReciprocityMap,Classical.epsilon,"Classical.epsilon fun r =>   ∀ (w : x.W) (g : x.D), (g : G) = w → localArtinMap₂ x (r w) = (toAb g)⁻¹"
+"choice, limit or totalization",1342,nPsi,sSup ,"sSup {n : ℤ | ∀ y : x.K, Valued.v y ≤ WithZero.exp n → ψ y = 1}"
+"choice, limit or totalization",1344,cond,sInf ,"sInf {m : ℕ | ∀ u : x.Kˣ, Valued.v (u : x.K) = 1 →   Valued.v ((u : x.K) - 1) ≤ WithZero.exp (-(m : ℤ)) → χ u = 1}"
+"choice, limit or totalization",1351,tate,Classical.epsilon,Classical.epsilon fun π : x.Kˣ => x.Unif π) : ℂ) * x.q) ^ nPsi x ψ * (dx.real x.O : ℝ)   else ∫ y in {y : x.K | Valued.v y = WithZero.ex
+reflexive?,1355,GoodPsi,ψ,ψ ∧ ψ ≠ 1
+"choice, limit or totalization",1374,deligneEpsilon,Classical.epsilon,Classical.epsilon IsEps
+"choice, limit or totalization",1380,psi,Classical.epsilon,Classical.epsilon (IsStd x)
+"choice, limit or totalization",1382,sd,Classical.epsilon,Classical.epsilon fun dx =>   dx.IsAddHaarMeasure ∧ dx.real x.O = (x.q : ℝ) ^ (-(nPsi x ψ : ℝ) / 2)
+"choice, limit or totalization",1428,globalArtinMap₂,Classical.epsilon,Classical.epsilon (IsPhiG k)
+"choice, limit or totalization",1431,hecke,Classical.epsilon,"Classical.epsilon fun μ => ∀ (a : IdeleGroup₄ k) (g : Gal k), globalArtinMap₂ k a = toAb g → μ a = (χ g)⁻¹"
+"choice, limit or totalization",1490,mv,Classical.epsilon,Classical.epsilon fun s => s ∈ Gal x.k ∧ y.P = s • x.P
+"choice, limit or totalization",1517,ptV,.choose,".choose, (exists_over k v).choose_spec.1,     (exists_over k v).choose_spec.2⟩"
+"choice, limit or totalization",1597,rec',Classical.epsilon,Classical.epsilon IsRecs
+"choice, limit or totalization",1609,FiniteAdelicGLAwayFrom,⨅ ,"⨅ v ∈ S, (GeneralLinearGroup.map (ev v)).ker"
+"choice, limit or totalization",1641,Hecke.loc,Classical.epsilon,"Classical.epsilon fun c => ∀ x, c x = χ.χ (localIdeleEmbedding₂ v x)"
+unused?,1858,σO,x,fun x hx => by     rw [mem_padicComplexInt_iff_norm_le_one₃] at hx ⊢     rwa [norm_σC]
+reflexive?,2010,φA_sub,x,x = x ^ p + p * w := sorry
+"choice, limit or totalization",2024,logT,Classical.epsilon,Classical.epsilon (IsLog e)
+"choice, limit or totalization",2027,pb,Classical.epsilon,Classical.epsilon fun x => x.untilt = p
+"choice, limit or totalization",2029,kummerCocycle₃,Classical.epsilon,Classical.epsilon fun e => σF g (pb p) = e * pb p
+reflexive?,2105,Adm,W.val,W.val = W.val
+reflexive?,2105,Adm,W.val,W.val = W.val
+reflexive?,2129,HodgeTateSpace,a,"a = a) → ∀ l, γ a • x l = ((1 : Qp p) ⊗ₜ (a : ℂ_[p])) * x l}   zero_mem' := ⟨fun g _ => by     rw [show (fun l => algClosureTensorMap (σ"
+reflexive?,2152,IsWeilDeligneRepOf,W.val,"W.val = W.val) ∧     W.val.map (BstMonodromy.baseChange (Qp p)) = W.val * N.map (algebraMap _ _) ∧     ∀ g ∈ H, ∀ a b, Deg g a b → (act "
+reflexive?,2152,IsWeilDeligneRepOf,W.val,"W.val = W.val) ∧     W.val.map (BstMonodromy.baseChange (Qp p)) = W.val * N.map (algebraMap _ _) ∧     ∀ g ∈ H, ∀ a b, Deg g a b → (act "
+reflexive?,2283,Clozel,a,"a = a) → ∀ v, IsAutC σ (π.loc v) (π.loc v)"
+reflexive?,2352,Weil,x.W,"x.W ∧ x.W ≤ x.D   mul : ∀ x : Pt, ∀ a ∈ x.W, ∀ b ∈ x.W, deg x.k x.P (a * b) = deg x.k x.P a + deg x.k x.P b   ker : ∀ x : Pt, ∀ a ∈ x.W,"
+reflexive?,2355,Weil,x.q,"x.q ∧ x.q = Ideal.absNorm x.v.asIdeal   dense : ∀ (x : Pt) (N : Fld), FiniteDimensional ℚ N → ∀ d ∈ x.D, ∃ w ∈ x.W, w⁻¹ * d ∈ Gal N   co"
+reflexive?,2474,LocInf,φ,φ ↔ φ = π.parR w) ∧ π.dual.parR w = SymmetricPowerDeduction.Loc.dualP (l := WeilDeligneTheory.locR) (π.parR w) ∧     (∀ π' : Cusp K (Fin
+reflexive?,2482,LocInf,φ,"φ ↔ φ = π.parC w) ∧ π.dual.parC w = (π.parC w).map (fun a => (-a.1, -a.2)) ∧     (∀ (χ : Hecke K) (k : ℤ) (u : ℂ), (∀ y : ℂˣ, (χ.χ (adel"
+"choice, limit or totalization",2673,kerTheta,⨅ ,"⨅ n, RingHom.ker (fontaineThetaModPPow R p n)"
+reflexive?,2781,IsDeRham,d,d = d} = ⊤
+"choice, limit or totalization",2820,theta,.choose,.choose
+"choice, limit or totalization",2904,instMulSemiringActionGalKCompletedAlgebraicClosure,.choose,.choose
+"choice, limit or totalization",2961,deRhamPlusAction,.choose,.choose
+"choice, limit or totalization",3047,gaussSup,sSup ,"sSup (ρ : ℝ≥0) (x : 𝕎 O) : ℝ≥0 := ⨆ n, gaussTerm v ρ x n"
+"choice, limit or totalization",3047,gaussSup,⨆ ,"⨆ n, gaussTerm v ρ x n"
+"choice, limit or totalization",3056,gaussSup_add_mul,sSup ,sSup v ρ ([a]ₜ + x * (p : 𝕎 O)) = max |a|ᵥ (ρ * gaussSup v ρ x) := sorry
+"choice, limit or totalization",3056,gaussSup_add_mul,sSup ,sSup v ρ x) := sorry
+"choice, limit or totalization",3059,gaussSup_add_le,sSup ,sSup v ρ (x + y) ≤ max (gaussSup v ρ x) (gaussSup v ρ y) := sorry
+"choice, limit or totalization",3059,gaussSup_add_le,sSup ,sSup v ρ x) (gaussSup v ρ y) := sorry
+"choice, limit or totalization",3059,gaussSup_add_le,sSup ,sSup v ρ y) := sorry
+"choice, limit or totalization",3062,gaussSup_mul_le,sSup ,sSup v ρ (x * y) ≤ gaussSup v ρ x * gaussSup v ρ y := sorry
+"choice, limit or totalization",3062,gaussSup_mul_le,sSup ,sSup v ρ x * gaussSup v ρ y := sorry
+"choice, limit or totalization",3062,gaussSup_mul_le,sSup ,sSup v ρ y := sorry
+"choice, limit or totalization",3065,le_gaussSup_mul,sSup ,sSup v ρ x * gaussSup v ρ y ≤ gaussSup v ρ (x * y) := sorry
+"choice, limit or totalization",3065,le_gaussSup_mul,sSup ,sSup v ρ y ≤ gaussSup v ρ (x * y) := sorry
+"choice, limit or totalization",3065,le_gaussSup_mul,sSup ,sSup v ρ (x * y) := sorry
+"choice, limit or totalization",3072,gaussValuation,sSup ,"sSup v ρ   map_zero' := by simp [gaussSup, gaussTerm, teichmullerCoeff]   map_one' := by     simpa [gaussSup, gaussTerm, teichmullerCoef"
+"choice, limit or totalization",3168,fr,.choose,.choose
+"choice, limit or totalization",3211,jB,.choose,.choose
+reflexive?,3221,exists_padicToTiltCompletion,y,y = y → y ∈ q.range := sorry
+"choice, limit or totalization",3224,padicToTiltCompletion,.choose,.choose
+"choice, limit or totalization",3232,instMulSemiringActionBB,.choose,.choose
+"choice, limit or totalization",3280,tB,.choose,.choose
+"choice, limit or totalization",3328,kummerCocycle₄,.choose,.choose
+reflexive?,3407,Plus,x,"x = x → ∃ k w, p ^ k * x = ι w   zero_nhds : ∀ (h k : ℕ), 0 < h → ∀ᶠ x in nhds 0, φ^[h] x = x → ∃ w, x = p ^ k * ι w"
+reflexive?,3408,Plus,x,"x = x → ∃ w, x = p ^ k * ι w"
+reflexive?,3472,exists_pow_mul_eq_of_frobenius_fixed,x,"x = x) : ∃ k w, p ^ k * x = ιb p R C w := sorry"
+reflexive?,3475,eventually_eq_pow_mul_of_frobenius_fixed,x,"x = x → ∃ w, x = p ^ k * ιb p R C w := sorry"
+"choice, limit or totalization",3535,pFlat₂,.choose,.choose
+"choice, limit or totalization",3564,per,.choose,.choose   φ_a := fr_smul   j_a := toDeRham_smul₂   φ_τ g := eig_one.1 (eigenvector_teichmullerLog (norm_sharp_sub_one (sharp_kummerCocyc
+"choice, limit or totalization",3634,twoPiI,.choose,.choose * tB ℓ (PadicAlgClosureIntegers₄ ℓ) (PadicComplexCompletion ℓ)
+reflexive?,3806,weilDeligne,d,"d = d) ∧ ∀ c, (∀ g ∈ H, act g c = c) → c • d = ι c • d}"
+reflexive?,3806,weilDeligne,c,c = c) → c • d = ι c • d}
+reflexive?,3918,Blk,i,i ∧ i ≤ p.2.val}
+reflexive?,3921,blk,i,"i ∧ i ≤ b.val then x ⟨(a, b), h⟩ else 0"
+unused?,3969,finitePlaceEmbedding,x,fun x y => Prod.ext (mul_zero _).symm (by       refine Eq.trans ?_ (RestrictedProduct.single_mul ..); rw [RestrictedProduct.single_eq_sa
+"choice, limit or totalization",3976,hecke,∑ᶠ,"∑ᶠ h ∈ MulAction.orbit (KO v n) (t : _ ⧸ KO v n), φ (g * finitePlaceEmbedding v h.out)"
+"choice, limit or totalization",3983,IsUOperatorEigenfunction,∑ᶠ,"∑ᶠ b : Blk n i → 𝓞 F ⧸ v.asIdeal,     φ (g * finitePlaceEmbedding v (uni (fun p => algebraMap (𝓞 F) _ (b p).out) * blockScalarDiagonal i"
+unused?,3996,infinitePlaceEmbedding,x,fun x y => Prod.ext (by rw [map_mul]; exact Pi.single_mul ..) (mul_zero _).symm }
+reflexive?,4011,capelli,b,b = b then (u + ((n : ℂ) - 1) / 2 - b.val) * f x else 0) φ g
+unused?,4856,Hecke.pow,x,fun x => by simp [a.triv]⟩
+"choice, limit or totalization",4938,supp,.choose,.choose : Multiset (Cl x)) else 0
+reflexive?,5114,EmertonGeeBreuilKisinModules,i,i ∧ i ≤ h) →     IsUnif K π → (u.untilt : ℂ_[p]) = π → (e ^ p).untilt = 1 → e.untilt ≠ 1 →     ∃ (Y : GL (Fin n) (OE E ⊗[ℤ_[p]] WittVect
+reflexive?,5123,EmertonGeeBreuilKisinModules,u,u = u → U = 0)
+unused?,5250,mσ,a,"fun a h =>   mem_sup_right (show θ p _ = 0 by rw [θ_σA, h, map_zero])⟩"
+"choice, limit or totalization",5277,iota,.choose,.choose else 0
+"choice, limit or totalization",5296,ep,Classical.epsilon,Classical.epsilon fun e => (e ^ p).untilt = 1 ∧ e.untilt ≠ 1
+"choice, limit or totalization",5327,algClosureToBdRPlus,.choose,.choose else 0
+reflexive?,5466,rationalityField,a,a = a}
+"choice, limit or totalization",5552,io,.choose,.choose
+unused?,5606,qD,y,"fun y => (D_unit _).2 (by     rw [RingHom.comp_apply, thetaBdR_padicInt]     simp)"
+"choice, limit or totalization",5613,fD,.choose,.choose
+reflexive?,5765,ex_ell,l,l = l + ιp (cK g) := sorry
+"choice, limit or totalization",5797,tD,.choose,.choose
+"choice, limit or totalization",5871,dI,.choose,.choose.val a a‖
+"choice, limit or totalization",6003,below,Classical.epsilon,"Classical.epsilon fun v =>   ∀ x : 𝓞 k, x ∈ v.asIdeal ↔ RingOfIntegers.mapRingHom f x ∈ w.asIdeal"
+"choice, limit or totalization",6036,sat,Classical.epsilon,"Classical.epsilon fun t => ∃ α, HeckeM ρ α ∧ t = ms α"
+"choice, limit or totalization",6053,IsWeakAutomorphicInduction,∏ᶠ,"∏ᶠ w ∈ {w | und h w = v}, Polynomial.expand ℂ (fd h w) (eulerPolynomial₂ (satI A' w))"
+"choice, limit or totalization",6123,iL,.choose,.choose
+unused?,6142,iI,σ,"fun σ => by   rw [embeddingComponent_mul, (exists_ideleInclusion K (x * y)).choose_spec.1, (exists_ideleInclusion K x).choose_spec.1,   "
+"choice, limit or totalization",6142,iI,.choose,".choose) fun x y => idele_ext_embeddingComponent (fun σ => by   rw [embeddingComponent_mul, (exists_ideleInclusion K (x * y)).choose_spe"
+unused?,6152,res,a,"fun a => by   rw [MonoidHom.comp_apply, iI_ratI_eq_ratI_map, χ.triv]⟩"
+"choice, limit or totalization",6226,satR,Classical.epsilon,"Classical.epsilon fun t => ∃ α, HeckeM (π.loc v) α ∧ t = ms α"
+reflexive?,6229,IsUOperatorEigenvalue,y,"y = y) ∧ ∃ ϖ, Unif v ϖ ∧   ∑ᶠ b : Blk n i → 𝓞 K ⧸ v.asIdeal, ρ.π (uni (fun p => algebraMap (𝓞 K) _ (b p).out) * blockScalarDiagonal i ϖ)"
+"choice, limit or totalization",6230,IsUOperatorEigenvalue,∑ᶠ,"∑ᶠ b : Blk n i → 𝓞 K ⧸ v.asIdeal, ρ.π (uni (fun p => algebraMap (𝓞 K) _ (b p).out) * blockScalarDiagonal i ϖ) y = c • y"
+unused?,6308,grad0Equiv,i,fun i => ?_)
+reflexive?,6354,IsProj,i,i ∧ i ≫ ProjSpace.π R M = f
+reflexive?,6378,galMap,φ,"φ = φ then pullback.map _ _ _ _ (𝟙 _) (spectrumMap₂ σ) (𝟙 _) (by simp)     (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHo"
+reflexive?,6422,Fr,a,a = a ^ Nat.card (𝓞 k ⧸ w.asIdeal) ^ r) ∧ z'.1 = spectrumMap₂ σ ≫ z.1
+"choice, limit or totalization",6483,WeilCoh,∑ᶠ,"∑ᶠ z, (c.cnt v (s z) (fun z' => v.Fr r z' z) : ℚ_[l])   conc : ∀ (k : Fld) [FiniteDimensional ℚ k] (w : HeightOneSpectrum (𝓞 k)) (v : Ov"
+"choice, limit or totalization",6583,HasNaturalMean,∑ᶠ,"∑ᶠ 𝔭 ∈ primesUpTo F X, a 𝔭) / (primesUpTo F X).ncard) atTop (𝓝 m)"
+reflexive?,6644,HasNonnegativeWeights,d,d = d} = ⊤
+unused?,6816,topTerm,U,fun U m => e_ext (by have := e_w m; exact (Category.comp_id _).symm.trans this))
+unused?,7102,extEquiv,r,"fun r x => by                               rw [Ext.smul_hom, ofD_eq_mk, ofD_eq_mk]                               exact Linear.comp_smul"
+"choice, limit or totalization",7141,artin,∑ᶠ,"∑ᶠ g : InertiaQuotientGroup x N, (iOf N x.P g.out : ℂ) * (θ 1 - θ g.out)) / Nat.card (InertiaQuotientGroup x N)"
+"choice, limit or totalization",7284,trSh,.choose,.choose else 0
+unused?,7420,RestrictScalarsIdentification.chg,x,"fun x y => by simp [Ext.add_comp, Ext.comp_add] } : ConstantSheafCohomology X M i →+ ConstantSheafCohomology X N i) (chg_bij r X i)"
+unused?,7505,IntegralAdicCohomology.map,r,fun r x => Subtype.ext (funext fun n => map_smul (u n) _ _) }   else 0
+"choice, limit or totalization",7643,weightSpace,⨆ ,"⨆ (α : L) (_ : IsIntegral ℤ α ∧ ∀ z ∈ (minpoly ℚ α).aroots ℂ, ‖z‖ = (q : ℝ) ^ ((k : ℝ) / 2)),     Module.End.maxGenEigenspace Φ.mulVecLi"
+reflexive?,7680,fixedVectors,v,"v = v}   zero_mem' _ _ := mulVec_zero _   add_mem' h k τ mem := by rw [mulVec_add, h τ mem, k τ mem]   smul_mem' c _ h τ mem := by rw [m"
+reflexive?,7800,unipotent,k,k ∧ k ≤ j then x i j else 0   have : N * N = 0 := by     ext i j     refine mul_apply.trans (Finset.sum_eq_zero fun l _ => ?_)     rcase
+"choice, limit or totalization",7850,HasSatake,∑ᶠ,"∑ᶠ x ∈ MulAction.orbit (maximalCompact n v) (QuotientGroup.mk (heckeMatrix ϖ j) : _ ⧸ maximalCompact n v), φ (g * matrixAt v x.out) =   "
+"choice, limit or totalization",7941,psi,.choose,.choose)) else 1
+reflexive?,8033,W,ζ,ζ = ζ ^ x.q}
+"choice, limit or totalization",8076,IsSum,⨆ ,"⨆ i, LinearMap.range (j i).mulVecLin = ⊤ ∧     ∀ i, U.N * j i = j i * (V i).N ∧ ∀ w, U.ρ w * j i = nrm (s i) w • (j i * (V i).ρ w)"
+reflexive?,8079,Iso,X.val,"X.val = X.val * V.N ∧ ∀ w, U.ρ w * X.val = X.val * V.ρ w"
+reflexive?,8079,Iso,X.val,X.val = X.val * V.ρ w
+reflexive?,8079,Iso,X.val,"X.val = X.val * V.N ∧ ∀ w, U.ρ w * X.val = X.val * V.ρ w"
+reflexive?,8079,Iso,X.val,X.val = X.val * V.ρ w
+"choice, limit or totalization",8089,IsSpecialTwist,⨆ ,"⨆ i : ℕ, LinearMap.range (U.N ^ i * j).mulVecLin = ⊤ ∧ ∀ w, U.ρ w * j = nrm (-k / 2) w • (j * V.ρ w)"
+reflexive?,8097,IsRes,X.val,"X.val = X.val * V.N ∧ ∀ w' w, e.Im w' w → U.ρ w' * X.val = X.val * V.ρ w"
+reflexive?,8097,IsRes,X.val,X.val = X.val * V.ρ w
+reflexive?,8097,IsRes,X.val,"X.val = X.val * V.N ∧ ∀ w' w, e.Im w' w → U.ρ w' * X.val = X.val * V.ρ w"
+reflexive?,8097,IsRes,X.val,X.val = X.val * V.ρ w
+"choice, limit or totalization",8101,IsInd,⨆ ,"⨆ i, ⨆ w, LinearMap.range (U.ρ w * j i).mulVecLin = ⊤ ∧     ∀ i, U.N * j i = j i * (V i).N ∧ ∀ w' w, (e i).Im w' w → U.ρ w * j i = j i *"
+"choice, limit or totalization",8101,IsInd,⨆ ,"⨆ w, LinearMap.range (U.ρ w * j i).mulVecLin = ⊤ ∧     ∀ i, U.N * j i = j i * (V i).N ∧ ∀ w' w, (e i).Im w' w → U.ρ w * j i = j i * (V i"
+"choice, limit or totalization",8104,inv,⨅ ,"⨅ w, ⨅ _ : deg w = 0, LinearMap.ker (V.ρ w - 1).mulVecLin"
+"choice, limit or totalization",8104,inv,⨅ ,"⨅ _ : deg w = 0, LinearMap.ker (V.ρ w - 1).mulVecLin"
+reflexive?,8126,IsArt,z,"z = z) ↔ ∃ b : L, (a x w : x.K) = Algebra.norm x.K b"
+reflexive?,8133,Irr,a,a = a}   irr : π.IsIrreducible
+"choice, limit or totalization",8198,iwasawaIntegral₂,∑',"∑' a : Fin m → ℤ, (∏ i, (x.q : ℂ) ^ (((m : ℤ) - 1 - 2 * i.val) * a i)) *   ∫ k, ev f (diagonal (fun i => (D.ϖ ^ a i).val) * k.1.val) ∂D."
+reflexive?,8248,IsLocalLanglandsCorrespondence,X.val,"X.val = X.val * (r x n σ).N ∧     ∀ w, (r x n τ).ρ w * X.val = (χ (a x w) : ℂ) • (X.val * (r x n σ).ρ w)   dual : ∀ x n (σ τ : Irr x n),"
+reflexive?,8248,IsLocalLanglandsCorrespondence,X.val,"X.val = X.val * (r x n σ).N ∧     ∀ w, (r x n τ).ρ w * X.val = (χ (a x w) : ℂ) • (X.val * (r x n σ).ρ w)   dual : ∀ x n (σ τ : Irr x n),"
+"choice, limit or totalization",8366,weightPart,⨆ ,"⨆ α ∈ {α : k | ∀ e : k →+* ℂ, ‖e α‖ ^ 2 = (Q : ℝ) ^ m}, Module.End.maxGenEigenspace Φ.mulVecLin α"
+"choice, limit or totalization",8369,IsPure,⨆ ,"⨆ i : ℤ, weightPart Φ Q (w + i) = ⊤ ∧ ∀ i : ℕ, Set.BijOn (N ^ i).mulVec (weightPart Φ Q (w + i)) (weightPart Φ Q (w - i))"
+reflexive?,8420,IsArithmeticForm,x,"x = x   pure : ∃ w : ℤ, (∀ e : F →+* ℂ, ∀ x ∈ P.parameterAtEmbedding e, x.2 = -(w : ℂ) / 2) ∧     ∀ v α, AutomorphicRepresentationsGL.He"
+reflexive?,8456,IsCrystalline,d,d = d} = ⊤
+reflexive?,8612,SmFin,φ,"φ = φ}   smooth : ∀ g, ∃ Φ : (Fin n → Fin n → InfiniteAdeleSpace F) → ℂ, ContDiffOn ℝ ∞ Φ {x | IsUnit (Matrix.of x).det} ∧     ∀ h, φ (g"
+"choice, limit or totalization",8617,adelicAbs,∏ᶠ,"∏ᶠ v : Pl F, ‖x.2 v‖"
+reflexive?,8661,HasSatakeParameters,φ,"φ = φ) ∧   ∀ ϖ, Unif v ϖ → ∀ i ≤ n, hecke v (blockScalarDiagonal i ϖ) φ - ((√(q v) : ℂ) ^ (i * (n - i)) * a.esymm i) • φ ∈ π.W"
+reflexive?,8857,Fam.Gal,X.val,"X.val = X.val * (ρ g).val) ∧   ∀ θ : AlgebraicClosure F →+* ℂ, ∃ X : GL (Fin n) ℂ, ∀ (w : ArchimedeanLanglandsParameter.W (θ.comp (algeb"
+reflexive?,8859,Fam.Gal,w.1.val,"w.1.val = w.1.val * θ y) → ∀ z, φ.inf _ w (X.val *ᵥ z) = X.val *ᵥ (ρ g).val *ᵥ z"
+reflexive?,8857,Fam.Gal,X.val,"X.val = X.val * (ρ g).val) ∧   ∀ θ : AlgebraicClosure F →+* ℂ, ∃ X : GL (Fin n) ℂ, ∀ (w : ArchimedeanLanglandsParameter.W (θ.comp (algeb"
+reflexive?,8885,Spherical,y,"y = y) ∧   ∀ ϖ, RamanujanSelberg.Unif x.v ϖ → ∀ i ≤ n, ∑ᶠ h ∈ MulAction.orbit (RamanujanSelberg.KO x.v n) ((RamanujanSelberg.blockScalar"
+"choice, limit or totalization",8886,Spherical,∑ᶠ,"∑ᶠ h ∈ MulAction.orbit (RamanujanSelberg.KO x.v n) ((RamanujanSelberg.blockScalarDiagonal i ϖ : x.G n) : _ ⧸ RamanujanSelberg.KO x.v n),"
+reflexive?,8912,ParameterTwistCompat,X.val,"X.val = X.val * V.N ∧     ∀ w, U.ρ w * X.val = (χ (WeilDeligneTheory.weilReciprocityMap M.pt (M.θ w)) : ℂ) • (X.val * V.ρ w)) ↔ M.par U "
+reflexive?,8912,ParameterTwistCompat,X.val,"X.val = X.val * V.N ∧     ∀ w, U.ρ w * X.val = (χ (WeilDeligneTheory.weilReciprocityMap M.pt (M.θ w)) : ℂ) • (X.val * V.ρ w)) ↔ M.par U "
+"choice, limit or totalization",9258,wt,⨅ ,"⨅ (x : Γ) (z : ℂ) (_ : x.1.val = z), Module.End.eigenspace (a x) (complexQuasiCharacter l u z)"
+"choice, limit or totalization",9260,sg,⨅ ,"⨅ (x : Γ) (_ : x.1.val = ⟨0, 0, 1, 0⟩), Module.End.eigenspace (a x) c"
+"choice, limit or totalization",9263,overIrr,∏ᶠ,"∏ᶠ p : Fin 2 × ℂ, f p.1 p.2 ^ Module.finrank ℂ ↥(wt a 0 p.2 ⊓ sg a ((-1) ^ p.1.val))) *     ∏ᶠ (p : ℤ × ℂ) (_ : 0 < p.1), g p.1 p.2 ^ Mo"
+"choice, limit or totalization",9264,overIrr,∏ᶠ,"∏ᶠ (p : ℤ × ℂ) (_ : 0 < p.1), g p.1 p.2 ^ Module.finrank ℂ (wt a p.1 p.2)   else ∏ᶠ p : ℤ × ℂ, h p.1 p.2 ^ Module.finrank ℂ (wt a p.1 p."
+"choice, limit or totalization",9265,overIrr,∏ᶠ,"∏ᶠ p : ℤ × ℂ, h p.1 p.2 ^ Module.finrank ℂ (wt a p.1 p.2)"
+"choice, limit or totalization",9283,Aux,∏ᶠ,"∏ᶠ v, ψ v (algebraMap F _ x)) * Circle.exp (2 * Real.pi * (Algebra.trace ℚ F (c * x) : ℚ)) = 1   Φ : ∀ v : Pl F, (lf v).W   frob : ∀ v, "
+"choice, limit or totalization",9303,globalEpsilon,∏ᶠ,"∏ᶠ v, epsAt ε A χ v s"
+"choice, limit or totalization",9358,ramFix,⨅ ,"⨅ w, ⨅ _ : deg w = 0 ∧ ∃ σ ∈ ramGroup L i, ∀ z : L, (σ z : x.Kb) = w.1.1 z, LinearMap.ker (V.ρ w - 1).mulVecLin"
+"choice, limit or totalization",9358,ramFix,⨅ ,"⨅ _ : deg w = 0 ∧ ∃ σ ∈ ramGroup L i, ∀ z : L, (σ z : x.Kb) = w.1.1 z, LinearMap.ker (V.ρ w - 1).mulVecLin"
+reflexive?,9361,Through,z,z = z) → V.ρ w = 1
+"choice, limit or totalization",9364,artinCond,∑ᶠ,"∑ᶠ i : ℕ, (Nat.card (ramGroup L i) : ℚ) / Nat.card (ramGroup L 0) * (n - Module.finrank ℂ (ramFix V L i)) +     (Module.finrank ℂ V.inv "
+"choice, limit or totalization",9369,cond,sInf ,sInf {f | IsCond V f}
+"choice, limit or totalization",9395,globalConductorNorm,∏ᶠ,"∏ᶠ v, q v ^ WeilDeligneDictionary.cond (χ.fin v)"
+reflexive?,9622,IsVariety,e,e ∧ e ≫ Proj.toSpecZero _ ≫ Spec.map (CommRingCat.ofHom (algebraMap R _)) = f
+reflexive?,9811,Datum,a,"a = a}   P : Nat.Primes → Ideal (𝓞 Qb)   max : ∀ p, (P p).IsMaximal ∧ ((p : ℕ) : 𝓞 Qb) ∈ P p   w : Nat.Primes → GQ → Z   w_mul : ∀ p σ τ"
+reflexive?,9817,Datum,a,"a = a) → w p σ ∈ U   s : Nat.Primes → SU2 →* Z   s_cont : ∀ p, Continuous (s p)   s_gal : ∀ p c, gal (s p c) = 1   comm : ∀ p σ n c, Deg"
+reflexive?,9867,Factor,E,"E = E →   (∀ X : Mat n, E * X = X ↔ ∀ τ, D.Weil ε v p x τ 0 → ρ (D.loc p x τ 1) * X = X) →   ∀ σ (m : ℕ) (c : SU2) (t : ℂ), D.Weil ε v p"
+reflexive?,9868,Factor,X,"X = X ↔ ∀ τ, D.Weil ε v p x τ 0 → ρ (D.loc p x τ 1) * X = X) →   ∀ σ (m : ℕ) (c : SU2) (t : ℂ), D.Weil ε v p x σ (-(m + 1 : ℕ)) → c.val "
+reflexive?,9868,Factor,X,"X = X) →   ∀ σ (m : ℕ) (c : SU2) (t : ℂ), D.Weil ε v p x σ (-(m + 1 : ℕ)) → c.val = !![t, 0; 0, conj t] →     (ρ (D.loc p x σ c) * E).tr"
+reflexive?,9887,Laws,a,"a = a) → ρ g = 1   sep : ∃ (f : Form K) (z : (K →+* ℂ) → ℂ), f.n = 1 ∧ (∀ᶠ v in cofinite, ∃ a, Sat v f.φ a) ∧ Function.Injective z ∧ ∀ τ"
+"choice, limit or totalization",9946,epsInf,sInf ,"sInf : ℂ := (∏ w, ((realParameter A w).map fun a => realEpsilon a.1 0).prod) * ∏ w, ((complexParameter A w).map fun a => I ^ a.1.natAbs)"
+reflexive?,10099,IsSemistable,d,d = d} = ⊤
+unused?,10174,comp,h,fun h x k => by simp only [← app_natural]
+unused?,10211,extend,g,fun g x k => by classical simp only [Function.extend_def]; split <;> simp
+reflexive?,10571,Sited,X,X = X   perm_mul {ι : Type} [Finite ι] (g h) (X : L.Sub ι) : perm (g * h) X = perm g (perm h X)   exists_fixed {ι : Type} [Finite ι] (X 
+reflexive?,10573,Sited,s,s = s) → perm g X = X
+reflexive?,10573,Sited,X,X = X
+reflexive?,10580,On,s,"s = s) → perm g X = X   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'⟩ => ⟨T ∪ T', Set.union_subset h h', c.union c', fu"
+reflexive?,10580,On,X,"X = X   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'⟩ => ⟨T ∪ T', Set.union_subset h h', c.union c', fun g hg => by    "
+unused?,10598,instLatticeSubtypeForallPRealMemSubmoduleGroup,D,fun D E h h' => by simpa [neg_sup] using neg_mem (𝒟.sup_mem (neg_mem h) (neg_mem h'))
+reflexive?,10698,Flow,z,"z = z * real t   dist_real : ∀ s t, dist (real s) (real t) = |s - t|"
+"choice, limit or totalization",10791,Primes,∑',"∑' p, Z.pos (cls p) / Z.exp (cls p) * f (cls p * z⁻¹)) (comap Z.pos atTop) (𝓝 (∫ z, f z))"
+reflexive?,10905,Lies,s,"s = s) → move g F = F   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'⟩ => ⟨T ∪ T', Set.union_subset h h', c.union c', fu"
+reflexive?,10905,Lies,F,"F = F   top := ⟨∅, by simp⟩   inf := fun ⟨T, h, c, e⟩ ⟨T', h', c', e'⟩ => ⟨T ∪ T', Set.union_subset h h', c.union c', fun g hg => by    "
+"choice, limit or totalization",11049,quantile,sInf ,sInf {a | 0 ≤ a ∧ tail F v a ≤ t}
+"choice, limit or totalization",11391,tailOf,⨅ ,"⨅ B : {B : L.Sub ι // Bdl B}, tail ((sheaf B.1).map f) v a + exc B.1 X"
+"choice, limit or totalization",11415,instInfSet,sInf ,"sInf S := ⟨fun X => ∀ P ∈ S, P X, fun P _ => P.top, fun h h' P m => P.inf (h P m) (h' P m), fun h P m => P.map (h P m),     fun h P m =>"
+"choice, limit or totalization",11439,gen,sInf ,"sInf {P | ∀ g, P (A g)}"
+"choice, limit or totalization",11456,closed_iInf,⨅ ,"⨅ i, P i).Closed := sorry"
+"choice, limit or totalization",11573,instInfSet,sInf ,"sInf s := ⟨⨅ F : s, F.1.toClass, Class.closed_iInf fun F => F.1.closed, fun g _ h =>     Class.iInf_apply.2 fun F => F.1.perm_mem g (Cla"
+"choice, limit or totalization",11573,instInfSet,⨅ ,"⨅ F : s, F.1.toClass, Class.closed_iInf fun F => F.1.closed, fun g _ h =>     Class.iInf_apply.2 fun F => F.1.perm_mem g (Class.iInf_app"
+"choice, limit or totalization",11590,single,sInf ,sInf {F | F X}
+reflexive?,11631,Class.HasSwaps,s,"s = s) → ∀ {ι : Type} [Finite ι] (X : L.Sub ι), ∀ ε > 0,     ∃ (θ : L.M ≃+ L.M) (G : L.Sub (Unit ⊕ Unit)) (Y : L.Sub ι), P G ∧ On Rᶜ G ∧"
+reflexive?,11708,GalExt,X,X = X   mul_apply {ι : Type} [Finite ι] (g h) {X : Ω.Sub ι} : N X → toFun (g * h) X = toFun h (toFun g X)   continuous {ι : Type} [Finit
+reflexive?,11711,GalExt,X,"X = X) → g = 1   fixed_iff {ι : Type} [Finite ι] {X : Ω.Sub ι} : K X ↔ N X ∧ ∀ g, toFun g X = X"
+reflexive?,11712,GalExt,X,X = X
+"choice, limit or totalization",11750,fieldOf,⨆ ,"⨆ z, .single (A z)"
+reflexive?,11756,Acts,X,X = X   mul_apply {ι : Type} [Finite ι] (u u') {X : L.Sub ι} : F X → toFun (u * u') X = toFun u' (toFun u X)   continuous {ι : Type} [Fi
+reflexive?,11759,Acts,X,X = X
+reflexive?,11764,symmetries,X,"X = X) ∧ ∀ z, τ (A z) = A (z * u)}"
+reflexive?,11786,Cover,X,"X = X) → g = 1   fixed {ι : Type} [Finite ι] {X : L.Sub ι} : field X → (∀ g, Z.pos g = 0 → act g X = X) → Θ.field X"
+reflexive?,11787,Cover,X,X = X) → Θ.field X
+"choice, limit or totalization",11934,law,.choose,.choose
+"choice, limit or totalization",11948,joint,Classical.epsilon,Classical.epsilon (IsJoint y z)
+"choice, limit or totalization",12062,on,sInf ,sInf U) else ⊤
+unused?,12078,ind,s,fun s t l => ?_) ((memLp_const 1).indicator measurableSet_Iic) (by simp) fun t => ?_   · dsimp only; split_ifs <;> first | (exfalso; lin
+"choice, limit or totalization",12126,glb,.choose,.choose
+"choice, limit or totalization",12128,lub,.choose,.choose
+reflexive?,12130,glb_le,Y,Y ≤ Y i := sorry
+"choice, limit or totalization",12159,PartialRankEmbedding.closure,.choose,.choose
+"choice, limit or totalization",12175,extend,.choose,.choose.closure
+reflexive?,12316,h0,x,x ∧ x ≤ b})
+"choice, limit or totalization",12316,h0,sSup ,sSup ((fun x => d x - d a + w * (r x - r a)) '' {x | P x ∧ a ≤ x ∧ x ≤ b})
+reflexive?,12345,Best,x,x ∧ x ≤ b ∧ S.h0 a b (-t) ≤ d x - d a - t * (r x - r a)}
+"choice, limit or totalization",12348,step,.choose,.choose else a
+"choice, limit or totalization",12414,H0,sSup ,sSup ((fun G => height F' - height G + w * (rk (sat G) - rk (sat F'))) '' Set.Icc F' F)
+"choice, limit or totalization",12442,Class.stepClosure,sInf ,sInf {Q | P ≤ Q ∧ Q.Closed ∧ Q.HasSteps}
+reflexive?,12473,Sections,s,s = s) → Γ k (move g F) = perm g (Γ k F)   Γ_inf {ι : Type} [Finite ι] (k) {F G : L.Sheaf ι} : C.sheavesOff A sites F → C.sheavesOff A s
+"choice, limit or totalization",12505,isCountable_iSup,⨆ ,"⨆ g, P g).IsCountable := sorry"
+"choice, limit or totalization",12533,graph,.choose,.choose
+reflexive?,12800,Point,X,X = X   map_perm {ι : Type} [Finite ι] (g) (X : L.Sub ι) : emb (perm g X) = perm g (emb X)
+"choice, limit or totalization",12827,offset,.choose,.choose else 1
+"choice, limit or totalization",12839,generic,⨆ ,"⨆ s, P s, iSup_le a, Class.isCountable_iSup n, fun y l s m => h ⟨s, m⟩ y (iSup_le_iff.1 l _)⟩)   fun _ _ ⟨P, a, n, h⟩ l => ⟨P, a, n, fun"
+"choice, limit or totalization",12851,Lipschitz,∃ᶠ,"∃ᶠ y : c.Point in c.generic, c.LipschitzAt fun z => y (c.A z)"
+"choice, limit or totalization",12908,Sections.van,.choose,.choose n)).reindex (.prodPUnit _) else ⊤
+"choice, limit or totalization",13005,of,.choose,.choose else 0
+reflexive?,13065,PurePlaces,S,"S ∧ S ⊆ U ∧ D.PureOn S   exists_chain {D' D : c.Div} {S : Set Z} : D' ≤ D → IsCompact S → D.EqOff D' S → ∃ 𝒟 : Set c.Div, 𝒟.Countable ∧ "
+reflexive?,13068,PurePlaces,E,"E ∧ E 0 = D' ∧ E n = D ∧ (∀ a, E a ∈ 𝒟) ∧ (∀ a < n, s a ∈ S) ∧         ∀ k, ∑ a ∈ Finset.range n, (E a).layer (E (a + 1)) B (c.tr (s a) "
+reflexive?,13302,exists_bump,t,t ∧ t < S.γ ∧ tsupport (S.bump t) ⊆ V := sorry
+"choice, limit or totalization",13389,drift,Classical.epsilon,"Classical.epsilon fun d =>   ∀ᶠ y : c.Point in c.generic, ∀ v, 0 < y.unit v → Graphs.excessAtDepth X (y (c.tr (y.offset v) Y)) v (y.unit"
+"choice, limit or totalization",13429,Point.Λ,⨆ ,"⨆ k, Graphs.excMod (y.graph φ') (c.K k ψ) (y (c.K k φ))"
+reflexive?,13483,GraphBoxes,b,b ≤ b * max (a - m) 0 + C * b ^ 2   exc_le {ψ φ' φ} {g : Equiv.Perm Site} {k : ℕ} (k' : ℕ) {Y : L.Sub (Fin k)} : IsProfile ψ → IsProfile
+"choice, limit or totalization",13614,factorAt,∑',"∑' j : ℕ+, a ((j : ℕ) * Real.log p) / (j : ℕ) * (p : ℂ) ^ (-((j : ℕ) : ℂ) * s))"
+reflexive?,13622,IsLFunction,s,"s = s ^ r * Q ^ s * factorAtInfinity a s * (∏ p ∈ N.primesBelow, factorAt a p s) * F s) ∧     Differentiable ℂ Λ ∧ (∀ δ > (0 : ℝ), ∃ C :"
+"choice, limit or totalization",13628,HasLFunctions,⨅ ,"⨅ x, LinearMap.ker (π x - 1).toLin')) F"
+"choice, limit or totalization",13729,PrimeNumbers,∑',"∑' p : Nat.Primes, Real.log p / p * f (Real.log p - t)) atTop (𝓝 (∫ t, f t))"
+"choice, limit or totalization",13820,inorm,∏ᶠ,"∏ᶠ v, ‖(fin v x).1‖   map_one' := by simp   map_mul' x y := by     simp only [map_mul, Units.val_mul, norm_mul, mul_pow, Finset.prod_mul"
+"choice, limit or totalization",13835,uniformiser,.choose,.choose
+"choice, limit or totalization",13891,H,sSup ,sSup ((fun x => S.d x + w * rk x) '' {x | S.P x})
+"choice, limit or totalization",13896,of_tendsto,∃ᶠ,"∃ᶠ n in l, S.P (z n) ∧ a n ≤ S.d (z n)) : S.P x ∧ c ≤ S.d x := sorry"
+"choice, limit or totalization",13917,best,.choose,.choose
+reflexive?,14018,Bounds.Lipschitz,ε,ε = ε / C
+reflexive?,14054,exists_pnorm_eq_pow,f,f ∧ f ≤ Module.finrank ℚ F ∧ pnorm 𝔭 = p.1 ^ f := sorry
+unused?,14176,ofScale,a,"fun a b _ => by simp [h, mul_sub]⟩"
+"choice, limit or totalization",14413,Charts.flag,Classical.epsilon,"Classical.epsilon _ ⟨0⟩ fun z => ∃ (γ : Gate I (Fin ℓ)) (T : Finset I),     (∀ x y, k x = k y ↔ EqOn (γ.1 x) (γ.1 y) T) ∧ z = R.gate γ⁻¹"
+"choice, limit or totalization",14478,completeLatticeSub,sSup ,sSup s := GaussianFoundations.Flag.lub fun X : s => X.1   sInf s := GaussianFoundations.Flag.glb fun X : s => X.1   isLUB_sSup s := ⟨fun
+"choice, limit or totalization",14479,completeLatticeSub,sInf ,sInf s := GaussianFoundations.Flag.glb fun X : s => X.1   isLUB_sSup s := ⟨fun X m => GaussianFoundations.Flag.le_lub (fun X : s => X.1)
+"choice, limit or totalization",14480,completeLatticeSub,sSup ,"sSup s := ⟨fun X m => GaussianFoundations.Flag.le_lub (fun X : s => X.1) ⟨X, m⟩, fun _ h => GaussianFoundations.Flag.lub_le fun X => h X"
+"choice, limit or totalization",14481,completeLatticeSub,sInf ,"sInf s := ⟨fun X m => GaussianFoundations.Flag.glb_le (fun X : s => X.1) ⟨X, m⟩, fun _ h => GaussianFoundations.Flag.le_glb fun X => h X"
+"choice, limit or totalization",14536,kernel,.choose,.choose.1 h.choose.2 else 0
+"choice, limit or totalization",14536,kernel,.choose,.choose.2 else 0
+"choice, limit or totalization",14711,placesAbove₂,.choose,.choose
+reflexive?,14777,Charges,X,X = X   gate_mul {ι : Type} [Finite ι] (γ δ) (X : L.Sub ι) : gate (γ * δ) X = gate γ (gate δ X)   isBundle_gate {ι : Type} [Finite ι] (γ
+reflexive?,14781,Charges,X,X = X   on_gate {ι : Type} [Finite ι] {I γ S} {X : L.Sub ι} : IsGate I γ → site '' I ⊆ S → On S X → On S (gate γ X)   q : (β → ℝ) → Flag
+reflexive?,14792,Charges,x,x = x ∘ σ) → gate γ (q ξ t) = q (ξ ∘ σ) t
+reflexive?,14897,FirstWorld,s,"s = s) → (∀ s ∉ I, τ s = s) → index (σ * τ) = index σ * index τ   index_morphism {I : Finset Site} {σ : Perm Site} : (∀ s ∉ I, σ s = s) "
+reflexive?,14897,FirstWorld,s,"s = s) → index (σ * τ) = index σ * index τ   index_morphism {I : Finset Site} {σ : Perm Site} : (∀ s ∉ I, σ s = s) → IsMorphism (index σ"
+reflexive?,14898,FirstWorld,s,"s = s) → IsMorphism (index σ) 0   index_mat {I : Finset Site} {σ : Perm Site} (s a) : (∀ s ∉ I, σ s = s) → index σ * mat s a = mat (σ s)"
+reflexive?,14899,FirstWorld,s,s = s) → index σ * mat s a = mat (σ s) a * index σ   gate : Perm (Site → Bool) → AddMonoid.End L.M   gate_one : gate 1 = 1   gate_mul {I
+reflexive?,14905,FirstWorld,s,s = s) → Commute (gate γ) (index σ)   q : (Site →₀ ℝ) → Flag (L.Sub Unit)   neutral_q (ξ t) : Bdl (q ξ t) ∧ ht (q ξ t) = 0   pair_q : ∃ 
+reflexive?,14911,FirstWorld,s,"s = s) → ∀ x ∈ q ξ t, (fun i => index σ (x i)) ∈ q ξ t   gate_q {I : Finset Site} {γ} {ξ : Site →₀ ℝ} (t) : IsGate ↑I γ → (∀ a ∈ I, ∀ b "
+reflexive?,14914,FirstWorld,s,"s = s) → (∀ x, γ x = x ∘ σ) →     (∀ s, η s = ξ (σ s)) → ∀ x ∈ q ξ t, (fun i => gate γ (x i)) ∈ q η t"
+reflexive?,14914,FirstWorld,x,"x = x ∘ σ) →     (∀ s, η s = ξ (σ s)) → ∀ x ∈ q ξ t, (fun i => gate γ (x i)) ∈ q η t"
+"choice, limit or totalization",14940,move,.choose,.choose
+"choice, limit or totalization",15241,Separating,∃ᶠ,"∃ᶠ n : ℕ in atTop,   ∀ (k : Fin J → ℕ) (g : ∀ j, Mat ((Fin (k j) → Bool) × (Fin n → Bool)) ((Fin (k j) → Bool) × (Fin n → Bool))),     ∃"
+"choice, limit or totalization",15398,Eigenform,∑ᶠ,"∑ᶠ b : 𝓞 F ⧸ v.asIdeal, φ (g * upperRightHom (adeleAt v (algebraMap (𝓞 F) _ b.out)) * diagonalGL (IdeleGroup.ofAdicCompletion (𝓞 F) F v "
+reflexive?,15931,Motive,A,A = A * ρ σ
+"choice, limit or totalization",16061,lr,.choose,.choose else 0
+reflexive?,16087,inside,X,"X ∧ X ≤ A   d X := -ht X   nonempty := ⟨⊥, by simp⟩   sup h k := ⟨Bdl.sup h.1 k.1, sup_le h.2 k.2⟩   inf h k := ⟨Bdl.inf h.1 k.1, inf_le"
+reflexive?,16166,Square,X,X = X   tr_tr {ι : Type} [Finite ι] {X : L.Sub ι} (u z) : Alg X → tr u (tr z X) = tr (z * u) X   tr_const {ι : Type} [Finite ι] {X : L.S
+reflexive?,16168,Square,X,X = X   tr_perm {ι : Type} [Finite ι] {X : L.Sub ι} (u g) : Alg X → tr u (perm g X) = perm g (tr u X)   continuous_tr {X : L.Sub Unit} :
+reflexive?,16180,Square,X,"X = X   on_val {X : L.Sub Unit} {S} : Alg X → On S X → ∀ᶠ y in generic, On S (val y X)   distant {Φ} : Mixed Alg Φ → ∀ᶠ y in generic, Te"
+reflexive?,16193,Square,ψ,"ψ = ψ ∧ 0 < ψ 1 ∧ ∀ σ, ψ σ ≠ 0 → dist σ 1 ≤ δ   box : ℝ → ℝ → ℝ → ℝ   isEven : Boxes.IsEven box   box_eq_zero {a : ℝ} : a < 1 → ∃ b > 0,"
+reflexive?,16217,Factor,X,"X = X   perm_Γ {g : Equiv.Perm Site} : (∀ s ∈ sites, g s = s) → ∀ A, perm g (Γ A) = Γ (perm g A)   const_van (J) : C.Const (van J)   on_"
+reflexive?,16218,Factor,s,"s = s) → ∀ A, perm g (Γ A) = Γ (perm g A)   const_van (J) : C.Const (van J)   on_van (J) : On sites (van J)   rk_sections {A w} : C.Reg "
+"choice, limit or totalization",16249,V,.choose,.choose.width * h0 ⊥ (h.choose.K ψ ⊓ h.choose.T w) w' else 0
+"choice, limit or totalization",16249,V,.choose,.choose.K ψ ⊓ h.choose.T w) w' else 0
+"choice, limit or totalization",16249,V,.choose,.choose.T w) w' else 0
+"choice, limit or totalization",16257,E,sSup ,sSup (Set.image2 (C.defect ψ) (.Ici 0) (.Ici 0))
+reflexive?,16289,Diagonal,α,α = α   pos : 0 < α 1   E_le : C.E α ≤ δ * mass α
+"choice, limit or totalization",16293,thin,⨅ ,"⨅ δ > 0, 𝓟 {α | C.Diagonal δ α}"
+reflexive?,16648,square,t,t ∧ t < c.S.γ ∧ ψ = c.S.bump t   genus := 450 * c.S.C₀ ^ 2   exists_bump p := (c.S.exists_bump (Metric.closedBall_mem_nhds 1 p)).elim fu
+"choice, limit or totalization",16734,Equidistributed,∑',"∑' p : Nat.Primes, Real.log p / p * ∫ v, f (Z.real (-t) * θ (p, v)) ∂placesOver D p) atTop (𝓝 (∫ z, f z))"
+"choice, limit or totalization",16756,Curve,.toReal,".toReal   slopes_K {w : ℕ} {ψ X} : IsOpenProfile ψ → mass ψ < w → Bdl X → X ≤ K w ψ → comass ψ * rk X ≤ ht X   crossing : ∀ p ∈ good, ∀ᵐ"
+reflexive?,16795,Frobenii,σ,"σ ∧ σ⁻¹ * toFun (p, v) ∈ inertia p   exists_part (p) {U} : IsClopen U → ∃ V : L.Div, 0 ≤ V ∧ ∀ᵐ v, order V v = {v | toFun (p, v) ∈ U}.in"
+reflexive?,16817,Tower,Y,Y = Y   curve {Z' : Flow} : Onto Z Z' → Z'.Lie → FullCurve D Z'   frob_curve {Z' : Flow} (q : Onto Z Z') (h x) : (curve q h).frob x = q 
+"choice, limit or totalization",16978,κ,Classical.epsilon,"Classical.epsilon fun κ => Measurable κ ∧ (∀ v, Zeros.RadonOn {1}ᶜ (κ v)) ∧ ∀ᵐ v, c.IsLocal v (κ v)"
+reflexive?,17175,HasTraces,t,"t ∧ t = (((p : ℝ) ^ (k * S.β) : ℝ) : ℂ) * φ (c.colour (p, v) ^ k)"
+reflexive?,17242,Restriction,X,"X = X) ∧ (N.field X → ∀ u, N.act (q u) X = M.act u X)"
+"choice, limit or totalization",17314,frac,.choose,.choose
+unused?,17364,lead,t,fun t => by simp [mul_add]
+reflexive?,17442,Frobenius,σ,"σ ∧ σ⁻¹ * galois (θ (p, v)) ∈ inertia p"
+reflexive?,17706,Tower.Curves,χ,"χ ∧ χ ≤ 1 ∧ ∀ z, (Z'.phase z ∈ A → χ z = 1) ∧ (Z'.phase z ∉ U → χ z = 0)   energy_le {Z' : Flow} (q : Onto Z Z') (h) {χ} : (M.curve q h)"
+"choice, limit or totalization",17709,Tower.Curves,∑',"∑' g : GalQ ⧸ E.fixingSubgroup, M.energy (Trace.part (fun z => ↑(M.galois z)) g fun z => χ (q z) * φ (Z.pos z)) ≤         .ofReal (C * ("
+"choice, limit or totalization",17734,tower,.choose,".choose   haveI e : T.toFrobenius = E.toFrobenius := (G.exists_tower E).choose_spec.1   { T with     toFrobenius := E.toFrobenius, isPar"
+"choice, limit or totalization",17815,HasMean,∑ᶠ,"∑ᶠ v ∈ primesNormLe E x, a v) / (primesNormLe E x).ncard) atTop (𝓝 m)"
+"choice, limit or totalization",17818,HasSharpMean,∑ᶠ,"∑ᶠ v ∈ primesNormLe E x, a v * Real.log v.asIdeal.absNorm) - m * x) =O[atTop] fun x => √x * Real.log x ^ 2"
+reflexive?,17881,fixed,x,x = x}
+"choice, limit or totalization",17911,IsCompleted,∏',"∏' v, factor v (β v) s   meromorphic : Meromorphic ξ   equation : ∃ ε : ℂ, ξ =ᶠ[codiscrete ℂ] fun s => ε * conj (ξ (1 - conj s))"
+"choice, limit or totalization",18169,CompletionLanglandsSubgroup,⨅ ,"⨅ x, MulAction.stabilizer (WeilGroup p) (t x)).comap (MonoidHom.fst _ _)"
+"choice, limit or totalization",18295,flagImage₂,.choose,.choose else 0
+reflexive?,18507,IsGood,p,"p ∧ p ≠ ℓ ∧ ¬ (p : ℤ) ∣ discr K ∧ ∀ v', LiesOver v' p → IsUnramifiedAt ρ.toHom v'"
+"choice, limit or totalization",18531,localPolynomial,Classical.epsilon,Classical.epsilon (ρ.IsLocalPolynomial v)
+"choice, limit or totalization",18587,ObeysRiemann,∑ᶠ,"∑ᶠ v ∈ {v | ρ.IsGood v ∧ (norm v : ℝ) ≤ x}, a v * Real.log (norm v)) - m * x ^ (W / 2 + 1 : ℕ) / ((W / 2 : ℕ) + 1))       =O[atTop] fun "
+"choice, limit or totalization",18744,act,∑ᶠ,"∑ᶠ i, f a i • x i"
+reflexive?,18839,HardFlag,x,x = x   F : Flag (L.Sub Unit)   const_F (u) : Neutral (F u)   finite : F.IsFinite   levels : F.LawSupportedIn (.Icc 0 1)   bits (A B : F
+reflexive?,18988,PairsSpan,y,y ∧ y ^ 2 = x ^ 3 - x ∧ P.HasCoords x y}) : Set H)
+"choice, limit or totalization",18993,TheoremB,⨆ ,"⨆ π, h.part π : Submodule ℂ H) : Set H)   order (π) : ∃! m, HasOrder N π m   le {π m} : HasOrder N π m → h.mult π ≤ m   zeta (s) : h.eig"
+reflexive?,19110,AbelianVariety.Centre,f,f = f ≫ e}
+reflexive?,19127,Pair.Isogenous,f,f = f ≫ e'.1 → P.φ e = P'.φ e'
+reflexive?,19432,Smooth,x,x = x}
+"choice, limit or totalization",19560,LocalFactors.epsInf,sInf ,"sInf : ℂ :=   (∏ v : AutomorphicRepresentationsGL.RP F, I ^ D.minus v * ((D.lower w v).map fun a : ℤ => I ^ (w - 2 * a + 1)).prod) *    "
+"choice, limit or totalization",19584,IsCompleted,sInf ,"sInf w * ∏ᶠ v, D.eps v s"
+"choice, limit or totalization",19584,IsCompleted,∏ᶠ,"∏ᶠ v, D.eps v s"
+"choice, limit or totalization",19623,HasArtinConductor,∏ᶠ,"∏ᶠ v, Ideal.absNorm v.asIdeal ^ a v : ℕ)"
+reflexive?,19700,fixedDim,x,x = x}
+"choice, limit or totalization",19729,standardAdelicAdditiveCharacter,.choose,.choose).1)) else 1
+"choice, limit or totalization",19743,radius,sSup ,"sSup (norm '' {y : v.adicCompletion K | ∀ x, ‖x‖ ≤ 1 → psiAt v (y * x) = 1})"
+reflexive?,19791,Component.coefficients,l,l = l} ∧ f = fun h => l (c.σ h x)}
+"choice, limit or totalization",19793,roots,Classical.epsilon,"Classical.epsilon fun β => ∀ c : π.Component v, IsLFactor β c.coefficients"
+"choice, limit or totalization",19795,conductor,sInf ,"sInf {l | ∃ φ ∈ π.forms, HasLevel v l φ}"
+"choice, limit or totalization",19797,rootNumber,Classical.epsilon,"Classical.epsilon fun w => ∀ c : π.Component v, IsEpsilon (π.roots v) (π.conductor v) w c.coefficients"
+"choice, limit or totalization",19799,exponents,Classical.epsilon,"Classical.epsilon fun l => ∃ φ ∈ π.forms, RamanujanSelberg.HasInfinitesimalCharacter τ φ l"
+reflexive?,19803,Invariants,x,"x = x}) ∧     (∀ U : OpenSubgroup (GeneralLinearAtPlace v π.n), FiniteDimensional ℂ (Submodule.span ℂ {x | ∀ h ∈ U, c.σ h x = x})) ∧    "
+reflexive?,19804,Invariants,x,"x = x})) ∧     ∃ b : InnerProductSpace.Core ℂ c.V, ∀ h x y, b.inner (c.σ h x) (c.σ h y) = b.inner x y   factor (v : Pl K) (c : π.Compone"
+"choice, limit or totalization",19814,Invariants,.choose,.choose (π.n - 1)
+"choice, limit or totalization",19859,ofRoots,Classical.epsilon,Classical.epsilon fun P : Isobaric K => P.roots =ᶠ[cofinite] a
+"choice, limit or totalization",19896,inducedRoots,∑ᶠ,"∑ᶠ w ∈ {w : Pl E | w.under (𝓞 K) = v}, (P.roots w).bind (Polynomial.nthRoots (w.asIdeal.inertiaDeg (𝓞 K)))"
+"choice, limit or totalization",19908,Extension,∏ᶠ,"∏ᶠ w ∈ {w : Pl E | w.under (𝓞 K) = v},       powerSum (j / j.gcd (w.asIdeal.inertiaDeg (𝓞 K))) (P.roots w) ^ j.gcd (w.asIdeal.inertiaDeg"
+"choice, limit or totalization",19920,Isobaric.level,∏ᶠ,"∏ᶠ v, q v ^ P.conductor v"
+"choice, limit or totalization",19930,IsCompletion,∏ᶠ,"∏ᶠ v, P.rootNumber v) * conj (Λ (1 - conj s))   zeros (s : ℂ) : Λ s = 0 → s.re = 1 / 2"
+"choice, limit or totalization",19934,PrimeSum,∑ᶠ,"∑ᶠ v ∈ {v : Pl K | q v ≤ x}, a v * Real.log (q v)) - M x) =O[atTop] fun x => √x * Real.log x ^ 2"
+"choice, limit or totalization",19938,Equidistributed,∑ᶠ,"∑ᶠ v ∈ {v : Pl K | q v ≤ x}, f (g v)) / {v : Pl K | q v ≤ x}.ncard) atTop (𝓝 (∫ x, f x ∂μ))) ∧   ∀ (d : ℕ) (r : Γ →ₜ* GL (Fin d) ℂ), Pri"
+"choice, limit or totalization",20082,lower,sSup ,sSup (norm '' {y : PadicAlgCl p | y ∈ L ∧ ‖y‖ < 1}) ^ (u + 1)}
+"choice, limit or totalization",20086,upper,⨅ ,⨅ (L : IntermediateField ℚ_[p] (PadicAlgCl p)) (_ : FiniteDimensional ℚ_[p] L) (_ : IsGalois ℚ_[p] L) (u ≥ (0 : ℝ))     (_ : (∫ t in (0 
+"choice, limit or totalization",20090,upperOf,⨅ ,"⨅ (s : ℝ) (_ : (∫ r in (0 : ℝ)..s, ((upper p r ⊔ J).relIndex (upper p 0) : ℝ)) ≤ t), upper p s"
+"choice, limit or totalization",20093,mean,Classical.epsilon,Classical.epsilon fun ν : Measure J => ν.IsMulLeftInvariant ∧ IsProbabilityMeasure ν
+"choice, limit or totalization",20158,sub,⨅ ,"⨅ a, MulAction.stabilizer (Qbar ≃ₐ[ℚ] Qbar) (ε a)).comap L.gal.toMonoidHom"
+reflexive?,20207,Transfers,x,x = x → ((l z).left i x).val.trace = L.χ (ε.comp x.toRingHom) (P i) z.val) ∧       ∀ (m : ℕ) (r : LGroup K N E d →* ComplexUnitaryGroup₂
+reflexive?,20360,Orders,x,"x = x) ∧ ∀ (y : ℝ) (z : ∀ i, ComplexUnitaryGroup₂ (n i)), (∀ i, (z i).val = expImaginaryMul₂ (t i) y • 1) → (r z).val *ᵥ x = expImaginar"
+"choice, limit or totalization",20498,peterssonIntegral₂,∑ᶠ,"∑ᶠ γ : SL(2, ℤ) ⧸ Gamma1 N, ∫ z in ModularGroup.fd, petersson κ.k g f (γ.out⁻¹ • z)"
+"choice, limit or totalization",20535,fixed,⨅ ,"⨅ σ ∈ ramification P i, LinearMap.ker ((r σ).val - 1).toLin'"
+"choice, limit or totalization",20537,exponent,∑ᶠ,"∑ᶠ i : ℕ, (Nat.card (ramification P i) : ℚ) / Nat.card (ramification P 0) * (d - Module.finrank ℂ (fixed r P i))"
+reflexive?,20558,IsAdelisation₂,a,"a ↔ a = two (b (nm v)) (χ (nm v)))   inf (τ : ℚ →+* ℂ) (l) : RamanujanSelberg.HasInfinitesimalCharacter τ φ l ↔ l = {s, -s}"
+reflexive?,20559,IsAdelisation₂,l,"l ↔ l = {s, -s}"
+"choice, limit or totalization",20573,Attached,∏ᶠ,"∏ᶠ v, σ.rootNumber v   completion : (∃ Λ, IsCompletion {σ} (κ.shifts e 1) 0 Λ ∧ Complete (roots χ b) (κ.shifts e 1) N (sign κ e η) Λ) ∧ "
+"choice, limit or totalization",20609,fixed,⨅ ,"⨅ σ ∈ lower K Q i, LinearMap.ker (r σ - 1).toLin'"
+"choice, limit or totalization",20611,exponent,∑ᶠ,"∑ᶠ i : ℕ, (Nat.card (lower K Q i) : ℚ) / Nat.card (lower K Q 0) * (d - Module.finrank ℂ (fixed r Q i))"
+"choice, limit or totalization",20717,HasMean,∑ᶠ,"∑ᶠ v ∈ {v : Pl K | q v ≤ x}, a v) / {v : Pl K | q v ≤ x}.ncard) atTop (𝓝 m)"
+"choice, limit or totalization",20737,Apart,∃ᶠ,"∃ᶠ v in cofinite, ‖(a v).sum‖ ≠ ‖(b v).sum‖"
+"choice, limit or totalization",20827,SatoTateGroupClassification,∃ᶠ,"∃ᶠ v in cofinite, Ratios (a v)   one : ¬Lacunary a → (∃ s ∈ H, Ratios (unitaryMatrixEigenvalues s)) → Full H   prime : d.Prime → Lacunar"
+unused?,20957,shift,U,fun U => funext₂ fun i x => by simp [mul_smul]
+unused?,20957,shift,i,fun i x => by simp [mul_smul]
+reflexive?,21000,IsClass,x,x = x → (Q.under (𝓞 K)).asIdeal.absNorm ^ (j * k) = (below (D.em i x) Q).asIdeal.absNorm ^ e → cycleTrace G i x k = powerSum e (a i x)
+reflexive?,21008,IsLift,b,"b ↔   b = unitaryMatrixEigenvalues (r G) ∧ ∀ τ : Gal(N/K), ActsAs Q 1 τ → r (SemidirectProduct.inr τ) = 1"
+reflexive?,21023,Poles,x,"x = x) ∧ ∀ y, (r (z y)).val *ᵥ x = expImaginaryMul₂ u y • x}"
+reflexive?,21026,IsValue,x,x = x → cycleTrace G i x k = L.χ (ε.comp (D.em i x)) (D.P i) (z ^ k)
+"choice, limit or totalization",21035,IsTensorInduction,∏ᶠ,"∏ᶠ w ∈ {w : Pl E | w.under (𝓞 K) = v},       powerSum (j / j.gcd (w.asIdeal.inertiaDeg (𝓞 K))) (P.roots w) ^ j.gcd (w.asIdeal.inertiaDeg"
+"choice, limit or totalization",21089,IsSatoTate,∑ᶠ,"∑ᶠ v ∈ {v : Pl K | q v ≤ x}, Φ (π.roots v)) / {v : Pl K | q v ≤ x}.ncard) atTop (𝓝 (∫ g, Φ (unitaryMatrixEigenvalues g.val) ∂μ))   momen"
+"choice, limit or totalization",21106,fixing,⨅ ,"⨅ a, MulAction.stabilizer (PadicGaloisGroup p) (t a)).comap ((MonoidHom.fst _ _).comp ((Weil p).subtype.comp (MonoidHom.fst _ _)))"
+"choice, limit or totalization",21325,Flat,⨅ ,"⨅ m ∈ Mx G, ⁅Der G, m⁆.topologicalClosure"
+"choice, limit or totalization",21384,modulus,∏ᶠ,"∏ᶠ v : Pl E, ‖x.val.2 v‖"
+"choice, limit or totalization",21413,sub,⨅ ,"⨅ x, MulAction.stabilizer (Qbar ≃ₐ[ℚ] Qbar) (i x)).comap F.gal.toMonoidHom"
+reflexive?,21425,Abelianises,w,"w ↔ w ∈ (⁅F.sub i, F.sub i⁆ : Subgroup F.W).topologicalClosure   move : ∀ y, ∀ w ∈ F.sub i, F.artin (F.act y i) (y * w * y⁻¹) = F.artin "
+reflexive?,21436,IsWeil,τ,"τ = τ * σ) → ∀ᶠ Q : Pl N in cofinite, F.ArtinLaw K i Q   transfer (E N : Type) [Field E] [NumberField E] [Field N] [NumberField N] (f : "
+reflexive?,21454,Gives,b,"b ↔ b = unitaryMatrixEigenvalues (r w) ∧ ∀ u : F.sub i, F.IsLocal e 1 u → r u = 1"
+unused?,21498,shift,U,fun U => funext₂ fun k x => by simp [mul_smul]
+unused?,21498,shift,k,fun k x => by simp [mul_smul]
+reflexive?,21517,IsSatake,x,x = x →     q (Q.under (𝓞 K)) ^ j = q (below (D.em k x) Q) ^ n → cycle G k x j = powerSum n ((D.P k).roots (below (D.em k x) Q))
+reflexive?,21523,SatakeOf,b,"b ↔ b = (r G).charpoly.roots ∧ ∀ J, IsInertia e J → r J = 1"
+reflexive?,21528,Value,x,x = x → cycle G k x j = L.χ (i.comp (D.em k x)) (D.P k) (z ^ j)
+reflexive?,21556,Free,τ,τ = τ * σ) → F.ArtinLaw K i Q
+"choice, limit or totalization",21626,Sources,∑ᶠ,"∑ᶠ w ∈ {w : Pl K | w.under (𝓞 ℚ) = v}, (a w).bind (Polynomial.nthRoots (w.asIdeal.inertiaDeg (𝓞 ℚ)))   artin (d : ℕ) : (∀ r : GaloisRep "
+"choice, limit or totalization",21718,CentralIsogenyKernel,⨅ ,"⨅ m ∈ Mx G, ⁅Der G, m⁆.topologicalClosure"
+"choice, limit or totalization",21812,poles,.choose,.choose} else 0
+"choice, limit or totalization",21880,pairEpsInf,sInf ,"sInf : ℂ := (∏ w, parameterEpsilon (l := locR) (tensorParameterReal A B w) 0) * ∏ w, ((tensorParameterComplex A B w).map fun a => I ^ a."
+"choice, limit or totalization",21920,invariants,⨅ ,"⨅ σ : WW x.k x.P, ⨅ _ : (σ : GQ) ∈ LocalInertiaGroup x.k x.P, LinearMap.ker ((ρ (σ, 1)).val - 1).mulVecLin"
+"choice, limit or totalization",21920,invariants,⨅ ,"⨅ _ : (σ : GQ) ∈ LocalInertiaGroup x.k x.P, LinearMap.ker ((ρ (σ, 1)).val - 1).mulVecLin"
+"choice, limit or totalization",21941,IsInf,sInf ,"sInf (e : Qb →+* ℂ) (l : ℂˣ →* L k f) : Prop := ∀ u, (l u).right = 1 ∧ ∀ i (t : Gal k), ((l u).left i t).val.trace = characterOnComplexU"
+"choice, limit or totalization",21943,IsReal,sInf ,"sInf k f e l ∧ (∀ a, e ((J.right : GQ) a) = conj (e a)) ∧ J * J = l (-1) ∧   (∀ u u' : ℂˣ, (u' : ℂ) = conj (u : ℂ) → J * l u = l u' * J)"
+"choice, limit or totalization",21950,LocalParameters,sInf ,"sInf k f e l) ∧ ∀ l, IsInf k f e l → (Continuous fun u => (l u).left) ∧     (ComplexEmbedding.IsReal (along e 1 k) → ∃ J, IsReal k f e l"
+"choice, limit or totalization",21950,LocalParameters,sInf ,"sInf k f e l → (Continuous fun u => (l u).left) ∧     (ComplexEmbedding.IsReal (along e 1 k) → ∃ J, IsReal k f e l J) ∧ ∀ l', IsInf k f "
+"choice, limit or totalization",21951,LocalParameters,sInf ,"sInf k f e l' → ∃ a : L k f, a.right = 1 ∧ ∀ u, l' u = a * l u * a⁻¹   real : ∀ e l J l' J', IsReal k f e l J → IsReal k f e l' J' → ∃ a"
+"choice, limit or totalization",21960,Parameters,sInf ,"sInf : ∀ w, IsInf k f (e w) (inf w)   J : RP k → L k f   isReal : ∀ w : RP k, IsReal k f (e w.1) (inf w.1) (J w)"
+"choice, limit or totalization",21960,Parameters,sInf ,"sInf k f (e w) (inf w)   J : RP k → L k f   isReal : ∀ w : RP k, IsReal k f (e w.1) (inf w.1) (J w)"
+"choice, limit or totalization",21980,epsInf,sInf ,"sInf : ℂ := (∏ w, ((F.real w).map fun a => realEpsilon a.1 0).prod) * ∏ w, ((F.complex w).map fun a => I ^ a.1.natAbs).prod"
+"choice, limit or totalization",22012,GrandRiemann,sInf ,"sInf * ∏ᶠ v, F.deligneLanglandsEpsilonFactor v z) ∧     (∀ v z, euler (RamanujanSelberg.q v) (F.artin v) z = ParameterLFactorInv (F.fin "
+"choice, limit or totalization",22012,GrandRiemann,∏ᶠ,"∏ᶠ v, F.deligneLanglandsEpsilonFactor v z) ∧     (∀ v z, euler (RamanujanSelberg.q v) (F.artin v) z = ParameterLFactorInv (F.fin v) z) ∧"
+"choice, limit or totalization",22042,epsilon,sInf ,"sInf A * ∏ᶠ v, localEpsilonFactor A v s"
+"choice, limit or totalization",22042,epsilon,∏ᶠ,"∏ᶠ v, localEpsilonFactor A v s"
+"choice, limit or totalization",22053,IsConductor,∏ᶠ,"∏ᶠ v, Ideal.absNorm v.asIdeal ^ a v : ℕ)"
+reflexive?,22117,OneRepresentation,y,y = y   ramanujan : GeneralLinearForms.MainStatements₂.Ramanujan π ∧ TemperedFin {AutomorphicTensorProduct.cf σ π.pos} ∧ TemperedInf {Au
+"choice, limit or totalization",22156,Induction,∑ᶠ,"∑ᶠ t : Emb k K, finiteParameterCharacter B ((t.out : GQ)⁻¹ • 𝔓) ((t.out : GQ)⁻¹ * σ * t.out) c) ∧ ∀ (e : Qb →+* ℂ) u,       characterOnC"
+"choice, limit or totalization",22157,Induction,∑ᶠ,"∑ᶠ t : Emb k K, characterOnComplexUnits B (along e t.out K) u ∧ characterOnNontrivialCoset A (along e 1 k) u = ∑ᶠ t : Emb k K, character"
+"choice, limit or totalization",22157,Induction,∑ᶠ,"∑ᶠ t : Emb k K, characterOnNontrivialCoset B (along e t.out K) u"
+reflexive?,22242,IsRationalForm,a,"a = a) ∧ IsDefinedOver ρ (rationalityField ρ)   fields : (⨆ v, rationalityField (Q.loc v)) = heckeField (lTwist Q) ∧ ∀ v, IsDefinedOver "
+"choice, limit or totalization",22243,IsRationalForm,⨆ ,"⨆ v, rationalityField (Q.loc v)) = heckeField (lTwist Q) ∧ ∀ v, IsDefinedOver (Q.loc v) (rationalityField (Q.loc v))   pure : ∃ w : ℤ, ("
+"choice, limit or totalization",22316,IsPure,∃ᶠ,"∃ᶠ 𝔭 : HeightOneSpectrum (𝓞 F) in cofinite, ∀ 𝔓 : Ideal (𝓞 CharactersWithLocalConditions.Qb), 𝔓.IsMaximal → 𝔓.LiesOver 𝔭.asIdeal →     ∀"
+"choice, limit or totalization",22391,LocalFactors.epsilon,sInf ,"sInf w * ∏ᶠ v, D.eps v s"
+"choice, limit or totalization",22391,LocalFactors.epsilon,∏ᶠ,"∏ᶠ v, D.eps v s"
+"choice, limit or totalization",22433,SemisimpleFunctionalEquation,sInf ,"sInf (w j)) * ∏ᶠ v, (∏ j, (D j).eps) v s) * ∏ j, Λ' j (1 - s)) ∧       ∀ s, ∏ j, Λ j s = 0 → ∃ j, s.re = (w j + 1) / 2"
+"choice, limit or totalization",22433,SemisimpleFunctionalEquation,∏ᶠ,"∏ᶠ v, (∏ j, (D j).eps) v s) * ∏ j, Λ' j (1 - s)) ∧       ∀ s, ∏ j, Λ j s = 0 → ∃ j, s.re = (w j + 1) / 2"
+reflexive?,22539,CompatibleSystem.IsMember,h,h ↔ h = 𝒮.H (σ.toRingHom.comp (e.comp (algebraMap F CharactersWithLocalConditions.Qb)))   sign : ∀ (v : AutomorphicRepresentationsGL.RP 
+"choice, limit or totalization",22632,invariants,⨅ ,"⨅ g, LinearMap.ker (r g - 1).mulVecLin"
+reflexive?,22695,Bijection,a.val,"a.val = a.val * r' g) ∧     (∀ A', AutomorphicTensorProduct.Unit A' → (∀ᶠ v in cofinite, finiteParameter (ptV k v) A' = (atPlace h v).pa"
+reflexive?,22695,Bijection,a.val,"a.val = a.val * r' g) ∧     (∀ A', AutomorphicTensorProduct.Unit A' → (∀ᶠ v in cofinite, finiteParameter (ptV k v) A' = (atPlace h v).pa"
+"choice, limit or totalization",22708,ArtinConjectureAndRiemannHypothesis,∏ᶠ,"∏ᶠ v, Ideal.absNorm v.asIdeal ^ a v : ℕ) →     Completes (fun v => (atPlace h v).InverseLFactor₂) (∑ w, (Multiset.replicate (p w) 0 + Mu"
+"choice, limit or totalization",22712,ArtinConjectureAndRiemannHypothesis,∏ᶠ,"∏ᶠ v, WeilDeligneRep₂.eps (ptV k v) (atPlace h v) (psi (ptV k v)) s) ∧   ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ RankinSelbergTheory.Poly f ∧ "
+"choice, limit or totalization",22758,Parameters,⨆ ,"⨆ i, LinearMap.range (j i).mulVecLin = ⊤ → (∀ i, U.N * j i = j i * (V i).N) → (∀ i w, U.ρ w * j i = j i * (V i).ρ w) → U.par = ∑ i, (V i"
+"choice, limit or totalization",22868,Hecke,.choose,.choose i * √(q v) ^ (i * (n - i))
+reflexive?,22875,IsDualAlong,a.val,a.val = a.val * (r s⁻¹).valᵀ
+reflexive?,22875,IsDualAlong,a.val,a.val = a.val * (r s⁻¹).valᵀ
+"choice, limit or totalization",22949,InductivityOfLAndEpsilon,sInf ,sInf A = I ^ (Nat.card {w : CP K // (w.1.comap (incl h)).IsReal} * AutomorphicTensorProduct.rank B) * epsInf B ∧   (AutomorphicTensorPro
+"choice, limit or totalization",22949,InductivityOfLAndEpsilon,sInf ,"sInf B ∧   (AutomorphicTensorProduct.Unit B → poles A = poles B ∧ (∃ Ξ, IsEntireCompletedLFunction A 0 (poles A) Ξ ∧ IsEntireCompletedLF"
+reflexive?,22965,Galois,A',"A' = A') ∧   (GalOver k K → ∀ (B : Isob K) (B' : Isob k), AutomorphicTensorProduct.Unit B → IsInduction h B B' → IsBaseChange h B' (∑ σ "
+reflexive?,22967,Galois,B,B = B → σ = 1))
+reflexive?,22970,Cyclic,A,"A = A → j = 0) ∧   ∀ X : Isob k, AutomorphicTensorProduct.Unit X → A.card = 1 → X.card = 1 → (IsBaseChange C.le X A' ↔ ∃ j : ℕ, j < d ∧ "
+"choice, limit or totalization",22982,TransferOnLanglandsGroup,∑ᶠ,"∑ᶠ t, if D.H (inc K) ((y t)⁻¹ * g * y t) then (r ((y t)⁻¹ * g * y t)).trace else 0)"
+"choice, limit or totalization",22994,IsGlobal,sInf ,"sInf k f (D.e.comp (D.gal x : Qb →+* Qb)) l ∧ (∀ u, ∃ z : Grp D k, z = x⁻¹ * D.ι u * x ∧ l u = φ z) ∧     ∀ z : Grp D k, z = x⁻¹ * D.j *"
+"choice, limit or totalization",23007,multiplicity,⨅ ,"⨅ g, LinearMap.ker ((ρ g).val - ν g • 1).mulVecLin : Submodule ℂ (Fin m → ℂ))"
+reflexive?,23046,Iso,X,X = X * τ g
+reflexive?,23165,RankTwo,σ',"σ' ↔ σ' = σ) ∧ (∀ π, HasParameters π (satake f) ↔ π = cf σ two_pos) ∧     ∀ v : Pl k, ¬v.asIdeal ∣ f.level → (σ.loc v).Sph ∧ Automorphic"
+reflexive?,23245,Same,σ,σ ∧ σ⁻¹ * D.gal z ∈ U   frob : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] (π : Z →ₜ
+"choice, limit or totalization",23426,HasHodgeDecomposition,⨆ ,"⨆ a, DeRham.piece Z i a) ∧     betti Z i = ∑ a ∈ Finset.range (i + 1), hodgeNumber Z i a ∧ ∀ a ≤ i, hodgeNumber Z i (i - a) = hodgeNumbe"
+"choice, limit or totalization",23605,LocalFactors,sInf ,sInf A)   dual (ψ') : CompletedLFunctionResults.IsDualParameterFamily ψ ψ' ↔ Has σ ψ' (dualI A)   tensor (n') (ψ' : Fam F n') (B χ Y) : 
+reflexive?,23611,GlobalFactors,T,T ↔ T = poles A)
+reflexive?,23647,StrongArtin,a,a = a * r' g)) ∧     (0 < n → Riemann ε ψ (Multiset.replicate (Module.finrank ℂ (Artin.invariants ((Units.coeHom _).comp r))) 0))) ∧   ∀
+"choice, limit or totalization",24050,allPoles,.choose,.choose} else 0
+"choice, limit or totalization",24125,Factors.epsInf,sInf ,"sInf : ℂ :=   (∏ v : RP F, I ^ D.minus v * ((D.lower w v).map fun a : ℤ => I ^ (w - 2 * a + 1)).prod) *     ∏ v : CP F, ((D.hodge v.1.em"
+"choice, limit or totalization",24162,IsCompleted,sInf ,"sInf w * ∏ᶠ v, D.eps v s"
+"choice, limit or totalization",24162,IsCompleted,∏ᶠ,"∏ᶠ v, D.eps v s"
+"choice, limit or totalization",24165,IsPure,∃ᶠ,"∃ᶠ 𝔭 : HeightOneSpectrum (𝓞 F) in cofinite, ∀ 𝔓 : Ideal (𝓞 (AlgebraicClosure F)), 𝔓.IsMaximal → 𝔓.LiesOver 𝔭.asIdeal →     ∀ g : Gal(Alg"
+"choice, limit or totalization",24353,IsLocalGlobal,sInf ,"sInf {π} * ∏ᶠ v, localEpsilonFactor {π} v s   riemann : ∃ Λ, Completes (localLFactorInv {π}) (shifts {π}) 0 N (sign κ e η) Λ ∧ ∀ s, Λ s "
+"choice, limit or totalization",24353,IsLocalGlobal,∏ᶠ,"∏ᶠ v, localEpsilonFactor {π} v s   riemann : ∃ Λ, Completes (localLFactorInv {π}) (shifts {π}) 0 N (sign κ e η) Λ ∧ ∀ s, Λ s = 0 → s.re "
+reflexive?,24363,LocalGlobal,A,A ↔ A = {π}) ∧ IsLocalGlobal κ χ b e η π
+"choice, limit or totalization",24602,Examples,.choose,.choose k) k (IsExteriorPower k) ∧ Named n (n * n - 1) 0 IsAdjoint
+"choice, limit or totalization",24806,Induction,∑ᶠ,"∑ᶠ t, a t)"
+reflexive?,24982,IsArtinOf,ζ,ζ = ζ ^ c → (r σ).val.det = χ c   parity (σ) : IsConjugation σ → (r σ).val = (-1) ^ e   unique (r' : GaloisRep ℚ ℂ 2) : (∀ᶠ v in cofinit
+reflexive?,24994,IsSource,ρ',"ρ' ↔ ρ' = ρ) ∧     (∀ t, κ = .maass t → ∀ ρ', Tied χ {κ.s, -κ.s} (lift f) ρ' ↔ ρ' = ρ) ∧ ∀ φ, IsAdelisation₂ χ a κ.s κ.k f φ → OfLevel N"
+reflexive?,24995,IsSource,ρ',"ρ' ↔ ρ' = ρ) ∧ ∀ φ, IsAdelisation₂ χ a κ.s κ.k f φ → OfLevel N φ → ∃ φ' ∈ ρ.forms, HEq φ' φ   vector (k : CharactersWithLocalConditions."
+reflexive?,24997,IsSource,A,"A ↔ A = {AutomorphicTensorProduct.cf P two_pos}) ∧ Newform.IsLocalGlobal κ ψ b e η (AutomorphicTensorProduct.cf P two_pos) ∧     ∀ φ, Is"
+"choice, limit or totalization",25071,InducedWeilDeligne,⨆ ,"⨆ (w) (_ : PlaceLiesOver₆ h v w) (g), LinearMap.range (U.ρ g * j w).mulVecLin = ⊤"
+"choice, limit or totalization",25140,IsAsai,∏ᶠ,"∏ᶠ t, (a.left i t).val (p t) (q (a.right⁻¹ • t))"
+reflexive?,25153,Representations,t,"t = t then (a.left i t).val.trace else 0) ∧     ∀ ε, IsAsai r i ε → m = n i ^ d ∧ IsAlgebraicLGroupRep r ∧ (∀ x z, (r (central x z)).val"
+reflexive?,25155,Representations,t,"t = t) → (r a).val.trace = ∏ᶠ t, (a.left i t).val.trace) ∧       (d = 2 → (a.right : GQ) ∉ Gal (E i) → (r a).val.trace = (ε : ℤ) * ((a *"
+"choice, limit or totalization",25153,Representations,∑ᶠ,"∑ᶠ t, if a.right • t = t then (a.left i t).val.trace else 0) ∧     ∀ ε, IsAsai r i ε → m = n i ^ d ∧ IsAlgebraicLGroupRep r ∧ (∀ x z, (r"
+"choice, limit or totalization",25155,Representations,∏ᶠ,"∏ᶠ t, (a.left i t).val.trace) ∧       (d = 2 → (a.right : GQ) ∉ Gal (E i) → (r a).val.trace = (ε : ℤ) * ((a * a).left i (1 : Gal k)).val"
+reflexive?,25225,Inductions,Y,Y ↔ Y = Y₀.map (normTwist (k.relfinrank K * x : ℝ))) ∧ Riemann (Y₀.map (normTwist (k.relfinrank K * x : ℝ))) (k.relfinrank K * x) (poles
+"choice, limit or totalization",25242,Squares,sInf ,"sInf A A = epsInf (Y 1) * epsInf (Y (-1)) ∧ ∀ π, A = {π} →     (π.f.Unitary → (∀ τ : ℝ, (poles (Y 1)).count τ + (poles (Y (-1))).count τ"
+"choice, limit or totalization",25242,Squares,sInf ,"sInf (Y 1) * epsInf (Y (-1)) ∧ ∀ π, A = {π} →     (π.f.Unitary → (∀ τ : ℝ, (poles (Y 1)).count τ + (poles (Y (-1))).count τ = if π = nor"
+"choice, limit or totalization",25242,Squares,sInf ,"sInf (Y (-1)) ∧ ∀ π, A = {π} →     (π.f.Unitary → (∀ τ : ℝ, (poles (Y 1)).count τ + (poles (Y (-1))).count τ = if π = normTwist (-(τ * I"
+reflexive?,25283,CyclicDescent,B,"B = B) ∧ ∀ A : Isob k, (∃ B, IsInduction C.le B A) ↔ twI η A = A"
+reflexive?,25283,CyclicDescent,A,A = A
+"choice, limit or totalization",25348,HasLogarithmicMean,∑ᶠ,"∑ᶠ v ∈ {v : RamanujanSelberg.Pl K | RamanujanSelberg.q v ≤ x}, a v * Real.log (RamanujanSelberg.q v) / RamanujanSelberg.q v) / Real.log "
+reflexive?,25466,Algebraic,B',"B' ↔ B' = B) ∧ IsNormalised B ∧ AutomorphicTensorProduct.rank B = AutomorphicTensorProduct.rank A ∧   ∀ (ℓ : ℕ) [Fact ℓ.Prime], Nonempty"
+reflexive?,25634,Geometric,w',"w' ↔ w' = w) ∧       (AtEveryPrime R fun Φ _ q => ∀ α, Φ.charpoly.IsRoot α → IsIntegral ℤ ((q : PadicAlgCl ℓ) ^ m * α)) ∧       HasArith"
+"choice, limit or totalization",25631,Geometric,∃ᶠ,"∃ᶠ 𝔭 : HeightOneSpectrum (𝓞 F) in cofinite, ∀ 𝔓 : Ideal (𝓞 CharactersWithLocalConditions.Qb), 𝔓.IsMaximal → 𝔓.LiesOver 𝔭.asIdeal →      "
+"choice, limit or totalization",25644,Arithmetic,⨆ ,"⨆ i, V i = ⊤ ∧ ∀ i : ℕ, Set.BijOn (N ^ i).mulVec (V i) (V (-i))"
+reflexive?,25693,IsProjective,e,e ∧ e ≫ Space.π R n = z
+"choice, limit or totalization",25709,primeTrace,Classical.epsilon,Classical.epsilon (IsTrace z)
+"choice, limit or totalization",25715,trace,∑ᶠ,"∑ᶠ C : irreducibleComponents Z, primeTrace ℓ d (component C ≫ z) ∘ₗ (EtaleCohomologyTheory.W ℓ).pull (component C) (2 * d)"
+"choice, limit or totalization",25721,gysin,Classical.epsilon,Classical.epsilon (IsGysin d f b)
+"choice, limit or totalization",25801,oneInt,Classical.epsilon,"Classical.epsilon fun x => ∀ n, level x n = DerivedArrowOver.id _"
+reflexive?,25841,TraceMap,t,t ↔ t = primeTrace ℓ d z) ∧ Function.Bijective (primeTrace ℓ d z))
+reflexive?,25845,Duality,G,"G ↔ G = gysin ℓ d f b i) ∧   ∀ (k : CharactersWithLocalConditions.Fld) (X : Scheme.{0}) (f : X ⟶ Spec (.of k)) (d : ℕ), (IsPure d f → Is"
+"choice, limit or totalization",25933,integral,Classical.epsilon,"Classical.epsilon fun t => ∀ x, trace ℓ d z x = t x • prod d fun _ => h.h d"
+"choice, limit or totalization",25938,push,Classical.epsilon,Classical.epsilon (IsPush h e d y b)
+reflexive?,26028,Pushforward,x,"x = x) ∧ Nonempty (Hyper ℓ CharactersWithLocalConditions.Qb) ∧ ∀ h : Hyper ℓ CharactersWithLocalConditions.Qb,   (∀ h' : Hyper ℓ Charact"
+reflexive?,26032,Pushforward,G,G ↔ G = push h e d y b i i'
+"choice, limit or totalization",26150,trace,Classical.epsilon,Classical.epsilon (IsTrace z)
+"choice, limit or totalization",26156,gysin,Classical.epsilon,Classical.epsilon (IsGysin d f b)
+"choice, limit or totalization",26161,integral,Classical.epsilon,"Classical.epsilon fun t => ∀ x, trace ℓ d z x = t x • prod d fun _ => h.h d"
+"choice, limit or totalization",26166,push,Classical.epsilon,Classical.epsilon (IsPush h e d y b)
+"choice, limit or totalization",26282,degree,⨆ ,"⨆ (i : ℕ) (_ : i = n), LinearMap.range (X.incl v i) : Submodule _ (X.V v))"
+"choice, limit or totalization",26424,IsReciprocity,∑ᶠ,"∑ᶠ a, Y a (w - a)   dual (M N) [ExactPairing M N] (w) : A N w = AutomorphicTensorProduct.dualI (A M (-w))   twist (M) (n w : ℤ) : A (M.t"
+"choice, limit or totalization",26485,lim,⨅ ,"⨅ (n) (m) (h : m ≤ n), LinearMap.eqLocus (A.red h ∘ₗ LinearMap.proj n) (LinearMap.proj m)"
+"choice, limit or totalization",26508,subPull,.choose,.choose else 0
+reflexive?,26847,Duality,G,G ↔         G = Chow.gysin ℓ d (fibre f) (UnitarySimilitudeShimura.bcMap (algebraMap F (AlgebraicClosure F)) c.b c.hb) i) ∧       Module
+reflexive?,26908,Duality,t,"t ↔ t = trace ℓ d f) ∧ (Chow.IsPure d f → trace ℓ d f = Chow.trace ℓ d f) ∧   (∀ (h : Hyper ℓ CharactersWithLocalConditions.Qb) x, trace"
+reflexive?,26911,Duality,G,"G ↔ G = gysin ℓ d f b i) ∧ ∀ h : Hyper ℓ CharactersWithLocalConditions.Qb, (∀ i, push h d d f b i i = gysin ℓ d f b i) ∧       ∀ (e i i'"
+reflexive?,26912,Duality,G,G ↔ G = push h e d f b i i')
+"choice, limit or totalization",26990,logPFlatDivP,.choose,.choose
+"choice, limit or totalization",27033,D,⨅ ,"⨅ g ∈ K.fixingSubgroup, LinearMap.eqLocus (diagonalAction σ ρ g) .id"
+"choice, limit or totalization",27047,FontaineDpst,⨆ ,"⨆ (L : PadicCoeffField p) (_ : K ≤ L) (_ : FiniteDimensional ℚ_[p] L), FontaineDst L ρ"
+"choice, limit or totalization",27073,hodgeNumber,∑ᶠ,"∑ᶠ i : ℤ, i * gradedPieceDim M i"
+reflexive?,27151,Laws,y,y ↔ y = logT e   epsilon : IsPrimitiveRoot (ep p).untilt p ∧ tC p = logT (ep p ^ p)   phi_t : extA good_φ (tC p) = p * tC p   act_t : ∀ 
+reflexive?,27158,Laws,x,"x = x   act_mul : ∀ (g h : Γ p) x, σS (g * h) x = σS g (σS h x)   act_phi : ∀ (g : Γ p) x, σS g (φS x) = φS (σS g x)   act_mono : ∀ (g :"
+reflexive?,27168,Laws,x,"x = x) ∧ (∀ (g h : Γ p) x, σD (g * h) x = σD g (σD h x)) ∧ ∀ (g : Γ p) a, σD g (W.fZ p a) = W.fZ p (g a)   toDeRham_act : ∀ (g : Γ p) x,"
+reflexive?,27173,Crystalline,j,j ↔ j = (semistableRingToDeRhamRing p).toRingHom   injective : Function.Injective (crisPlus p) ∧ Function.Injective (crisToDeRham p)   p
+reflexive?,27179,Crystalline,x,"x = x ∧ crisToDeRham p x = y) ∧ y ∈ deRhamFiltration p 0 ↔ ∃ a : ℚ_[p], y = W.fZ p (algebraMap _ _ a)) ∧     ∀ y, ∃ x, φB x = x ∧ y - cr"
+reflexive?,27180,Crystalline,x,x = x ∧ y - crisToDeRham p x ∈ deRhamFiltration p 0
+reflexive?,27183,Constants,y,"y = y) ↔ ∃ a ∈ K, y = W.fZ p a   semistable : ∀ K : PadicCoeffField p, FiniteDimensional ℚ_[p] K →     (∀ x, (∀ g ∈ K.fixingSubgroup, σS"
+reflexive?,27185,Constants,x,"x = x) ↔ ∃ a ∈ unramifiedPart K, semistableRingToDeRhamRing p x = W.fZ p a) ∧     ∀ a ∈ unramifiedPart K, ∃ x, crisToDeRham p x = W.fZ p"
+reflexive?,27193,Regular,c,"c = c) ∧ x = c * y) ∧     ∀ x : Bst p, x ≠ 0 → (∀ g ∈ K.fixingSubgroup, ∃ a : ℚ_[p], semistableRingToDeRhamRing p (σS g x) = W.fZ p (alg"
+reflexive?,27235,Filtration,h',"h' ↔ h' = h   strict : ∀ i, DeRhamFiltrationTensor p (Qp p) n i =     .span _ {x | ∃ j, ∃ c ∈ deRhamFiltration p (i - j), ∃ d ∈ Fontaine"
+"choice, limit or totalization",27329,GaussRingInvariants,⨅ ,"⨅ g ∈ K.fixingSubgroup, LinearMap.eqLocus (AtEll.weilAction (fun g => (ρ g).val) 0 g) .id"
+reflexive?,27439,OverNumberFields,ε,"ε ∧ ε ≫ Space.π k m = f) ∧     ∀ (ℓ : ℕ) [Fact ℓ.Prime], (∀ v : HeightOneSpectrum (𝓞 k), (ℓ : 𝓞 k) ∈ v.asIdeal → ∃ e : CharactersWithLoc"
+"choice, limit or totalization",27630,base,.choose,.choose
+"choice, limit or totalization",27636,frob,Classical.epsilon,Classical.epsilon v.IsFrob
+"choice, limit or totalization",27835,ent,∑ᶠ,"∑ᶠ x, Real.log (Nat.card Ω / Nat.card {y // q x y})) / Nat.card Ω"
+"choice, limit or totalization",27841,complete,Classical.epsilon,"Classical.epsilon fun r => IsChart ![q, r]]"
+reflexive?,27882,System,X,X = X   map_trans {Ω Ω' Ω''} [Finite Ω] [Nonempty Ω] (e : Ω ≃ Ω') (f : Ω' ≃ Ω'') (X) : map (e.trans f) X = map f (map e X)   exists_inl 
+"choice, limit or totalization",28077,along,.choose,.choose.toEquiv (flagImage₂ (S.inl _) y) else 0
+"choice, limit or totalization",28263,expo,sInf ,"sInf {e | ∃ g, V.IsFrame e g}"
+"choice, limit or totalization",28265,frame,Classical.epsilon,Classical.epsilon (V.IsFrame V.expo) j)
+reflexive?,28350,Noises,x,"x = x   hom_hom {X X' X'' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, AddCommGroup (X' i)] [∀ i, AddCommGroup (X'' i)]     (g : ∀ i, X' "
+"choice, limit or totalization",28455,ball,⨅ ,"⨅ (n : I → ℕ) (t : I → ℕ) (_ : I.Modulus n) (_ : t ≤ n) (_ : I.PowSize R t (max τ 0)),     (φ.N fun i => Y i (n i) (t i)).comap (φ.proj "
+reflexive?,28564,Good,p,p ∧ p ∉ K.S
+reflexive?,28578,TheoremC,v.p,"v.p ∧ v.p ≠ p) →   ∀ ω, W.char ω = p → ∀ s > 0, ∀ σ,     (W.red ω 0).flag (horizontal W w C (p * s) ((W.frob ω)⁻¹ * σ)) = (W.red ω 0).fl"
+"choice, limit or totalization",28784,natOf,.choose,.choose
+"choice, limit or totalization",28820,pri,.choose,.choose else AlgebraicPrime.base (natOf ω.1)
+reflexive?,28901,Tied,σ,σ ∧ σ⁻¹ * γ z ∈ GaussianFoundations.Motives.inertia p
+"choice, limit or totalization",28990,av,.choose,.choose) 1 fun ω => (m ω)) else 0
+reflexive?,29352,Weights,h,h ↔ h = Multiset.replicate (n - (π.f.inf τ).count (-1 / 2)) 0 + Multiset.replicate ((π.f.inf τ).count (-1 / 2)) 1
+"choice, limit or totalization",29364,ProductFormula,∏ᶠ,"∏ᶠ ψ, LocalLanglandsTheory.localLFactorInv {motivic (π ψ)} v s ^ d"
+"choice, limit or totalization",29468,instTopologicalSpacePi1,⨅ ,"⨅ (Y : Cover X) (y : (fibre ξ).obj Y), .induced (fun γ => γ.hom.app Y y) ⊥"
+reflexive?,29578,IsSurfacePresentation,f,f ∧ f ∘ a = a' ∧ f ∘ b = b' ∧ f ∘ c = c'
+reflexive?,29982,IsTransfer,P.d₁,P.d₁ = P.d₁ * g₁.val ∧     g₁.val * P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+reflexive?,29982,IsTransfer,g₁.val,g₁.val ∧     g₁.val * P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+reflexive?,29983,IsTransfer,P.d₂,P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+reflexive?,29982,IsTransfer,P.d₁,P.d₁ = P.d₁ * g₁.val ∧     g₁.val * P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+reflexive?,29983,IsTransfer,P.d₂,P.d₂ = P.d₂ * g₂.val ∧ x = K₁.mk g₀ / K₁.mk g₁ * K₁.mk g₂
+"choice, limit or totalization",30105,cuspFactor,∏ᶠ,"∏ᶠ O ∈ (fun C => Set.range fun i : ℕ => MulAut.conj (r.1 ^ i) • C) '' Y.cusps, (1 - T ^ O.ncard)"
+"choice, limit or totalization",30117,Layer.IsZetaFunction,∏ᶠ,"∏ᶠ w, V.zetaFactor ε (r w) (.X ^ w.1.asIdeal.inertiaDeg (𝓞 K))"
+reflexive?,30354,IsDrinfeldPair,σ₃,σ₃ = σ₃ * σ₁ →     let x₁₂ := σ₁ ^ 2; let x₂₃ := σ₂ ^ 2; let x₃₄ := σ₃ ^ 2     let x₁₃ := σ₂ * x₁₂ * σ₂⁻¹; let x₂₄ := σ₃ * x₂₃ * σ₃⁻¹   
+reflexive?,30515,IsProSurfaceGroup,f,f ∧ f ∘ a = a' ∧ f ∘ b = b'
+reflexive?,30537,Arc.IsDisc,b,b ∧ b ≠ 0 ∧     φ.1 y * (b : LaurentSeries 𝕜) = a
+reflexive?,30573,MarkedCurve,V,V = V → γ = 1
+reflexive?,30609,Family.HasFibre,y,"y = y) ∧     (∀ (γ : P) b, j (γ • b) = γ • j b) ∧     j 𝒞.x = algebraMap X.F _ q.x ∧ ∀ i, j (𝒞.u i) = algebraMap X.F _ (q.u i)"
+"choice, limit or totalization",30626,supNorm,⨆ ,"⨆ X : MarkedCurve g P, ⨅ (q : X.Frame) (_ : q.InUnitBall ι), ‖ι (f X q)‖ₑ"
+"choice, limit or totalization",30626,supNorm,⨅ ,"⨅ (q : X.Frame) (_ : q.InUnitBall ι), ‖ι (f X q)‖ₑ"
+reflexive?,30690,IsCurve,y,y = y) ∧ X.Induces X e (Φ.toFun σ) σ.toRingEquiv
+"choice, limit or totalization",30718,Decomposition,⨆ ,"⨆ C, summand P k C   finiteHeight_iff : ∀ Λ : Functional g P k, Λ.HasFiniteHeight ↔ Λ.IsBounded   direct : iSupIndep fun C : CurveClass "
+reflexive?,30858,Spherical,y,"y = y) ↔ ∃ a : ℂ, y = a • e (.inl v)"
+reflexive?,30949,Selberg,φ,"φ ∧ φ ∈ Submodule.span ℂ {χ | ∃ π : Rep F n, π.Cuspidal ∧ π.Unitary ∧ ∃ ψ ∈ π.V, χ = ψ ∘ jArch}   back (π : Rep F n) : π.Cuspidal → π.Un"
+reflexive?,31004,Hyperbolic,l,l ∧ l ≤ |k w| ∧ Even (k w - l) ∧ μ w.1 = l / 2 * (1 - l / 2)) ∧     (μ w.1 = k w / 2 * (1 - k w / 2) → Holomorphic k f w)   complex (k μ
+"choice, limit or totalization",31027,hecke,∑ᶠ,"∑ᶠ β : 𝔞.val.coeToSubmodule ⧸ (𝔞 * prime v).val.coeToSubmodule.submoduleOf 𝔞.val.coeToSubmodule, f (𝔞 * prime v) (p + (mixedEmbedding F "
+reflexive?,31065,IsArtinOf,w',"w' ↔ w' ≠ w) →     ∀ 𝔞, slash k (f (toPrincipalIdeal (𝓞 F) F t * 𝔞)) (arch (blockScalarDiagonal 1 t)) = e • f 𝔞"
+reflexive?,31076,Quarter,w',w' ↔ w' ≠ w
+reflexive?,31088,Tie,π',"π' ↔ π' = π) ∧ (∀ π' : Rep F 2, π'.IsUnitaryCuspidalWithSatake (satake f) ↔ π' = π) ∧     (∀ v : Pl F, ¬v.asIdeal ∣ f.level → π.HasSatak"
+reflexive?,31089,Tie,f.φ,"f.φ ↔ f.φ ∈ π.V) ∧ ∀ r, HasPolynomials f r ↔ Belongs π r   back (π : Rep F 2) : π.Cuspidal → π.Unitary → ∃ f : Eigenform F, f.φ ∈ π.V ∧ "
+reflexive?,31089,Tie,f.φ,"f.φ ↔ f.φ ∈ π.V) ∧ ∀ r, HasPolynomials f r ↔ Belongs π r   back (π : Rep F 2) : π.Cuspidal → π.Unitary → ∃ f : Eigenform F, f.φ ∈ π.V ∧ "
+reflexive?,31216,Descent,B'',"B'' ↔ B'' = B') ∧ ∃ res, IsRestriction (F := F) (K := K) res   kind (A : Sum F) (B : Sum K) : IsBaseChange rec A B → IsInvariant rec F B"
+reflexive?,31301,WeightMonodromy,w',"w' ↔ w' = w) ∧ HasArithmeticTwist ρ w m ∧       At ρ fun Φ _ q => ∀ α, Φ.charpoly.IsRoot α → IsIntegral ℤ ((q : PadicAlgCl ℓ) ^ m * α)  "
+"choice, limit or totalization",31299,WeightMonodromy,∃ᶠ,"∃ᶠ v : HeightOneSpectrum (𝓞 F) in cofinite, ∀ 𝔓 : Ideal (𝓞 (AlgebraicClosure F)), 𝔓.IsMaximal → 𝔓.LiesOver v.asIdeal →       ∀ g, IsFrob"
+"choice, limit or totalization",31307,WeightMonodromy,⨆ ,"⨆ i, V i = ⊤ ∧ ∀ i : ℕ, Set.BijOn (N ^ i).mulVec (V i) (V (-i))   cohomology (X : Scheme.{0}) (f : X ⟶ Spec (.of F)) (d ℓ i : ℕ) [Fact ℓ"
+reflexive?,31378,IsLanglandsQuotient,T,"T ∧ T '' M = finite σ ∧   ∀ N : Submodule ℂ (GL (Fin n) 𝕜 → ℂ), (N : Set _) ⊂ M → LanglandsQuotient.IsGKSubmodule N → ∀ f ∈ N, T f = 0"
+reflexive?,31533,Extension.Identification.IsCover,y,y = y ↔ I.f γ ∈ Y.R
+"choice, limit or totalization",31599,Level.HasNumerator,∏ᶠ,"∏ᶠ w, Y.elementaryFactor ε (r w) (.X ^ w.1.asIdeal.inertiaDeg (𝓞 K))"
+reflexive?,31616,LObjectEntireness,P,"P ↔         P = ∏ᶠ w, (Q w).comp (.X ^ w.1.asIdeal.inertiaDeg (𝓞 K))   criterion : p ≠ 2 → ∀ ι, X.CurveIffEntire ε x ι   cyclotomic : p "
+"choice, limit or totalization",31617,LObjectEntireness,∏ᶠ,"∏ᶠ w, (Q w).comp (.X ^ w.1.asIdeal.inertiaDeg (𝓞 K))   criterion : p ≠ 2 → ∀ ι, X.CurveIffEntire ε x ι   cyclotomic : p ≠ 2 → ∀ ι, X.Cur"
+"choice, limit or totalization",31691,IsProduct,sInf ,"sInf (X j).w) * ∏ᶠ v, ∏ j, (X j).D.eps v s) * ∏ j, (X j).Λ' (1 - s)   zeros (s : ℂ) : ∏ j, (X j).Λ s = 0 → ∃ j, s.re = ((X j).w + 1) / 2"
+"choice, limit or totalization",31691,IsProduct,∏ᶠ,"∏ᶠ v, ∏ j, (X j).D.eps v s) * ∏ j, (X j).Λ' (1 - s)   zeros (s : ℂ) : ∏ j, (X j).Λ s = 0 → ∃ j, s.re = ((X j).w + 1) / 2"
+reflexive?,31821,Lifts,Y',Y' ↔ Y' = Y
+reflexive?,31921,WeilDeligne.IsoOver,X.val,"X.val = X.val * V.N.map i ∧ ∀ w, (V'.ρ w).map i' * X.val = X.val * (V.ρ w).map i"
+reflexive?,31921,WeilDeligne.IsoOver,X.val,X.val = X.val * (V.ρ w).map i
+reflexive?,31921,WeilDeligne.IsoOver,X.val,"X.val = X.val * V.N.map i ∧ ∀ w, (V'.ρ w).map i' * X.val = X.val * (V.ρ w).map i"
+reflexive?,31921,WeilDeligne.IsoOver,X.val,X.val = X.val * (V.ρ w).map i
+reflexive?,31924,WeilDeligne.IsoAfter,X.val,"X.val = X.val * V.N.map i ∧ ∀ w, U.ρ w * X.val = X.val * ((V.ρ w).map i * (u ^ deg w).val)"
+reflexive?,31924,WeilDeligne.IsoAfter,X.val,X.val = X.val * ((V.ρ w).map i * (u ^ deg w).val)
+reflexive?,31924,WeilDeligne.IsoAfter,X.val,"X.val = X.val * V.N.map i ∧ ∀ w, U.ρ w * X.val = X.val * ((V.ρ w).map i * (u ^ deg w).val)"
+reflexive?,31924,WeilDeligne.IsoAfter,X.val,X.val = X.val * ((V.ρ w).map i * (u ^ deg w).val)
+reflexive?,31990,WordsFor,X.val,"X.val = X.val * V.N ∧ ∀ w w', w'.val = (M.θ w).val → U.ρ w' * X.val = X.val * V.ρ w"
+reflexive?,31990,WordsFor,X.val,X.val = X.val * V.ρ w
+reflexive?,31990,WordsFor,X.val,"X.val = X.val * V.N ∧ ∀ w w', w'.val = (M.θ w).val → U.ρ w' * X.val = X.val * V.ρ w"
+reflexive?,31990,WordsFor,X.val,X.val = X.val * V.ρ w
+reflexive?,32001,IsCompatible,h,h ↔ h = Finset.univ.val.map p)) ∧     (under ι e = ComplexEmbedding.conjugate τ → (Field.HasWeights ρ e h ↔ h = Finset.univ.val.map q)) 
+reflexive?,32002,IsCompatible,h,h ↔ h = Finset.univ.val.map q))   sign (τ b p q) (e : AlgebraicClosure F →+* ℂ) (c : Gal(AlgebraicClosure F/F)) (j : ArchimedeanLangland
+"choice, limit or totalization",32162,IsInf,sInf ,sInf (e : Qb →+* ℂ) (l : ℂˣ →* L F k f) : Prop := Lift.IsInf k f e (galois.comp l) ∧ IsInfMap e (rightHom.comp l)
+"choice, limit or totalization",32162,IsInf,sInf ,sInf k f e (galois.comp l) ∧ IsInfMap e (rightHom.comp l)
+"choice, limit or totalization",32173,LocalParameters,sInf ,"sInf e l) ∧ ∀ l : _ →* L F k f, IsInf e l → (∀ j, IsRealMap e (rightHom.comp l) j → ∃ J, IsReal e l J ∧ J.right = j) ∧     ∀ l', IsInf e"
+"choice, limit or totalization",32173,LocalParameters,sInf ,"sInf e l → (∀ j, IsRealMap e (rightHom.comp l) j → ∃ J, IsReal e l J ∧ J.right = j) ∧     ∀ l', IsInf e l' → ∃ a : L F k f, a.right = 1 "
+"choice, limit or totalization",32174,LocalParameters,sInf ,"sInf e l' → ∃ a : L F k f, a.right = 1 ∧ ∀ u, l' u = a * l u * a⁻¹   real (e) (l l' : _ →* L F k f) (J J') : IsReal e l J → IsReal e l' "
+"choice, limit or totalization",32183,Parameters,sInf ,"sInf : ∀ w, IsInf (e w) (inf w)   J : RP k → L F k f   isReal : ∀ w : RP k, IsReal (e w.1) (inf w.1) (J w)"
+"choice, limit or totalization",32183,Parameters,sInf ,"sInf (e w) (inf w)   J : RP k → L F k f   isReal : ∀ w : RP k, IsReal (e w.1) (inf w.1) (J w)"
+"choice, limit or totalization",32190,Parameters.toGalois,sInf ,"sInf w).1, fun w => galois (l.J w), fun w => (l.isReal w).1⟩"
+"choice, limit or totalization",32198,IsLift,sInf ,sInf e l → (R (l u)).trace = characterOnComplexUnits Y (along e 1 k) u   real (e l J u) : IsReal e l J → (R (J * l u)).trace = character
+reflexive?,32223,GrandRiemann,Y',"Y' ↔ Y' = Y) ∧   ∀ (m : ℕ) (r : Lift.L k f →* U m), IsContinuous r → IsContinuous (fun a : L F k f => r (galois a)) ∧ ∀ Y, IsLift (fun a"
+"choice, limit or totalization",32221,GrandRiemann,sInf ,"sInf * ∏ᶠ v, c.deligneLanglandsEpsilonFactor v z) ∧ (∀ v z, euler (RamanujanSelberg.q v) (c.artin v) z = ParameterLFactorInv (c.fin v) z"
+"choice, limit or totalization",32221,GrandRiemann,∏ᶠ,"∏ᶠ v, c.deligneLanglandsEpsilonFactor v z) ∧ (∀ v z, euler (RamanujanSelberg.q v) (c.artin v) z = ParameterLFactorInv (c.fin v) z) ∧    "
+reflexive?,32231,ComplexLifts,Y',"Y' ↔ Y' = Y) ∧     let Is (r₀ : L F k f →* U m) (y : ℝ) := IsContinuous r₀ ∧ ∃ T : GL (Fin m) ℂ, ∀ a, (T⁻¹ * r (twist x a) * T).val = ex"
+reflexive?,32303,IsLift,X.val,"X.val = X.val * (r g).val) ∧     ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • (ψ.fin v).N) → NormedSpace.exp (c • (χ.fin v).N) * X.val = X."
+reflexive?,32304,IsLift,X.val,"X.val = X.val * (r g).val   inf (τ) : ∃ X : GL (Fin m) ℂ, ∀ w g, g.val.mulVecLin = ψ.inf τ w → ∀ z, χ.inf τ w (X.val *ᵥ z) = X.val *ᵥ (r"
+reflexive?,32303,IsLift,X.val,"X.val = X.val * (r g).val) ∧     ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • (ψ.fin v).N) → NormedSpace.exp (c • (χ.fin v).N) * X.val = X."
+reflexive?,32304,IsLift,X.val,"X.val = X.val * (r g).val   inf (τ) : ∃ X : GL (Fin m) ℂ, ∀ w g, g.val.mulVecLin = ψ.inf τ w → ∀ z, χ.inf τ w (X.val *ᵥ z) = X.val *ᵥ (r"
+reflexive?,32379,IsAsai,t,"t = t then 1 else ((ε : ℤ) : ℂ)) * ∏ᶠ t, (a.left i t).val (p t) (q (act a.right⁻¹ t))"
+"choice, limit or totalization",32379,IsAsai,∏ᶠ,"∏ᶠ t, (a.left i t).val (p t) (q (act a.right⁻¹ t))"
+reflexive?,32394,IsFin,X.val,"X.val = X.val * N i t ∧ ∀ w' w, e.Im w' w → ((ψ i).fin u).ρ w' * X.val = X.val * ((l w).left i t).val"
+reflexive?,32394,IsFin,X.val,X.val = X.val * ((l w).left i t).val
+reflexive?,32394,IsFin,X.val,"X.val = X.val * N i t ∧ ∀ w' w, e.Im w' w → ((ψ i).fin u).ρ w' * X.val = X.val * ((l w).left i t).val"
+reflexive?,32394,IsFin,X.val,X.val = X.val * ((l w).left i t).val
+reflexive?,32397,IsInf,w.1.val,"w.1.val = w.1.val * θ y   entry (i) (t : Emb F (E i)) : ∃ X : GL (Fin (n i)) ℂ, ∀ (w' : ArchimedeanLanglandsParameter.W (θ.comp t.toRing"
+"choice, limit or totalization",32396,IsInf,sInf ,sInf (θ : AlgebraicClosure F →+* ℂ) (l : ArchimedeanLanglandsParameter.W (θ.comp (algebraMap F _)) →* LGroup ℂ F E n) : Prop where   gal
+reflexive?,32400,IsLiftAt,X.val,"X.val = X.val * (r (l w)).val) ∧   ∀ (c : ℂ) (a : Dual ℂ F E n), (∀ i t, (a i t).val = NormedSpace.exp (c • N i t)) → NormedSpace.exp (c"
+reflexive?,32401,IsLiftAt,X.val,"X.val = X.val * (r ⟨a, 1⟩).val"
+reflexive?,32400,IsLiftAt,X.val,"X.val = X.val * (r (l w)).val) ∧   ∀ (c : ℂ) (a : Dual ℂ F E n), (∀ i t, (a i t).val = NormedSpace.exp (c • N i t)) → NormedSpace.exp (c"
+reflexive?,32401,IsLiftAt,X.val,"X.val = X.val * (r ⟨a, 1⟩).val"
+"choice, limit or totalization",32403,IsLiftAlong,sInf ,"sInf ψ θ l → ∃ X : GL (Fin m) ℂ, ∀ w z, χ.inf _ w (X.val *ᵥ z) = X.val *ᵥ (r (l w)).val *ᵥ z"
+unused?,32474,Weil,map_mul,fun (map_mul 𝒲.gal p.2 p.2⁻¹) z).symm.trans (DFunLike.congr_fun ((congrArg 𝒲.gal (mul_inv_cancel p.2)).trans (map_one 𝒲.gal)) z)))).symm
+reflexive?,32494,IsInfMap,w.1.val,w.1.val = w.1.val * θ y   artin (K : Type) [Field K] [NumberField K] [Algebra F K] (t : Emb F K) (w x) : w.1 ∈ ArchimedeanLanglandsParam
+reflexive?,32524,IsLiftAt,X.val,"X.val = X.val * (r ⟨(l w).left, μ w⟩).val) ∧   ∀ (z : ℂ) (b : Dual ℂ F E n), (∀ i t, (b i t).val = NormedSpace.exp (z • N i t)) → Normed"
+reflexive?,32525,IsLiftAt,X.val,"X.val = X.val * (r ⟨b, 1⟩).val"
+reflexive?,32524,IsLiftAt,X.val,"X.val = X.val * (r ⟨(l w).left, μ w⟩).val) ∧   ∀ (z : ℂ) (b : Dual ℂ F E n), (∀ i t, (b i t).val = NormedSpace.exp (z • N i t)) → Normed"
+reflexive?,32525,IsLiftAt,X.val,"X.val = X.val * (r ⟨b, 1⟩).val"
+"choice, limit or totalization",32527,IsLiftAlong,sInf ,"sInf ψ θ l → IsInfMap θ μ → ∃ X : GL (Fin m) ℂ, ∀ w z, χ.inf _ w (X.val *ᵥ z) = X.val *ᵥ (r ⟨(l w).left, μ w⟩).val *ᵥ z"
+"choice, limit or totalization",32722,multiplicity,⨅ ,"⨅ g, LinearMap.ker ((R g).val - ν g • 1).mulVecLin : Submodule ℂ (Fin m → ℂ))"
+"choice, limit or totalization",32798,Commutes,∑ᶠ,"∑ᶠ t, h t)   composite (m) (r : GL (Fin n) ℂ →* GL (Fin m) ℂ) : IsAlgebraic r → ∃ τ : AdicRepresentation F ℓ m, (∀ g, GeneralLinearGroup"
+reflexive?,32812,Along,T,"T ↔ T = MainClauses.ArithmeticGeometry.poles A)   lift (m) (r : GL (Fin n) ℂ →* GL (Fin m) ℂ) (χ) : IsAlgebraic r → (IsLift r ψ χ ↔ ∃ Y,"
+"choice, limit or totalization",32837,Parameters,sInf ,"sInf ψ θ l) ∧ ∀ l l', IsInf ψ θ l → IsInf ψ θ l' → IsConjugate l l'"
+"choice, limit or totalization",32837,Parameters,sInf ,sInf ψ θ l → IsInf ψ θ l' → IsConjugate l l'
+"choice, limit or totalization",32837,Parameters,sInf ,sInf ψ θ l' → IsConjugate l l'
+"choice, limit or totalization",32871,TensorInductionAsaiLifts,∏ᶠ,"∏ᶠ (w : Pl K) (_ : w.under (𝓞 F) = v), InverseLocalLFactor₂ X' Z (.inl w) z = InverseLocalLFactor₂ X (Y 1) (.inl v) z * InverseLocalLFac"
+"choice, limit or totalization",33000,GrandRiemann,sInf ,"sInf ψ θ l) ∧     ∀ (m : ℕ) (r : LGroup ℂ F E n →* GL (Fin m) ℂ), IsHolomorphic r → IsHolomorphic (dual r) ∧ (IsIrreducible r → ∀ x, ∃ y"
+reflexive?,33040,Places,t,t = t → artin t (Θ w) = artin t w
+reflexive?,33149,IsNormalised,φ,φ = φ
+reflexive?,33475,IsObstruction,x,"x ↔ x = o χ)   onto (x) : ∃ χ, IsFinite rec χ ∧ IsInvariant rec F {χ} ∧ o χ = x   product (π π' ρ) : IsInvariant rec F {π} → IsInvariant"
+reflexive?,33487,Descent,M',M' ↔ M' = M) ∧ IsInvariant rec M {π} ∧ (orbit rec F π).ncard = Module.finrank F M   additive (A A' : Sum F) (B B' : Sum K) : IsBaseChang
+"choice, limit or totalization",33614,ComplexLifts,⨅ ,"⨅ z, LinearMap.ker ((r (central x z)).val - exp (z * y) • 1).mulVecLin   AutomorphicTensorProduct.rank (part Y y) = Module.finrank ℂ V ∧"
+"choice, limit or totalization",33616,ComplexLifts,⨅ ,"⨅ g, LinearMap.ker ((r (compact (φ g))).val - ν g • 1).mulVecLin : Submodule ℂ (Fin m → ℂ))"
+reflexive?,33676,IsRationalSum,a,a = a   field (ρ : Rp (FiniteAdelicGLAwayFrom (K := F) ∅ (rank A))) : IsFinitePart A ρ →     rationalityField ρ = heckeField (lTwist A) 
+reflexive?,33678,IsRationalSum,a,"a = a) ∧ IsDefinedOver ρ (rationalityField ρ)   fields (σ : ∀ v : Pl F, Rp (GLv (Fin (rank A)) v)) : (∀ v, IsComponent A v (σ v)) →     "
+"choice, limit or totalization",33680,IsRationalSum,⨆ ,"⨆ v, rationalityField (σ v)) = heckeField (lTwist A) ∧ ∀ v, IsDefinedOver (σ v) (rationalityField (σ v))   members : ∀ π ∈ A, LocalLangl"
+reflexive?,33692,Choices,π.f,π.f = π.f ∧ lTwist A = {cf (LocalLanglandsTheory.ConjugatesUnderAutComplex.lTwist π.f) π.2} ∧ heckeField A = ReciprocityAllWeights.Galoi
+reflexive?,33692,Choices,π.f,π.f = π.f ∧ lTwist A = {cf (LocalLanglandsTheory.ConjugatesUnderAutComplex.lTwist π.f) π.2} ∧ heckeField A = ReciprocityAllWeights.Galoi
+reflexive?,33755,IsFixedBy,X.val,"X.val = X.val * U.N.map γ ∧ ∀ w, U.ρ w * X.val = X.val * (U.ρ w).map γ"
+reflexive?,33755,IsFixedBy,X.val,X.val = X.val * (U.ρ w).map γ
+reflexive?,33755,IsFixedBy,X.val,"X.val = X.val * U.N.map γ ∧ ∀ w, U.ρ w * X.val = X.val * (U.ρ w).map γ"
+reflexive?,33755,IsFixedBy,X.val,X.val = X.val * (U.ρ w).map γ
+reflexive?,33795,IsRational,a,"a = a, ∀ v, IsFixedBy γ (ψ.fin v), Matching (ι.trans γ) ρ ψ]   models (P : Rep F r) (φ) : P.Rec rec φ → Matching ι ρ φ → (∃ L : Intermed"
+"choice, limit or totalization",34097,IsTensorInduced,∏ᶠ,"∏ᶠ x, Function.extend res (fun s => (ρ s).val (p x) (q (g⁻¹ • x))) 0 (x.out⁻¹ * g * (g⁻¹ • x).out)"
+"choice, limit or totalization",34100,Character,∏ᶠ,"∏ᶠ q : Cycles (E i) a.right, ((a ^ length q).left i q.out).val.trace"
+"choice, limit or totalization",34106,Lifts,∏ᶠ,"∏ᶠ q : Cycles K σ, characterAt B ((q.out.out : GQ)⁻¹ • P) ((q.out.out : GQ)⁻¹ * σ ^ length q * q.out.out) (c ^ length q)) ∧     (∀ ε' B'"
+"choice, limit or totalization",34118,Galois,∑ᶠ,"∑ᶠ p : Emb k K → Fin n, {∑ᶠ t, a t (p t)})"
+"choice, limit or totalization",34118,Galois,∑ᶠ,"∑ᶠ t, a t (p t)})"
+"choice, limit or totalization",34293,Induction,∑ᶠ,"∑ᶠ t, a t)) ∧     ∀ u, PureOf i σ ρ u → PureOf j σ τ u ∧       ∀ v U (V : ∀ w, ComplexWeilDeligne (ptV F w) n), (∀ w, IsComplexWeilDelig"
+"choice, limit or totalization",34396,InducedAt,⨆ ,"⨆ (w) (_ : PlaceLiesOver₆ h v w) (g), LinearMap.range (U.ρ g * j w).mulVecLin = ⊤"
+"choice, limit or totalization",34558,TensorInduction,∑ᶠ,"∑ᶠ p : Emb k F → Fin n, {∑ᶠ t, a t (p t)})"
+"choice, limit or totalization",34558,TensorInduction,∑ᶠ,"∑ᶠ t, a t (p t)})"
+reflexive?,34614,IsTwisted,X.val,"X.val = X.val * (ψ.fin v).N ∧ ∀ w, (χ.fin v).ρ w * X.val = (∏ i, ((η i).fin v).tr w ^ d i) • (X.val * (ψ.fin v).ρ w)   inf (τ) : ∃ X : G"
+reflexive?,34614,IsTwisted,X.val,"X.val = X.val * (ψ.fin v).N ∧ ∀ w, (χ.fin v).ρ w * X.val = (∏ i, ((η i).fin v).tr w ^ d i) • (X.val * (ψ.fin v).ρ w)   inf (τ) : ∃ X : G"
+reflexive?,34626,IsoTo,X.val,"X.val = X.val * N ∧ ∀ w, U.ρ w * X.val = X.val * ρ w"
+reflexive?,34626,IsoTo,X.val,X.val = X.val * ρ w
+reflexive?,34626,IsoTo,X.val,"X.val = X.val * N ∧ ∀ w, U.ρ w * X.val = X.val * ρ w"
+reflexive?,34626,IsoTo,X.val,X.val = X.val * ρ w
+reflexive?,34659,IsHodge,X.val,X.val = X.val * diagonal (fun b => (z : ℂ) ^ p b) ∧ (mu z i t).val * X.val = X.val * diagonal fun b => (z : ℂ) ^ q b) ∧   ∀ (w : W) (z :
+reflexive?,34659,IsHodge,X.val,"X.val = X.val * diagonal fun b => (z : ℂ) ^ q b) ∧   ∀ (w : W) (z : ℂˣ), w.1.val = z.val → l w = ⟨la z * mu (star z), 1⟩"
+reflexive?,34659,IsHodge,X.val,X.val = X.val * diagonal (fun b => (z : ℂ) ^ p b) ∧ (mu z i t).val * X.val = X.val * diagonal fun b => (z : ℂ) ^ q b) ∧   ∀ (w : W) (z :
+reflexive?,34659,IsHodge,X.val,"X.val = X.val * diagonal fun b => (z : ℂ) ^ q b) ∧   ∀ (w : W) (z : ℂˣ), w.1.val = z.val → l w = ⟨la z * mu (star z), 1⟩"
+"choice, limit or totalization",34673,IsTransfer,sInf ,sInf ψ θ l → IsInf φ θ (u.comp l)
+"choice, limit or totalization",34673,IsTransfer,sInf ,sInf φ θ (u.comp l)
+"choice, limit or totalization",34766,Pairs,∑ᶠ,"∑ᶠ p : Emb L F → Fin n, {∑ᶠ t, a t (p t)})"
+"choice, limit or totalization",34766,Pairs,∑ᶠ,"∑ᶠ t, a t (p t)})"
+reflexive?,34784,Local,X.val,"X.val = X.val * (r g).val) ∧ ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • V.N.map ι) → NormedSpace.exp (c • U.N.map ι) * X.val = X.val * (r"
+reflexive?,34784,Local,X.val,X.val = X.val * (r g).val
+reflexive?,34784,Local,X.val,"X.val = X.val * (r g).val) ∧ ∀ (c : ℂ) g, g.val = NormedSpace.exp (c • V.N.map ι) → NormedSpace.exp (c • U.N.map ι) * X.val = X.val * (r"
+reflexive?,34784,Local,X.val,X.val = X.val * (r g).val
+"choice, limit or totalization",34780,Local,∑ᶠ,"∑ᶠ w, (e w).deg * m ∧       ∃ j : _ → Matrix (Fin n) (Fin m) (PadicAlgCl ℓ), ⨆ (w) (g), LinearMap.range (V.ρ g * j w).mulVecLin = ⊤ ∧ ∀ "
+"choice, limit or totalization",34781,Local,⨆ ,"⨆ (w) (g), LinearMap.range (V.ρ g * j w).mulVecLin = ⊤ ∧ ∀ w, V.N * j w = j w * (U w.1).N ∧ ∀ g' g, (e w).Im g' g → V.ρ g * j w = j w * "
+reflexive?,34847,Attached,X.val,"X.val = X.val * (r (l w)).val) ∧ ∀ z a, IsExp z N a → NormedSpace.exp (z • V.N.map ι) * X.val = X.val * (r ⟨a, 1⟩).val   grothendieck (v"
+reflexive?,34847,Attached,X.val,"X.val = X.val * (r ⟨a, 1⟩).val   grothendieck (v : Pl F) (c) : (ℓ : 𝓞 F) ∉ v.asIdeal → IsOver v c → ∃ l N Φ, ∃ t : (lf v).W → PadicAlgCl"
+reflexive?,34847,Attached,X.val,"X.val = X.val * (r (l w)).val) ∧ ∀ z a, IsExp z N a → NormedSpace.exp (z • V.N.map ι) * X.val = X.val * (r ⟨a, 1⟩).val   grothendieck (v"
+reflexive?,34847,Attached,X.val,"X.val = X.val * (r ⟨a, 1⟩).val   grothendieck (v : Pl F) (c) : (ℓ : 𝓞 F) ∉ v.asIdeal → IsOver v c → ∃ l N Φ, ∃ t : (lf v).W → PadicAlgCl"
+"choice, limit or totalization",34850,Attached,sInf ,"sInf ψ (ι.toRingHom.comp e) l → (∃ la mu, IsHodge l la mu) ∧ ∀ la mu, IsHodge l la mu →     (∀ m (r : _ →* GL (Fin m) ℂ) h, IsHolomorphi"
+reflexive?,35179,InRange,p,p ∧ p ≤ min (i : ℤ) d) ∧ max 0 (2 * i - 2 * d : ℤ) ≤ Z.w ∧ Z.w ≤ min (2 * i : ℤ) (2 * d) ∧     (IsProper f → Z.w ≤ i) ∧ (Smooth f → U = 
+reflexive?,35179,InRange,Z.w,Z.w ∧ Z.w ≤ min (2 * i : ℤ) (2 * d) ∧     (IsProper f → Z.w ≤ i) ∧ (Smooth f → U = ⊤ → i ≤ Z.w)
+reflexive?,35209,WeightFiltration,W',"W' ↔ W' = W) ∧       ∀ w T (r : ℕ) (τ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)), (cohomology f U ℓ i).IsQuotient T (W w)"
+reflexive?,35270,Keeps,U,U = U
+reflexive?,35296,EquivariantCompactifications,j,j = j ≫ (b γ).left ∧ Keeps j.opensRange (b γ)
+"choice, limit or totalization",35630,Curve.fieldOfModuli,⨅ ,"⨅ (σ : Qbar ≃+* Qbar) (e : C.F ≃+* C.F) (_ : ∀ c, e (algebraMap Qbar _ c) = algebraMap Qbar _ (σ c)),     σ.toRingHom.eqLocusField (.id "
+reflexive?,35827,Model,s,s ∧ s * a ∈ Algebra.adjoin k (B : Set A)
+reflexive?,35989,ZeroModP,p,p = p * r
+reflexive?,36084,IsProSurfaceGroup,f,f ∧ f ∘ a = a' ∧ f ∘ b = b'
+unused?,36224,firstCohomology,x,"fun x y => by simp [h.2, mul_add]⟩"
+"choice, limit or totalization",36243,eigenspaceTrace,∑ᶠ,"∑ᶠ u : U ⧸ N.subgroupOf U, χ u.out⁻¹ * t (u.out * e)"
+reflexive?,36416,IsProSurfacePresentation,f,f ∧ f ∘ a = a' ∧ f ∘ b = b' ∧ f ∘ c = c'
+"choice, limit or totalization",36626,ArtinSystem.sum,∑ᶠ,"∑ᶠ (i) (_ : (Θ.type i).IsTrivialOn N) (h : X.group ⧸ (Θ.type i).domain),     (Θ.type i).character (h.out⁻¹ * e * h.out) * a i (X.proj h."
+"choice, limit or totalization",36679,heckeEigenvalue,∑ᶠ,"∑ᶠ (w : AnabelianReciprocityLaw.Place (fieldOf H)) (_ : 𝔓.LiesOver w.asIdeal),     √(w.asIdeal.absNorm : ℝ) * (π.map fun f => (f.α w).su"
+reflexive?,37276,Chevalley,B,B = B * f i
+"choice, limit or totalization",37355,hecke,∑ᶠ,"∑ᶠ y ∈ MulAction.orbit (G.integral v) (QuotientGroup.mk x : _ ⧸ G.integral v), f y.out"
+reflexive?,37373,HasArthurForm,e,"e = e ∧ s f = f) ∧     ∀ i, g i = u i * (√q : ℝ) ^ d i"
+reflexive?,37373,HasArthurForm,f,"f = f) ∧     ∀ i, g i = u i * (√q : ℝ) ^ d i"
+reflexive?,37424,Split,B,B = B * f i
+"choice, limit or totalization",37456,hecke,∑ᶠ,"∑ᶠ y ∈ MulAction.orbit (G.integral v) (QuotientGroup.mk x : _ ⧸ G.integral v), f y.out"
+reflexive?,37538,IsSmooth,f,f = f}
+reflexive?,37545,HasIwahoriVector,f,f = f

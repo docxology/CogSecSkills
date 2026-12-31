@@ -1,0 +1,4 @@
+spectra / blocks / strict subblocks / negative certificates / collisions / trace missed among negative
+366 377 18 320 198 210
+max rank 16
+trace countercontrol [4, '(2,0) (1/2,0) (-2,0) (-1/2,0)', 2, 0, 1, 1, 1, '-4']

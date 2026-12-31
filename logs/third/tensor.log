@@ -1,0 +1,3 @@
+seed 12401, profiles 232 including repeated roots, powers 0..12
+{'tensor': 3016, 'omit_gcd_detected': 585, 'inert': 3146, 'wrong_sign_detected': 1338, 'ramified': 242, 'ramified_projector': 3146, 'drop_multiplicity_detected': 215, 'split': 1573}
+comparisons 11123 disagreements 0

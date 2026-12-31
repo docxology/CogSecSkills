@@ -1,0 +1,7 @@
+'Charts.map_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.natDegree_twistedLinearizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.coeff_lin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.coeff_lin_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.reflect_twistedLinearizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.recover' depends on axioms: [propext, Quot.sound]
+'Charts.shift' depends on axioms: [propext, Classical.choice, Quot.sound]

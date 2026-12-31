@@ -1,0 +1,2 @@
+'Grid13.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid13.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'Schedule.exists_in_turn' depends on axioms: [propext, Quot.sound]
+'Schedule.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schedule.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schedule.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schedule.tight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schedule.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schedule.budget' depends on axioms: [propext, Classical.choice, Quot.sound]

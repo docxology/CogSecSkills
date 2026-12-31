@@ -1,0 +1,35 @@
+'RamanujanBound.Sign.Bloch.add_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Bloch.eq_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Bloch.eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Bloch.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.exists_bloch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.exists_real_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.continuous_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.hodge_solves_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Solves.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.exists_unit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.exists_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Steps.trans' does not depend on any axioms
+'RamanujanBound.Sign.Steps.one' does not depend on any axioms
+'RamanujanBound.Sign.exists_steps' does not depend on any axioms
+'RamanujanBound.Sign.Steps.exists_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.steps_path' depends on axioms: [propext]
+'RamanujanBound.Sign.exists_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Loop.periodic_one' depends on axioms: [propext]
+'RamanujanBound.Sign.Loop.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Sign.Loop.exists_eigenvector_of_mem_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RamanujanBound.Sign.Loop.exists_eigenvector_of_mem_interval {Γ S : Type} [Group Γ] [MulAction Γ S] {R : S → S → Prop}
+  (L : Loop Γ R) (aux : FiniteInput) (free : ¬IsOfFinOrder L.γ) {m : S → S → ℝ} (symm : ∀ (s t : S), m s t = m t s)
+  (supp : ∀ (s t : S), m s t ≠ 0 → s = t ∨ R s t) (inv : ∀ (s t : S), m (L.γ • s) (L.γ • t) = m s t)
+  (ne : ∀ (j : ℤ), m (L.z j) (L.z (j + 1)) ≠ 0) :
+  ∃ μ₀,
+    ∀ᶠ (μ : ℝ) in nhds μ₀,
+      ∃ θ,
+        ‖θ‖ = 1 ∧
+          θ ≠ 1 ∧
+            ∃ v,
+              v ≠ 0 ∧
+                ∀ (M : Type) [inst : AddCommGroup M] [inst_1 : Module ℂ M] (g : Γ → M),
+                  (∀ (k : ℤ), g (L.γ ^ k) = θ ^ k • g 1) →
+                    ∀ (j : Fin L.b), ∑ c, ∑ᶠ (δ : Γ), (↑(m (δ • L.z ↑↑c) (L.z ↑↑j)) * v c) • g δ = (↑μ * v j) • g 1

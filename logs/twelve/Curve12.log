@@ -1,0 +1,2 @@
+'RamanujanBound.HardFields.polynomial_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.no_separator' depends on axioms: [propext, Classical.choice, Quot.sound]

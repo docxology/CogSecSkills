@@ -1,0 +1,386 @@
+✖ [1144/1260] Building Mathlib.Data.ZMod.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [1276/1343] Building Mathlib.Algebra.BigOperators.Finprod
+error: target is out-of-date and needs to be rebuilt
+✖ [1283/1343] Building Mathlib.Algebra.Module.Equiv.Defs
+error: target is out-of-date and needs to be rebuilt
+✖ [1298/1343] Building Mathlib.Data.Multiset.Find
+error: target is out-of-date and needs to be rebuilt
+✖ [1306/1343] Building Mathlib.Data.Rat.BigOperators
+error: target is out-of-date and needs to be rebuilt
+✖ [1312/1343] Building Mathlib.Order.Hom.CompleteLattice
+error: target is out-of-date and needs to be rebuilt
+✖ [1318/1343] Building Mathlib.Algebra.GroupWithZero.Action.Hom
+error: target is out-of-date and needs to be rebuilt
+✖ [1321/1343] Building Mathlib.Algebra.GroupWithZero.Action.Pi
+error: target is out-of-date and needs to be rebuilt
+✖ [1325/1343] Building Mathlib.Algebra.GroupWithZero.Action.Prod
+error: target is out-of-date and needs to be rebuilt
+✖ [1335/1343] Building Mathlib.Algebra.GroupWithZero.Action.Regular
+error: target is out-of-date and needs to be rebuilt
+✖ [1338/1343] Building Mathlib.Basic.Finite.Set
+error: target is out-of-date and needs to be rebuilt
+✖ [1339/1343] Building Mathlib.Data.Finset.Order
+error: target is out-of-date and needs to be rebuilt
+✖ [1340/1343] Building Mathlib.Data.Set.Lattice.Order
+error: target is out-of-date and needs to be rebuilt
+✖ [1341/1343] Building Mathlib.Order.ModularLattice
+error: target is out-of-date and needs to be rebuilt
+✖ [1343/1417] Building Mathlib.Order.Interval.Set.OrderIso
+error: target is out-of-date and needs to be rebuilt
+✖ [1344/1417] Building Mathlib.Data.Finset.Lattice.Prod
+error: target is out-of-date and needs to be rebuilt
+✖ [1345/1417] Building Mathlib.Order.Closure
+error: target is out-of-date and needs to be rebuilt
+✖ [1350/1417] Building Mathlib.Algebra.Module.Torsion.Field
+error: target is out-of-date and needs to be rebuilt
+✖ [1353/1417] Building Mathlib.Algebra.Group.Pointwise.Set.ListOfFn
+error: target is out-of-date and needs to be rebuilt
+✖ [1356/1417] Building Mathlib.Data.DFinsupp.Defs
+error: target is out-of-date and needs to be rebuilt
+✖ [1360/1417] Building Mathlib.Algebra.Ring.Action.Rat
+error: target is out-of-date and needs to be rebuilt
+✖ [1361/1417] Building Mathlib.Data.Multiset.Sort
+error: target is out-of-date and needs to be rebuilt
+✖ [1365/1417] Building Mathlib.Algebra.Order.Group.MinMax
+error: target is out-of-date and needs to be rebuilt
+✖ [1366/1417] Building Mathlib.Order.Filter.Defs
+error: target is out-of-date and needs to be rebuilt
+✖ [1371/1417] Building Mathlib.Order.Interval.Set.Disjoint
+error: target is out-of-date and needs to be rebuilt
+✖ [1381/1417] Building Mathlib.Algebra.Order.Group.Action.Synonym
+error: target is out-of-date and needs to be rebuilt
+✖ [1382/1417] Building Mathlib.Algebra.Order.GroupWithZero.Synonym
+error: target is out-of-date and needs to be rebuilt
+✖ [1386/1417] Building Mathlib.Tactic.Ring.Compare
+error: target is out-of-date and needs to be rebuilt
+✖ [1389/1417] Building Mathlib.Algebra.Algebra.Defs
+error: target is out-of-date and needs to be rebuilt
+✖ [1390/1417] Building Mathlib.GroupTheory.GroupAction.Ring
+error: target is out-of-date and needs to be rebuilt
+✖ [1394/1417] Building Mathlib.Algebra.Order.Group.Pointwise.Bounds
+error: target is out-of-date and needs to be rebuilt
+✖ [1399/1417] Building Mathlib.Data.FunLike.Group
+error: target is out-of-date and needs to be rebuilt
+✖ [1401/1417] Building Mathlib.Order.ConditionallyCompleteLattice.Group
+error: target is out-of-date and needs to be rebuilt
+✖ [1405/1417] Building Mathlib.Tactic.Finiteness
+error: target is out-of-date and needs to be rebuilt
+✖ [1408/1417] Building Mathlib.Order.Interval.Set.OrdConnectedComponent
+error: target is out-of-date and needs to be rebuilt
+✖ [1415/1417] Building Mathlib.Order.Interval.Set.Pi
+error: target is out-of-date and needs to be rebuilt
+✖ [1416/1417] Building Mathlib.Order.OrdContinuous
+error: target is out-of-date and needs to be rebuilt
+✖ [1418/1612] Building Mathlib.Data.Set.Finite.Lemmas
+error: target is out-of-date and needs to be rebuilt
+✖ [1422/1612] Building Mathlib.Order.Heyting.Boundary
+error: target is out-of-date and needs to be rebuilt
+✖ [1425/1612] Building Mathlib.Tactic.Continuity.Init
+error: target is out-of-date and needs to be rebuilt
+✖ [1427/1612] Building Mathlib.Util.DelabNonCanonical
+error: target is out-of-date and needs to be rebuilt
+✖ [1449/1612] Building Mathlib.Basic.Rel
+error: target is out-of-date and needs to be rebuilt
+✖ [1450/1612] Building Mathlib.Data.Set.Constructions
+error: target is out-of-date and needs to be rebuilt
+✖ [1469/1612] Building Mathlib.Tactic.TautoSet
+error: target is out-of-date and needs to be rebuilt
+✖ [1470/1612] Building Mathlib.Order.UpperLower.CompleteLattice
+error: target is out-of-date and needs to be rebuilt
+✖ [1473/1612] Building Mathlib.Order.UpperLower.Fibration
+error: target is out-of-date and needs to be rebuilt
+✖ [1485/1612] Building Mathlib.Data.Set.Functor
+error: target is out-of-date and needs to be rebuilt
+✖ [1487/1612] Building Mathlib.Data.Set.BoolIndicator
+error: target is out-of-date and needs to be rebuilt
+✖ [1489/1612] Building Mathlib.Order.SuccPred.Relation
+error: target is out-of-date and needs to be rebuilt
+✖ [1495/1612] Building Mathlib.Algebra.NoZeroSMulDivisors.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [1497/1612] Building Mathlib.Tactic.Group
+error: target is out-of-date and needs to be rebuilt
+✖ [1509/1612] Building Mathlib.Algebra.Order.Ring.NNRat
+error: target is out-of-date and needs to be rebuilt
+✖ [1511/1612] Building Mathlib.Algebra.BigOperators.Group.Finset.Indicator
+error: target is out-of-date and needs to be rebuilt
+✖ [1513/1612] Building Mathlib.Algebra.Order.Nonneg.Floor
+error: target is out-of-date and needs to be rebuilt
+✖ [1519/1612] Building Mathlib.Logic.Equiv.Fin.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [1550/1612] Building Mathlib.Algebra.Group.EvenFunction
+error: target is out-of-date and needs to be rebuilt
+✖ [1551/1612] Building Mathlib.Logic.Encodable.Lattice
+error: target is out-of-date and needs to be rebuilt
+✖ [1556/1612] Building Mathlib.Algebra.GroupWithZero.ULift
+error: target is out-of-date and needs to be rebuilt
+✖ [1562/1612] Building Mathlib.Data.Set.UnionLift
+error: target is out-of-date and needs to be rebuilt
+✖ [1582/1612] Building Mathlib.RingTheory.NonUnitalSubsemiring.Defs
+error: target is out-of-date and needs to be rebuilt
+✖ [1587/1612] Building Mathlib.Algebra.Order.Interval.Set.Monoid
+error: target is out-of-date and needs to be rebuilt
+✖ [1589/1612] Building Mathlib.Algebra.Ring.Action.Subobjects
+error: target is out-of-date and needs to be rebuilt
+✖ [1590/1612] Building Mathlib.Algebra.Group.Subsemigroup.Membership
+error: target is out-of-date and needs to be rebuilt
+✖ [1591/1612] Building Mathlib.Algebra.Group.Subsemigroup.Operations
+error: target is out-of-date and needs to be rebuilt
+✖ [1592/1612] Building Mathlib.Algebra.GroupWithZero.Center
+error: target is out-of-date and needs to be rebuilt
+✖ [1593/1612] Building Mathlib.Algebra.Ring.Center
+error: target is out-of-date and needs to be rebuilt
+✖ [1594/1612] Building Mathlib.Algebra.Ring.Centralizer
+error: target is out-of-date and needs to be rebuilt
+✖ [1595/1612] Building Mathlib.Algebra.Ring.Submonoid.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [1608/1612] Building Mathlib.Algebra.BigOperators.NatAntidiagonal
+error: target is out-of-date and needs to be rebuilt
+✖ [1609/1612] Building Mathlib.Data.Finset.Fin
+error: target is out-of-date and needs to be rebuilt
+✖ [1610/1612] Building Mathlib.Order.Interval.Set.Fin
+error: target is out-of-date and needs to be rebuilt
+✖ [1612/1755] Building Mathlib.Data.Fintype.Pigeonhole
+error: target is out-of-date and needs to be rebuilt
+✖ [1619/1755] Building Mathlib.Algebra.Ring.Aut
+error: target is out-of-date and needs to be rebuilt
+✖ [1626/1755] Building Mathlib.Tactic.Order.CollectFacts
+error: target is out-of-date and needs to be rebuilt
+✖ [1640/1755] Building Mathlib.Data.Int.Interval
+error: target is out-of-date and needs to be rebuilt
+✖ [1641/1755] Building Mathlib.Data.Int.ConditionallyCompleteOrder
+error: target is out-of-date and needs to be rebuilt
+✖ [1649/1755] Building Mathlib.Algebra.Ring.Torsion
+error: target is out-of-date and needs to be rebuilt
+✖ [1655/1755] Building Mathlib.Algebra.Ring.Hom.InjSurj
+error: target is out-of-date and needs to be rebuilt
+✖ [1658/1755] Building Mathlib.GroupTheory.Congruence.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [1659/1755] Building Mathlib.RingTheory.Congruence.Defs
+error: target is out-of-date and needs to be rebuilt
+✖ [1661/1755] Building Mathlib.GroupTheory.Congruence.Opposite
+error: target is out-of-date and needs to be rebuilt
+✖ [1670/1755] Building Mathlib.Algebra.Module.Rat
+error: target is out-of-date and needs to be rebuilt
+✖ [1673/1755] Building Mathlib.Algebra.Order.Group.Opposite
+error: target is out-of-date and needs to be rebuilt
+✖ [1677/1755] Building Mathlib.Tactic.ContinuousFunctionalCalculus
+error: target is out-of-date and needs to be rebuilt
+✖ [1678/1755] Building Mathlib.Algebra.GroupWithZero.Idempotent
+error: target is out-of-date and needs to be rebuilt
+✖ [1688/1755] Building Mathlib.Algebra.Group.Shrink
+error: target is out-of-date and needs to be rebuilt
+✖ [1695/1755] Building Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+error: target is out-of-date and needs to be rebuilt
+✖ [1698/1755] Building Mathlib.Algebra.Ring.Submonoid.Pointwise
+error: target is out-of-date and needs to be rebuilt
+✖ [1699/1755] Building Mathlib.Algebra.Order.Kleene
+error: target is out-of-date and needs to be rebuilt
+✖ [1701/1755] Building Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise
+error: target is out-of-date and needs to be rebuilt
+✖ [1710/1755] Building Mathlib.Algebra.Group.Graph
+error: target is out-of-date and needs to be rebuilt
+✖ [1721/1755] Building Mathlib.Algebra.Order.SuccPred.WithBot
+error: target is out-of-date and needs to be rebuilt
+✖ [1722/1755] Building Mathlib.Data.ENat.Lattice
+error: target is out-of-date and needs to be rebuilt
+✖ [1725/1755] Building Mathlib.Data.Fintype.Lattice
+error: target is out-of-date and needs to be rebuilt
+✖ [1726/1755] Building Mathlib.RingTheory.Coprime.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [1728/1755] Building Mathlib.Algebra.Field.IsField
+error: target is out-of-date and needs to be rebuilt
+✖ [1730/1755] Building Mathlib.RingTheory.Ideal.Defs
+error: target is out-of-date and needs to be rebuilt
+✖ [1739/1755] Building Mathlib.Tactic.NoncommRing
+error: target is out-of-date and needs to be rebuilt
+✖ [1745/1755] Building Mathlib.Algebra.BigOperators.WithTop
+error: target is out-of-date and needs to be rebuilt
+✖ [1748/1755] Building Mathlib.Data.Rat.Encodable
+error: target is out-of-date and needs to be rebuilt
+✖ [1774/1949] Building Mathlib.Algebra.Group.Fin.Tuple
+error: target is out-of-date and needs to be rebuilt
+✖ [1783/1949] Building Mathlib.Order.Interval.Set.ProjIcc
+error: target is out-of-date and needs to be rebuilt
+✖ [1797/1949] Building Mathlib.Order.Copy
+error: target is out-of-date and needs to be rebuilt
+✖ [1810/1949] Building Mathlib.Algebra.Order.GroupWithZero.Finset
+error: target is out-of-date and needs to be rebuilt
+✖ [1815/1949] Building Mathlib.Algebra.Order.AddTorsor
+error: target is out-of-date and needs to be rebuilt
+✖ [1823/1949] Building Mathlib.Data.List.Pi
+error: target is out-of-date and needs to be rebuilt
+✖ [1846/1949] Building Mathlib.Algebra.Group.TypeTags.Finite
+error: target is out-of-date and needs to be rebuilt
+✖ [1850/1949] Building Mathlib.Algebra.CharP.Invertible
+error: target is out-of-date and needs to be rebuilt
+✖ [1873/1949] Building Mathlib.Basic.Finite.Sum
+error: target is out-of-date and needs to be rebuilt
+✖ [1874/1949] Building Mathlib.Algebra.BigOperators.RingEquiv
+error: target is out-of-date and needs to be rebuilt
+✖ [1878/1949] Building Mathlib.GroupTheory.DedekindFinite
+error: target is out-of-date and needs to be rebuilt
+✖ [1894/1949] Building Mathlib.Algebra.Order.Monoid.Submonoid
+error: target is out-of-date and needs to be rebuilt
+✖ [1896/1949] Building Mathlib.Algebra.Ring.Regular
+error: target is out-of-date and needs to be rebuilt
+✖ [1909/1949] Building Mathlib.Tactic.Bound
+error: target is out-of-date and needs to be rebuilt
+✖ [1912/1949] Building Mathlib.Logic.Equiv.PartialEquiv
+error: target is out-of-date and needs to be rebuilt
+✖ [1925/1949] Building Mathlib.Tactic.NormNum.BigOperators
+error: target is out-of-date and needs to be rebuilt
+✖ [1926/1949] Building Mathlib.Tactic.NormNum.NatFactorial
+error: target is out-of-date and needs to be rebuilt
+✖ [1932/1949] Building Mathlib.Algebra.Order.Field.Power
+error: target is out-of-date and needs to be rebuilt
+✖ [1939/1949] Building Mathlib.Tactic.ProxyType
+error: target is out-of-date and needs to be rebuilt
+✖ [1943/1949] Building Mathlib.Data.Nat.Cast.Order.Field
+error: target is out-of-date and needs to be rebuilt
+✖ [1950/2012] Building Mathlib.Combinatorics.Enumerative.Stirling
+error: target is out-of-date and needs to be rebuilt
+✖ [1951/2012] Building Mathlib.Data.Nat.Choose.Bounds
+error: target is out-of-date and needs to be rebuilt
+✖ [1961/2012] Building Mathlib.Data.Finset.Update
+error: target is out-of-date and needs to be rebuilt
+✖ [1962/2012] Building Mathlib.Data.Prod.TProd
+error: target is out-of-date and needs to be rebuilt
+✖ [1963/2012] Building Mathlib.Tactic.Measurability.Init
+error: target is out-of-date and needs to be rebuilt
+✖ [1967/2012] Building Mathlib.GroupTheory.GroupAction.IterateAct
+error: target is out-of-date and needs to be rebuilt
+✖ [1976/2012] Building Mathlib.Order.SetDissipate
+error: target is out-of-date and needs to be rebuilt
+✖ [2002/2012] Building Mathlib.Data.Set.MemPartition
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- Mathlib.Data.ZMod.Basic
+- Mathlib.Algebra.BigOperators.Finprod
+- Mathlib.Algebra.Module.Equiv.Defs
+- Mathlib.Data.Multiset.Find
+- Mathlib.Data.Rat.BigOperators
+- Mathlib.Order.Hom.CompleteLattice
+- Mathlib.Algebra.GroupWithZero.Action.Hom
+- Mathlib.Algebra.GroupWithZero.Action.Pi
+- Mathlib.Algebra.GroupWithZero.Action.Prod
+- Mathlib.Algebra.GroupWithZero.Action.Regular
+- Mathlib.Basic.Finite.Set
+- Mathlib.Data.Finset.Order
+- Mathlib.Data.Set.Lattice.Order
+- Mathlib.Order.ModularLattice
+- Mathlib.Order.Interval.Set.OrderIso
+- Mathlib.Data.Finset.Lattice.Prod
+- Mathlib.Order.Closure
+- Mathlib.Algebra.Module.Torsion.Field
+- Mathlib.Algebra.Group.Pointwise.Set.ListOfFn
+- Mathlib.Data.DFinsupp.Defs
+- Mathlib.Algebra.Ring.Action.Rat
+- Mathlib.Data.Multiset.Sort
+- Mathlib.Algebra.Order.Group.MinMax
+- Mathlib.Order.Filter.Defs
+- Mathlib.Order.Interval.Set.Disjoint
+- Mathlib.Algebra.Order.Group.Action.Synonym
+- Mathlib.Algebra.Order.GroupWithZero.Synonym
+- Mathlib.Tactic.Ring.Compare
+- Mathlib.Algebra.Algebra.Defs
+- Mathlib.GroupTheory.GroupAction.Ring
+- Mathlib.Algebra.Order.Group.Pointwise.Bounds
+- Mathlib.Data.FunLike.Group
+- Mathlib.Order.ConditionallyCompleteLattice.Group
+- Mathlib.Tactic.Finiteness
+- Mathlib.Order.Interval.Set.OrdConnectedComponent
+- Mathlib.Order.Interval.Set.Pi
+- Mathlib.Order.OrdContinuous
+- Mathlib.Data.Set.Finite.Lemmas
+- Mathlib.Order.Heyting.Boundary
+- Mathlib.Tactic.Continuity.Init
+- Mathlib.Util.DelabNonCanonical
+- Mathlib.Basic.Rel
+- Mathlib.Data.Set.Constructions
+- Mathlib.Tactic.TautoSet
+- Mathlib.Order.UpperLower.CompleteLattice
+- Mathlib.Order.UpperLower.Fibration
+- Mathlib.Data.Set.Functor
+- Mathlib.Data.Set.BoolIndicator
+- Mathlib.Order.SuccPred.Relation
+- Mathlib.Algebra.NoZeroSMulDivisors.Basic
+- Mathlib.Tactic.Group
+- Mathlib.Algebra.Order.Ring.NNRat
+- Mathlib.Algebra.BigOperators.Group.Finset.Indicator
+- Mathlib.Algebra.Order.Nonneg.Floor
+- Mathlib.Logic.Equiv.Fin.Basic
+- Mathlib.Algebra.Group.EvenFunction
+- Mathlib.Logic.Encodable.Lattice
+- Mathlib.Algebra.GroupWithZero.ULift
+- Mathlib.Data.Set.UnionLift
+- Mathlib.RingTheory.NonUnitalSubsemiring.Defs
+- Mathlib.Algebra.Order.Interval.Set.Monoid
+- Mathlib.Algebra.Ring.Action.Subobjects
+- Mathlib.Algebra.Group.Subsemigroup.Membership
+- Mathlib.Algebra.Group.Subsemigroup.Operations
+- Mathlib.Algebra.GroupWithZero.Center
+- Mathlib.Algebra.Ring.Center
+- Mathlib.Algebra.Ring.Centralizer
+- Mathlib.Algebra.Ring.Submonoid.Basic
+- Mathlib.Algebra.BigOperators.NatAntidiagonal
+- Mathlib.Data.Finset.Fin
+- Mathlib.Order.Interval.Set.Fin
+- Mathlib.Data.Fintype.Pigeonhole
+- Mathlib.Algebra.Ring.Aut
+- Mathlib.Tactic.Order.CollectFacts
+- Mathlib.Data.Int.Interval
+- Mathlib.Data.Int.ConditionallyCompleteOrder
+- Mathlib.Algebra.Ring.Torsion
+- Mathlib.Algebra.Ring.Hom.InjSurj
+- Mathlib.GroupTheory.Congruence.Basic
+- Mathlib.RingTheory.Congruence.Defs
+- Mathlib.GroupTheory.Congruence.Opposite
+- Mathlib.Algebra.Module.Rat
+- Mathlib.Algebra.Order.Group.Opposite
+- Mathlib.Tactic.ContinuousFunctionalCalculus
+- Mathlib.Algebra.GroupWithZero.Idempotent
+- Mathlib.Algebra.Group.Shrink
+- Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+- Mathlib.Algebra.Ring.Submonoid.Pointwise
+- Mathlib.Algebra.Order.Kleene
+- Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise
+- Mathlib.Algebra.Group.Graph
+- Mathlib.Algebra.Order.SuccPred.WithBot
+- Mathlib.Data.ENat.Lattice
+- Mathlib.Data.Fintype.Lattice
+- Mathlib.RingTheory.Coprime.Basic
+- Mathlib.Algebra.Field.IsField
+- Mathlib.RingTheory.Ideal.Defs
+- Mathlib.Tactic.NoncommRing
+- Mathlib.Algebra.BigOperators.WithTop
+- Mathlib.Data.Rat.Encodable
+- Mathlib.Algebra.Group.Fin.Tuple
+- Mathlib.Order.Interval.Set.ProjIcc
+- Mathlib.Order.Copy
+- Mathlib.Algebra.Order.GroupWithZero.Finset
+- Mathlib.Algebra.Order.AddTorsor
+- Mathlib.Data.List.Pi
+- Mathlib.Algebra.Group.TypeTags.Finite
+- Mathlib.Algebra.CharP.Invertible
+- Mathlib.Basic.Finite.Sum
+- Mathlib.Algebra.BigOperators.RingEquiv
+- Mathlib.GroupTheory.DedekindFinite
+- Mathlib.Algebra.Order.Monoid.Submonoid
+- Mathlib.Algebra.Ring.Regular
+- Mathlib.Tactic.Bound
+- Mathlib.Logic.Equiv.PartialEquiv
+- Mathlib.Tactic.NormNum.BigOperators
+- Mathlib.Tactic.NormNum.NatFactorial
+- Mathlib.Algebra.Order.Field.Power
+- Mathlib.Tactic.ProxyType
+- Mathlib.Data.Nat.Cast.Order.Field
+- Mathlib.Combinatorics.Enumerative.Stirling
+- Mathlib.Data.Nat.Choose.Bounds
+- Mathlib.Data.Finset.Update
+- Mathlib.Data.Prod.TProd
+- Mathlib.Tactic.Measurability.Init
+- Mathlib.GroupTheory.GroupAction.IterateAct
+- Mathlib.Order.SetDissipate
+- Mathlib.Data.Set.MemPartition
+exit 3

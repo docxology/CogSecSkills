@@ -1,0 +1,8 @@
+'RamanujanBound.Lift.exists_functor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Lift.resolves_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Lift.resolves_of_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Lift.short_of_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Brackets.exists_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.IsBracket.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.Brackets.pair_diff' depends on axioms: [propext, Classical.choice, Quot.sound]

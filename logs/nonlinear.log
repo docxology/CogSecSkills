@@ -1,0 +1,2 @@
+SymPy 1.14.0 seed 20261231 360 systems 108 with p <= rank
+Counter({('constructed', 1): 120, ('shifted', 0): 120, ('random', 0): 119, ('random', 1): 1})

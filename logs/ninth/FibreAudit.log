@@ -1,0 +1,6 @@
+'FibreAudit.compact_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreAudit.segment_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreAudit.symmetric_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreAudit.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreAudit.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibreAudit.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]

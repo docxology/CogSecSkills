@@ -1,0 +1,5 @@
+✔ [3292/3295] Built Mathlib.Data.Real.Basic (1.4s)
+✔ [3293/3295] Built Mathlib.LinearAlgebra.Matrix.DotProduct (2.5s)
+✔ [3294/3295] Built Mathlib.LinearAlgebra.Dimension.OrzechProperty (5.1s)
+✔ [3295/3295] Built Mathlib.LinearAlgebra.Matrix.Rank (5.4s)
+Build completed successfully (3295 jobs).

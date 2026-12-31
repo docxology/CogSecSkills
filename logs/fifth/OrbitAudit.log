@@ -1,0 +1,4 @@
+'OrbitAudit.positiveWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitAudit.properPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitAudit.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitAudit.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]

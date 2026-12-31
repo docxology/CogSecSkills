@@ -1,0 +1,8 @@
+'RamanujanBound.HardFields.Witness.subset_zariskiClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.linear_mem_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.eval_mem_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.affine_mem_zariskiClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.add_mem_zariskiClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanBound.HardFields.Witness.mem_zariskiClosure_of_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,6 @@
+total project files 129497 reverse closure incl self 1811
+static direct importers ['ForMathlib.CircleLemmas'] ['ForMathlib.Complements']
+also reaches Mathlib umbrella by static import 1809
+static Circle imports from project 0 []
+default target distances [('Top', None), ('Top2', None), ('Top3', None), ('Top4', None), ('Top5', 9), ('Top6', 14), ('Top7', None), ('Top8', 10)]
+grouped Counter({'Results': 859, 'Reciprocity': 772, 'ForMathlib': 122, 'AnabelianGeometry': 38, 'PadicHodgeTheory': 10, 'GaussianModel': 5, 'Motives': 5})

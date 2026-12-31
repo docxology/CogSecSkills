@@ -1,0 +1,5 @@
+✔ [426/429] Built ForMathlib.WithTopLemmas (2.7s)
+✔ [427/429] Built ForMathlib.Compatibility02.Tactics (3.9s)
+✔ [428/429] Built AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand (4.9s)
+✔ [429/429] Built ArtinConjecture.SolubleLayers.Core.Chain (5.2s)
+Build completed successfully (429 jobs).
