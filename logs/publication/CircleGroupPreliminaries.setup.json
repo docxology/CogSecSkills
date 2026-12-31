@@ -1,0 +1,15 @@
+{"plugins": [],
+ "package": "gln",
+ "options":
+ {"synthInstance.maxHeartbeats": 400000,
+  "maxHeartbeats": 4000000,
+  "autoImplicit": false},
+ "name": "ForMathlib.CircleGroupPreliminaries",
+ "isModule": true,
+ "importArts":
+ {"ForMathlib.Preliminaries":
+  [["/workspace/gln-review/deps/.lake/build/lib/lean/ForMathlib/Preliminaries.olean",
+    "/workspace/gln-review/deps/.lake/build/lib/lean/ForMathlib/Preliminaries.olean.server"],
+   ["/workspace/gln-review/deps/.lake/build/lib/lean/ForMathlib/Preliminaries.ir.sig",
+    "/workspace/gln-review/deps/.lake/build/lib/lean/ForMathlib/Preliminaries.ir"]]},
+ "dynlibs": []}

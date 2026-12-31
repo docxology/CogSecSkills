@@ -1,0 +1,3 @@
+'RamanujanBound.Descent.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OriginalFormula
+replay passed

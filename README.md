@@ -1,4 +1,49 @@
-# GLN audit evidence
+# Independent review of GLN
+
+[Read the mathematical review](ThirteenthReview.md) · [Findings by severity](EleventhReview.md#cumulative-findings-by-severity) · [Build reproducer](GitHub-issue.md) · [Latest proof logs](logs/publication)
+
+This branch collects thirteen rounds of review of [constantterm/gln at 9924a353b78b](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). The work is independent of the GLN authors. It uses [CogSecSkills](https://github.com/docxology/CogSecSkills/tree/c4819775ed132d810701e2b60c5d38d9a8c9eff3) to track assumptions and distinguish a failed build, a counterexample to a stronger statement, and an error in a theorem.
+
+**The review confirmed one major build reproducibility issue. It found no major or critical mathematical error in the arguments checked.** Coverage is partial. A full clean build, complete comparator run and independent replay of the entire proof export remain open in this review.
+
+| Question | Evidence and conclusion |
+|---|---|
+| Can the Circle target build when its Mathlib object is absent? | [GLN-01](Validation.md) reproduced again on Lean 4.34.1. The [dependency step](logs/publication/deps.log) passed. [Compilation](logs/publication/olean.log) failed at line 6. Only `ForMathlib.Preliminaries` appears under [importArts](logs/publication/CircleGroupPreliminaries.setup.json). Other dependencies were cached. |
+| Can the matching bound improve? | [Common colouring](Hall13.lean) and a [sharper rank estimate](Corner13.lean) reduce 6d² + 14 to **6d + 8** [under the stated permutation and category hypotheses](Linear13.lean). |
+| How large are the recursive stability weights? | [The refined descent](Roof13.lean) uses 84 in place of 96. The original and refined closed products now both have Lean proofs, detailed below. |
+| What does the hard-field proof need? | [Witness13](Witness13.lean) derives the witness from the stated separation hypothesis for every nonempty finite amplification. This does not establish that hypothesis for every relevant family. |
+| Do different grid points have to be jointly independent? | [Grid13](Grid13.lean) exhibits a four-point relation. GLN uses independence along each transversal. [Actions13](Actions13.lean) checks assembly into one functor given suitable local actions. |
+
+## Additional proof and build checks
+
+The [thirteenth report](ThirteenthReview.md#solving-the-recursion) derived the finite product by hand after verifying the maximizing endpoint. The publication update verifies the product itself in Lean. For positive t at most one and D at least one, unfold each step at t/D and shift the remaining product by one index. The induction gives
+
+```text
+W(n,t) = (D U)^n / t × ∏ (1 + A D^j / t)    for j = 0, …, n−1.
+D = 4(1+c)(R+1)    U = B(1+C c)^R(1+c)    c ≥ 0.
+```
+
+[ClosedProduct](ClosedProduct.lean) proves the abstract identity. [OriginalFormula](OriginalFormula.lean) uses (A,B,C) = (96,39,13) and [ImprovedFormula](ImprovedFormula.lean) uses (84,33,11). The latter depends on the slightly wider cut interval explained in the report. The two variants share declaration names and are checked separately. The three additional modules bring the latest round and its update to **41 module replays and 43 axiom reports**. Earlier rounds overlap and are excluded from this count.
+
+The build failure concerns a dynamic import. A prebuilt Circle object can mask it. The [issue text](GitHub-issue.md) describes a candidate fix. Verifying an entire project build with that change remains outstanding. The reports capture the scope at each round. Their earlier publication notes are historical.
+
+## Quick verification
+
+Use a fresh directory for the following commands. The checks need Git, Python 3 and GNU sha256sum. They verify the evidence snapshot, compare three new replay records, and rerun the exact finite tests without a Lean installation.
+
+```bash
+git clone --single-branch --branch audit/gln-9924a353b78b https://github.com/docxology/CogSecSkills.git gln-review
+cd gln-review
+sha256sum --check --quiet SHA256SUMS
+python3 -BS check_publication.py
+```
+
+To compile the new proofs, first follow the reproduction instructions through the [thirteenth review](#thirteenth-review) with sibling GLN sources. From the audit root run `bash replay_product.sh`. Build output varies across machines. Verify the downloaded checksums before regenerating logs. The public history contains the reports, source extracts, tests and logs. It excludes local dependency trees, credentials and compiled artifacts.
+
+GLN extracts follow the [upstream Apache 2.0 license](GLN-LICENSE). The audit modules include adaptations for focused imports, explicit parameters and revised estimates. Consult the corresponding generator scripts and reports for these changes.
+
+## Review archive
+
 
 **Latest report** — open GLN-thirteenth-review.html or ThirteenthReview.md.
 
