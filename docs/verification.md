@@ -7,7 +7,7 @@ Run these commands from a clean checkout. They validate repository tests, metada
 ## Setup
 
 ```bash
-uv sync --locked
+uv sync --locked --extra dev --extra figures
 ```
 
 ## Primary gate
